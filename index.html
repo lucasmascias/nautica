@@ -4,9 +4,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
+  <!-- Estado de verificación inicial de sesión -->
+  <div id="auth-loading" class="auth-loading" role="status" aria-live="polite">
+    <div class="auth-loading-inner">
+      <div class="auth-spinner" aria-hidden="true"></div>
+      <p>Verificando tu sesión en Horizonte Náutico...</p>
+    </div>
+  </div>
+
+  <!-- Pantalla de acceso obligatorio (solo inicio de sesión con Google) -->
+  <section id="auth-gate" class="auth-gate" aria-labelledby="auth-gate-title" hidden>
+    <div class="auth-gate-card">
+      <div class="auth-gate-brand">
+        <span class="auth-brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2.5"></circle>
+            <line x1="12" y1="7.5" x2="12" y2="21"></line>
+            <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+            <line x1="8" y1="11" x2="16" y2="11"></line>
+          </svg>
+        </span>
+        <div>
+          <p class="auth-gate-eyebrow">Programa oficial · Timonel y Patrón</p>
+          <span class="auth-gate-logo-text">Horizonte Náutico</span>
+        </div>
+      </div>
+
+      <h1 id="auth-gate-title" class="auth-gate-title">Iniciá sesión para empezar a estudiar</h1>
+      <p class="auth-gate-desc">
+        Accedé con tu cuenta de Google para guardar tu progreso en las flashcards, elegir tu curso objetivo
+        (<strong>Timonel</strong> o <strong>Patrón</strong>) y continuar desde cualquier dispositivo.
+      </p>
+
+      <ul class="auth-gate-benefits">
+        <li>5 áreas oficiales y 29 temas en Modo Apunte y Flashcards</li>
+        <li>Progreso guardado en la nube asociado a tu cuenta</li>
+        <li>Cambiá de Timonel a Patrón cuando apruebes tu examen</li>
+      </ul>
+
+      <div id="auth-config-notice" class="auth-notice" role="status" hidden>
+        <p id="auth-config-notice-text"></p>
+      </div>
+
+      <div id="auth-error" class="auth-error" role="alert" hidden></div>
+
+      <button id="btn-google-login" type="button" class="btn-google">
+        <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path>
+          <path fill="#FBBC05" d="M5.27 14.29A7.24 7.24 0 0 1 4.89 12c0-.79.14-1.56.38-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"></path>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"></path>
+        </svg>
+        <span class="btn-google-label">Continuar con Google</span>
+      </button>
+
+      <p class="auth-gate-footnote">Acceso exclusivo mediante cuenta de Google · Sin contraseñas extra</p>
+    </div>
+  </section>
+
+  <!-- Contenedor principal de la app (oculto hasta autenticarse con Google) -->
+  <div id="app-shell" class="app-shell" hidden>
   <header class="navbar">
     <div class="container nav-content">
       <a href="#inicio" class="logo" aria-label="Horizonte Náutico, inicio">
@@ -23,8 +83,49 @@
         <ul id="nav-categorias" class="nav-links"></ul>
       </nav>
 
-      <div id="progreso-global" class="nav-progreso" aria-label="Progreso total de estudio">
-        <span id="progreso-global-texto">0 / 0 sabidas</span>
+      <div class="nav-actions">
+        <div id="progreso-global" class="nav-progreso" aria-label="Progreso total de estudio">
+          <span id="progreso-global-texto">0 / 0 sabidas</span>
+        </div>
+
+        <div id="user-menu" class="user-menu">
+          <button
+            id="user-menu-btn"
+            type="button"
+            class="user-trigger"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="user-dropdown"
+          >
+            <img id="user-avatar" class="user-avatar" src="" alt="" hidden>
+            <span id="user-avatar-fallback" class="user-avatar-fallback" aria-hidden="true">HN</span>
+            <span id="user-name-short" class="user-name-short">Cuenta</span>
+            <span id="user-curso-badge" class="user-curso-badge" hidden></span>
+            <svg class="user-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div id="user-dropdown" class="user-dropdown" role="menu" hidden>
+            <div class="user-dropdown-header">
+              <p id="dropdown-user-name" class="dropdown-user-name"></p>
+              <p id="dropdown-user-email" class="dropdown-user-email"></p>
+              <div class="dropdown-meta-row">
+                <span class="dropdown-meta-label">Curso:</span>
+                <strong id="dropdown-curso-actual">Sin definir</strong>
+              </div>
+              <p id="dropdown-sync-status" class="dropdown-sync-status" data-state="ok">Progreso sincronizado en la nube</p>
+            </div>
+            <div class="user-dropdown-actions">
+              <button id="btn-cambiar-curso" type="button" class="dropdown-item" role="menuitem">
+                Cambiar curso (Timonel / Patrón)
+              </button>
+              <button id="btn-cerrar-sesion" type="button" class="dropdown-item dropdown-item-danger" role="menuitem">
+                Cerrar sesión
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -33,6 +134,10 @@
     <section class="hero">
       <div class="container hero-content">
         <p class="hero-eyebrow">Programa oficial · Timonel y Patrón de Yate</p>
+        <div id="hero-curso-badge" class="hero-curso-pill" hidden>
+          <span id="hero-curso-texto">Objetivo actual: Timonel de Yate</span>
+          <button id="btn-hero-cambiar-curso" type="button" class="hero-curso-cambiar">Cambiar</button>
+        </div>
         <h1>Estudiá náutica con estructura clara y práctica activa</h1>
         <p class="hero-description">
           Recorré las 5 áreas oficiales y sus 29 temas en <strong>Modo Apunte</strong> con fórmulas y reglas
@@ -232,7 +337,59 @@
       <p class="footer-copy">Guía interactiva de estudio para Timonel y Patrón de Yate &middot; &copy; 2026</p>
     </div>
   </footer>
+  </div>
 
-  <script src="app.js?v=2" defer></script>
+  <!-- Modal de selección / cambio de curso (Timonel o Patrón) -->
+  <div
+    id="course-modal"
+    class="course-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="course-modal-title"
+    hidden
+  >
+    <div class="course-modal-card">
+      <div class="course-modal-header">
+        <div>
+          <p class="course-modal-eyebrow">Tu perfil de estudio</p>
+          <h2 id="course-modal-title" class="course-modal-title">¿Qué curso estás preparando?</h2>
+        </div>
+        <button id="course-modal-close" type="button" class="btn-icon-close course-modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <p id="course-modal-subtitle" class="course-modal-subtitle">
+        Elegí tu objetivo actual. Vas a poder cambiarlo en cualquier momento desde tu perfil.
+      </p>
+
+      <div id="course-modal-error" class="auth-error" role="alert" hidden></div>
+
+      <div class="course-options">
+        <button type="button" class="course-option-card" data-course-option="timonel" aria-pressed="false">
+          <div class="course-option-top">
+            <span class="course-option-title">Timonel de Yate</span>
+            <span class="course-option-tag">Elegir</span>
+          </div>
+          <p class="course-option-desc">
+            Ideal si estás rindiendo Timonel (vela o motor): RIPA, luces, balizamiento IALA-B, seguridad, maniobra y meteorología esencial.
+          </p>
+        </button>
+
+        <button type="button" class="course-option-card" data-course-option="patron" aria-pressed="false">
+          <div class="course-option-top">
+            <span class="course-option-title">Patrón de Yate</span>
+            <span class="course-option-tag">Elegir</span>
+          </div>
+          <p class="course-option-desc">
+            Ideal si ya tenés Timonel o preparás Patrón: cartas náuticas, estima, mareas, cálculo de rumbos, radiocomunicaciones y navegación costera.
+          </p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js?v=3" defer></script>
+  <script src="auth.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
 </body>
 </html>

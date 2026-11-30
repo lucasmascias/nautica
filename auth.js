@@ -1,0 +1,869 @@
+(() => {
+  "use strict";
+
+  const LEGACY_STORAGE_KEY = "horizonte_nautico_v2_dominadas";
+  const USER_CACHE_PREFIX = "horizonte_nautico_v3_dominadas_";
+  const MIGRATED_PREFIX = "horizonte_nautico_v3_migrated_";
+
+  const CURSOS = {
+    timonel: {
+      id: "timonel",
+      nombreCorto: "Timonel",
+      nombreLargo: "Timonel de Yate",
+      descripcion:
+        "Navegación deportiva, RIPA, luces, balizamiento IALA-B, seguridad, primeros auxilios y meteorología básica."
+    },
+    patron: {
+      id: "patron",
+      nombreCorto: "Patrón",
+      nombreLargo: "Patrón de Yate",
+      descripcion:
+        "Navegación costera, cartas náuticas, mareas, estima, cálculo de rumbos, radiocomunicaciones y maniobra avanzada."
+    }
+  };
+
+  const authState = {
+    client: null,
+    configured: false,
+    user: null,
+    profile: null,
+    reviewCounts: new Map(), // card_id -> times_reviewed
+    modalObligatorio: false,
+    guardandoCurso: false,
+    listenersReady: new Set(),
+    listenersCurso: new Set(),
+    listenersSignOut: new Set(),
+    sessionSequence: 0
+  };
+
+  let dom = {};
+
+  function capturarDom() {
+    dom = {
+      authLoading: document.getElementById("auth-loading"),
+      authGate: document.getElementById("auth-gate"),
+      btnGoogleLogin: document.getElementById("btn-google-login"),
+      authError: document.getElementById("auth-error"),
+      authConfigNotice: document.getElementById("auth-config-notice"),
+      authConfigNoticeText: document.getElementById("auth-config-notice-text"),
+      appShell: document.getElementById("app-shell"),
+      // Navbar usuario
+      userMenu: document.getElementById("user-menu"),
+      userMenuBtn: document.getElementById("user-menu-btn"),
+      userAvatar: document.getElementById("user-avatar"),
+      userAvatarFallback: document.getElementById("user-avatar-fallback"),
+      userNameShort: document.getElementById("user-name-short"),
+      userCursoBadge: document.getElementById("user-curso-badge"),
+      userDropdown: document.getElementById("user-dropdown"),
+      dropdownUserName: document.getElementById("dropdown-user-name"),
+      dropdownUserEmail: document.getElementById("dropdown-user-email"),
+      dropdownCursoActual: document.getElementById("dropdown-curso-actual"),
+      dropdownSyncStatus: document.getElementById("dropdown-sync-status"),
+      btnCambiarCurso: document.getElementById("btn-cambiar-curso"),
+      btnCerrarSesion: document.getElementById("btn-cerrar-sesion"),
+      // Hero curso activo
+      heroCursoBadge: document.getElementById("hero-curso-badge"),
+      heroCursoTexto: document.getElementById("hero-curso-texto"),
+      btnHeroCambiarCurso: document.getElementById("btn-hero-cambiar-curso"),
+      // Modal de selección / cambio de curso
+      courseModal: document.getElementById("course-modal"),
+      courseModalTitle: document.getElementById("course-modal-title"),
+      courseModalSubtitle: document.getElementById("course-modal-subtitle"),
+      courseModalClose: document.getElementById("course-modal-close"),
+      courseModalError: document.getElementById("course-modal-error"),
+      courseOptionBtns: Array.from(document.querySelectorAll("[data-course-option]"))
+    };
+  }
+
+  function esConfigValida(cfg) {
+    if (!cfg || typeof cfg !== "object") return false;
+    const url = String(cfg.supabaseUrl || "").trim();
+    const key = String(cfg.supabaseAnonKey || "").trim();
+    if (!url || !key) return false;
+    if (url.includes("TU-PROYECTO") || key.includes("TU-SUPABASE-ANON-KEY")) return false;
+    return url.startsWith("https://") || url.startsWith("http://");
+  }
+
+  function mostrarErrorGate(mensaje) {
+    if (!dom.authError) return;
+    if (!mensaje) {
+      dom.authError.hidden = true;
+      dom.authError.textContent = "";
+      return;
+    }
+    dom.authError.hidden = false;
+    dom.authError.textContent = mensaje;
+  }
+
+  function mostrarAvisoConfig(mensajeHtml) {
+    if (!dom.authConfigNotice || !dom.authConfigNoticeText) return;
+    if (!mensajeHtml) {
+      dom.authConfigNotice.hidden = true;
+      return;
+    }
+    dom.authConfigNoticeText.innerHTML = mensajeHtml;
+    dom.authConfigNotice.hidden = false;
+  }
+
+  function mostrarEstadoSync(texto, tipo = "ok") {
+    if (!dom.dropdownSyncStatus) return;
+    dom.dropdownSyncStatus.textContent = texto;
+    dom.dropdownSyncStatus.dataset.state = tipo;
+  }
+
+  function obtenerIniciales(nombre, email) {
+    const base = (nombre || email || "U").trim();
+    const partes = base.split(/\s+/).filter(Boolean);
+    if (partes.length >= 2) {
+      return `${partes[0][0]}${partes[1][0]}`.toUpperCase();
+    }
+    return base.slice(0, 2).toUpperCase();
+  }
+
+  function obtenerPrimerNombre(nombre, email) {
+    if (nombre && nombre.trim()) {
+      return nombre.trim().split(/\s+/)[0];
+    }
+    if (email && email.includes("@")) {
+      return email.split("@")[0];
+    }
+    return "Navegante";
+  }
+
+  function mostrarVista(vista) {
+    // vista: "loading" | "gate" | "app"
+    if (dom.authLoading) dom.authLoading.hidden = vista !== "loading";
+    if (dom.authGate) dom.authGate.hidden = vista !== "gate";
+    if (dom.appShell) dom.appShell.hidden = vista !== "app";
+  }
+
+  function cerrarDropdown() {
+    if (!dom.userDropdown || !dom.userMenuBtn) return;
+    dom.userDropdown.hidden = true;
+    dom.userMenuBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function alternarDropdown() {
+    if (!dom.userDropdown || !dom.userMenuBtn) return;
+    const abrir = dom.userDropdown.hidden;
+    dom.userDropdown.hidden = !abrir;
+    dom.userMenuBtn.setAttribute("aria-expanded", String(abrir));
+  }
+
+  function renderPerfilUI() {
+    if (!authState.user || !authState.profile) return;
+
+    const fullName =
+      authState.profile.full_name ||
+      authState.user.user_metadata?.full_name ||
+      authState.user.user_metadata?.name ||
+      "";
+    const email = authState.profile.email || authState.user.email || "";
+    const avatarUrl =
+      authState.profile.avatar_url ||
+      authState.user.user_metadata?.avatar_url ||
+      authState.user.user_metadata?.picture ||
+      "";
+
+    const cursoKey = authState.profile.curso_objetivo;
+    const cursoInfo = CURSOS[cursoKey] || null;
+
+    if (dom.userNameShort) {
+      dom.userNameShort.textContent = obtenerPrimerNombre(fullName, email);
+    }
+    if (dom.dropdownUserName) {
+      dom.dropdownUserName.textContent = fullName || obtenerPrimerNombre(fullName, email);
+    }
+    if (dom.dropdownUserEmail) {
+      dom.dropdownUserEmail.textContent = email;
+    }
+
+    if (dom.userAvatar && dom.userAvatarFallback) {
+      if (avatarUrl) {
+        dom.userAvatar.src = avatarUrl;
+        dom.userAvatar.alt = fullName ? `Foto de ${fullName}` : "Avatar de usuario";
+        dom.userAvatar.hidden = false;
+        dom.userAvatarFallback.hidden = true;
+        dom.userAvatar.onerror = () => {
+          dom.userAvatar.hidden = true;
+          dom.userAvatarFallback.hidden = false;
+          dom.userAvatarFallback.textContent = obtenerIniciales(fullName, email);
+        };
+      } else {
+        dom.userAvatar.hidden = true;
+        dom.userAvatarFallback.hidden = false;
+        dom.userAvatarFallback.textContent = obtenerIniciales(fullName, email);
+      }
+    }
+
+    if (dom.userCursoBadge) {
+      if (cursoInfo) {
+        dom.userCursoBadge.textContent = cursoInfo.nombreCorto;
+        dom.userCursoBadge.dataset.curso = cursoInfo.id;
+        dom.userCursoBadge.hidden = false;
+      } else {
+        dom.userCursoBadge.hidden = true;
+      }
+    }
+
+    if (dom.dropdownCursoActual) {
+      dom.dropdownCursoActual.textContent = cursoInfo ? cursoInfo.nombreLargo : "Sin definir";
+    }
+
+    if (dom.heroCursoBadge && dom.heroCursoTexto) {
+      if (cursoInfo) {
+        dom.heroCursoTexto.textContent = `Objetivo actual: ${cursoInfo.nombreLargo}`;
+        dom.heroCursoBadge.hidden = false;
+      } else {
+        dom.heroCursoBadge.hidden = true;
+      }
+    }
+
+    actualizarTarjetasModalCurso();
+  }
+
+  function actualizarTarjetasModalCurso() {
+    const activo = authState.profile?.curso_objetivo || null;
+    dom.courseOptionBtns.forEach((btn) => {
+      const opcion = btn.dataset.courseOption;
+      const esActivo = opcion === activo;
+      btn.classList.toggle("is-selected", esActivo);
+      btn.setAttribute("aria-pressed", String(esActivo));
+      const tag = btn.querySelector(".course-option-tag");
+      if (tag) {
+        tag.textContent = esActivo ? "Curso actual" : "Elegir";
+      }
+    });
+  }
+
+  function abrirModalCurso(obligatorio = false) {
+    if (!dom.courseModal) return;
+    authState.modalObligatorio = obligatorio;
+
+    if (dom.courseModalError) {
+      dom.courseModalError.hidden = true;
+      dom.courseModalError.textContent = "";
+    }
+
+    if (obligatorio) {
+      const primerNombre = obtenerPrimerNombre(
+        authState.profile?.full_name || authState.user?.user_metadata?.full_name,
+        authState.user?.email
+      );
+      if (dom.courseModalTitle) {
+        dom.courseModalTitle.textContent = `¡Hola, ${primerNombre}! ¿Qué curso estás preparando?`;
+      }
+      if (dom.courseModalSubtitle) {
+        dom.courseModalSubtitle.textContent =
+          "Elegí tu objetivo actual para personalizar tu perfil. Vas a poder cambiarlo en cualquier momento (por ejemplo, al aprobar Timonel y pasar a Patrón).";
+      }
+      if (dom.courseModalClose) dom.courseModalClose.hidden = true;
+    } else {
+      if (dom.courseModalTitle) {
+        dom.courseModalTitle.textContent = "Cambiar curso objetivo";
+      }
+      if (dom.courseModalSubtitle) {
+        dom.courseModalSubtitle.textContent =
+          "¿Ya rendiste Timonel o querés cambiar de objetivo? Actualizá tu curso cuando quieras sin perder tu progreso guardado.";
+      }
+      if (dom.courseModalClose) dom.courseModalClose.hidden = false;
+    }
+
+    actualizarTarjetasModalCurso();
+    cerrarDropdown();
+    dom.courseModal.hidden = false;
+    document.body.classList.add("modal-open");
+  }
+
+  function cerrarModalCurso() {
+    if (!dom.courseModal || authState.modalObligatorio) return;
+    dom.courseModal.hidden = true;
+    document.body.classList.remove("modal-open");
+  }
+
+  async function guardarCursoObjetivo(cursoId) {
+    if (!CURSOS[cursoId] || !authState.client || !authState.user || authState.guardandoCurso) {
+      return;
+    }
+
+    authState.guardandoCurso = true;
+    dom.courseOptionBtns.forEach((b) => {
+      b.disabled = true;
+    });
+    if (dom.courseModalError) {
+      dom.courseModalError.hidden = true;
+      dom.courseModalError.textContent = "";
+    }
+
+    try {
+      const ahora = new Date().toISOString();
+      const { data, error } = await authState.client
+        .from("profiles")
+        .upsert(
+          {
+            id: authState.user.id,
+            email: authState.user.email || null,
+            full_name:
+              authState.profile?.full_name ||
+              authState.user.user_metadata?.full_name ||
+              authState.user.user_metadata?.name ||
+              null,
+            avatar_url:
+              authState.profile?.avatar_url ||
+              authState.user.user_metadata?.avatar_url ||
+              authState.user.user_metadata?.picture ||
+              null,
+            curso_objetivo: cursoId,
+            curso_actualizado_at: ahora
+          },
+          { onConflict: "id" }
+        )
+        .select("*")
+        .single();
+
+      if (error) throw error;
+
+      authState.profile = data;
+      const eraOnboarding = authState.modalObligatorio;
+      authState.modalObligatorio = false;
+      renderPerfilUI();
+      cerrarModalCurso();
+
+      if (eraOnboarding) {
+        mostrarVista("app");
+      }
+
+      notificarCursoActualizado();
+    } catch (error) {
+      if (dom.courseModalError) {
+        dom.courseModalError.hidden = false;
+        dom.courseModalError.textContent = `No se pudo guardar el curso: ${error.message}`;
+      }
+    } finally {
+      authState.guardandoCurso = false;
+      dom.courseOptionBtns.forEach((b) => {
+        b.disabled = false;
+      });
+    }
+  }
+
+  async function cargarOCrearPerfil(user) {
+    const { data, error } = await authState.client
+      .from("profiles")
+      .select("*")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (data) return data;
+
+    const nuevoPerfil = {
+      id: user.id,
+      email: user.email || null,
+      full_name: user.user_metadata?.full_name || user.user_metadata?.name || null,
+      avatar_url: user.user_metadata?.avatar_url || user.user_metadata?.picture || null,
+      curso_objetivo: null
+    };
+
+    const { data: creado, error: insertError } = await authState.client
+      .from("profiles")
+      .upsert(nuevoPerfil, { onConflict: "id" })
+      .select("*")
+      .single();
+
+    if (insertError) throw insertError;
+    return creado;
+  }
+
+  function notificarAuthListo() {
+    const payload = {
+      user: authState.user,
+      profile: authState.profile
+    };
+    authState.listenersReady.forEach((cb) => {
+      try {
+        cb(payload);
+      } catch (err) {
+        console.error("Error en listener onAuthReady:", err);
+      }
+    });
+  }
+
+  function notificarCursoActualizado() {
+    const curso = authState.profile?.curso_objetivo || null;
+    authState.listenersCurso.forEach((cb) => {
+      try {
+        cb(curso, authState.profile);
+      } catch (err) {
+        console.error("Error en listener onCourseChange:", err);
+      }
+    });
+  }
+
+  function notificarSignOut() {
+    authState.listenersSignOut.forEach((cb) => {
+      try {
+        cb();
+      } catch (err) {
+        console.error("Error en listener onSignOut:", err);
+      }
+    });
+  }
+
+  async function manejarSesion(session) {
+    const seq = ++authState.sessionSequence;
+
+    if (!session || !session.user) {
+      const habiaUsuario = Boolean(authState.user);
+      authState.user = null;
+      authState.profile = null;
+      authState.reviewCounts.clear();
+      authState.modalObligatorio = false;
+      if (dom.courseModal) {
+        dom.courseModal.hidden = true;
+        document.body.classList.remove("modal-open");
+      }
+      cerrarDropdown();
+      if (dom.btnGoogleLogin && authState.configured) {
+        dom.btnGoogleLogin.disabled = false;
+        dom.btnGoogleLogin.classList.remove("is-loading");
+      }
+      mostrarVista("gate");
+      if (habiaUsuario) {
+        notificarSignOut();
+      }
+      return;
+    }
+
+    // Evitar recargas innecesarias ante TOKEN_REFRESHED del mismo usuario
+    if (authState.user && authState.user.id === session.user.id && authState.profile) {
+      authState.user = session.user;
+      return;
+    }
+
+    mostrarVista("loading");
+    mostrarErrorGate("");
+
+    try {
+      const profile = await cargarOCrearPerfil(session.user);
+      if (seq !== authState.sessionSequence) return;
+
+      authState.user = session.user;
+      authState.profile = profile;
+      renderPerfilUI();
+      mostrarEstadoSync("Progreso sincronizado en la nube", "ok");
+
+      // Limpiar hash vacío dejado por OAuth si existiera
+      if (window.location.hash === "#") {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+
+      if (!profile.curso_objetivo) {
+        mostrarVista("app");
+        notificarAuthListo();
+        abrirModalCurso(true);
+      } else {
+        mostrarVista("app");
+        notificarAuthListo();
+      }
+    } catch (error) {
+      if (seq !== authState.sessionSequence) return;
+      console.error("Error al inicializar sesión:", error);
+      mostrarVista("gate");
+      mostrarErrorGate(
+        `No pudimos cargar tu perfil desde Supabase (${error.message}). Verificá haber ejecutado supabase/schema.sql.`
+      );
+    }
+  }
+
+  async function iniciarLoginGoogle() {
+    if (!authState.client || !authState.configured) return;
+
+    mostrarErrorGate("");
+    if (dom.btnGoogleLogin) {
+      dom.btnGoogleLogin.disabled = true;
+      dom.btnGoogleLogin.classList.add("is-loading");
+    }
+
+    try {
+      const redirectUrl = `${window.location.origin}${window.location.pathname}`;
+      const { error } = await authState.client.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: redirectUrl,
+          queryParams: {
+            prompt: "select_account"
+          }
+        }
+      });
+
+      if (error) throw error;
+    } catch (error) {
+      mostrarErrorGate(`No se pudo iniciar sesión con Google: ${error.message}`);
+      if (dom.btnGoogleLogin) {
+        dom.btnGoogleLogin.disabled = false;
+        dom.btnGoogleLogin.classList.remove("is-loading");
+      }
+    }
+  }
+
+  async function cerrarSesion() {
+    if (!authState.client) return;
+    cerrarDropdown();
+    try {
+      const { error } = await authState.client.auth.signOut();
+      if (error) throw error;
+    } catch (error) {
+      console.error("Error al cerrar sesión:", error);
+    }
+  }
+
+  // ---- Sincronización de progreso (card_progress) ----
+
+  function leerCacheLocalUsuario(userId) {
+    try {
+      const raw = window.localStorage.getItem(`${USER_CACHE_PREFIX}${userId}`);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function guardarCacheLocalUsuario(userId, masteredSet) {
+    try {
+      window.localStorage.setItem(
+        `${USER_CACHE_PREFIX}${userId}`,
+        JSON.stringify([...masteredSet])
+      );
+    } catch {
+      // Ignorar si localStorage no está disponible.
+    }
+  }
+
+  function leerProgresoLegacy() {
+    try {
+      const raw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  async function loadProgress(cardMetaById = new Map()) {
+    const mastered = new Set();
+    authState.reviewCounts.clear();
+
+    if (!authState.client || !authState.user) {
+      return mastered;
+    }
+
+    const userId = authState.user.id;
+    mostrarEstadoSync("Sincronizando progreso...", "syncing");
+
+    try {
+      const { data, error } = await authState.client
+        .from("card_progress")
+        .select("card_id, mastered, times_reviewed")
+        .eq("user_id", userId);
+
+      if (error) throw error;
+
+      const enNube = new Set();
+      (data || []).forEach((row) => {
+        enNube.add(row.card_id);
+        authState.reviewCounts.set(row.card_id, Number(row.times_reviewed) || 0);
+        if (row.mastered) {
+          mastered.add(row.card_id);
+        }
+      });
+
+      // Migración única de progreso anterior guardado en localStorage (antes del login)
+      const yaMigrado = (() => {
+        try {
+          return window.localStorage.getItem(`${MIGRATED_PREFIX}${userId}`) === "1";
+        } catch {
+          return true;
+        }
+      })();
+
+      if (!yaMigrado) {
+        const legacyIds = leerProgresoLegacy().filter(
+          (id) => !enNube.has(id) && (cardMetaById.size === 0 || cardMetaById.has(id))
+        );
+
+        if (legacyIds.length > 0) {
+          const ahora = new Date().toISOString();
+          const filas = legacyIds.map((cardId) => {
+            const meta = cardMetaById.get(cardId) || {};
+            return {
+              user_id: userId,
+              card_id: cardId,
+              category_id: meta.categoryId || null,
+              subcategory_id: meta.subcategoryId || null,
+              mastered: true,
+              times_reviewed: 1,
+              last_reviewed_at: ahora
+            };
+          });
+
+          const { error: migrateError } = await authState.client
+            .from("card_progress")
+            .upsert(filas, { onConflict: "user_id,card_id" });
+
+          if (!migrateError) {
+            legacyIds.forEach((id) => {
+              mastered.add(id);
+              authState.reviewCounts.set(id, 1);
+            });
+          }
+        }
+
+        try {
+          window.localStorage.setItem(`${MIGRATED_PREFIX}${userId}`, "1");
+        } catch {
+          // Ignorar
+        }
+      }
+
+      guardarCacheLocalUsuario(userId, mastered);
+      mostrarEstadoSync("Progreso sincronizado en la nube", "ok");
+      return mastered;
+    } catch (error) {
+      console.error("Error al cargar progreso desde Supabase:", error);
+      leerCacheLocalUsuario(userId).forEach((id) => mastered.add(id));
+      mostrarEstadoSync("Sin conexión · usando respaldo local", "error");
+      return mastered;
+    }
+  }
+
+  async function setCardMastered({ cardId, categoryId, subcategoryId, mastered, allMasteredSet }) {
+    if (!authState.client || !authState.user || !cardId) return;
+
+    const userId = authState.user.id;
+    if (allMasteredSet) {
+      guardarCacheLocalUsuario(userId, allMasteredSet);
+    }
+
+    const nextCount = (authState.reviewCounts.get(cardId) || 0) + 1;
+    authState.reviewCounts.set(cardId, nextCount);
+    mostrarEstadoSync("Guardando avance...", "syncing");
+
+    try {
+      const { error } = await authState.client.from("card_progress").upsert(
+        {
+          user_id: userId,
+          card_id: cardId,
+          category_id: categoryId || null,
+          subcategory_id: subcategoryId || null,
+          mastered: Boolean(mastered),
+          times_reviewed: nextCount,
+          last_reviewed_at: new Date().toISOString()
+        },
+        { onConflict: "user_id,card_id" }
+      );
+
+      if (error) throw error;
+      mostrarEstadoSync("Progreso sincronizado en la nube", "ok");
+    } catch (error) {
+      console.error("Error al guardar tarjeta en Supabase:", error);
+      mostrarEstadoSync("Error al sincronizar (respaldado localmente)", "error");
+    }
+  }
+
+  async function resetSubcategoryProgress(cards, allMasteredSet) {
+    if (!authState.client || !authState.user || !Array.isArray(cards) || cards.length === 0) return;
+
+    const userId = authState.user.id;
+    if (allMasteredSet) {
+      guardarCacheLocalUsuario(userId, allMasteredSet);
+    }
+
+    mostrarEstadoSync("Reiniciando tema en la nube...", "syncing");
+    const ahora = new Date().toISOString();
+    const filas = cards.map((item) => ({
+      user_id: userId,
+      card_id: item.cardId,
+      category_id: item.categoryId || null,
+      subcategory_id: item.subcategoryId || null,
+      mastered: false,
+      times_reviewed: authState.reviewCounts.get(item.cardId) || 0,
+      last_reviewed_at: ahora
+    }));
+
+    try {
+      const { error } = await authState.client
+        .from("card_progress")
+        .upsert(filas, { onConflict: "user_id,card_id" });
+
+      if (error) throw error;
+      mostrarEstadoSync("Progreso sincronizado en la nube", "ok");
+    } catch (error) {
+      console.error("Error al reiniciar subcategoría en Supabase:", error);
+      mostrarEstadoSync("Error al sincronizar reinicio", "error");
+    }
+  }
+
+  // ---- Eventos UI ----
+
+  function registrarEventosUI() {
+    if (dom.btnGoogleLogin) {
+      dom.btnGoogleLogin.addEventListener("click", iniciarLoginGoogle);
+    }
+
+    if (dom.userMenuBtn) {
+      dom.userMenuBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        alternarDropdown();
+      });
+    }
+
+    if (dom.btnCambiarCurso) {
+      dom.btnCambiarCurso.addEventListener("click", () => abrirModalCurso(false));
+    }
+
+    if (dom.btnHeroCambiarCurso) {
+      dom.btnHeroCambiarCurso.addEventListener("click", () => abrirModalCurso(false));
+    }
+
+    if (dom.btnCerrarSesion) {
+      dom.btnCerrarSesion.addEventListener("click", cerrarSesion);
+    }
+
+    if (dom.courseModalClose) {
+      dom.courseModalClose.addEventListener("click", cerrarModalCurso);
+    }
+
+    if (dom.courseModal) {
+      dom.courseModal.addEventListener("click", (event) => {
+        if (event.target === dom.courseModal && !authState.modalObligatorio) {
+          cerrarModalCurso();
+        }
+      });
+    }
+
+    dom.courseOptionBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const curso = btn.dataset.courseOption;
+        guardarCursoObjetivo(curso);
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        dom.userDropdown &&
+        !dom.userDropdown.hidden &&
+        dom.userMenu &&
+        !dom.userMenu.contains(event.target)
+      ) {
+        cerrarDropdown();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        cerrarDropdown();
+        if (dom.courseModal && !dom.courseModal.hidden && !authState.modalObligatorio) {
+          cerrarModalCurso();
+        }
+      }
+    });
+  }
+
+  async function inicializarAuth() {
+    capturarDom();
+    registrarEventosUI();
+
+    const cfg = window.HORIZONTE_CONFIG;
+    const esArchivoLocal = window.location.protocol === "file:";
+
+    if (esArchivoLocal) {
+      mostrarVista("gate");
+      if (dom.btnGoogleLogin) dom.btnGoogleLogin.disabled = true;
+      mostrarAvisoConfig(
+        "<strong>Abrí la app desde un servidor local:</strong> el inicio de sesión con Google no funciona con <code>file://</code>. Ejecutá <code>python -m http.server 8000</code> (o <code>npx serve -l 8000 .</code>) y abrí <code>http://localhost:8000</code>."
+      );
+      return;
+    }
+
+    if (!esConfigValida(cfg)) {
+      mostrarVista("gate");
+      if (dom.btnGoogleLogin) dom.btnGoogleLogin.disabled = true;
+      mostrarAvisoConfig(
+        "<strong>Falta conectar Supabase:</strong> pegá tu <code>supabaseUrl</code> y <code>supabaseAnonKey</code> en <code>supabase-config.js</code> siguiendo los pasos de <code>supabase/SETUP.md</code>."
+      );
+      return;
+    }
+
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      mostrarVista("gate");
+      if (dom.btnGoogleLogin) dom.btnGoogleLogin.disabled = true;
+      mostrarErrorGate(
+        "No se pudo cargar la librería de Supabase. Verificá tu conexión a internet y recargá la página."
+      );
+      return;
+    }
+
+    authState.configured = true;
+    authState.client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    });
+
+    // Suscribirse a cambios de sesión (diferido para evitar deadlocks en SDK v2)
+    authState.client.auth.onAuthStateChange((_event, session) => {
+      window.setTimeout(() => {
+        manejarSesion(session);
+      }, 0);
+    });
+
+    try {
+      const { data, error } = await authState.client.auth.getSession();
+      if (error) throw error;
+      await manejarSesion(data?.session || null);
+    } catch (error) {
+      console.error("Error al comprobar sesión:", error);
+      mostrarVista("gate");
+      mostrarErrorGate(`Error al verificar la sesión: ${error.message}`);
+    }
+  }
+
+  // API pública para app.js
+  window.HorizonteAuth = {
+    CURSOS,
+    isAuthenticated: () => Boolean(authState.user),
+    isModalOpen: () => Boolean(dom.courseModal && !dom.courseModal.hidden),
+    getUser: () => authState.user,
+    getProfile: () => authState.profile,
+    getCourse: () => authState.profile?.curso_objetivo || null,
+    openCourseSelector: () => abrirModalCurso(false),
+    loadProgress,
+    setCardMastered,
+    resetSubcategoryProgress,
+    onAuthReady: (cb) => {
+      if (typeof cb !== "function") return;
+      authState.listenersReady.add(cb);
+      if (authState.user && authState.profile) {
+        cb({ user: authState.user, profile: authState.profile });
+      }
+    },
+    onCourseChange: (cb) => {
+      if (typeof cb === "function") authState.listenersCurso.add(cb);
+    },
+    onSignOut: (cb) => {
+      if (typeof cb === "function") authState.listenersSignOut.add(cb);
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", inicializarAuth);
+  } else {
+    inicializarAuth();
+  }
+})();
