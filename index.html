@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -128,6 +128,13 @@
         </div>
       </div>
     </div>
+
+    <!-- Segundo renglón del encabezado: subcategorías de la categoría seleccionada -->
+    <div id="subnav-bar-wrapper" class="subnav-bar-wrapper" hidden>
+      <div class="container subnav-content">
+        <div id="subcategorias-bar" class="subcategorias-bar" role="tablist" aria-label="Subcategorías del módulo"></div>
+      </div>
+    </div>
   </header>
 
   <main id="inicio">
@@ -182,33 +189,10 @@
           <button id="btn-volver-inicio" type="button" class="btn-volver-inicio">
             &larr; Volver al inicio
           </button>
+          <span id="categoria-activa-progreso" class="metrica-pill metrica-exito"></span>
         </div>
 
         <div id="workspace-estudio" class="workspace-card">
-          <!-- Cabecera de categoría + Barra de subcategorías (pills/chips) -->
-          <div class="categoria-barra">
-            <div class="categoria-barra-top">
-              <div class="categoria-barra-info">
-                <span id="categoria-activa-icono" class="categoria-mini-icono" aria-hidden="true"></span>
-                <div>
-                  <p class="categoria-barra-etiqueta">Categoría activa</p>
-                  <h2 id="categoria-activa-titulo"></h2>
-                </div>
-              </div>
-              <span id="categoria-activa-progreso" class="metrica-pill metrica-exito"></span>
-            </div>
-
-            <div class="subcategorias-wrapper">
-              <p class="subcategorias-label">Subcategorías del módulo:</p>
-              <div id="subcategorias-bar" class="subcategorias-bar" role="tablist" aria-label="Subcategorías"></div>
-            </div>
-
-            <div id="secciones-wrapper" class="secciones-wrapper" hidden>
-              <p class="subcategorias-label">Sub-temas de la subcategoría:</p>
-              <div id="secciones-bar" class="secciones-bar" role="tablist" aria-label="Sub-temas de la subcategoría"></div>
-            </div>
-          </div>
-
           <!-- Cabecera de subcategoría activa + Selector de modo -->
           <div class="workspace-header">
             <div class="workspace-titulo-bloque">
@@ -420,8 +404,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="supabase-config.js?v=8" defer></script>
-  <script src="auth.js?v=8" defer></script>
-  <script src="app.js?v=8" defer></script>
+  <script src="supabase-config.js?v=9" defer></script>
+  <script src="auth.js?v=9" defer></script>
+  <script src="app.js?v=9" defer></script>
 </body>
 </html>

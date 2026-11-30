@@ -42,7 +42,6 @@
     vistaActual: "home", // "home" | "estudio"
     categoriaActivaId: null,
     subcategoriaActivaPorCat: new Map(), // catId -> subId
-    seccionActivaPorSub: new Map(), // subId -> "sec-0" | "sec-1" | ... | "clave"
     modoActivo: "apunte", // "apunte" | "practica"
     mazos: new Map(), // subId -> array de preguntas
     indiceTarjeta: new Map(), // subId -> índice actual
@@ -61,6 +60,7 @@
     logoInicio: document.getElementById("logo-inicio"),
     navCategoriasWrapper: document.getElementById("nav-categorias-wrapper"),
     navCategorias: document.getElementById("nav-categorias"),
+    subnavBarWrapper: document.getElementById("subnav-bar-wrapper"),
     progresoGlobalTexto: document.getElementById("progreso-global-texto"),
     resumenCatalogo: document.getElementById("resumen-catalogo"),
     vistaHome: document.getElementById("vista-home"),
@@ -72,12 +72,8 @@
     estadoCargaWrapper: document.getElementById("estado-carga-wrapper"),
     estadoCarga: document.getElementById("estado-carga"),
     workspace: document.getElementById("workspace-estudio"),
-    categoriaActivaIcono: document.getElementById("categoria-activa-icono"),
-    categoriaActivaTitulo: document.getElementById("categoria-activa-titulo"),
     categoriaActivaProgreso: document.getElementById("categoria-activa-progreso"),
     subcategoriasBar: document.getElementById("subcategorias-bar"),
-    seccionesWrapper: document.getElementById("secciones-wrapper"),
-    seccionesBar: document.getElementById("secciones-bar"),
     subcategoriaBreadcrumb: document.getElementById("subcategoria-breadcrumb"),
     subcategoriaTitulo: document.getElementById("subcategoria-titulo"),
     subcategoriaResumen: document.getElementById("subcategoria-resumen"),
@@ -312,98 +308,11 @@
     });
   }
 
-  function obtenerTabsSeccion(sub) {
-    const tabs = [];
-    const secciones = Array.isArray(sub?.teoria?.secciones) ? sub.teoria.secciones : [];
-    secciones.forEach((sec, idx) => {
-      tabs.push({
-        key: `sec-${idx}`,
-        indice: idx,
-        badge: String(idx + 1).padStart(2, "0"),
-        titulo: sec.titulo
-      });
-    });
-
-    const formulas = Array.isArray(sub?.teoria?.formulas) ? sub.teoria.formulas : [];
-    const mnemos = Array.isArray(sub?.teoria?.mnemotecnias) ? sub.teoria.mnemotecnias : [];
-    if (formulas.length > 0 || mnemos.length > 0) {
-      let tituloClave = "Reglas mnemotécnicas";
-      if (formulas.length > 0 && mnemos.length > 0) {
-        tituloClave = "Fórmulas y Mnemotecnias";
-      } else if (formulas.length > 0) {
-        tituloClave = "Fórmulas clave";
-      }
-      tabs.push({
-        key: "clave",
-        badge: "★",
-        titulo: tituloClave
-      });
-    }
-
-    return tabs;
-  }
-
-  function obtenerSeccionActivaKey(sub) {
-    const tabs = obtenerTabsSeccion(sub);
-    if (tabs.length === 0) return null;
-    const guardada = state.seccionActivaPorSub.get(sub.id);
-    if (guardada && tabs.some((t) => t.key === guardada)) {
-      return guardada;
-    }
-    state.seccionActivaPorSub.set(sub.id, tabs[0].key);
-    return tabs[0].key;
-  }
-
-  function renderBarraSecciones(cat, sub) {
-    if (!dom.seccionesWrapper || !dom.seccionesBar) return;
-    const tabs = obtenerTabsSeccion(sub);
-
-    if (tabs.length === 0) {
-      dom.seccionesWrapper.hidden = true;
-      dom.seccionesBar.innerHTML = "";
-      return;
-    }
-
-    dom.seccionesWrapper.hidden = false;
-    const activaKey = obtenerSeccionActivaKey(sub);
-    dom.seccionesBar.innerHTML = "";
-
-    tabs.forEach((tab) => {
-      const esActiva = tab.key === activaKey;
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.role = "tab";
-      chip.className = `seccion-chip${esActiva ? " is-active" : ""}`;
-      chip.setAttribute("aria-selected", String(esActiva));
-
-      const badge = document.createElement("span");
-      badge.className = "seccion-chip-badge";
-      badge.textContent = tab.badge;
-
-      const label = document.createElement("span");
-      label.textContent = tab.titulo;
-
-      chip.appendChild(badge);
-      chip.appendChild(label);
-
-      chip.addEventListener("click", () => {
-        state.seccionActivaPorSub.set(sub.id, tab.key);
-        if (state.modoActivo !== "apunte") {
-          cambiarModo("apunte");
-        }
-        renderBarraSecciones(cat, sub);
-        renderApunte(cat, sub);
-      });
-
-      dom.seccionesBar.appendChild(chip);
-    });
-  }
-
   function renderBarraSubcategorias(cat, subActiva) {
     const { dominadas, total } = contarEstadisticasCategoria(cat);
-    dom.categoriaActivaIcono.innerHTML = ICONOS[cat.icono] || ICONOS.compass;
-    dom.categoriaActivaTitulo.textContent = cat.titulo;
-    dom.categoriaActivaProgreso.textContent = `${dominadas} / ${total} preguntas dominadas`;
+    if (dom.categoriaActivaProgreso) {
+      dom.categoriaActivaProgreso.textContent = `${dominadas} / ${total} dominadas en ${cat.titulo}`;
+    }
 
     dom.subcategoriasBar.innerHTML = "";
     cat.subcategorias.forEach((sub) => {
@@ -430,121 +339,101 @@
       chip.addEventListener("click", () => seleccionarSubcategoria(cat.id, sub.id));
       dom.subcategoriasBar.appendChild(chip);
     });
-
-    renderBarraSecciones(cat, subActiva);
   }
 
   function renderApunte(cat, sub) {
     const idxActual = cat.subcategorias.findIndex((s) => s.id === sub.id);
-    const tabs = obtenerTabsSeccion(sub);
-    const activaKey = obtenerSeccionActivaKey(sub);
-    const tabActivo = tabs.find((t) => t.key === activaKey) || tabs[0] || null;
-
-    dom.subcategoriaBreadcrumb.textContent = tabActivo
-      ? `${cat.titulo} · Tema ${idxActual + 1} de ${cat.subcategorias.length} · ${tabActivo.titulo}`
-      : `${cat.titulo} · Tema ${idxActual + 1} de ${cat.subcategorias.length}`;
+    dom.subcategoriaBreadcrumb.textContent = `${cat.titulo} · Tema ${idxActual + 1} de ${cat.subcategorias.length}`;
     dom.subcategoriaTitulo.textContent = sub.titulo;
     dom.subcategoriaResumen.textContent = sub.resumen || "";
 
-    const mostrarIntro = activaKey === "sec-0" && Boolean(sub.teoria.introduccion);
-    dom.apunteIntro.hidden = !mostrarIntro;
+    dom.apunteIntro.hidden = !sub.teoria.introduccion;
     dom.apunteIntro.textContent = sub.teoria.introduccion || "";
 
-    // Mostrar únicamente la sección activa del segundo renglón
+    // Secciones de teoría completas de la subcategoría
+    dom.apunteSecciones.hidden = false;
     dom.apunteSecciones.innerHTML = "";
     const secciones = Array.isArray(sub.teoria.secciones) ? sub.teoria.secciones : [];
+    secciones.forEach((seccion, idx) => {
+      const article = document.createElement("article");
+      article.className = "apunte-bloque";
 
-    if (activaKey && activaKey.startsWith("sec-")) {
-      const idxSec = Number(activaKey.replace("sec-", ""));
-      const seccion = secciones[idxSec];
-      dom.apunteSecciones.hidden = false;
+      const heading = document.createElement("h4");
+      heading.className = "apunte-bloque-titulo";
+      const numSpan = document.createElement("span");
+      numSpan.className = "apunte-numero";
+      numSpan.textContent = String(idx + 1).padStart(2, "0");
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = seccion.titulo;
+      heading.appendChild(numSpan);
+      heading.appendChild(titleSpan);
 
-      if (seccion) {
-        const article = document.createElement("article");
-        article.className = "apunte-bloque";
+      const ul = document.createElement("ul");
+      ul.className = "apunte-lista";
+      seccion.puntos.forEach((punto) => {
+        const li = document.createElement("li");
+        li.textContent = punto;
+        ul.appendChild(li);
+      });
 
-        const heading = document.createElement("h4");
-        heading.className = "apunte-bloque-titulo";
-        const numSpan = document.createElement("span");
-        numSpan.className = "apunte-numero";
-        numSpan.textContent = String(idxSec + 1).padStart(2, "0");
-        const titleSpan = document.createElement("span");
-        titleSpan.textContent = seccion.titulo;
-        heading.appendChild(numSpan);
-        heading.appendChild(titleSpan);
+      article.appendChild(heading);
+      article.appendChild(ul);
+      dom.apunteSecciones.appendChild(article);
+    });
 
-        const ul = document.createElement("ul");
-        ul.className = "apunte-lista";
-        seccion.puntos.forEach((punto) => {
-          const li = document.createElement("li");
-          li.textContent = punto;
-          ul.appendChild(li);
-        });
+    // Cuadro resaltado de fórmulas (si existen)
+    const formulas = Array.isArray(sub.teoria.formulas) ? sub.teoria.formulas : [];
+    dom.apunteFormulas.innerHTML = "";
+    if (formulas.length > 0) {
+      dom.bloqueFormulas.hidden = false;
+      formulas.forEach((f) => {
+        const card = document.createElement("div");
+        card.className = "formula-card";
 
-        article.appendChild(heading);
-        article.appendChild(ul);
-        dom.apunteSecciones.appendChild(article);
-      }
+        const titulo = document.createElement("p");
+        titulo.className = "formula-titulo";
+        titulo.textContent = f.titulo;
 
+        const expr = document.createElement("p");
+        expr.className = "formula-expresion";
+        expr.textContent = f.expresion;
+
+        const exp = document.createElement("p");
+        exp.className = "formula-explicacion";
+        exp.textContent = f.explicacion;
+
+        card.appendChild(titulo);
+        card.appendChild(expr);
+        card.appendChild(exp);
+        dom.apunteFormulas.appendChild(card);
+      });
+    } else {
       dom.bloqueFormulas.hidden = true;
+    }
+
+    // Cuadro resaltado de reglas mnemotécnicas (si existen)
+    const mnemos = Array.isArray(sub.teoria.mnemotecnias) ? sub.teoria.mnemotecnias : [];
+    dom.apunteMnemotecnias.innerHTML = "";
+    if (mnemos.length > 0) {
+      dom.bloqueMnemotecnias.hidden = false;
+      mnemos.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "mnemo-card";
+
+        const regla = document.createElement("p");
+        regla.className = "mnemo-regla";
+        regla.textContent = item.regla;
+
+        const significado = document.createElement("p");
+        significado.className = "mnemo-significado";
+        significado.textContent = item.significado;
+
+        card.appendChild(regla);
+        card.appendChild(significado);
+        dom.apunteMnemotecnias.appendChild(card);
+      });
+    } else {
       dom.bloqueMnemotecnias.hidden = true;
-    } else if (activaKey === "clave") {
-      dom.apunteSecciones.hidden = true;
-
-      // Cuadro resaltado de fórmulas
-      const formulas = Array.isArray(sub.teoria.formulas) ? sub.teoria.formulas : [];
-      dom.apunteFormulas.innerHTML = "";
-      if (formulas.length > 0) {
-        dom.bloqueFormulas.hidden = false;
-        formulas.forEach((f) => {
-          const card = document.createElement("div");
-          card.className = "formula-card";
-
-          const titulo = document.createElement("p");
-          titulo.className = "formula-titulo";
-          titulo.textContent = f.titulo;
-
-          const expr = document.createElement("p");
-          expr.className = "formula-expresion";
-          expr.textContent = f.expresion;
-
-          const exp = document.createElement("p");
-          exp.className = "formula-explicacion";
-          exp.textContent = f.explicacion;
-
-          card.appendChild(titulo);
-          card.appendChild(expr);
-          card.appendChild(exp);
-          dom.apunteFormulas.appendChild(card);
-        });
-      } else {
-        dom.bloqueFormulas.hidden = true;
-      }
-
-      // Cuadro resaltado de reglas mnemotécnicas
-      const mnemos = Array.isArray(sub.teoria.mnemotecnias) ? sub.teoria.mnemotecnias : [];
-      dom.apunteMnemotecnias.innerHTML = "";
-      if (mnemos.length > 0) {
-        dom.bloqueMnemotecnias.hidden = false;
-        mnemos.forEach((item) => {
-          const card = document.createElement("div");
-          card.className = "mnemo-card";
-
-          const regla = document.createElement("p");
-          regla.className = "mnemo-regla";
-          regla.textContent = item.regla;
-
-          const significado = document.createElement("p");
-          significado.className = "mnemo-significado";
-          significado.textContent = item.significado;
-
-          card.appendChild(regla);
-          card.appendChild(significado);
-          dom.apunteMnemotecnias.appendChild(card);
-        });
-      } else {
-        dom.bloqueMnemotecnias.hidden = true;
-      }
     }
 
     dom.btnSubAnterior.disabled = idxActual <= 0;
@@ -994,6 +883,9 @@
     if (dom.navCategoriasWrapper) {
       dom.navCategoriasWrapper.hidden = true;
     }
+    if (dom.subnavBarWrapper) {
+      dom.subnavBarWrapper.hidden = true;
+    }
 
     renderTarjetasCategorias();
     actualizarResumenGlobal();
@@ -1018,6 +910,9 @@
     dom.estudioPanel.hidden = false;
     if (dom.navCategoriasWrapper) {
       dom.navCategoriasWrapper.hidden = false;
+    }
+    if (dom.subnavBarWrapper) {
+      dom.subnavBarWrapper.hidden = false;
     }
 
     renderNavegacion();

@@ -173,6 +173,77 @@ body.modal-open {
   white-space: nowrap;
 }
 
+/* Segundo renglón del encabezado: barra de subcategorías */
+.subnav-bar-wrapper {
+  background-color: var(--deep-lake-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.subnav-content {
+  padding-top: 0.6rem;
+  padding-bottom: 0.65rem;
+}
+
+.subcategorias-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.subcat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(196, 207, 211, 0.24);
+  color: var(--lake-fog);
+  padding: 0.36rem 0.76rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.subcat-chip:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 151, 70, 0.6);
+  color: var(--white);
+}
+
+.subcat-chip:focus-visible {
+  outline: 2px solid var(--kayak-paddle);
+  outline-offset: 2px;
+}
+
+.subcat-chip.is-active {
+  background-color: var(--white);
+  border-color: var(--white);
+  color: var(--deep-lake-dark);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.subcat-chip-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.06rem 0.42rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--kayak-paddle);
+  white-space: nowrap;
+}
+
+.subcat-chip.is-active .subcat-chip-badge {
+  background-color: var(--ocean-100);
+  color: var(--safety-buoy);
+}
+
+.subcat-chip.is-complete .subcat-chip-badge {
+  background-color: var(--green-600);
+  color: var(--white);
+}
+
 /* Encabezado Hero (dirección estética Nautical Sport Center) */
 main {
   flex: 1;
@@ -496,191 +567,6 @@ main {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   overflow: hidden;
-}
-
-/* Cabecera de categoría + Chips de subcategorías */
-.categoria-barra {
-  background: linear-gradient(180deg, var(--deep-lake) 0%, var(--deep-lake-dark) 100%);
-  color: var(--white);
-  padding: 1.45rem 1.85rem 1.55rem;
-  border-bottom: 4px solid var(--safety-buoy);
-}
-
-.categoria-barra-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-bottom: 1.15rem;
-}
-
-.categoria-barra-info {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.categoria-mini-icono {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  background-color: rgba(255, 151, 70, 0.16);
-  border: 1px solid rgba(255, 151, 70, 0.4);
-  color: var(--kayak-paddle);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.categoria-mini-icono svg {
-  width: 22px;
-  height: 22px;
-}
-
-.categoria-barra-etiqueta {
-  font-family: var(--font-subhead);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: var(--kayak-paddle);
-  font-weight: 700;
-}
-
-.categoria-barra-info h2 {
-  font-family: var(--font-heading);
-  font-size: 1.38rem;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.subcategorias-label {
-  font-family: var(--font-subhead);
-  font-size: 0.78rem;
-  color: var(--river-pebble);
-  margin-bottom: 0.55rem;
-}
-
-.subcategorias-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.subcat-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--text-on-dark);
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-align: left;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
-}
-
-.subcat-chip:hover {
-  background-color: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.4);
-  color: var(--white);
-}
-
-.subcat-chip:focus-visible {
-  outline: 2px solid var(--gold-400);
-  outline-offset: 2px;
-}
-
-.subcat-chip.is-active {
-  background-color: var(--white);
-  border-color: var(--white);
-  color: var(--navy-950);
-  font-weight: 700;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-}
-
-.subcat-chip-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.08rem 0.45rem;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.16);
-  color: var(--gold-400);
-  white-space: nowrap;
-}
-
-.subcat-chip.is-active .subcat-chip-badge {
-  background-color: var(--ocean-100);
-  color: var(--navy-800);
-}
-
-.subcat-chip.is-complete .subcat-chip-badge {
-  background-color: var(--green-600);
-  color: var(--white);
-}
-
-/* Segundo renglón: Sub-temas (secciones) de la subcategoría activa */
-.secciones-wrapper {
-  margin-top: 1rem;
-  padding-top: 0.95rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.secciones-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.seccion-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background-color: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(196, 207, 211, 0.28);
-  color: var(--lake-fog);
-  padding: 0.38rem 0.78rem;
-  border-radius: 8px;
-  font-size: 0.83rem;
-  font-weight: 500;
-  text-align: left;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-
-.seccion-chip:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 151, 70, 0.6);
-  color: var(--white);
-}
-
-.seccion-chip:focus-visible {
-  outline: 2px solid var(--kayak-paddle);
-  outline-offset: 2px;
-}
-
-.seccion-chip.is-active {
-  background-color: var(--safety-buoy);
-  border-color: var(--safety-buoy);
-  color: var(--white);
-  font-weight: 700;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
-}
-
-.seccion-chip-badge {
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 0.08rem 0.38rem;
-  border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.16);
-  color: var(--kayak-paddle);
-}
-
-.seccion-chip.is-active .seccion-chip-badge {
-  background-color: rgba(24, 42, 71, 0.28);
-  color: var(--white);
 }
 
 /* Cabecera de subcategoría activa + Selector de modo */
