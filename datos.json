@@ -4,7 +4,7 @@
                        {
                            "id":  "navegacion",
                            "titulo":  "Navegación",
-                           "descripcion":  "RIPA, luces, señales acústicas, balizamiento IALA-B, código de banderas, fondeo, nomenclatura naval y propulsión.",
+                           "descripcion":  "RIPA, luces, señales acústicas, balizamiento IALA-B, código de banderas, fondeo, nomenclatura naval, propulsión y nudos marineros.",
                            "icono":  "compass",
                            "subcategorias":  [
                                                  {
@@ -1032,6 +1032,187 @@
                                                                                          ],
                                                                             "correcta":  1,
                                                                             "explicacion":  "Por el efecto evolutivo de la hélice (prop walk), una hélice dextrógira tiende a llevar la popa hacia BABOR al dar marcha atrás."
+                                                                        }
+                                                                    ]
+                                                 },
+                                                 {
+                                                     "id":  "nudos-marineros",
+                                                     "titulo":  "Nudos",
+                                                     "resumen":  "Reconocimiento visual, confección y uso reglamentario de los nudos marineros fundamentales a bordo.",
+                                                     "teoria":  {
+                                                                    "introduccion":  "Un buen nudo marinero debe cumplir tres condiciones: ser fácil de hacer, mantenerse firme bajo tensión sin correrse y poder deshacerse con rapidez incluso después de haber trabajado con carga. Cada maniobra a bordo requiere el nudo adecuado según su función (tope, empalme, gaza, acortamiento o vuelta).",
+                                                                    "secciones":  [
+                                                                                      {
+                                                                                          "titulo":  "Nudos de tope y de empalme (unión de cabos)",
+                                                                                          "puntos":  [
+                                                                                                         "Nudo en ocho (o lasca): nudo de tope por excelencia en los chicotes de escotas y drizas para evitar que se escapen por poleas o pastecas; se afloja con facilidad aunque haya trabajado bajo tensión.",
+                                                                                                         "Nudo llano, rizo o cuadrado: sirve para unir dos cabos del MISMO diámetro y material cuando no soportan gran tensión (típico para tomar rizos); sus dos chicotes deben salir hacia el mismo lado. Nunca usarlo con cabos de distinta mena.",
+                                                                                                         "Vuelta de escota (empalme de escota o tejedor): nudo clave para unir dos cabos de DISTINTO diámetro (distinta mena) o atar un cabo a una gaza/bandera; en versión doble ofrece mayor seguridad bajo carga.",
+                                                                                                         "Nudo de pescador: une dos cabos o líneas finas de igual sección mediante dos medios nudos enfrentados que deslizan hasta juntarse; no se recomienda para cabos gruesos sometidos a gran tensión."
+                                                                                                     ]
+                                                                                      },
+                                                                                      {
+                                                                                          "titulo":  "Gazas y nudos de acortamiento",
+                                                                                          "puntos":  [
+                                                                                                         "As de guía: considerado el rey de los nudos marineros. Forma una gaza fija que no se corre ni ahorca, soporta enormes cargas y se deshace fácilmente quebrando el seno posterior.",
+                                                                                                         "Margarita: permite acortar un cabo al largo deseado sin cortarlo, o aislar una zona gastada o estropeada dejándola protegida dentro de los lazos centrales bajo tensión pareja."
+                                                                                                     ]
+                                                                                      },
+                                                                                      {
+                                                                                          "titulo":  "Vueltas y ligadas de amarre",
+                                                                                          "puntos":  [
+                                                                                                         "Ballestrinque (nudo del barquero): amarre muy rápido sobre un poste, guardamancebo o bita (ideal para defensas o amarre temporal). Como puede aflojarse con tirones intermitentes, conviene asegurarlo con dos medios cotes.",
+                                                                                                         "Vuelta redonda y dos medios cotes: amarre fuerte, confiable y muy versátil a argollas, postes o barras; soporta grandes esfuerzos sin azocarse y siempre se puede deshacer con facilidad."
+                                                                                                     ]
+                                                                                      }
+                                                                                  ],
+                                                                    "mnemotecnias":  [
+                                                                                         {
+                                                                                             "regla":  "Igual mena = Llano · Distinta mena = Vuelta de escota",
+                                                                                             "significado":  "Regla básica para unir dos cabos sin que el nudo resbale ni se suelte."
+                                                                                         },
+                                                                                         {
+                                                                                             "regla":  "As de guía: la serpiente sale del lago, rodea el árbol y vuelve a entrar",
+                                                                                             "significado":  "Clásico truco para armar el As de guía rápido incluso de noche o con una mano."
+                                                                                         },
+                                                                                         {
+                                                                                             "regla":  "Ballestrinque = rápido y temporal · Vuelta redonda + 2 medios cotes = firme bajo carga",
+                                                                                             "significado":  "Distingue cuándo usar un amarre de maniobra rápida (ej. defensas) y cuándo uno definitivo."
+                                                                                         }
+                                                                                     ]
+                                                                },
+                                                     "flashcards":  [
+                                                                        {
+                                                                            "id":  "nav-nud-1",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/nudos/nudo-as-de-guia.png",
+                                                                                           "alt":  "Ilustración paso a paso de un nudo de gaza fija",
+                                                                                           "caption":  "Manual de Nudos Marineros · Reconocimiento visual"
+                                                                                       },
+                                                                            "pregunta":  "¿Qué nudo marinero muestra la imagen y cuál es su característica principal?",
+                                                                            "opciones":  [
+                                                                                             "As de guía: forma una gaza fija que no se corre y se desata con facilidad",
+                                                                                             "Ballestrinque: amarre temporal sobre postes o guardamancebos",
+                                                                                             "Vuelta de escota: une dos cabos de distinto diámetro",
+                                                                                             "Nudo de pescador: une dos líneas finas deslizantes"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Es el As de guía: crea una gaza fija que no ahorca ni desliza bajo carga y se deshace rápidamente empujando el seno posterior."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nud-2",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/nudos/nudo-ocho.png",
+                                                                                           "alt":  "Ilustración paso a paso de un nudo de tope",
+                                                                                           "caption":  "Manual de Nudos Marineros · Reconocimiento visual"
+                                                                                       },
+                                                                            "pregunta":  "Identificá el nudo de la imagen y su uso más habitual a bordo:",
+                                                                            "opciones":  [
+                                                                                             "Nudo llano: unir cabos de igual mena al tomar rizos",
+                                                                                             "Nudo en ocho (lasca): nudo de tope en escotas y drizas para que no se escapen por poleas",
+                                                                                             "Margarita: acortar un cabo sin cortarlo",
+                                                                                             "Vuelta redonda y dos medios cotes: amarrar a una argolla bajo tensión"
+                                                                                         ],
+                                                                            "correcta":  1,
+                                                                            "explicacion":  "Es el Nudo en ocho (o lasca), el nudo de tope más utilizado en la jarcia de labor porque frena el cabo en poleas y se afloja fácilmente tras recibir tensión."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nud-3",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/nudos/nudo-ballestrinque.png",
+                                                                                           "alt":  "Ilustración paso a paso de una vuelta sobre un poste",
+                                                                                           "caption":  "Manual de Nudos Marineros · Reconocimiento visual"
+                                                                                       },
+                                                                            "pregunta":  "¿Cómo se llama el nudo que muestra la ilustración sobre el poste?",
+                                                                            "opciones":  [
+                                                                                             "Vuelta redonda y dos medios cotes",
+                                                                                             "As de guía",
+                                                                                             "Ballestrinque",
+                                                                                             "Vuelta de escota"
+                                                                                         ],
+                                                                            "correcta":  2,
+                                                                            "explicacion":  "Es el Ballestrinque (nudo del barquero): rápido para amarrar defensas o cabos temporalmente a un poste o barra; para amarre prolongado conviene asegurarlo con dos medios cotes."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nud-4",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/nudos/nudo-vuelta-escota.png",
+                                                                                           "alt":  "Ilustración paso a paso de un nudo de unión de dos cabos",
+                                                                                           "caption":  "Manual de Nudos Marineros · Reconocimiento visual"
+                                                                                       },
+                                                                            "pregunta":  "¿Qué nudo se ve en la imagen y para qué situación resulta indispensable?",
+                                                                            "opciones":  [
+                                                                                             "Vuelta de escota (empalme de escota): unir dos cabos de distinto diámetro (distinta mena)",
+                                                                                             "Nudo de pescador: hacer una gaza fija de rescate",
+                                                                                             "Nudo en ocho: frenar el chicote de una driza",
+                                                                                             "Margarita: aislar un tramo gastado del cabo"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Es la Vuelta de escota (o nudo de tejedor/bandera), ideal para empalmar dos cabos de diferente grosor (y en versión doble si va a soportar mayor carga)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nud-5",
+                                                                            "tipo":  "vof",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/nudos/nudo-llano.png",
+                                                                                           "alt":  "Ilustración paso a paso de un nudo de unión simétrico",
+                                                                                           "caption":  "Manual de Nudos Marineros · Reconocimiento visual"
+                                                                                       },
+                                                                            "pregunta":  "Verdadero o Falso: El nudo que muestra la imagen (nudo llano o rizo) es el más seguro para unir dos cabos de distinto diámetro sometidos a gran tensión.",
+                                                                            "correcta":  false,
+                                                                            "explicacion":  "Falso. El nudo llano o rizo solo debe usarse en cabos del MISMO diámetro y material que no trabajen bajo gran esfuerzo; con distinta mena puede deslizarse y soltarse (para eso se usa Vuelta de escota)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nud-6",
+                                                                            "tipo":  "vof",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/nudos/nudo-margarita.png",
+                                                                                           "alt":  "Ilustración paso a paso de un nudo de acortamiento con tres senos",
+                                                                                           "caption":  "Manual de Nudos Marineros · Reconocimiento visual"
+                                                                                       },
+                                                                            "pregunta":  "Verdadero o Falso: El nudo de la imagen (Margarita) sirve para acortar la longitud de un cabo o aislar una zona estropeada sin tener que cortarlo.",
+                                                                            "correcta":  true,
+                                                                            "explicacion":  "Verdadero. La Margarita permite acortar un cabo al largo deseado sin cortarlo y proteger un tramo dañado dejándolo en el centro del nudo bajo tensión uniforme."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nud-7",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/nudos/nudo-vuelta-redonda.png",
+                                                                                           "alt":  "Ilustración paso a paso de un amarre con doble vuelta sobre una barra",
+                                                                                           "caption":  "Manual de Nudos Marineros · Reconocimiento visual"
+                                                                                       },
+                                                                            "pregunta":  "¿Qué amarre resistente y fácil de deshacer bajo carga muestra la imagen?",
+                                                                            "opciones":  [
+                                                                                             "Ballestrinque simple",
+                                                                                             "Vuelta redonda y dos medios cotes",
+                                                                                             "As de guía por seno",
+                                                                                             "Nudo llano con gaza"
+                                                                                         ],
+                                                                            "correcta":  1,
+                                                                            "explicacion":  "Es la Vuelta redonda y dos medios cotes: absorbe la tensión en la vuelta sobre la barra/argolla y se asegura con los dos medios cotes, sin azocarse."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nud-8",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/nudos/nudo-pescador.png",
+                                                                                           "alt":  "Ilustración paso a paso de dos medios nudos enfrentados sobre dos cabos",
+                                                                                           "caption":  "Manual de Nudos Marineros · Reconocimiento visual"
+                                                                                       },
+                                                                            "pregunta":  "Observando la ilustración de dos medios nudos enfrentados que deslizan hasta juntarse, ¿de qué nudo se trata?",
+                                                                            "opciones":  [
+                                                                                             "Nudo de pescador",
+                                                                                             "Nudo en ocho",
+                                                                                             "Vuelta de escota",
+                                                                                             "Nudo llano"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Es el Nudo de pescador (también llamado nudo inglés): se hace un medio nudo con cada chicote alrededor del otro cabo y al tirar de los firmes ambos nudos se traban juntos."
                                                                         }
                                                                     ]
                                                  }
