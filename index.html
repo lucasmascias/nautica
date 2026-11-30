@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -141,7 +141,7 @@
         <h1>Estudiá náutica con estructura clara y práctica activa</h1>
         <p class="hero-description">
           Recorré las 5 áreas oficiales y sus 29 temas en <strong>Modo Apunte</strong> con fórmulas y reglas
-          mnemotécnicas, o entrená para el examen con flashcards interactivas en <strong>Modo Práctica</strong>.
+          mnemotécnicas, o entrená para el examen con preguntas <strong>Multiple Choice</strong> y <strong>Verdadero / Falso</strong> en <strong>Modo Práctica</strong>.
         </p>
       </div>
     </section>
@@ -272,16 +272,16 @@
                 <button id="btn-sub-siguiente" type="button" class="btn btn-outline">Siguiente tema &rarr;</button>
               </div>
               <button id="btn-ir-practica" type="button" class="btn btn-primary">
-                Practicar flashcards de este tema &rarr;
+                Practicar preguntas de este tema &rarr;
               </button>
             </div>
           </div>
 
-          <!-- Vista 2: Modo Práctica (Flashcards) -->
+          <!-- Vista 2: Modo Práctica (Multiple Choice y Verdadero / Falso) -->
           <div id="vista-practica" class="vista-contenido" role="tabpanel" aria-labelledby="tab-practica" hidden>
             <div class="practica-barra">
               <div class="practica-metricas">
-                <span id="flashcard-contador" class="metrica-pill">Tarjeta 1 de 4</span>
+                <span id="flashcard-contador" class="metrica-pill">Pregunta 1 de 4</span>
                 <span id="flashcard-dominadas" class="metrica-pill metrica-exito">Dominadas: 0 / 4</span>
               </div>
               <div class="practica-utilidades">
@@ -294,37 +294,36 @@
               <div id="progreso-fill" class="progreso-fill"></div>
             </div>
 
-            <div class="flashcard-escena">
-              <div
-                id="flashcard"
-                class="flashcard"
-                tabindex="0"
-                role="button"
-                aria-pressed="false"
-                aria-label="Tarjeta de práctica. Hacé clic o presioná Espacio para ver la respuesta."
-              >
-                <div class="flashcard-cara flashcard-frente">
-                  <span class="cara-etiqueta">Pregunta de examen</span>
-                  <p id="flashcard-pregunta" class="flashcard-texto"></p>
-                  <span class="cara-ayuda">Hacé clic o presioná Espacio para ver la respuesta</span>
-                </div>
-                <div class="flashcard-cara flashcard-dorso">
-                  <span class="cara-etiqueta cara-etiqueta-respuesta">Respuesta</span>
-                  <p id="flashcard-respuesta" class="flashcard-texto flashcard-texto-respuesta"></p>
-                  <span class="cara-ayuda">Hacé clic para volver a la pregunta</span>
-                </div>
+            <article id="quiz-card" class="quiz-card" aria-live="polite">
+              <div class="quiz-card-meta">
+                <span id="quiz-tipo-badge" class="quiz-tipo-badge">Multiple Choice</span>
+                <span id="quiz-estado-badge" class="quiz-estado-badge">Pendiente</span>
               </div>
-            </div>
 
-            <div class="flashcard-controles">
+              <!-- Contenedor de imagen (listo para preguntas visuales con fotos o gráficos) -->
+              <figure id="quiz-media" class="quiz-media" hidden>
+                <img id="quiz-imagen" class="quiz-imagen" src="" alt="">
+                <figcaption id="quiz-imagen-caption" class="quiz-imagen-caption" hidden></figcaption>
+              </figure>
+
+              <p id="quiz-pregunta" class="quiz-pregunta"></p>
+
+              <div id="quiz-opciones" class="quiz-opciones" role="group" aria-label="Opciones de respuesta"></div>
+
+              <div id="quiz-feedback" class="quiz-feedback" role="status" hidden>
+                <p id="quiz-feedback-titulo" class="quiz-feedback-titulo"></p>
+                <p id="quiz-feedback-texto" class="quiz-feedback-texto"></p>
+              </div>
+            </article>
+
+            <div class="quiz-controles">
               <button id="btn-anterior" type="button" class="btn btn-outline">&larr; Anterior</button>
-              <button id="btn-voltear" type="button" class="btn btn-primary">Dar vuelta</button>
-              <button id="btn-dominada" type="button" class="btn btn-success">Marcar como sabida</button>
-              <button id="btn-siguiente" type="button" class="btn btn-outline">Siguiente &rarr;</button>
+              <button id="btn-reintentar" type="button" class="btn btn-outline" hidden>Reintentar pregunta</button>
+              <button id="btn-siguiente" type="button" class="btn btn-primary">Siguiente &rarr;</button>
             </div>
 
-            <div id="flashcard-indicadores" class="indicadores" aria-label="Selección directa de tarjetas"></div>
-            <p class="atajos-ayuda">Atajos de teclado: <kbd>Espacio</kbd> dar vuelta &middot; <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> cambiar tarjeta</p>
+            <div id="flashcard-indicadores" class="indicadores" aria-label="Selección directa de preguntas"></div>
+            <p class="atajos-ayuda">Atajos de teclado: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> responder &middot; <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> cambiar pregunta</p>
           </div>
         </div>
       </div>
@@ -388,8 +387,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="supabase-config.js?v=3" defer></script>
-  <script src="auth.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="supabase-config.js?v=4" defer></script>
+  <script src="auth.js?v=4" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>
