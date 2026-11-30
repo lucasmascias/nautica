@@ -116,7 +116,7 @@
 
   async function cargarDatos() {
     try {
-      const response = await fetch("datos.json", { cache: "no-store" });
+      const response = await fetch("datos.json?v=2", { cache: "no-store" });
       if (!response.ok) {
         throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
       }
@@ -128,6 +128,57 @@
       }
       throw error;
     }
+  }
+
+  function normalizarCategorias(data) {
+    if (!data || typeof data !== "object") return [];
+
+    const origen = Array.isArray(data.categorias)
+      ? data.categorias
+      : Array.isArray(data.temas)
+        ? data.temas
+        : [];
+
+    return origen
+      .map((item, idx) => {
+        if (Array.isArray(item.subcategorias) && item.subcategorias.length > 0) {
+          return {
+            ...item,
+            subcategorias: item.subcategorias.map((sub, subIdx) => ({
+              ...sub,
+              id: sub.id || `${item.id || "cat"}-sub-${subIdx + 1}`,
+              flashcards: Array.isArray(sub.flashcards)
+                ? sub.flashcards
+                : Array.isArray(sub.preguntas)
+                  ? sub.preguntas
+                  : []
+            }))
+          };
+        }
+
+        // Compatibilidad con estructura plana anterior (data.temas)
+        const cards = Array.isArray(item.flashcards)
+          ? item.flashcards
+          : Array.isArray(item.preguntas)
+            ? item.preguntas
+            : [];
+        return {
+          id: item.id || `categoria-${idx + 1}`,
+          titulo: item.titulo || `Tema ${idx + 1}`,
+          descripcion: item.descripcion || item.subtitulo || "",
+          icono: item.icono || "compass",
+          subcategorias: [
+            {
+              id: `${item.id || `tema-${idx + 1}`}-general`,
+              titulo: item.titulo || `Tema ${idx + 1}`,
+              resumen: item.subtitulo || item.descripcion || "",
+              teoria: item.teoria || { introduccion: "", secciones: [], mnemotecnias: [] },
+              flashcards: cards
+            }
+          ]
+        };
+      })
+      .filter((cat) => cat.subcategorias.length > 0);
   }
 
   function obtenerCategoriaActiva() {
@@ -642,15 +693,16 @@
 
     try {
       const { data, desdeRespaldo } = await cargarDatos();
-      if (!data || !Array.isArray(data.categorias) || data.categorias.length === 0) {
-        throw new Error("El archivo datos.json no contiene categorías válidas.");
+      const categorias = normalizarCategorias(data);
+      if (categorias.length === 0) {
+        throw new Error("El archivo datos.json no contiene categorías ni temas válidos.");
       }
 
       if (desdeRespaldo && dom.avisoLocal) {
         dom.avisoLocal.hidden = false;
       }
 
-      state.categorias = data.categorias;
+      state.categorias = categorias;
       state.categorias.forEach((cat) => {
         if (cat.subcategorias.length > 0) {
           state.subcategoriaActivaPorCat.set(cat.id, cat.subcategorias[0].id);
