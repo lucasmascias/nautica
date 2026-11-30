@@ -40,6 +40,7 @@
   const state = {
     categorias: [],
     vistaActual: "home", // "home" | "estudio"
+    filtroNivel: "todos", // "todos" | "timonel" | "patron"
     categoriaActivaId: null,
     subcategoriaActivaPorCat: new Map(), // catId -> subId
     modoActivo: "apunte", // "apunte" | "practica"
@@ -96,7 +97,9 @@
     progresoFill: document.getElementById("progreso-fill"),
     quizCard: document.getElementById("quiz-card"),
     quizTipoBadge: document.getElementById("quiz-tipo-badge"),
+    quizNivelBadge: document.getElementById("quiz-nivel-badge"),
     quizEstadoBadge: document.getElementById("quiz-estado-badge"),
+    filtroNivelBtns: Array.from(document.querySelectorAll("[data-nivel-filtro]")),
     quizMedia: document.getElementById("quiz-media"),
     quizImagen: document.getElementById("quiz-imagen"),
     quizImagenCaption: document.getElementById("quiz-imagen-caption"),
@@ -140,7 +143,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=10", { cache: "no-store" });
+    const response = await fetch("datos.json?v=11", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }
@@ -209,8 +212,57 @@
     return cat.subcategorias.find((s) => s.id === subId) || cat.subcategorias[0];
   }
 
+  function obtenerFlashcardsFiltradas(sub) {
+    const todas = Array.isArray(sub?.flashcards) ? sub.flashcards : [];
+    if (state.filtroNivel === "timonel") {
+      return todas.filter((c) => (c.nivel || "timonel") === "timonel");
+    }
+    if (state.filtroNivel === "patron") {
+      return todas.filter((c) => c.nivel === "patron");
+    }
+    return todas;
+  }
+
+  function reconstruirMazosPorFiltro() {
+    state.categorias.forEach((cat) => {
+      cat.subcategorias.forEach((sub) => {
+        const filtradas = obtenerFlashcardsFiltradas(sub);
+        state.mazos.set(sub.id, [...filtradas]);
+        const idx = state.indiceTarjeta.get(sub.id) || 0;
+        state.indiceTarjeta.set(sub.id, filtradas.length > 0 ? Math.min(idx, filtradas.length - 1) : 0);
+      });
+    });
+  }
+
+  function actualizarBotonesFiltroNivel() {
+    if (!Array.isArray(dom.filtroNivelBtns)) return;
+    dom.filtroNivelBtns.forEach((btn) => {
+      const activo = btn.dataset.nivelFiltro === state.filtroNivel;
+      btn.classList.toggle("is-active", activo);
+      btn.setAttribute("aria-pressed", String(activo));
+    });
+  }
+
+  function aplicarFiltroNivel(nuevoNivel, reRender = true) {
+    if (!["todos", "timonel", "patron"].includes(nuevoNivel)) return;
+    state.filtroNivel = nuevoNivel;
+    actualizarBotonesFiltroNivel();
+    if (!state.datosCargados) return;
+    reconstruirMazosPorFiltro();
+    if (reRender) {
+      actualizarResumenGlobal();
+      renderTarjetasCategorias();
+      const cat = obtenerCategoriaActiva();
+      const sub = obtenerSubcategoriaActiva();
+      if (state.vistaActual === "estudio" && cat && sub) {
+        renderBarraSubcategorias(cat, sub);
+        renderPractica(sub);
+      }
+    }
+  }
+
   function contarDominadasSubcategoria(sub) {
-    return sub.flashcards.reduce(
+    return obtenerFlashcardsFiltradas(sub).reduce(
       (acc, card) => acc + (state.dominadas.has(card.id) ? 1 : 0),
       0
     );
@@ -220,8 +272,9 @@
     let total = 0;
     let dominadas = 0;
     cat.subcategorias.forEach((sub) => {
-      total += sub.flashcards.length;
-      dominadas += contarDominadasSubcategoria(sub);
+      const filtradas = obtenerFlashcardsFiltradas(sub);
+      total += filtradas.length;
+      dominadas += filtradas.reduce((acc, card) => acc + (state.dominadas.has(card.id) ? 1 : 0), 0);
     });
     return { dominadas, total };
   }
@@ -317,7 +370,7 @@
     dom.subcategoriasBar.innerHTML = "";
     cat.subcategorias.forEach((sub) => {
       const subDom = contarDominadasSubcategoria(sub);
-      const subTot = sub.flashcards.length;
+      const subTot = obtenerFlashcardsFiltradas(sub).length;
       const completa = subTot > 0 && subDom === subTot;
       const esActiva = sub.id === subActiva.id;
 
@@ -660,7 +713,36 @@
   function renderPractica(sub) {
     const mazo = state.mazos.get(sub.id) || [];
     const total = mazo.length;
-    if (total === 0) return;
+    if (total === 0) {
+      dom.flashcardContador.textContent = "Sin preguntas en este filtro";
+      dom.flashcardDominadas.textContent = "Dominadas: 0 / 0";
+      dom.progresoFill.style.width = "0%";
+      dom.quizTipoBadge.textContent = "Filtro activo";
+      if (dom.quizNivelBadge) dom.quizNivelBadge.hidden = true;
+      dom.quizEstadoBadge.textContent = "—";
+      dom.quizEstadoBadge.classList.remove("is-mastered");
+      dom.quizMedia.hidden = true;
+      dom.quizEtiquetado.hidden = true;
+      dom.quizFeedback.hidden = true;
+      dom.btnReintentar.hidden = true;
+      dom.quizPregunta.textContent = "Este tema no tiene preguntas exclusivas de Patrón (todo su contenido es base de Timonel y también entra en Patrón).";
+      dom.quizOpciones.hidden = false;
+      dom.quizOpciones.classList.remove("is-vof");
+      dom.quizOpciones.innerHTML = "";
+      const wrap = document.createElement("div");
+      wrap.className = "quiz-vacio-filtro";
+      const btnVerTodas = document.createElement("button");
+      btnVerTodas.type = "button";
+      btnVerTodas.className = "btn btn-primary";
+      btnVerTodas.textContent = "Ver todas las preguntas (Timonel + Patrón)";
+      btnVerTodas.addEventListener("click", () => aplicarFiltroNivel("todos", true));
+      wrap.appendChild(btnVerTodas);
+      dom.quizOpciones.appendChild(wrap);
+      dom.btnAnterior.disabled = true;
+      dom.btnSiguiente.disabled = true;
+      dom.indicadores.innerHTML = "";
+      return;
+    }
 
     const indice = state.indiceTarjeta.get(sub.id) || 0;
     const preguntaActual = mazo[indice];
@@ -669,6 +751,7 @@
     const respuestaSesion = state.respuestasSesion.get(preguntaActual.id) || null;
     const esVoF = preguntaActual.tipo === "vof";
     const esEtiquetado = preguntaActual.tipo === "etiquetado";
+    const esPatron = preguntaActual.nivel === "patron";
 
     dom.flashcardContador.textContent = `Pregunta ${indice + 1} de ${total}`;
     dom.flashcardDominadas.textContent = `Dominadas: ${dominadasCount} / ${total}`;
@@ -683,11 +766,23 @@
     dom.quizTipoBadge.classList.toggle("is-vof", esVoF);
     dom.quizTipoBadge.classList.toggle("is-diagram", esEtiquetado);
 
+    if (dom.quizNivelBadge) {
+      dom.quizNivelBadge.hidden = false;
+      dom.quizNivelBadge.textContent = esPatron ? "Patrón" : "Timonel";
+      dom.quizNivelBadge.classList.toggle("is-patron", esPatron);
+    }
+
     dom.quizEstadoBadge.textContent = esDominada ? "✓ Dominada" : "Pendiente";
     dom.quizEstadoBadge.classList.toggle("is-mastered", esDominada);
 
-    // Imagen opcional (diagramas numerados o futuras fotos)
+    // Imagen opcional (diagramas numerados, luces, boyas, anclas, RIPA, nudos)
     dom.quizMedia.classList.toggle("is-diagram", esEtiquetado);
+    const esEscenaNocturna = Boolean(
+      preguntaActual.imagen &&
+        preguntaActual.imagen.src &&
+        preguntaActual.imagen.src.includes("assets/luces/")
+    );
+    dom.quizMedia.classList.toggle("is-dark", esEscenaNocturna);
     if (preguntaActual.imagen && preguntaActual.imagen.src) {
       dom.quizImagen.src = preguntaActual.imagen.src;
       dom.quizImagen.alt = preguntaActual.imagen.alt || "Imagen de la pregunta";
@@ -983,7 +1078,7 @@
   function mezclarMazoActivo() {
     const sub = obtenerSubcategoriaActiva();
     if (!sub) return;
-    const copia = mezclarArray(state.mazos.get(sub.id) || sub.flashcards);
+    const copia = mezclarArray(state.mazos.get(sub.id) || obtenerFlashcardsFiltradas(sub));
     copia.forEach((c) => state.opcionesOrdenadas.delete(c.id));
     state.mazos.set(sub.id, copia);
     state.indiceTarjeta.set(sub.id, 0);
@@ -1012,7 +1107,7 @@
       guardarProgreso();
     }
 
-    state.mazos.set(sub.id, [...sub.flashcards]);
+    state.mazos.set(sub.id, [...obtenerFlashcardsFiltradas(sub)]);
     state.indiceTarjeta.set(sub.id, 0);
 
     renderBarraSubcategorias(cat, sub);
@@ -1032,6 +1127,14 @@
     if (dom.btnVolverInicio) {
       dom.btnVolverInicio.addEventListener("click", () => {
         mostrarHome(true);
+      });
+    }
+
+    if (Array.isArray(dom.filtroNivelBtns)) {
+      dom.filtroNivelBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          aplicarFiltroNivel(btn.dataset.nivelFiltro || "todos", true);
+        });
       });
     }
 
@@ -1174,9 +1277,12 @@
 
       if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
         state.dominadas = await window.HorizonteAuth.loadProgress(state.cardMetaById);
+        const curso = window.HorizonteAuth.getCourse();
+        aplicarFiltroNivel(curso === "timonel" ? "timonel" : "todos", false);
       } else {
         state.dominadas.clear();
         cargarProgresoGuardado();
+        aplicarFiltroNivel("todos", false);
       }
 
       if (dom.estadoCargaWrapper) {
@@ -1199,6 +1305,11 @@
     window.HorizonteAuth.onAuthReady(() => {
       iniciar();
     });
+    if (typeof window.HorizonteAuth.onCourseChange === "function") {
+      window.HorizonteAuth.onCourseChange((curso) => {
+        aplicarFiltroNivel(curso === "timonel" ? "timonel" : "todos", true);
+      });
+    }
     window.HorizonteAuth.onSignOut(() => {
       state.dominadas.clear();
       state.respuestasSesion.clear();

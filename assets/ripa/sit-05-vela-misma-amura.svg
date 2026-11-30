@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" role="img">
+  <rect width="620" height="340" fill="#f3f8fc"/>
+  <g stroke="#cbd5e1" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="85" x2="620" y2="85"/><line x1="0" y1="170" x2="620" y2="170"/><line x1="0" y1="255" x2="620" y2="255"/>
+    <line x1="155" y1="0" x2="155" y2="340"/><line x1="310" y1="0" x2="310" y2="340"/><line x1="465" y1="0" x2="465" y2="340"/>
+  </g>
+  
+    <g transform="translate(310, 14)">
+    <path d="M-12,0 L12,0 L12,30 L26,30 L0,60 L-26,30 L-12,30 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3.2" stroke-linejoin="round"/>
+    <text x="0" y="24" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#243d66">VIENTO</text>
+  </g>
+    <g transform="translate(180,18) rotate(0)">
+    <line x1="50" y1="0" x2="90" y2="0" stroke="#475569" stroke-width="3" stroke-dasharray="6,4"/>
+    <polygon points="96,0 84,-7 84,7" fill="#475569"/>
+    <path d="M-42,-17 L-4,-19 Q28,-16 48,0 Q28,16 -4,19 L-42,17 Z" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+    <path d="M12,0 Q-16,18 -44,26 Q-22,32 12,0 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <circle cx="12" cy="0" r="3.5" fill="#0f172a"/>
+  </g>
+  <g transform="translate(122,102)">
+    <circle cx="0" cy="0" r="16" fill="#ea7019" stroke="#fff" stroke-width="2.5"/>
+    <text x="0" y="6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#ffffff">A</text>
+  </g>  <g transform="translate(215,18) rotate(-28)">
+    <line x1="50" y1="0" x2="90" y2="0" stroke="#475569" stroke-width="3" stroke-dasharray="6,4"/>
+    <polygon points="96,0 84,-7 84,7" fill="#475569"/>
+    <path d="M-42,-17 L-4,-19 Q28,-16 48,0 Q28,16 -4,19 L-42,17 Z" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/>
+    <path d="M12,0 Q-16,18 -44,26 Q-22,32 12,0 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <circle cx="12" cy="0" r="3.5" fill="#0f172a"/>
+  </g>
+  <g transform="translate(155,288)">
+    <circle cx="0" cy="0" r="16" fill="#ea7019" stroke="#fff" stroke-width="2.5"/>
+    <text x="0" y="6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#ffffff">B</text>
+  </g>
+</svg>

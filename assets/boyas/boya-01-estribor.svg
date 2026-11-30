@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img">
+  <defs>
+    <linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="bsea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d5b9b"/>
+      <stop offset="100%" stop-color="#113863"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="248" fill="url(#bsky)"/>
+  <rect y="248" width="560" height="92" fill="url(#bsea)"/>
+  <path d="M0 248 Q35 240 70 248 T140 248 T210 248 T280 248 T350 248 T420 248 T490 248 T560 248 L560 264 L0 264 Z" fill="#256db4" opacity="0.55"/>
+  <g transform="translate(388, 20)">
+    <rect width="150" height="58" rx="10" fill="#0b1d3d" stroke="#29487d" stroke-width="1.5"/>
+    <circle cx="24" cy="29" r="10" fill="#ff3b3b" opacity="0.28"/>
+    <circle cx="24" cy="29" r="5.5" fill="#ff3b3b"/>
+    <g transform="translate(46, 29)">
+      <circle cx="8" cy="0" r="4.5" fill="#fff"/>
+    </g>
+  </g>
+  <g>
+    <polygon points="280,46 260,82 300,82" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
+    <path d="M225 256 L246 150 L280 112 L314 150 L335 256 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/><line x1="280" y1="112" x2="280" y2="82" stroke="#1e293b" stroke-width="4"/>
+  </g>
+  <path d="M160 264 Q200 254 240 264 T320 264 T400 264" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+</svg>

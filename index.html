@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -189,7 +189,14 @@
           <button id="btn-volver-inicio" type="button" class="btn-volver-inicio">
             &larr; Volver al inicio
           </button>
-          <span id="categoria-activa-progreso" class="metrica-pill metrica-exito"></span>
+          <div class="estudio-topbar-right">
+            <div id="filtro-nivel-group" class="nivel-filtro-group" role="group" aria-label="Filtrar preguntas por nivel de curso">
+              <button type="button" class="nivel-filtro-btn is-active" data-nivel-filtro="todos">Todo (Patrón)</button>
+              <button type="button" class="nivel-filtro-btn" data-nivel-filtro="timonel">Solo Timonel</button>
+              <button type="button" class="nivel-filtro-btn" data-nivel-filtro="patron">Solo Patrón</button>
+            </div>
+            <span id="categoria-activa-progreso" class="metrica-pill metrica-exito"></span>
+          </div>
         </div>
 
         <div id="workspace-estudio" class="workspace-card">
@@ -297,7 +304,10 @@
 
             <article id="quiz-card" class="quiz-card" aria-live="polite">
               <div class="quiz-card-meta">
-                <span id="quiz-tipo-badge" class="quiz-tipo-badge">Multiple Choice</span>
+                <div class="quiz-badges-left">
+                  <span id="quiz-tipo-badge" class="quiz-tipo-badge">Multiple Choice</span>
+                  <span id="quiz-nivel-badge" class="quiz-nivel-badge">Timonel</span>
+                </div>
                 <span id="quiz-estado-badge" class="quiz-estado-badge">Pendiente</span>
               </div>
 
@@ -406,6 +416,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="supabase-config.js?v=10" defer></script>
   <script src="auth.js?v=10" defer></script>
-  <script src="app.js?v=10" defer></script>
+  <script src="app.js?v=11" defer></script>
 </body>
 </html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img">
+  <defs>
+    <linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="bsea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d5b9b"/>
+      <stop offset="100%" stop-color="#113863"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="248" fill="url(#bsky)"/>
+  <rect y="248" width="560" height="92" fill="url(#bsea)"/>
+  <path d="M0 248 Q35 240 70 248 T140 248 T210 248 T280 248 T350 248 T420 248 T490 248 T560 248 L560 264 L0 264 Z" fill="#256db4" opacity="0.55"/>
+  <g transform="translate(388, 20)">
+    <rect width="150" height="58" rx="10" fill="#0b1d3d" stroke="#29487d" stroke-width="1.5"/>
+    <circle cx="24" cy="29" r="10" fill="#ffffff" opacity="0.28"/>
+    <circle cx="24" cy="29" r="5.5" fill="#ffffff"/>
+    <g transform="translate(46, 29)">
+      <circle cx="8" cy="0" r="4.5" fill="#fff"/><circle cx="22" cy="0" r="4.5" fill="#fff"/>
+    </g>
+  </g>
+  <g>
+    <circle cx="280" cy="44" r="14" fill="#111827"/><circle cx="280" cy="80" r="14" fill="#111827"/>
+    <polygon points='256,120 304,120 310,168 250,168' fill='#111827' stroke='#000' stroke-width='2'/><polygon points='250,168 310,168 318,212 242,212' fill='#dc2626' stroke='#7f1d1d' stroke-width='2'/><polygon points='242,212 318,212 326,256 234,256' fill='#111827' stroke='#000' stroke-width='2'/><line x1="280" y1="116" x2="280" y2="42" stroke="#0f172a" stroke-width="4.5"/>
+  </g>
+  <path d="M160 264 Q200 254 240 264 T320 264 T400 264" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+</svg>
