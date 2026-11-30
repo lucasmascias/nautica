@@ -3,49 +3,190 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Horizonte Náutico | Navegación y Aventura</title>
+  <title>Horizonte Náutico | Guía de Estudio</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#inicio" class="logo">
-        <span class="logo-icon" aria-hidden="true">&#9875;</span>
+      <a href="#inicio" class="logo" aria-label="Horizonte Náutico, inicio">
+        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="5" r="2.5"></circle>
+          <line x1="12" y1="7.5" x2="12" y2="21"></line>
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+          <line x1="8" y1="11" x2="16" y2="11"></line>
+        </svg>
         <span>Horizonte Náutico</span>
       </a>
-      <nav aria-label="Navegación principal">
-        <ul class="nav-links">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#embarcaciones">Embarcaciones</a></li>
-          <li><a href="#travesias">Travesías</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
+      <nav aria-label="Temas de estudio">
+        <ul id="nav-temas" class="nav-links"></ul>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section id="inicio" class="hero">
+  <main id="inicio">
+    <section class="hero">
       <div class="container hero-content">
-        <p class="hero-eyebrow">Club y servicios náuticos</p>
-        <h1>Descubrí el placer de navegar sin límites</h1>
+        <p class="hero-eyebrow">Guía interactiva de estudio náutico</p>
+        <h1>Prepará tu examen de navegación a tu ritmo</h1>
         <p class="hero-description">
-          Te acompañamos en cada travesía con alquiler de embarcaciones, cursos de
-          navegación y mantenimiento integral para que disfrutes del agua con total seguridad.
+          Elegí un tema para repasar los puntos clave y reglas mnemotécnicas en <strong>Modo Apunte</strong>,
+          o poné a prueba tu memoria con tarjetas interactivas en <strong>Modo Práctica</strong>.
         </p>
-        <div class="hero-actions">
-          <a href="#travesias" class="btn btn-primary">Explorar travesías</a>
-          <a href="#contacto" class="btn btn-secondary">Contactanos</a>
+      </div>
+    </section>
+
+    <div id="aviso-local" class="container aviso-local" hidden>
+      <div class="aviso-local-inner" role="status">
+        <span>
+          <strong>Modo archivo local:</strong> el navegador bloquea la lectura directa de <code>datos.json</code> con <code>file://</code>, por lo que se cargó una copia sincronizada. Para cargar ediciones en vivo desde <code>datos.json</code>, abrí el proyecto con un servidor local (por ejemplo, Live Server o GitHub Pages).
+        </span>
+        <button id="cerrar-aviso" type="button" class="btn-icon-close" aria-label="Cerrar aviso">&times;</button>
+      </div>
+    </div>
+
+    <section class="temas-section" aria-labelledby="titulo-temas">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="titulo-temas">Temas de estudio</h2>
+          <p>Seleccioná un módulo para comenzar a leer o practicar</p>
+        </div>
+        <div id="temas-grid" class="temas-grid" role="list"></div>
+      </div>
+    </section>
+
+    <section id="estudio-panel" class="estudio-section" aria-live="polite">
+      <div class="container">
+        <div id="estado-carga" class="estado-mensaje">Cargando contenidos náuticos...</div>
+
+        <div id="workspace-estudio" class="workspace-card" hidden>
+          <div class="workspace-header">
+            <div class="workspace-titulo-bloque">
+              <span id="tema-etiqueta" class="badge"></span>
+              <h2 id="tema-titulo"></h2>
+              <p id="tema-subtitulo" class="workspace-subtitulo"></p>
+            </div>
+
+            <div class="modo-tabs" role="tablist" aria-label="Modo de estudio">
+              <button
+                id="tab-apunte"
+                class="tab-btn is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="vista-apunte"
+                data-modo="apunte"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span>Modo Apunte</span>
+              </button>
+              <button
+                id="tab-practica"
+                class="tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="vista-practica"
+                data-modo="practica"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="M7 10h10"></path>
+                  <path d="M7 14h6"></path>
+                </svg>
+                <span>Modo Práctica</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Vista 1: Modo Apunte -->
+          <div id="vista-apunte" class="vista-contenido" role="tabpanel" aria-labelledby="tab-apunte">
+            <p id="apunte-intro" class="apunte-intro"></p>
+            <div id="apunte-secciones" class="apunte-secciones"></div>
+
+            <div class="mnemo-box">
+              <div class="mnemo-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+                <h3>Reglas mnemotécnicas para recordar rápido</h3>
+              </div>
+              <div id="apunte-mnemotecnias" class="mnemo-grid"></div>
+            </div>
+
+            <div class="apunte-footer-cta">
+              <p>¿Listo para comprobar cuánto recordás de este tema?</p>
+              <button id="btn-ir-practica" type="button" class="btn btn-primary">
+                Ir al Modo Práctica &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Vista 2: Modo Práctica (Flashcards) -->
+          <div id="vista-practica" class="vista-contenido" role="tabpanel" aria-labelledby="tab-practica" hidden>
+            <div class="practica-barra">
+              <div class="practica-metricas">
+                <span id="flashcard-contador" class="metrica-pill">Tarjeta 1 de 4</span>
+                <span id="flashcard-dominadas" class="metrica-pill metrica-exito">Dominadas: 0 / 4</span>
+              </div>
+              <div class="practica-utilidades">
+                <button id="btn-mezclar" type="button" class="btn btn-ghost">Mezclar</button>
+                <button id="btn-reiniciar" type="button" class="btn btn-ghost">Reiniciar progreso</button>
+              </div>
+            </div>
+
+            <div class="progreso-track" aria-hidden="true">
+              <div id="progreso-fill" class="progreso-fill"></div>
+            </div>
+
+            <div class="flashcard-escena">
+              <div
+                id="flashcard"
+                class="flashcard"
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-label="Tarjeta de práctica. Hacé clic o presioná Espacio para ver la respuesta."
+              >
+                <div class="flashcard-cara flashcard-frente">
+                  <span class="cara-etiqueta">Pregunta</span>
+                  <p id="flashcard-pregunta" class="flashcard-texto"></p>
+                  <span class="cara-ayuda">Hacé clic en la tarjeta para ver la respuesta</span>
+                </div>
+                <div class="flashcard-cara flashcard-dorso">
+                  <span class="cara-etiqueta cara-etiqueta-respuesta">Respuesta</span>
+                  <p id="flashcard-respuesta" class="flashcard-texto flashcard-texto-respuesta"></p>
+                  <span class="cara-ayuda">Hacé clic para volver a la pregunta</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard-controles">
+              <button id="btn-anterior" type="button" class="btn btn-outline">&larr; Anterior</button>
+              <button id="btn-voltear" type="button" class="btn btn-primary">Dar vuelta</button>
+              <button id="btn-dominada" type="button" class="btn btn-success">Marcar como sabida</button>
+              <button id="btn-siguiente" type="button" class="btn btn-outline">Siguiente &rarr;</button>
+            </div>
+
+            <div id="flashcard-indicadores" class="indicadores" aria-label="Selección directa de tarjetas"></div>
+            <p class="atajos-ayuda">Atajos de teclado: <kbd>Espacio</kbd> dar vuelta &middot; <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> cambiar tarjeta</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="contacto" class="footer">
+  <footer class="footer">
     <div class="container footer-content">
       <p class="footer-brand">&#9875; Horizonte Náutico</p>
-      <p class="footer-copy">&copy; 2026 Horizonte Náutico. Todos los derechos reservados.</p>
+      <p class="footer-copy">Material de práctica para estudio náutico &middot; &copy; 2026</p>
     </div>
   </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
