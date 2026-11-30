@@ -39,6 +39,7 @@
   // Estado global
   const state = {
     categorias: [],
+    vistaActual: "home", // "home" | "estudio"
     categoriaActivaId: null,
     subcategoriaActivaPorCat: new Map(), // catId -> subId
     modoActivo: "apunte", // "apunte" | "practica"
@@ -54,12 +55,18 @@
 
   // Referencias al DOM
   const dom = {
+    logoInicio: document.getElementById("logo-inicio"),
+    navCategoriasWrapper: document.getElementById("nav-categorias-wrapper"),
     navCategorias: document.getElementById("nav-categorias"),
     progresoGlobalTexto: document.getElementById("progreso-global-texto"),
     resumenCatalogo: document.getElementById("resumen-catalogo"),
+    vistaHome: document.getElementById("vista-home"),
+    estudioPanel: document.getElementById("estudio-panel"),
+    btnVolverInicio: document.getElementById("btn-volver-inicio"),
     categoriasGrid: document.getElementById("categorias-grid"),
     avisoLocal: document.getElementById("aviso-local"),
     cerrarAviso: document.getElementById("cerrar-aviso"),
+    estadoCargaWrapper: document.getElementById("estado-carga-wrapper"),
     estadoCarga: document.getElementById("estado-carga"),
     workspace: document.getElementById("workspace-estudio"),
     categoriaActivaIcono: document.getElementById("categoria-activa-icono"),
@@ -258,7 +265,7 @@
   function renderTarjetasCategorias() {
     dom.categoriasGrid.innerHTML = "";
     state.categorias.forEach((cat) => {
-      const esActiva = cat.id === state.categoriaActivaId;
+      const esActiva = state.vistaActual === "estudio" && cat.id === state.categoriaActivaId;
       const { dominadas, total } = contarEstadisticasCategoria(cat);
       const pct = total > 0 ? Math.round((dominadas / total) * 100) : 0;
 
@@ -661,27 +668,64 @@
     }
   }
 
-  function seleccionarCategoria(catId, hacerScroll = false) {
+  function mostrarHome(actualizarHash = true) {
+    state.vistaActual = "home";
+    dom.vistaHome.hidden = false;
+    dom.estudioPanel.hidden = true;
+    if (dom.navCategoriasWrapper) {
+      dom.navCategoriasWrapper.hidden = true;
+    }
+
+    renderTarjetasCategorias();
+    actualizarResumenGlobal();
+
+    if (actualizarHash && window.location.hash !== "#inicio" && window.location.hash !== "") {
+      window.location.hash = "#inicio";
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function seleccionarCategoria(catId, actualizarHash = true) {
     const cat = state.categorias.find((c) => c.id === catId);
     if (!cat || !cat.subcategorias.length) return;
 
+    state.vistaActual = "estudio";
     state.categoriaActivaId = cat.id;
     const subIdGuardada = state.subcategoriaActivaPorCat.get(cat.id);
     const subObjetivo = cat.subcategorias.find((s) => s.id === subIdGuardada) || cat.subcategorias[0];
     state.subcategoriaActivaPorCat.set(cat.id, subObjetivo.id);
 
+    dom.vistaHome.hidden = true;
+    dom.estudioPanel.hidden = false;
+    if (dom.navCategoriasWrapper) {
+      dom.navCategoriasWrapper.hidden = false;
+    }
+
     renderNavegacion();
-    renderTarjetasCategorias();
     renderBarraSubcategorias(cat, subObjetivo);
     renderApunte(cat, subObjetivo);
     renderPractica(subObjetivo);
 
-    if (hacerScroll) {
-      const panel = document.getElementById("estudio-panel");
-      if (panel) {
-        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    const hashObjetivo = `#categoria/${cat.id}`;
+    if (actualizarHash && window.location.hash !== hashObjetivo) {
+      window.location.hash = hashObjetivo;
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function aplicarRutaDesdeHash() {
+    if (!state.datosCargados) return;
+    const hash = window.location.hash || "";
+    const match = hash.match(/^#categoria\/([^/]+)$/);
+    if (match) {
+      const catId = decodeURIComponent(match[1]);
+      const existe = state.categorias.some((c) => c.id === catId);
+      if (existe) {
+        seleccionarCategoria(catId, false);
+        return;
       }
     }
+    mostrarHome(false);
   }
 
   function seleccionarSubcategoria(catId, subId) {
@@ -764,6 +808,24 @@
   }
 
   function registrarEventos() {
+    if (dom.logoInicio) {
+      dom.logoInicio.addEventListener("click", (event) => {
+        event.preventDefault();
+        mostrarHome(true);
+      });
+    }
+
+    if (dom.btnVolverInicio) {
+      dom.btnVolverInicio.addEventListener("click", () => {
+        mostrarHome(true);
+      });
+    }
+
+    window.addEventListener("hashchange", () => {
+      if (window.HorizonteAuth && !window.HorizonteAuth.isAuthenticated()) return;
+      aplicarRutaDesdeHash();
+    });
+
     dom.tabApunte.addEventListener("click", () => cambiarModo("apunte"));
     dom.tabPractica.addEventListener("click", () => cambiarModo("practica"));
 
@@ -794,7 +856,7 @@
       ) {
         return;
       }
-      if (state.modoActivo !== "practica") return;
+      if (state.vistaActual !== "estudio" || state.modoActivo !== "practica") return;
       const tag = event.target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
@@ -879,14 +941,17 @@
         cargarProgresoGuardado();
       }
 
-      dom.estadoCarga.hidden = true;
-      dom.workspace.hidden = false;
+      if (dom.estadoCargaWrapper) {
+        dom.estadoCargaWrapper.hidden = true;
+      }
 
       actualizarResumenGlobal();
-      const catInicial = state.categoriaActivaId || state.categorias[0].id;
-      seleccionarCategoria(catInicial, false);
-      cambiarModo(state.modoActivo || "apunte");
+      cambiarModo("apunte");
+      aplicarRutaDesdeHash();
     } catch (error) {
+      if (dom.estadoCargaWrapper) {
+        dom.estadoCargaWrapper.hidden = false;
+      }
       dom.estadoCarga.classList.add("es-error");
       dom.estadoCarga.textContent = `Error al cargar el contenido: ${error.message}`;
     }
@@ -900,8 +965,10 @@
       state.dominadas.clear();
       state.respuestasSesion.clear();
       state.opcionesOrdenadas.clear();
+      state.vistaActual = "home";
+      state.categoriaActivaId = null;
       if (state.datosCargados) {
-        actualizarResumenGlobal();
+        mostrarHome(false);
       }
     });
   } else {

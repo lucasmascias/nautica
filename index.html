@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -69,7 +69,7 @@
   <div id="app-shell" class="app-shell" hidden>
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#inicio" class="logo" aria-label="Horizonte Náutico, inicio">
+      <a id="logo-inicio" href="#inicio" class="logo" aria-label="Horizonte Náutico, volver al inicio">
         <svg class="logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="5" r="2.5"></circle>
           <line x1="12" y1="7.5" x2="12" y2="21"></line>
@@ -79,7 +79,7 @@
         <span>Horizonte Náutico</span>
       </a>
 
-      <nav aria-label="Categorías principales">
+      <nav id="nav-categorias-wrapper" aria-label="Categorías principales" hidden>
         <ul id="nav-categorias" class="nav-links"></ul>
       </nav>
 
@@ -131,48 +131,60 @@
   </header>
 
   <main id="inicio">
-    <section class="hero">
-      <div class="container hero-content">
-        <p class="hero-eyebrow">Programa oficial · Timonel y Patrón de Yate</p>
-        <div id="hero-curso-badge" class="hero-curso-pill" hidden>
-          <span id="hero-curso-texto">Objetivo actual: Timonel de Yate</span>
-          <button id="btn-hero-cambiar-curso" type="button" class="hero-curso-cambiar">Cambiar</button>
-        </div>
-        <h1>Estudiá náutica con estructura clara y práctica activa</h1>
-        <p class="hero-description">
-          Recorré las 5 áreas oficiales y sus 29 temas en <strong>Modo Apunte</strong> con fórmulas y reglas
-          mnemotécnicas, o entrená para el examen con preguntas <strong>Multiple Choice</strong> y <strong>Verdadero / Falso</strong> en <strong>Modo Práctica</strong>.
-        </p>
-      </div>
-    </section>
-
-    <div id="aviso-local" class="container aviso-local" hidden>
-      <div class="aviso-local-inner" role="status">
-        <span>
-          <strong>Modo archivo local:</strong> el navegador bloquea la carga directa de <code>datos.json</code> mediante <code>file://</code>, por lo que se activó el respaldo sincronizado. Para reflejar cambios en vivo al editar <code>datos.json</code>, abrí la web desde un servidor local.
-        </span>
-        <button id="cerrar-aviso" type="button" class="btn-icon-close" aria-label="Cerrar aviso">&times;</button>
-      </div>
+    <div id="estado-carga-wrapper" class="container estado-carga-wrapper">
+      <div id="estado-carga" class="estado-mensaje">Cargando contenidos náuticos...</div>
     </div>
 
-    <section class="categorias-section" aria-labelledby="titulo-categorias">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 id="titulo-categorias">Categorías principales</h2>
-            <p>Elegí un área para desplegar sus subcategorías de estudio y práctica</p>
+    <!-- Vista 1: Home (Hero + 5 categorías principales) -->
+    <div id="vista-home" hidden>
+      <section class="hero">
+        <div class="container hero-content">
+          <p class="hero-eyebrow">Programa oficial · Timonel y Patrón de Yate</p>
+          <div id="hero-curso-badge" class="hero-curso-pill" hidden>
+            <span id="hero-curso-texto">Objetivo actual: Timonel de Yate</span>
+            <button id="btn-hero-cambiar-curso" type="button" class="hero-curso-cambiar">Cambiar</button>
           </div>
-          <span id="resumen-catalogo" class="catalogo-pill"></span>
+          <h1>Estudiá náutica con estructura clara y práctica activa</h1>
+          <p class="hero-description">
+            Recorré las 5 áreas oficiales y sus 29 temas en <strong>Modo Apunte</strong> con fórmulas y reglas
+            mnemotécnicas, o entrená para el examen con preguntas <strong>Multiple Choice</strong> y <strong>Verdadero / Falso</strong> en <strong>Modo Práctica</strong>.
+          </p>
         </div>
-        <div id="categorias-grid" class="categorias-grid" role="list"></div>
+      </section>
+
+      <div id="aviso-local" class="container aviso-local" hidden>
+        <div class="aviso-local-inner" role="status">
+          <span>
+            <strong>Modo archivo local:</strong> el navegador bloquea la carga directa de <code>datos.json</code> mediante <code>file://</code>. Abrí la web desde un servidor local.
+          </span>
+          <button id="cerrar-aviso" type="button" class="btn-icon-close" aria-label="Cerrar aviso">&times;</button>
+        </div>
       </div>
-    </section>
 
-    <section id="estudio-panel" class="estudio-section" aria-live="polite">
+      <section class="categorias-section" aria-labelledby="titulo-categorias">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="titulo-categorias">Categorías principales</h2>
+              <p>Elegí un área para entrar a sus apuntes y práctica interactiva</p>
+            </div>
+            <span id="resumen-catalogo" class="catalogo-pill"></span>
+          </div>
+          <div id="categorias-grid" class="categorias-grid" role="list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Vista 2: Categoría activa (se muestra solo al ingresar a una categoría) -->
+    <section id="estudio-panel" class="estudio-section" aria-live="polite" hidden>
       <div class="container">
-        <div id="estado-carga" class="estado-mensaje">Cargando contenidos náuticos...</div>
+        <div class="estudio-topbar">
+          <button id="btn-volver-inicio" type="button" class="btn-volver-inicio">
+            &larr; Volver al inicio
+          </button>
+        </div>
 
-        <div id="workspace-estudio" class="workspace-card" hidden>
+        <div id="workspace-estudio" class="workspace-card">
           <!-- Cabecera de categoría + Barra de subcategorías (pills/chips) -->
           <div class="categoria-barra">
             <div class="categoria-barra-top">
@@ -387,8 +399,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="supabase-config.js?v=4" defer></script>
-  <script src="auth.js?v=4" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <script src="supabase-config.js?v=5" defer></script>
+  <script src="auth.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>

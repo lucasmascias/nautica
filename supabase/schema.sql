@@ -99,8 +99,12 @@ create trigger trg_card_progress_updated_at
   for each row
   execute function public.set_updated_at();
 
--- 5. Seguridad Row Level Security (RLS)
---    Garantiza que cada usuario solo pueda leer y modificar sus propios datos.
+-- 5. Permisos explícitos para el rol authenticated + Row Level Security (RLS)
+--    Garantiza que cada usuario autenticado solo pueda leer y modificar sus propios datos.
+grant usage on schema public to authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.card_progress to authenticated;
+
 alter table public.profiles enable row level security;
 alter table public.card_progress enable row level security;
 
