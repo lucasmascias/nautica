@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-label="Diagrama numerado de lados y puños de una vela triangular">
+  <defs>
+    <style>
+      .line-hull { stroke: #182a47; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      .line-rig { stroke: #243d66; stroke-width: 2.2; stroke-linecap: round; }
+      .sail-main { fill: #5ce1e6; fill-opacity: 0.72; stroke: #182a47; stroke-width: 2.4; stroke-linejoin: round; }
+      .sail-jib { fill: #b8e8ec; fill-opacity: 0.45; stroke: #4b5d75; stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linejoin: round; }
+      .callout-line { stroke: #ea7019; stroke-width: 2; stroke-linecap: round; }
+      .callout-dot { fill: #ea7019; stroke: #ffffff; stroke-width: 1.8; }
+      .badge-bg { fill: #ea7019; stroke: #ffffff; stroke-width: 2.5; }
+      .badge-txt { fill: #ffffff; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+      .hint-label { fill: #243d66; font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; opacity: 0.65; }
+    </style>
+  </defs>
+
+  <rect width="760" height="500" fill="#f9fafc" rx="12"/>
+
+  <!-- Agua sutil -->
+  <path d="M 40 438 Q 110 430 180 438 T 320 438 T 460 438 T 600 438 T 720 438" fill="none" stroke="#c4cfd3" stroke-width="2.5"/>
+
+  <!-- Casco simplificado (proa a la derecha) -->
+  <path d="M 190 402 L 560 402 C 542 432 505 446 450 446 L 205 446 C 194 446 190 438 190 426 Z" fill="#ffffff" class="line-hull"/>
+  <rect x="190" y="394" width="374" height="8" rx="2" fill="#243d66"/>
+  <!-- Orza y timón de referencia -->
+  <path d="M 362 446 L 368 482 C 378 486 394 484 398 476 L 398 446 Z" fill="#e2e1e7" class="line-hull"/>
+  <path d="M 176 402 L 190 402 L 190 462 C 180 462 174 454 174 442 Z" fill="#e2e1e7" class="line-hull"/>
+
+  <!-- Mástil y botavara -->
+  <rect x="394" y="42" width="11" height="352" fill="#ffffff" stroke="#182a47" stroke-width="2.2"/>
+  <rect x="184" y="354" width="212" height="9" rx="3" fill="#ffffff" stroke="#182a47" stroke-width="2.2"/>
+  <line x1="405" y1="68" x2="554" y2="394" class="line-rig"/>
+
+  <!-- Foque tenue de contexto -->
+  <polygon points="416,138 544,386 416,356" class="sail-jib"/>
+  <text x="456" y="315" class="hint-label">Foque</text>
+
+  <!-- Vela Mayor protagonista -->
+  <polygon points="390,68 194,348 390,348" class="sail-main"/>
+  <!-- Refuerzos de puños -->
+  <path d="M 390 68 L 372 94 A 24 24 0 0 0 390 96 Z" fill="#ffffff" stroke="#182a47" stroke-width="1.6"/>
+  <path d="M 390 348 L 365 348 A 25 25 0 0 1 390 323 Z" fill="#ffffff" stroke="#182a47" stroke-width="1.6"/>
+  <path d="M 194 348 L 219 348 A 25 25 0 0 0 208 327 Z" fill="#ffffff" stroke="#182a47" stroke-width="1.6"/>
+  <!-- Sables sutiles -->
+  <line x1="305" y1="189" x2="346" y2="205" stroke="#243d66" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  <line x1="255" y1="260" x2="306" y2="278" stroke="#243d66" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+  <text x="312" y="255" class="hint-label" style="font-size:16px; opacity:0.8;">Vela Mayor</text>
+
+  <!-- 1: Puño de driza (arriba) -->
+  <line x1="384" y1="74" x2="290" y2="54" class="callout-line"/>
+  <circle cx="384" cy="74" r="5" class="callout-dot"/>
+  <circle cx="272" cy="54" r="18" class="badge-bg"/>
+  <text x="272" y="54" class="badge-txt">1</text>
+
+  <!-- 2: Grátil (borde de proa junto al mástil) -->
+  <line x1="390" y1="190" x2="495" y2="165" class="callout-line"/>
+  <circle cx="390" cy="190" r="5" class="callout-dot"/>
+  <circle cx="514" cy="165" r="18" class="badge-bg"/>
+  <text x="514" y="165" class="badge-txt">2</text>
+
+  <!-- 3: Baluma (borde de popa diagonal) -->
+  <line x1="286" y1="216" x2="180" y2="178" class="callout-line"/>
+  <circle cx="286" cy="216" r="5" class="callout-dot"/>
+  <circle cx="162" cy="178" r="18" class="badge-bg"/>
+  <text x="162" y="178" class="badge-txt">3</text>
+
+  <!-- 4: Pujamen (borde inferior sobre botavara) -->
+  <line x1="292" y1="348" x2="292" y2="386" class="callout-line"/>
+  <circle cx="292" cy="348" r="5" class="callout-dot"/>
+  <circle cx="292" cy="386" r="18" class="badge-bg"/>
+  <text x="292" y="386" class="badge-txt">4</text>
+
+  <!-- 5: Puño de amura (esquina inferior proa junto al mástil) -->
+  <line x1="382" y1="340" x2="546" y2="295" class="callout-line"/>
+  <circle cx="382" cy="340" r="5" class="callout-dot"/>
+  <circle cx="566" cy="295" r="18" class="badge-bg"/>
+  <text x="566" y="295" class="badge-txt">5</text>
+
+  <!-- 6: Puño de escota (esquina inferior popa en extremo de botavara) -->
+  <line x1="202" y1="344" x2="112" y2="336" class="callout-line"/>
+  <circle cx="202" cy="344" r="5" class="callout-dot"/>
+  <circle cx="94" cy="336" r="18" class="badge-bg"/>
+  <text x="94" y="336" class="badge-txt">6</text>
+</svg>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -202,6 +202,11 @@
               <p class="subcategorias-label">Subcategorías del módulo:</p>
               <div id="subcategorias-bar" class="subcategorias-bar" role="tablist" aria-label="Subcategorías"></div>
             </div>
+
+            <div id="secciones-wrapper" class="secciones-wrapper" hidden>
+              <p class="subcategorias-label">Sub-temas de la subcategoría:</p>
+              <div id="secciones-bar" class="secciones-bar" role="tablist" aria-label="Sub-temas de la subcategoría"></div>
+            </div>
           </div>
 
           <!-- Cabecera de subcategoría activa + Selector de modo -->
@@ -322,6 +327,22 @@
 
               <div id="quiz-opciones" class="quiz-opciones" role="group" aria-label="Opciones de respuesta"></div>
 
+              <!-- Ejercicio de diagrama numerado (escribir el nombre de cada número) -->
+              <div id="quiz-etiquetado" class="quiz-etiquetado" hidden>
+                <div class="etiquetado-pista-bar">
+                  <button id="btn-toggle-pista" type="button" class="btn-pista-toggle">
+                    Ver banco de palabras (pista)
+                  </button>
+                  <div id="etiquetado-banco" class="etiquetado-banco" hidden></div>
+                </div>
+                <div id="etiquetado-grid" class="etiquetado-grid"></div>
+                <div class="etiquetado-submit-row">
+                  <button id="btn-comprobar-etiquetado" type="button" class="btn btn-primary">
+                    Comprobar respuestas
+                  </button>
+                </div>
+              </div>
+
               <div id="quiz-feedback" class="quiz-feedback" role="status" hidden>
                 <p id="quiz-feedback-titulo" class="quiz-feedback-titulo"></p>
                 <p id="quiz-feedback-texto" class="quiz-feedback-texto"></p>
@@ -399,8 +420,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="supabase-config.js?v=5" defer></script>
-  <script src="auth.js?v=5" defer></script>
-  <script src="app.js?v=5" defer></script>
+  <script src="supabase-config.js?v=8" defer></script>
+  <script src="auth.js?v=8" defer></script>
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>

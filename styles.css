@@ -622,6 +622,67 @@ main {
   color: var(--white);
 }
 
+/* Segundo renglón: Sub-temas (secciones) de la subcategoría activa */
+.secciones-wrapper {
+  margin-top: 1rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.secciones-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.seccion-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(196, 207, 211, 0.28);
+  color: var(--lake-fog);
+  padding: 0.38rem 0.78rem;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.seccion-chip:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 151, 70, 0.6);
+  color: var(--white);
+}
+
+.seccion-chip:focus-visible {
+  outline: 2px solid var(--kayak-paddle);
+  outline-offset: 2px;
+}
+
+.seccion-chip.is-active {
+  background-color: var(--safety-buoy);
+  border-color: var(--safety-buoy);
+  color: var(--white);
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+.seccion-chip-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--kayak-paddle);
+}
+
+.seccion-chip.is-active .seccion-chip-badge {
+  background-color: rgba(24, 42, 71, 0.28);
+  color: var(--white);
+}
+
 /* Cabecera de subcategoría activa + Selector de modo */
 .workspace-header {
   display: flex;
@@ -1235,6 +1296,12 @@ main {
   color: var(--white);
 }
 
+.quiz-tipo-badge.is-diagram {
+  background-color: var(--deep-lake);
+  color: var(--kayak-paddle);
+  border: 1px solid var(--kayak-paddle);
+}
+
 .quiz-estado-badge {
   font-family: var(--font-subhead);
   font-size: 0.78rem;
@@ -1269,6 +1336,149 @@ main {
   border-radius: var(--radius-sm);
   display: block;
   margin: 0 auto;
+}
+
+.quiz-media.is-diagram .quiz-imagen {
+  max-height: 410px;
+}
+
+/* Ejercicio de diagrama numerado (etiquetado) */
+.quiz-etiquetado {
+  display: grid;
+  gap: 1rem;
+}
+
+.etiquetado-pista-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.btn-pista-toggle {
+  background-color: var(--white);
+  border: 1.5px dashed var(--river-pebble);
+  color: var(--deep-lake);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.42rem 0.85rem;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-pista-toggle:hover,
+.btn-pista-toggle:focus-visible {
+  border-color: var(--safety-buoy);
+  color: var(--safety-buoy);
+  background-color: var(--ocean-50);
+  outline: none;
+}
+
+.etiquetado-banco {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.75rem 0.9rem;
+  width: 100%;
+  background-color: var(--white);
+  border: 1px solid var(--river-pebble);
+  border-radius: var(--radius-sm);
+}
+
+.pista-chip {
+  background-color: var(--ocean-50);
+  border: 1px solid var(--kayak-paddle);
+  color: var(--deep-lake);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.pista-chip:hover {
+  background-color: var(--safety-buoy);
+  border-color: var(--safety-buoy);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+.etiquetado-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.etiquetado-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.etiquetado-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--safety-buoy);
+  color: var(--white);
+  font-size: 0.88rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.22rem;
+  box-shadow: 0 2px 6px rgba(234, 112, 25, 0.28);
+}
+
+.etiquetado-campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.etiquetado-input {
+  width: 100%;
+  padding: 0.62rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--river-pebble);
+  background-color: var(--white);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.94rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.etiquetado-input:focus {
+  outline: none;
+  border-color: var(--deep-lake);
+  box-shadow: 0 0 0 3px rgba(36, 61, 102, 0.14);
+}
+
+.etiquetado-input.is-correct {
+  border-color: var(--green-600);
+  background-color: var(--green-100);
+  color: #0d4f33;
+  font-weight: 700;
+}
+
+.etiquetado-input.is-wrong {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.etiquetado-correccion {
+  margin-top: 0.25rem;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--green-600);
+}
+
+.etiquetado-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
 }
 
 .quiz-imagen-caption {
@@ -2175,6 +2385,14 @@ main {
 
   .quiz-opciones.is-vof {
     grid-template-columns: 1fr;
+  }
+
+  .etiquetado-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .etiquetado-submit-row .btn {
+    width: 100%;
   }
 
   .quiz-controles {

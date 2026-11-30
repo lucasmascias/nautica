@@ -42,12 +42,15 @@
     vistaActual: "home", // "home" | "estudio"
     categoriaActivaId: null,
     subcategoriaActivaPorCat: new Map(), // catId -> subId
+    seccionActivaPorSub: new Map(), // subId -> "sec-0" | "sec-1" | ... | "clave"
     modoActivo: "apunte", // "apunte" | "practica"
     mazos: new Map(), // subId -> array de preguntas
     indiceTarjeta: new Map(), // subId -> índice actual
     cardMetaById: new Map(), // cardId -> { categoryId, subcategoryId }
     opcionesOrdenadas: new Map(), // cardId -> [{ clave, texto, esCorrecta }]
-    respuestasSesion: new Map(), // cardId -> { elegidaIdx, esCorrecta }
+    respuestasSesion: new Map(), // cardId -> resultado de la sesión
+    pistasAbiertas: new Set(), // cardId con banco de palabras visible
+    ultimoInputEtiquetado: null,
     dominadas: new Set(),
     eventosRegistrados: false,
     datosCargados: false
@@ -73,6 +76,8 @@
     categoriaActivaTitulo: document.getElementById("categoria-activa-titulo"),
     categoriaActivaProgreso: document.getElementById("categoria-activa-progreso"),
     subcategoriasBar: document.getElementById("subcategorias-bar"),
+    seccionesWrapper: document.getElementById("secciones-wrapper"),
+    seccionesBar: document.getElementById("secciones-bar"),
     subcategoriaBreadcrumb: document.getElementById("subcategoria-breadcrumb"),
     subcategoriaTitulo: document.getElementById("subcategoria-titulo"),
     subcategoriaResumen: document.getElementById("subcategoria-resumen"),
@@ -89,7 +94,7 @@
     btnSubAnterior: document.getElementById("btn-sub-anterior"),
     btnSubSiguiente: document.getElementById("btn-sub-siguiente"),
     btnIrPractica: document.getElementById("btn-ir-practica"),
-    // Modo Práctica (Quiz MC / VoF / visual)
+    // Modo Práctica (Quiz MC / VoF / Diagrama numerado)
     flashcardContador: document.getElementById("flashcard-contador"),
     flashcardDominadas: document.getElementById("flashcard-dominadas"),
     progresoFill: document.getElementById("progreso-fill"),
@@ -101,6 +106,11 @@
     quizImagenCaption: document.getElementById("quiz-imagen-caption"),
     quizPregunta: document.getElementById("quiz-pregunta"),
     quizOpciones: document.getElementById("quiz-opciones"),
+    quizEtiquetado: document.getElementById("quiz-etiquetado"),
+    btnTogglePista: document.getElementById("btn-toggle-pista"),
+    etiquetadoBanco: document.getElementById("etiquetado-banco"),
+    etiquetadoGrid: document.getElementById("etiquetado-grid"),
+    btnComprobarEtiquetado: document.getElementById("btn-comprobar-etiquetado"),
     quizFeedback: document.getElementById("quiz-feedback"),
     quizFeedbackTitulo: document.getElementById("quiz-feedback-titulo"),
     quizFeedbackTexto: document.getElementById("quiz-feedback-texto"),
@@ -134,7 +144,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=4", { cache: "no-store" });
+    const response = await fetch("datos.json?v=8", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }
@@ -302,6 +312,93 @@
     });
   }
 
+  function obtenerTabsSeccion(sub) {
+    const tabs = [];
+    const secciones = Array.isArray(sub?.teoria?.secciones) ? sub.teoria.secciones : [];
+    secciones.forEach((sec, idx) => {
+      tabs.push({
+        key: `sec-${idx}`,
+        indice: idx,
+        badge: String(idx + 1).padStart(2, "0"),
+        titulo: sec.titulo
+      });
+    });
+
+    const formulas = Array.isArray(sub?.teoria?.formulas) ? sub.teoria.formulas : [];
+    const mnemos = Array.isArray(sub?.teoria?.mnemotecnias) ? sub.teoria.mnemotecnias : [];
+    if (formulas.length > 0 || mnemos.length > 0) {
+      let tituloClave = "Reglas mnemotécnicas";
+      if (formulas.length > 0 && mnemos.length > 0) {
+        tituloClave = "Fórmulas y Mnemotecnias";
+      } else if (formulas.length > 0) {
+        tituloClave = "Fórmulas clave";
+      }
+      tabs.push({
+        key: "clave",
+        badge: "★",
+        titulo: tituloClave
+      });
+    }
+
+    return tabs;
+  }
+
+  function obtenerSeccionActivaKey(sub) {
+    const tabs = obtenerTabsSeccion(sub);
+    if (tabs.length === 0) return null;
+    const guardada = state.seccionActivaPorSub.get(sub.id);
+    if (guardada && tabs.some((t) => t.key === guardada)) {
+      return guardada;
+    }
+    state.seccionActivaPorSub.set(sub.id, tabs[0].key);
+    return tabs[0].key;
+  }
+
+  function renderBarraSecciones(cat, sub) {
+    if (!dom.seccionesWrapper || !dom.seccionesBar) return;
+    const tabs = obtenerTabsSeccion(sub);
+
+    if (tabs.length === 0) {
+      dom.seccionesWrapper.hidden = true;
+      dom.seccionesBar.innerHTML = "";
+      return;
+    }
+
+    dom.seccionesWrapper.hidden = false;
+    const activaKey = obtenerSeccionActivaKey(sub);
+    dom.seccionesBar.innerHTML = "";
+
+    tabs.forEach((tab) => {
+      const esActiva = tab.key === activaKey;
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.role = "tab";
+      chip.className = `seccion-chip${esActiva ? " is-active" : ""}`;
+      chip.setAttribute("aria-selected", String(esActiva));
+
+      const badge = document.createElement("span");
+      badge.className = "seccion-chip-badge";
+      badge.textContent = tab.badge;
+
+      const label = document.createElement("span");
+      label.textContent = tab.titulo;
+
+      chip.appendChild(badge);
+      chip.appendChild(label);
+
+      chip.addEventListener("click", () => {
+        state.seccionActivaPorSub.set(sub.id, tab.key);
+        if (state.modoActivo !== "apunte") {
+          cambiarModo("apunte");
+        }
+        renderBarraSecciones(cat, sub);
+        renderApunte(cat, sub);
+      });
+
+      dom.seccionesBar.appendChild(chip);
+    });
+  }
+
   function renderBarraSubcategorias(cat, subActiva) {
     const { dominadas, total } = contarEstadisticasCategoria(cat);
     dom.categoriaActivaIcono.innerHTML = ICONOS[cat.icono] || ICONOS.compass;
@@ -333,98 +430,121 @@
       chip.addEventListener("click", () => seleccionarSubcategoria(cat.id, sub.id));
       dom.subcategoriasBar.appendChild(chip);
     });
+
+    renderBarraSecciones(cat, subActiva);
   }
 
   function renderApunte(cat, sub) {
     const idxActual = cat.subcategorias.findIndex((s) => s.id === sub.id);
-    dom.subcategoriaBreadcrumb.textContent = `${cat.titulo} · Tema ${idxActual + 1} de ${cat.subcategorias.length}`;
+    const tabs = obtenerTabsSeccion(sub);
+    const activaKey = obtenerSeccionActivaKey(sub);
+    const tabActivo = tabs.find((t) => t.key === activaKey) || tabs[0] || null;
+
+    dom.subcategoriaBreadcrumb.textContent = tabActivo
+      ? `${cat.titulo} · Tema ${idxActual + 1} de ${cat.subcategorias.length} · ${tabActivo.titulo}`
+      : `${cat.titulo} · Tema ${idxActual + 1} de ${cat.subcategorias.length}`;
     dom.subcategoriaTitulo.textContent = sub.titulo;
     dom.subcategoriaResumen.textContent = sub.resumen || "";
 
-    dom.apunteIntro.textContent = sub.teoria.introduccion;
+    const mostrarIntro = activaKey === "sec-0" && Boolean(sub.teoria.introduccion);
+    dom.apunteIntro.hidden = !mostrarIntro;
+    dom.apunteIntro.textContent = sub.teoria.introduccion || "";
 
-    // Secciones de teoría
+    // Mostrar únicamente la sección activa del segundo renglón
     dom.apunteSecciones.innerHTML = "";
-    sub.teoria.secciones.forEach((seccion, idx) => {
-      const article = document.createElement("article");
-      article.className = "apunte-bloque";
+    const secciones = Array.isArray(sub.teoria.secciones) ? sub.teoria.secciones : [];
 
-      const heading = document.createElement("h4");
-      heading.className = "apunte-bloque-titulo";
-      const numSpan = document.createElement("span");
-      numSpan.className = "apunte-numero";
-      numSpan.textContent = String(idx + 1).padStart(2, "0");
-      const titleSpan = document.createElement("span");
-      titleSpan.textContent = seccion.titulo;
-      heading.appendChild(numSpan);
-      heading.appendChild(titleSpan);
+    if (activaKey && activaKey.startsWith("sec-")) {
+      const idxSec = Number(activaKey.replace("sec-", ""));
+      const seccion = secciones[idxSec];
+      dom.apunteSecciones.hidden = false;
 
-      const ul = document.createElement("ul");
-      ul.className = "apunte-lista";
-      seccion.puntos.forEach((punto) => {
-        const li = document.createElement("li");
-        li.textContent = punto;
-        ul.appendChild(li);
-      });
+      if (seccion) {
+        const article = document.createElement("article");
+        article.className = "apunte-bloque";
 
-      article.appendChild(heading);
-      article.appendChild(ul);
-      dom.apunteSecciones.appendChild(article);
-    });
+        const heading = document.createElement("h4");
+        heading.className = "apunte-bloque-titulo";
+        const numSpan = document.createElement("span");
+        numSpan.className = "apunte-numero";
+        numSpan.textContent = String(idxSec + 1).padStart(2, "0");
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = seccion.titulo;
+        heading.appendChild(numSpan);
+        heading.appendChild(titleSpan);
 
-    // Cuadro resaltado de fórmulas (opcional por subcategoría)
-    const formulas = Array.isArray(sub.teoria.formulas) ? sub.teoria.formulas : [];
-    dom.apunteFormulas.innerHTML = "";
-    if (formulas.length > 0) {
-      dom.bloqueFormulas.hidden = false;
-      formulas.forEach((f) => {
-        const card = document.createElement("div");
-        card.className = "formula-card";
+        const ul = document.createElement("ul");
+        ul.className = "apunte-lista";
+        seccion.puntos.forEach((punto) => {
+          const li = document.createElement("li");
+          li.textContent = punto;
+          ul.appendChild(li);
+        });
 
-        const titulo = document.createElement("p");
-        titulo.className = "formula-titulo";
-        titulo.textContent = f.titulo;
+        article.appendChild(heading);
+        article.appendChild(ul);
+        dom.apunteSecciones.appendChild(article);
+      }
 
-        const expr = document.createElement("p");
-        expr.className = "formula-expresion";
-        expr.textContent = f.expresion;
-
-        const exp = document.createElement("p");
-        exp.className = "formula-explicacion";
-        exp.textContent = f.explicacion;
-
-        card.appendChild(titulo);
-        card.appendChild(expr);
-        card.appendChild(exp);
-        dom.apunteFormulas.appendChild(card);
-      });
-    } else {
       dom.bloqueFormulas.hidden = true;
-    }
-
-    // Cuadro resaltado de reglas mnemotécnicas
-    const mnemos = Array.isArray(sub.teoria.mnemotecnias) ? sub.teoria.mnemotecnias : [];
-    dom.apunteMnemotecnias.innerHTML = "";
-    if (mnemos.length > 0) {
-      dom.bloqueMnemotecnias.hidden = false;
-      mnemos.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "mnemo-card";
-
-        const regla = document.createElement("p");
-        regla.className = "mnemo-regla";
-        regla.textContent = item.regla;
-
-        const significado = document.createElement("p");
-        significado.className = "mnemo-significado";
-        significado.textContent = item.significado;
-
-        card.appendChild(regla);
-        card.appendChild(significado);
-        dom.apunteMnemotecnias.appendChild(card);
-      });
-    } else {
       dom.bloqueMnemotecnias.hidden = true;
+    } else if (activaKey === "clave") {
+      dom.apunteSecciones.hidden = true;
+
+      // Cuadro resaltado de fórmulas
+      const formulas = Array.isArray(sub.teoria.formulas) ? sub.teoria.formulas : [];
+      dom.apunteFormulas.innerHTML = "";
+      if (formulas.length > 0) {
+        dom.bloqueFormulas.hidden = false;
+        formulas.forEach((f) => {
+          const card = document.createElement("div");
+          card.className = "formula-card";
+
+          const titulo = document.createElement("p");
+          titulo.className = "formula-titulo";
+          titulo.textContent = f.titulo;
+
+          const expr = document.createElement("p");
+          expr.className = "formula-expresion";
+          expr.textContent = f.expresion;
+
+          const exp = document.createElement("p");
+          exp.className = "formula-explicacion";
+          exp.textContent = f.explicacion;
+
+          card.appendChild(titulo);
+          card.appendChild(expr);
+          card.appendChild(exp);
+          dom.apunteFormulas.appendChild(card);
+        });
+      } else {
+        dom.bloqueFormulas.hidden = true;
+      }
+
+      // Cuadro resaltado de reglas mnemotécnicas
+      const mnemos = Array.isArray(sub.teoria.mnemotecnias) ? sub.teoria.mnemotecnias : [];
+      dom.apunteMnemotecnias.innerHTML = "";
+      if (mnemos.length > 0) {
+        dom.bloqueMnemotecnias.hidden = false;
+        mnemos.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "mnemo-card";
+
+          const regla = document.createElement("p");
+          regla.className = "mnemo-regla";
+          regla.textContent = item.regla;
+
+          const significado = document.createElement("p");
+          significado.className = "mnemo-significado";
+          significado.textContent = item.significado;
+
+          card.appendChild(regla);
+          card.appendChild(significado);
+          dom.apunteMnemotecnias.appendChild(card);
+        });
+      } else {
+        dom.bloqueMnemotecnias.hidden = true;
+      }
     }
 
     dom.btnSubAnterior.disabled = idxActual <= 0;
@@ -471,6 +591,183 @@
     return opciones;
   }
 
+  function normalizarTextoNautico(texto) {
+    return String(texto || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/^(el|la|los|las|un|una)\s+/, "");
+  }
+
+  function renderEtiquetado(pregunta, respuestaSesion) {
+    const items = Array.isArray(pregunta.items) ? pregunta.items : [];
+    const evaluada = Boolean(respuestaSesion && respuestaSesion.tipo === "etiquetado");
+
+    dom.quizEtiquetado.hidden = false;
+    state.ultimoInputEtiquetado = null;
+
+    // Banco de palabras (pista opcional)
+    const pistaVisible = state.pistasAbiertas.has(pregunta.id);
+    dom.btnTogglePista.textContent = pistaVisible
+      ? "Ocultar banco de palabras"
+      : "Ver banco de palabras (pista)";
+    dom.btnTogglePista.hidden = evaluada;
+    dom.etiquetadoBanco.hidden = evaluada || !pistaVisible;
+
+    dom.etiquetadoBanco.innerHTML = "";
+    if (!evaluada) {
+      const palabras = mezclarArray(items.map((it) => it.respuesta));
+      palabras.forEach((palabra) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "pista-chip";
+        chip.textContent = palabra;
+        chip.addEventListener("click", () => {
+          const inputs = Array.from(dom.etiquetadoGrid.querySelectorAll(".etiquetado-input"));
+          const objetivo =
+            (state.ultimoInputEtiquetado &&
+              inputs.includes(state.ultimoInputEtiquetado) &&
+              !state.ultimoInputEtiquetado.disabled &&
+              state.ultimoInputEtiquetado) ||
+            inputs.find((inp) => !inp.disabled && !inp.value.trim()) ||
+            inputs[0];
+
+          if (objetivo) {
+            objetivo.value = palabra;
+            const siguienteVacio = inputs.find((inp) => !inp.disabled && !inp.value.trim());
+            if (siguienteVacio) {
+              siguienteVacio.focus();
+              state.ultimoInputEtiquetado = siguienteVacio;
+            }
+          }
+        });
+        dom.etiquetadoBanco.appendChild(chip);
+      });
+    }
+
+    // Grilla de inputs numerados
+    dom.etiquetadoGrid.innerHTML = "";
+    items.forEach((item, idx) => {
+      const fila = document.createElement("div");
+      fila.className = "etiquetado-item";
+
+      const numBadge = document.createElement("span");
+      numBadge.className = "etiquetado-num";
+      numBadge.textContent = String(item.numero);
+
+      const campoWrap = document.createElement("div");
+      campoWrap.className = "etiquetado-campo";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "etiquetado-input";
+      input.placeholder = `Nombre del punto ${item.numero}...`;
+      input.autocomplete = "off";
+      input.setAttribute("aria-label", `Nombre del número ${item.numero}`);
+      input.dataset.itemIndex = String(idx);
+
+      if (evaluada) {
+        const det = respuestaSesion.detalle[idx];
+        input.value = det ? det.valor : "";
+        input.disabled = true;
+        input.classList.add(det && det.ok ? "is-correct" : "is-wrong");
+
+        campoWrap.appendChild(input);
+        if (det && !det.ok) {
+          const corr = document.createElement("p");
+          corr.className = "etiquetado-correccion";
+          corr.textContent = `Correcta: ${item.respuesta}`;
+          campoWrap.appendChild(corr);
+        }
+      } else {
+        input.addEventListener("focus", () => {
+          state.ultimoInputEtiquetado = input;
+        });
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            const inputs = Array.from(dom.etiquetadoGrid.querySelectorAll(".etiquetado-input"));
+            if (idx < inputs.length - 1) {
+              inputs[idx + 1].focus();
+            } else {
+              comprobarEtiquetado();
+            }
+          }
+        });
+        campoWrap.appendChild(input);
+      }
+
+      fila.appendChild(numBadge);
+      fila.appendChild(campoWrap);
+      dom.etiquetadoGrid.appendChild(fila);
+    });
+
+    dom.btnComprobarEtiquetado.hidden = evaluada;
+  }
+
+  function comprobarEtiquetado() {
+    const cat = obtenerCategoriaActiva();
+    const sub = obtenerSubcategoriaActiva();
+    if (!cat || !sub) return;
+
+    const mazo = state.mazos.get(sub.id) || [];
+    const indice = state.indiceTarjeta.get(sub.id) || 0;
+    const pregunta = mazo[indice];
+    if (!pregunta || pregunta.tipo !== "etiquetado") return;
+
+    const items = Array.isArray(pregunta.items) ? pregunta.items : [];
+    const inputs = Array.from(dom.etiquetadoGrid.querySelectorAll(".etiquetado-input"));
+    let aciertos = 0;
+
+    const detalle = items.map((item, idx) => {
+      const valor = inputs[idx] ? inputs[idx].value.trim() : "";
+      const norm = normalizarTextoNautico(valor);
+      const aceptadas = new Set(
+        [item.respuesta, ...(Array.isArray(item.aceptadas) ? item.aceptadas : [])].map(
+          normalizarTextoNautico
+        )
+      );
+      const ok = Boolean(norm) && aceptadas.has(norm);
+      if (ok) aciertos += 1;
+      return { numero: item.numero, valor, ok };
+    });
+
+    const esCorrecta = items.length > 0 && aciertos === items.length;
+    state.respuestasSesion.set(pregunta.id, {
+      tipo: "etiquetado",
+      aciertos,
+      total: items.length,
+      esCorrecta,
+      detalle
+    });
+
+    if (esCorrecta) {
+      state.dominadas.add(pregunta.id);
+    } else {
+      state.dominadas.delete(pregunta.id);
+    }
+
+    if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
+      window.HorizonteAuth.setCardMastered({
+        cardId: pregunta.id,
+        categoryId: cat.id,
+        subcategoryId: sub.id,
+        mastered: esCorrecta,
+        allMasteredSet: state.dominadas
+      });
+    } else {
+      guardarProgreso();
+    }
+
+    renderPractica(sub);
+    renderBarraSubcategorias(cat, sub);
+    renderTarjetasCategorias();
+    actualizarResumenGlobal();
+  }
+
   function renderPractica(sub) {
     const mazo = state.mazos.get(sub.id) || [];
     const total = mazo.length;
@@ -482,19 +779,26 @@
     const esDominada = state.dominadas.has(preguntaActual.id);
     const respuestaSesion = state.respuestasSesion.get(preguntaActual.id) || null;
     const esVoF = preguntaActual.tipo === "vof";
+    const esEtiquetado = preguntaActual.tipo === "etiquetado";
 
     dom.flashcardContador.textContent = `Pregunta ${indice + 1} de ${total}`;
     dom.flashcardDominadas.textContent = `Dominadas: ${dominadasCount} / ${total}`;
     dom.progresoFill.style.width = `${Math.round((dominadasCount / total) * 100)}%`;
 
     // Badges superiores
-    dom.quizTipoBadge.textContent = esVoF ? "Verdadero / Falso" : "Multiple Choice";
+    dom.quizTipoBadge.textContent = esEtiquetado
+      ? "Completar diagrama"
+      : esVoF
+        ? "Verdadero / Falso"
+        : "Multiple Choice";
     dom.quizTipoBadge.classList.toggle("is-vof", esVoF);
+    dom.quizTipoBadge.classList.toggle("is-diagram", esEtiquetado);
 
     dom.quizEstadoBadge.textContent = esDominada ? "✓ Dominada" : "Pendiente";
     dom.quizEstadoBadge.classList.toggle("is-mastered", esDominada);
 
-    // Imagen opcional (lista para preguntas con fotos o gráficos)
+    // Imagen opcional (diagramas numerados o futuras fotos)
+    dom.quizMedia.classList.toggle("is-diagram", esEtiquetado);
     if (preguntaActual.imagen && preguntaActual.imagen.src) {
       dom.quizImagen.src = preguntaActual.imagen.src;
       dom.quizImagen.alt = preguntaActual.imagen.alt || "Imagen de la pregunta";
@@ -512,51 +816,66 @@
 
     dom.quizPregunta.textContent = preguntaActual.pregunta;
 
-    // Opciones interactivas
-    const opciones = obtenerOpcionesPregunta(preguntaActual);
-    dom.quizOpciones.innerHTML = "";
-    dom.quizOpciones.classList.toggle("is-vof", esVoF);
+    if (esEtiquetado) {
+      dom.quizOpciones.hidden = true;
+      dom.quizOpciones.innerHTML = "";
+      renderEtiquetado(preguntaActual, respuestaSesion);
+    } else {
+      dom.quizEtiquetado.hidden = true;
+      dom.quizOpciones.hidden = false;
 
-    opciones.forEach((op, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "quiz-opcion-btn";
+      // Opciones interactivas (MC / VoF)
+      const opciones = obtenerOpcionesPregunta(preguntaActual);
+      dom.quizOpciones.innerHTML = "";
+      dom.quizOpciones.classList.toggle("is-vof", esVoF);
 
-      const keySpan = document.createElement("span");
-      keySpan.className = "quiz-opcion-key";
-      keySpan.textContent = op.clave;
+      opciones.forEach((op, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opcion-btn";
 
-      const textSpan = document.createElement("span");
-      textSpan.className = "quiz-opcion-text";
-      textSpan.textContent = op.texto;
+        const keySpan = document.createElement("span");
+        keySpan.className = "quiz-opcion-key";
+        keySpan.textContent = op.clave;
 
-      btn.appendChild(keySpan);
-      btn.appendChild(textSpan);
+        const textSpan = document.createElement("span");
+        textSpan.className = "quiz-opcion-text";
+        textSpan.textContent = op.texto;
 
-      if (respuestaSesion) {
-        btn.disabled = true;
-        if (op.esCorrecta) {
-          btn.classList.add("is-correct");
-        } else if (idx === respuestaSesion.elegidaIdx) {
-          btn.classList.add("is-wrong");
+        btn.appendChild(keySpan);
+        btn.appendChild(textSpan);
+
+        if (respuestaSesion) {
+          btn.disabled = true;
+          if (op.esCorrecta) {
+            btn.classList.add("is-correct");
+          } else if (idx === respuestaSesion.elegidaIdx) {
+            btn.classList.add("is-wrong");
+          } else {
+            btn.classList.add("is-dimmed");
+          }
         } else {
-          btn.classList.add("is-dimmed");
+          btn.addEventListener("click", () => responderPregunta(idx));
         }
-      } else {
-        btn.addEventListener("click", () => responderPregunta(idx));
-      }
 
-      dom.quizOpciones.appendChild(btn);
-    });
+        dom.quizOpciones.appendChild(btn);
+      });
+    }
 
     // Feedback con explicación
     if (respuestaSesion) {
       dom.quizFeedback.hidden = false;
       dom.quizFeedback.classList.toggle("is-correct", respuestaSesion.esCorrecta);
       dom.quizFeedback.classList.toggle("is-wrong", !respuestaSesion.esCorrecta);
-      dom.quizFeedbackTitulo.textContent = respuestaSesion.esCorrecta
-        ? "✓ ¡Respuesta correcta!"
-        : "✕ Respuesta incorrecta";
+      if (respuestaSesion.tipo === "etiquetado") {
+        dom.quizFeedbackTitulo.textContent = respuestaSesion.esCorrecta
+          ? `✓ ¡Excelente! Acertaste las ${respuestaSesion.total} partes`
+          : `Acertaste ${respuestaSesion.aciertos} de ${respuestaSesion.total} partes`;
+      } else {
+        dom.quizFeedbackTitulo.textContent = respuestaSesion.esCorrecta
+          ? "✓ ¡Respuesta correcta!"
+          : "✕ Respuesta incorrecta";
+      }
       dom.quizFeedbackTexto.textContent =
         preguntaActual.explicacion || preguntaActual.respuesta || "";
       dom.btnReintentar.hidden = false;
@@ -843,6 +1162,30 @@
     dom.btnMezclar.addEventListener("click", mezclarMazoActivo);
     dom.btnReiniciar.addEventListener("click", reiniciarSubcategoriaActiva);
 
+    if (dom.btnComprobarEtiquetado) {
+      dom.btnComprobarEtiquetado.addEventListener("click", comprobarEtiquetado);
+    }
+
+    if (dom.btnTogglePista) {
+      dom.btnTogglePista.addEventListener("click", () => {
+        const sub = obtenerSubcategoriaActiva();
+        if (!sub) return;
+        const mazo = state.mazos.get(sub.id) || [];
+        const pregunta = mazo[state.indiceTarjeta.get(sub.id) || 0];
+        if (!pregunta) return;
+        if (state.pistasAbiertas.has(pregunta.id)) {
+          state.pistasAbiertas.delete(pregunta.id);
+        } else {
+          state.pistasAbiertas.add(pregunta.id);
+        }
+        const abierta = state.pistasAbiertas.has(pregunta.id);
+        dom.etiquetadoBanco.hidden = !abierta;
+        dom.btnTogglePista.textContent = abierta
+          ? "Ocultar banco de palabras"
+          : "Ver banco de palabras (pista)";
+      });
+    }
+
     if (dom.cerrarAviso) {
       dom.cerrarAviso.addEventListener("click", () => {
         dom.avisoLocal.hidden = true;
@@ -875,7 +1218,7 @@
       if (!sub) return;
       const mazo = state.mazos.get(sub.id) || [];
       const pregunta = mazo[state.indiceTarjeta.get(sub.id) || 0];
-      if (!pregunta || state.respuestasSesion.has(pregunta.id)) return;
+      if (!pregunta || pregunta.tipo === "etiquetado" || state.respuestasSesion.has(pregunta.id)) return;
 
       const tecla = event.key.toLowerCase();
       if (pregunta.tipo === "vof") {

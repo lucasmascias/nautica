@@ -654,13 +654,270 @@
                                                      "flashcards":  [
                                                                         {
                                                                             "id":  "nav-nom-1",
-                                                                            "tipo":  "vof",
-                                                                            "pregunta":  "Verdadero o Falso: La obra viva (carena) es la parte del casco sumergida bajo la línea de flotación, y la obra muerta es la parte emergida por encima de ella.",
-                                                                            "correcta":  true,
-                                                                            "explicacion":  "Verdadero. La línea de flotación separa la obra viva (sumergida) de la obra muerta (emergida)."
+                                                                            "tipo":  "etiquetado",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/nomenclatura-velas.svg",
+                                                                                           "alt":  "Diagrama numerado de lados y puños de la vela mayor",
+                                                                                           "caption":  "Identificá los 3 lados y los 3 puños de la vela triangular"
+                                                                                       },
+                                                                            "pregunta":  "Observá los números del 1 al 6 en la vela mayor y escribí el nombre náutico de cada parte:",
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Puño de driza",
+                                                                                              "aceptadas":  [
+                                                                                                                "puno de driza",
+                                                                                                                "puno driza",
+                                                                                                                "driza"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Grátil",
+                                                                                              "aceptadas":  [
+                                                                                                                "gratil"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Baluma",
+                                                                                              "aceptadas":  [
+                                                                                                                "baluma"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Pujamen",
+                                                                                              "aceptadas":  [
+                                                                                                                "pujamen"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Puño de amura",
+                                                                                              "aceptadas":  [
+                                                                                                                "puno de amura",
+                                                                                                                "puno amura",
+                                                                                                                "amura"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  6,
+                                                                                              "respuesta":  "Puño de escota",
+                                                                                              "aceptadas":  [
+                                                                                                                "puno de escota",
+                                                                                                                "puno escota",
+                                                                                                                "escota"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "Una vela triangular tiene 3 lados: grátil (proa/mástil), baluma (popa) y pujamen (base); y 3 puños: driza (arriba), amura (proa abajo) y escota (popa abajo)."
                                                                         },
                                                                         {
                                                                             "id":  "nav-nom-2",
+                                                                            "tipo":  "etiquetado",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/nomenclatura-aparejo.svg",
+                                                                                           "alt":  "Diagrama numerado del aparejo, jarcia firme y jarcia de labor de un velero",
+                                                                                           "caption":  "Jarcia firme, jarcia de labor y elementos del aparejo"
+                                                                                       },
+                                                                            "pregunta":  "Escribí el nombre correspondiente a cada número (1 al 7) del aparejo y la jarcia del velero:",
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Mástil",
+                                                                                              "aceptadas":  [
+                                                                                                                "mastil",
+                                                                                                                "palo"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Estay de proa",
+                                                                                              "aceptadas":  [
+                                                                                                                "estay de proa",
+                                                                                                                "stay de proa",
+                                                                                                                "estay",
+                                                                                                                "stay",
+                                                                                                                "estay proa",
+                                                                                                                "stay proa"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Obenque",
+                                                                                              "aceptadas":  [
+                                                                                                                "obenque",
+                                                                                                                "obenques"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Botavara",
+                                                                                              "aceptadas":  [
+                                                                                                                "botavara"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Sables",
+                                                                                              "aceptadas":  [
+                                                                                                                "sables",
+                                                                                                                "sable"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  6,
+                                                                                              "respuesta":  "Driza de la mayor",
+                                                                                              "aceptadas":  [
+                                                                                                                "driza de la mayor",
+                                                                                                                "driza mayor",
+                                                                                                                "driza de mayor",
+                                                                                                                "driza"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  7,
+                                                                                              "respuesta":  "Escota de la mayor",
+                                                                                              "aceptadas":  [
+                                                                                                                "escota de la mayor",
+                                                                                                                "escota mayor",
+                                                                                                                "escota de mayor",
+                                                                                                                "escota"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "La jarcia firme sostiene el mástil (estay de proa, obenques, popel) y la jarcia de labor mueve las velas (drizas para izar, escotas para cazar/filar). Los sables dan forma a la baluma y la botavara sostiene el pujamen."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nom-3",
+                                                                            "tipo":  "etiquetado",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/nomenclatura-casco.svg",
+                                                                                           "alt":  "Diagrama numerado de partes del casco, obra viva, obra muerta, gobierno y calado",
+                                                                                           "caption":  "Anatomía lateral del casco, gobierno y calado"
+                                                                                       },
+                                                                            "pregunta":  "Completá los nombres del 1 al 6 correspondientes a las partes del casco, gobierno y calado:",
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Obra muerta",
+                                                                                              "aceptadas":  [
+                                                                                                                "obra muerta"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Obra viva",
+                                                                                              "aceptadas":  [
+                                                                                                                "obra viva",
+                                                                                                                "carena"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Orza",
+                                                                                              "aceptadas":  [
+                                                                                                                "orza",
+                                                                                                                "quilla",
+                                                                                                                "quillote"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Pala de timón",
+                                                                                              "aceptadas":  [
+                                                                                                                "pala de timon",
+                                                                                                                "pala del timon",
+                                                                                                                "timon",
+                                                                                                                "pala"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Caña",
+                                                                                              "aceptadas":  [
+                                                                                                                "cana",
+                                                                                                                "cana de timon",
+                                                                                                                "cana del timon"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  6,
+                                                                                              "respuesta":  "Calado",
+                                                                                              "aceptadas":  [
+                                                                                                                "calado"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "La línea de flotación divide la obra muerta (emergida) de la obra viva o carena (sumergida). El calado es la profundidad máxima desde la flotación hasta la parte más baja de la quilla/orza."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nom-4",
+                                                                            "tipo":  "etiquetado",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/nomenclatura-sectores.svg",
+                                                                                           "alt":  "Diagrama numerado de sectores horizontales y bandas de una embarcación vista desde arriba",
+                                                                                           "caption":  "Vista en planta: bandas y sectores horizontales"
+                                                                                       },
+                                                                            "pregunta":  "Identificá los sectores y bandas del barco señalados del 1 al 6 (mirando hacia el sentido de avance):",
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Proa",
+                                                                                              "aceptadas":  [
+                                                                                                                "proa"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Popa",
+                                                                                              "aceptadas":  [
+                                                                                                                "popa"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Estribor",
+                                                                                              "aceptadas":  [
+                                                                                                                "estribor",
+                                                                                                                "banda de estribor",
+                                                                                                                "traves de estribor",
+                                                                                                                "traves"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Babor",
+                                                                                              "aceptadas":  [
+                                                                                                                "babor",
+                                                                                                                "banda de babor",
+                                                                                                                "traves de babor"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Amura",
+                                                                                              "aceptadas":  [
+                                                                                                                "amura",
+                                                                                                                "amura de estribor",
+                                                                                                                "amuras"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  6,
+                                                                                              "respuesta":  "Aleta",
+                                                                                              "aceptadas":  [
+                                                                                                                "aleta",
+                                                                                                                "aleta de estribor",
+                                                                                                                "aletas"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "Mirando hacia proa: estribor queda a la derecha (luz verde) y babor a la izquierda (luz roja). Los sectores delanteros laterales son las amuras y los traseros laterales son las aletas."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nom-5",
                                                                             "tipo":  "multiple_choice",
                                                                             "pregunta":  "¿Cuál es la diferencia entre la velocidad que mide la corredera y la que informa el GPS?",
                                                                             "opciones":  [
@@ -673,20 +930,7 @@
                                                                             "explicacion":  "La corredera mide STW (Speed Through Water) y el GPS mide SOG (Speed Over Ground). La diferencia entre ambas revela la influencia de la corriente."
                                                                         },
                                                                         {
-                                                                            "id":  "nav-nom-3",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "pregunta":  "¿Cuáles son los tres lados de una vela triangular (mayor o foque)?",
-                                                                            "opciones":  [
-                                                                                             "Estay, obenque y botavara",
-                                                                                             "Grátil (proa), baluma (popa) y pujamen (base)",
-                                                                                             "Driza, escota y amantillo",
-                                                                                             "Eslora, manga y puntal"
-                                                                                         ],
-                                                                            "correcta":  1,
-                                                                            "explicacion":  "Los lados de una vela triangular son grátil (borde de proa), baluma (borde de popa) y pujamen (borde inferior). Sus puños son driza, amura y escota."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-nom-4",
+                                                                            "id":  "nav-nom-6",
                                                                             "tipo":  "multiple_choice",
                                                                             "pregunta":  "¿Qué es la \u0027línea de fe\u0027 en un compás magnético?",
                                                                             "opciones":  [
