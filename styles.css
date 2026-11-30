@@ -37,10 +37,10 @@
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  /* Tipografías del moodboard */
-  --font-heading: "Staatliches", "Barlow Condensed", Impact, sans-serif;
-  --font-subhead: "Barlow Condensed", system-ui, -apple-system, sans-serif;
-  --font-body: "Strait", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Tipografía del sistema */
+  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-subhead: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 * {
@@ -116,9 +116,9 @@ body.modal-open {
   color: var(--white);
   text-decoration: none;
   font-family: var(--font-heading);
-  font-size: 1.38rem;
-  font-weight: 400;
-  letter-spacing: 0.06em;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
   white-space: nowrap;
 }
 
@@ -140,13 +140,11 @@ body.modal-open {
   background: transparent;
   border: 1px solid transparent;
   color: var(--lake-fog);
-  padding: 0.42rem 0.9rem;
+  padding: 0.42rem 0.85rem;
   border-radius: 6px;
   font-family: var(--font-subhead);
-  font-size: 0.98rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -168,11 +166,9 @@ body.modal-open {
   border: 1px solid rgba(196, 207, 211, 0.3);
   color: var(--kayak-paddle);
   font-family: var(--font-subhead);
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.32rem 0.82rem;
+  padding: 0.32rem 0.78rem;
   border-radius: 6px;
   white-space: nowrap;
 }
@@ -205,20 +201,19 @@ main {
 .hero-eyebrow {
   font-family: var(--font-subhead);
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.92rem;
+  letter-spacing: 2px;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--deep-lake);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.65rem;
 }
 
 .hero h1 {
   font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 4.8vw, 3.45rem);
-  line-height: 1.04;
-  letter-spacing: 0.04em;
-  margin-bottom: 0.9rem;
-  font-weight: 400;
+  font-size: clamp(1.85rem, 3.8vw, 2.7rem);
+  line-height: 1.18;
+  margin-bottom: 0.85rem;
+  font-weight: 800;
   color: var(--deep-lake-dark);
 }
 
@@ -291,33 +286,28 @@ main {
 
 .section-header h2 {
   font-family: var(--font-heading);
-  font-size: 1.95rem;
-  font-weight: 400;
-  letter-spacing: 0.04em;
+  font-size: 1.45rem;
+  font-weight: 800;
   color: var(--deep-lake);
-  line-height: 1.1;
-  margin-bottom: 0.2rem;
+  line-height: 1.2;
+  margin-bottom: 0.15rem;
 }
 
 .section-header p {
   font-family: var(--font-subhead);
   color: var(--safety-buoy);
-  font-size: 1.06rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .catalogo-pill {
   font-family: var(--font-subhead);
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--deep-lake);
   background-color: var(--white);
   border: 1.5px solid var(--river-pebble);
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 6px;
 }
 
@@ -395,30 +385,27 @@ main {
 
 .categoria-badge-count {
   font-family: var(--font-subhead);
-  font-size: 0.85rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--safety-buoy);
   background-color: var(--ocean-100);
-  padding: 0.18rem 0.6rem;
+  padding: 0.2rem 0.58rem;
   border-radius: 5px;
 }
 
 .categoria-card-titulo {
   font-family: var(--font-heading);
-  font-size: 1.38rem;
-  font-weight: 400;
-  letter-spacing: 0.04em;
+  font-size: 1.08rem;
+  font-weight: 800;
   color: var(--deep-lake);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
 .categoria-card-desc {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
-  line-height: 1.48;
-  margin-bottom: 0.95rem;
+  line-height: 1.45;
+  margin-bottom: 0.9rem;
   flex: 1;
 }
 
@@ -431,10 +418,8 @@ main {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-subhead);
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--deep-lake);
   margin-bottom: 0.35rem;
 }
@@ -556,26 +541,23 @@ main {
 
 .categoria-barra-etiqueta {
   font-family: var(--font-subhead);
-  font-size: 0.86rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 1.2px;
   color: var(--kayak-paddle);
   font-weight: 700;
 }
 
 .categoria-barra-info h2 {
   font-family: var(--font-heading);
-  font-size: 1.85rem;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  line-height: 1.05;
+  font-size: 1.38rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .subcategorias-label {
   font-family: var(--font-subhead);
-  font-size: 0.88rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;
   color: var(--river-pebble);
   margin-bottom: 0.55rem;
 }
@@ -658,27 +640,26 @@ main {
 
 .breadcrumb {
   font-family: var(--font-subhead);
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.7px;
   color: var(--safety-buoy);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
 }
 
 .workspace-titulo-bloque h3 {
   font-family: var(--font-heading);
-  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
-  font-weight: 400;
-  letter-spacing: 0.03em;
+  font-size: clamp(1.32rem, 2.5vw, 1.72rem);
+  font-weight: 800;
   color: var(--deep-lake);
-  line-height: 1.12;
+  line-height: 1.25;
 }
 
 .workspace-subtitulo {
   color: var(--text-muted);
-  margin-top: 0.3rem;
-  font-size: 0.96rem;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
 }
 
 /* Pestañas Modo Apunte / Modo Práctica */
@@ -701,10 +682,8 @@ main {
   padding: 0.56rem 1.05rem;
   border-radius: 6px;
   font-family: var(--font-subhead);
-  font-size: 1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.92rem;
+  font-weight: 600;
   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -756,10 +735,8 @@ main {
   align-items: center;
   gap: 0.7rem;
   font-family: var(--font-subhead);
-  font-size: 1.24rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--deep-lake);
   margin-bottom: 0.85rem;
 }
@@ -774,8 +751,8 @@ main {
   background-color: var(--deep-lake);
   color: var(--kayak-paddle);
   font-family: var(--font-subhead);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 800;
   flex-shrink: 0;
 }
 
@@ -828,10 +805,8 @@ main {
 
 .formulas-header h4 {
   font-family: var(--font-subhead);
-  font-size: 1.2rem;
+  font-size: 1.06rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--deep-lake);
 }
 
@@ -850,10 +825,10 @@ main {
 
 .formula-titulo {
   font-family: var(--font-subhead);
-  font-size: 0.94rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.5px;
   color: var(--safety-buoy);
   margin-bottom: 0.4rem;
 }
@@ -1099,14 +1074,12 @@ main {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.62rem 1.2rem;
+  padding: 0.62rem 1.15rem;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
   font-family: var(--font-subhead);
-  font-size: 1.02rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.92rem;
+  font-weight: 600;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
@@ -1247,11 +1220,11 @@ main {
   display: inline-flex;
   align-items: center;
   font-family: var(--font-subhead);
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  padding: 0.24rem 0.75rem;
+  letter-spacing: 0.8px;
+  padding: 0.28rem 0.72rem;
   border-radius: 5px;
   background-color: var(--deep-lake);
   color: var(--white);
@@ -1264,11 +1237,9 @@ main {
 
 .quiz-estado-badge {
   font-family: var(--font-subhead);
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.22rem 0.7rem;
+  padding: 0.24rem 0.68rem;
   border-radius: 5px;
   background-color: var(--white);
   border: 1px solid var(--river-pebble);
@@ -1503,10 +1474,9 @@ main {
 
 .footer-brand {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
-  letter-spacing: 0.05em;
+  font-size: 0.96rem;
   color: var(--white);
-  font-weight: 400;
+  font-weight: 700;
 }
 
 /* Adaptación tablet y móvil */
@@ -1678,27 +1648,25 @@ main {
 .auth-gate-eyebrow {
   font-family: var(--font-subhead);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.84rem;
+  letter-spacing: 1.4px;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--safety-buoy);
-  margin-bottom: 0.05rem;
+  margin-bottom: 0.1rem;
 }
 
 .auth-gate-logo-text {
   font-family: var(--font-heading);
-  font-size: 1.45rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
+  font-size: 1.18rem;
+  font-weight: 800;
   color: var(--deep-lake);
 }
 
 .auth-gate-title {
   font-family: var(--font-heading);
-  font-size: 1.95rem;
-  font-weight: 400;
-  letter-spacing: 0.03em;
-  line-height: 1.1;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
   color: var(--deep-lake);
   margin-bottom: 0.65rem;
 }
@@ -1881,11 +1849,11 @@ main {
 
 .user-curso-badge {
   font-family: var(--font-subhead);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.12rem 0.52rem;
+  letter-spacing: 0.4px;
+  padding: 0.14rem 0.5rem;
   border-radius: 5px;
   background-color: var(--kayak-paddle);
   color: var(--deep-lake-dark);
@@ -2002,15 +1970,13 @@ main {
   align-items: center;
   gap: 0.6rem;
   margin-bottom: 1rem;
-  padding: 0.34rem 0.48rem 0.34rem 0.9rem;
+  padding: 0.32rem 0.45rem 0.32rem 0.85rem;
   border-radius: 999px;
   background-color: var(--deep-lake);
   border: 1.5px solid rgba(255, 255, 255, 0.35);
   font-family: var(--font-subhead);
-  font-size: 0.95rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--white);
   box-shadow: 0 4px 12px rgba(24, 42, 71, 0.22);
 }
@@ -2018,14 +1984,12 @@ main {
 .hero-curso-cambiar {
   border: none;
   border-radius: 999px;
-  padding: 0.18rem 0.7rem;
+  padding: 0.2rem 0.65rem;
   background-color: var(--kayak-paddle);
   color: var(--deep-lake-dark);
   font-family: var(--font-subhead);
-  font-size: 0.84rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.76rem;
+  font-weight: 800;
   transition: background-color 0.15s ease;
 }
 
@@ -2070,19 +2034,18 @@ main {
 .course-modal-eyebrow {
   font-family: var(--font-subhead);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.88rem;
+  letter-spacing: 1.3px;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--safety-buoy);
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.2rem;
 }
 
 .course-modal-title {
   font-family: var(--font-heading);
-  font-size: 1.85rem;
-  font-weight: 400;
-  letter-spacing: 0.03em;
-  line-height: 1.1;
+  font-size: 1.38rem;
+  font-weight: 800;
+  line-height: 1.25;
   color: var(--deep-lake);
 }
 
@@ -2151,19 +2114,16 @@ main {
 
 .course-option-title {
   font-family: var(--font-heading);
-  font-size: 1.35rem;
-  font-weight: 400;
-  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+  font-weight: 800;
   color: var(--deep-lake);
 }
 
 .course-option-tag {
   font-family: var(--font-subhead);
-  font-size: 0.84rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.16rem 0.6rem;
+  padding: 0.18rem 0.55rem;
   border-radius: 5px;
   background-color: var(--ocean-100);
   color: var(--safety-buoy);
