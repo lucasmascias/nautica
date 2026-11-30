@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Horizonte Náutico | Guía de Estudio</title>
+  <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,20 +18,25 @@
         </svg>
         <span>Horizonte Náutico</span>
       </a>
-      <nav aria-label="Temas de estudio">
-        <ul id="nav-temas" class="nav-links"></ul>
+
+      <nav aria-label="Categorías principales">
+        <ul id="nav-categorias" class="nav-links"></ul>
       </nav>
+
+      <div id="progreso-global" class="nav-progreso" aria-label="Progreso total de estudio">
+        <span id="progreso-global-texto">0 / 0 sabidas</span>
+      </div>
     </div>
   </header>
 
   <main id="inicio">
     <section class="hero">
       <div class="container hero-content">
-        <p class="hero-eyebrow">Guía interactiva de estudio náutico</p>
-        <h1>Prepará tu examen de navegación a tu ritmo</h1>
+        <p class="hero-eyebrow">Programa oficial · Timonel y Patrón de Yate</p>
+        <h1>Estudiá náutica con estructura clara y práctica activa</h1>
         <p class="hero-description">
-          Elegí un tema para repasar los puntos clave y reglas mnemotécnicas en <strong>Modo Apunte</strong>,
-          o poné a prueba tu memoria con tarjetas interactivas en <strong>Modo Práctica</strong>.
+          Recorré las 5 áreas oficiales y sus 29 temas en <strong>Modo Apunte</strong> con fórmulas y reglas
+          mnemotécnicas, o entrená para el examen con flashcards interactivas en <strong>Modo Práctica</strong>.
         </p>
       </div>
     </section>
@@ -39,19 +44,22 @@
     <div id="aviso-local" class="container aviso-local" hidden>
       <div class="aviso-local-inner" role="status">
         <span>
-          <strong>Modo archivo local:</strong> el navegador bloquea la lectura directa de <code>datos.json</code> con <code>file://</code>, por lo que se cargó una copia sincronizada. Para cargar ediciones en vivo desde <code>datos.json</code>, abrí el proyecto con un servidor local (por ejemplo, Live Server o GitHub Pages).
+          <strong>Modo archivo local:</strong> el navegador bloquea la carga directa de <code>datos.json</code> mediante <code>file://</code>, por lo que se activó el respaldo sincronizado. Para reflejar cambios en vivo al editar <code>datos.json</code>, abrí la web desde un servidor local.
         </span>
         <button id="cerrar-aviso" type="button" class="btn-icon-close" aria-label="Cerrar aviso">&times;</button>
       </div>
     </div>
 
-    <section class="temas-section" aria-labelledby="titulo-temas">
+    <section class="categorias-section" aria-labelledby="titulo-categorias">
       <div class="container">
         <div class="section-header">
-          <h2 id="titulo-temas">Temas de estudio</h2>
-          <p>Seleccioná un módulo para comenzar a leer o practicar</p>
+          <div>
+            <h2 id="titulo-categorias">Categorías principales</h2>
+            <p>Elegí un área para desplegar sus subcategorías de estudio y práctica</p>
+          </div>
+          <span id="resumen-catalogo" class="catalogo-pill"></span>
         </div>
-        <div id="temas-grid" class="temas-grid" role="list"></div>
+        <div id="categorias-grid" class="categorias-grid" role="list"></div>
       </div>
     </section>
 
@@ -60,11 +68,31 @@
         <div id="estado-carga" class="estado-mensaje">Cargando contenidos náuticos...</div>
 
         <div id="workspace-estudio" class="workspace-card" hidden>
+          <!-- Cabecera de categoría + Barra de subcategorías (pills/chips) -->
+          <div class="categoria-barra">
+            <div class="categoria-barra-top">
+              <div class="categoria-barra-info">
+                <span id="categoria-activa-icono" class="categoria-mini-icono" aria-hidden="true"></span>
+                <div>
+                  <p class="categoria-barra-etiqueta">Categoría activa</p>
+                  <h2 id="categoria-activa-titulo"></h2>
+                </div>
+              </div>
+              <span id="categoria-activa-progreso" class="metrica-pill metrica-exito"></span>
+            </div>
+
+            <div class="subcategorias-wrapper">
+              <p class="subcategorias-label">Subcategorías del módulo:</p>
+              <div id="subcategorias-bar" class="subcategorias-bar" role="tablist" aria-label="Subcategorías"></div>
+            </div>
+          </div>
+
+          <!-- Cabecera de subcategoría activa + Selector de modo -->
           <div class="workspace-header">
             <div class="workspace-titulo-bloque">
-              <span id="tema-etiqueta" class="badge"></span>
-              <h2 id="tema-titulo"></h2>
-              <p id="tema-subtitulo" class="workspace-subtitulo"></p>
+              <p id="subcategoria-breadcrumb" class="breadcrumb"></p>
+              <h3 id="subcategoria-titulo"></h3>
+              <p id="subcategoria-resumen" class="workspace-subtitulo"></p>
             </div>
 
             <div class="modo-tabs" role="tablist" aria-label="Modo de estudio">
@@ -107,21 +135,39 @@
             <p id="apunte-intro" class="apunte-intro"></p>
             <div id="apunte-secciones" class="apunte-secciones"></div>
 
-            <div class="mnemo-box">
+            <!-- Cuadro resaltado de Fórmulas y Valores Clave (se muestra si existen) -->
+            <div id="bloque-formulas" class="formulas-box" hidden>
+              <div class="formulas-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <line x1="8" y1="6" x2="16" y2="6"></line>
+                  <line x1="8" y1="11" x2="16" y2="11"></line>
+                  <line x1="8" y1="16" x2="12" y2="16"></line>
+                </svg>
+                <h4>Fórmulas y valores clave de examen</h4>
+              </div>
+              <div id="apunte-formulas" class="formulas-grid"></div>
+            </div>
+
+            <!-- Cuadro resaltado de Reglas Mnemotécnicas -->
+            <div id="bloque-mnemotecnias" class="mnemo-box" hidden>
               <div class="mnemo-header">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10"></circle>
                   <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
                 </svg>
-                <h3>Reglas mnemotécnicas para recordar rápido</h3>
+                <h4>Reglas mnemotécnicas para recordar rápido</h4>
               </div>
               <div id="apunte-mnemotecnias" class="mnemo-grid"></div>
             </div>
 
             <div class="apunte-footer-cta">
-              <p>¿Listo para comprobar cuánto recordás de este tema?</p>
+              <div class="sub-nav-botones">
+                <button id="btn-sub-anterior" type="button" class="btn btn-outline">&larr; Tema anterior</button>
+                <button id="btn-sub-siguiente" type="button" class="btn btn-outline">Siguiente tema &rarr;</button>
+              </div>
               <button id="btn-ir-practica" type="button" class="btn btn-primary">
-                Ir al Modo Práctica &rarr;
+                Practicar flashcards de este tema &rarr;
               </button>
             </div>
           </div>
@@ -135,7 +181,7 @@
               </div>
               <div class="practica-utilidades">
                 <button id="btn-mezclar" type="button" class="btn btn-ghost">Mezclar</button>
-                <button id="btn-reiniciar" type="button" class="btn btn-ghost">Reiniciar progreso</button>
+                <button id="btn-reiniciar" type="button" class="btn btn-ghost">Reiniciar tema</button>
               </div>
             </div>
 
@@ -153,9 +199,9 @@
                 aria-label="Tarjeta de práctica. Hacé clic o presioná Espacio para ver la respuesta."
               >
                 <div class="flashcard-cara flashcard-frente">
-                  <span class="cara-etiqueta">Pregunta</span>
+                  <span class="cara-etiqueta">Pregunta de examen</span>
                   <p id="flashcard-pregunta" class="flashcard-texto"></p>
-                  <span class="cara-ayuda">Hacé clic en la tarjeta para ver la respuesta</span>
+                  <span class="cara-ayuda">Hacé clic o presioná Espacio para ver la respuesta</span>
                 </div>
                 <div class="flashcard-cara flashcard-dorso">
                   <span class="cara-etiqueta cara-etiqueta-respuesta">Respuesta</span>
@@ -183,7 +229,7 @@
   <footer class="footer">
     <div class="container footer-content">
       <p class="footer-brand">&#9875; Horizonte Náutico</p>
-      <p class="footer-copy">Material de práctica para estudio náutico &middot; &copy; 2026</p>
+      <p class="footer-copy">Guía interactiva de estudio para Timonel y Patrón de Yate &middot; &copy; 2026</p>
     </div>
   </footer>
 
