@@ -1,29 +1,46 @@
 :root {
-  --navy-950: #06182c;
-  --navy-900: #0a2542;
-  --navy-800: #113a63;
-  --ocean-600: #1b6599;
-  --ocean-500: #257bb8;
-  --ocean-100: #e7f2fa;
-  --ocean-50: #f1f8fd;
-  --gold-500: #c8963e;
-  --gold-400: #dfb059;
-  --gold-100: #fdf6e7;
+  /* Paleta Nautical Sport Center */
+  --kayak-paddle: #ff9746;
+  --safety-buoy: #ea7019;
+  --deep-lake: #243d66;
+  --deep-lake-dark: #182a47;
+  --deep-lake-mid: #315082;
+  --river-pebble: #c4cfd3;
+  --lake-fog: #e2e1e7;
+  --lake-fog-soft: #f2f2f5;
+
+  /* Tokens semánticos */
+  --navy-950: #182a47;
+  --navy-900: #243d66;
+  --navy-800: #315082;
+  --ocean-600: #ea7019;
+  --ocean-500: #ff9746;
+  --ocean-100: #fff0e3;
+  --ocean-50: #fff7f0;
+  --gold-500: #ea7019;
+  --gold-400: #ff9746;
+  --gold-100: #fff2e6;
   --green-600: #157a50;
   --green-100: #e6f6ee;
-  --bg-page: #f4f7fb;
+
+  --bg-page: #e2e1e7;
   --bg-card: #ffffff;
-  --bg-subtle: #f8fafc;
-  --border: #dae4f0;
-  --text-main: #10243a;
-  --text-muted: #4b6178;
-  --text-on-dark: #dbe8f5;
+  --bg-subtle: #f4f4f7;
+  --border: #c4cfd3;
+  --text-main: #1b2c47;
+  --text-muted: #4b5d75;
+  --text-on-dark: #e2e1e7;
   --white: #ffffff;
-  --shadow-sm: 0 2px 8px rgba(8, 28, 52, 0.06);
-  --shadow-md: 0 10px 28px rgba(8, 28, 52, 0.1);
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --shadow-sm: 0 2px 8px rgba(24, 42, 71, 0.08);
+  --shadow-md: 0 12px 28px rgba(24, 42, 71, 0.13);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Tipografías del moodboard */
+  --font-heading: "Staatliches", "Barlow Condensed", Impact, sans-serif;
+  --font-subhead: "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --font-body: "Strait", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * {
@@ -37,8 +54,8 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  line-height: 1.62;
   color: var(--text-main);
   background-color: var(--bg-page);
   min-height: 100vh;
@@ -77,9 +94,9 @@ body.modal-open {
   position: sticky;
   top: 0;
   z-index: 60;
-  background-color: rgba(6, 24, 44, 0.97);
+  background-color: rgba(36, 61, 102, 0.98);
   backdrop-filter: blur(8px);
-  border-bottom: 3px solid var(--gold-500);
+  border-bottom: 3px solid var(--safety-buoy);
 }
 
 .nav-content {
@@ -98,16 +115,17 @@ body.modal-open {
   gap: 0.55rem;
   color: var(--white);
   text-decoration: none;
-  font-size: 1.12rem;
-  font-weight: 700;
-  letter-spacing: 0.3px;
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   white-space: nowrap;
 }
 
 .logo-svg {
   width: 24px;
   height: 24px;
-  color: var(--gold-400);
+  color: var(--kayak-paddle);
   flex-shrink: 0;
 }
 
@@ -121,11 +139,14 @@ body.modal-open {
 .nav-cat-btn {
   background: transparent;
   border: 1px solid transparent;
-  color: var(--text-on-dark);
-  padding: 0.42rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 500;
+  color: var(--lake-fog);
+  padding: 0.42rem 0.9rem;
+  border-radius: 6px;
+  font-family: var(--font-subhead);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -137,61 +158,82 @@ body.modal-open {
 }
 
 .nav-cat-btn.is-active {
-  background-color: var(--gold-500);
-  color: var(--navy-950);
+  background-color: var(--safety-buoy);
+  color: var(--white);
   font-weight: 700;
 }
 
 .nav-progreso {
   background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: var(--gold-400);
-  font-size: 0.82rem;
+  border: 1px solid rgba(196, 207, 211, 0.3);
+  color: var(--kayak-paddle);
+  font-family: var(--font-subhead);
+  font-size: 0.92rem;
   font-weight: 700;
-  padding: 0.32rem 0.78rem;
-  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.82rem;
+  border-radius: 6px;
   white-space: nowrap;
 }
 
-/* Encabezado Hero */
+/* Encabezado Hero (dirección estética Nautical Sport Center) */
 main {
   flex: 1;
 }
 
 .hero {
-  background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--ocean-600) 100%);
-  color: var(--white);
-  padding: 2.85rem 0 3.25rem;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.24), transparent 48%),
+    radial-gradient(circle at 82% 80%, rgba(234, 112, 25, 0.42), transparent 52%),
+    linear-gradient(135deg, #ffb476 0%, var(--kayak-paddle) 48%, var(--safety-buoy) 100%);
+  color: var(--deep-lake-dark);
+  padding: 2.65rem 1.25rem 3.1rem;
+  border-bottom: 6px solid var(--deep-lake);
 }
 
 .hero-content {
-  max-width: 780px;
+  max-width: 820px;
   text-align: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  border-radius: 4px;
+  padding: 2.15rem 1.75rem;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(2px);
 }
 
 .hero-eyebrow {
+  font-family: var(--font-subhead);
   text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  font-size: 0.92rem;
   font-weight: 700;
-  color: var(--gold-400);
-  margin-bottom: 0.65rem;
+  color: var(--deep-lake);
+  margin-bottom: 0.6rem;
 }
 
 .hero h1 {
-  font-size: clamp(1.8rem, 3.8vw, 2.65rem);
-  line-height: 1.2;
-  margin-bottom: 0.85rem;
-  font-weight: 800;
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 4.8vw, 3.45rem);
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.9rem;
+  font-weight: 400;
+  color: var(--deep-lake-dark);
 }
 
 .hero-description {
   font-size: 1.02rem;
-  color: var(--text-on-dark);
+  color: var(--deep-lake-dark);
+  max-width: 62ch;
+  margin: 0 auto;
 }
 
 .hero-description strong {
-  color: var(--white);
+  color: var(--deep-lake-dark);
+  text-decoration: underline;
+  text-decoration-color: rgba(36, 61, 102, 0.45);
+  text-underline-offset: 3px;
 }
 
 /* Aviso modo archivo local */
@@ -248,29 +290,41 @@ main {
 }
 
 .section-header h2 {
-  font-size: 1.4rem;
-  color: var(--navy-900);
-  margin-bottom: 0.15rem;
+  font-family: var(--font-heading);
+  font-size: 1.95rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--deep-lake);
+  line-height: 1.1;
+  margin-bottom: 0.2rem;
 }
 
 .section-header p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  font-family: var(--font-subhead);
+  color: var(--safety-buoy);
+  font-size: 1.06rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .catalogo-pill {
-  font-size: 0.82rem;
+  font-family: var(--font-subhead);
+  font-size: 0.92rem;
   font-weight: 700;
-  color: var(--navy-800);
-  background-color: var(--ocean-100);
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--deep-lake);
+  background-color: var(--white);
+  border: 1.5px solid var(--river-pebble);
+  padding: 0.35rem 0.9rem;
+  border-radius: 6px;
 }
 
 .categorias-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 0.95rem;
+  gap: 1rem;
 }
 
 .categoria-card {
@@ -278,51 +332,60 @@ main {
   flex-direction: column;
   text-align: left;
   background-color: var(--bg-card);
-  border: 2px solid var(--border);
+  border: 1.5px solid var(--river-pebble);
+  border-top: 4px solid var(--deep-lake);
   border-radius: var(--radius-md);
-  padding: 1.15rem;
+  padding: 1.2rem;
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .categoria-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--ocean-600);
+  transform: translateY(-4px);
+  border-color: var(--safety-buoy);
+  border-top-color: var(--safety-buoy);
   box-shadow: var(--shadow-md);
 }
 
 .categoria-card:focus-visible {
-  outline: 3px solid var(--gold-500);
+  outline: 3px solid var(--safety-buoy);
   outline-offset: 2px;
 }
 
 .categoria-card.is-active {
-  border-color: var(--navy-800);
-  background: linear-gradient(180deg, #ffffff 0%, #f1f7fd 100%);
-  box-shadow: 0 8px 22px rgba(17, 58, 99, 0.15);
+  border-color: var(--deep-lake);
+  border-top-color: var(--safety-buoy);
+  background: linear-gradient(180deg, #ffffff 0%, var(--lake-fog-soft) 100%);
+  box-shadow: 0 8px 22px rgba(36, 61, 102, 0.16);
 }
 
 .categoria-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.85rem;
 }
 
 .categoria-icono {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background-color: var(--ocean-100);
-  color: var(--navy-800);
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--deep-lake);
+  color: var(--kayak-paddle);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.categoria-card:hover .categoria-icono {
+  background-color: var(--safety-buoy);
+  color: var(--white);
 }
 
 .categoria-card.is-active .categoria-icono {
-  background-color: var(--navy-900);
-  color: var(--gold-400);
+  background-color: var(--deep-lake);
+  color: var(--kayak-paddle);
 }
 
 .categoria-icono svg {
@@ -331,53 +394,62 @@ main {
 }
 
 .categoria-badge-count {
-  font-size: 0.74rem;
+  font-family: var(--font-subhead);
+  font-size: 0.85rem;
   font-weight: 700;
-  color: var(--ocean-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--safety-buoy);
   background-color: var(--ocean-100);
-  padding: 0.2rem 0.58rem;
-  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  border-radius: 5px;
 }
 
 .categoria-card-titulo {
-  font-size: 1.06rem;
-  color: var(--navy-950);
-  margin-bottom: 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--deep-lake);
+  margin-bottom: 0.35rem;
 }
 
 .categoria-card-desc {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
-  line-height: 1.45;
-  margin-bottom: 0.9rem;
+  line-height: 1.48;
+  margin-bottom: 0.95rem;
   flex: 1;
 }
 
 .categoria-card-footer {
   padding-top: 0.65rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--lake-fog);
 }
 
 .categoria-mini-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-family: var(--font-subhead);
+  font-size: 0.88rem;
   font-weight: 600;
-  color: var(--navy-800);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--deep-lake);
   margin-bottom: 0.35rem;
 }
 
 .mini-track {
   width: 100%;
-  height: 5px;
-  background-color: #e4edf6;
+  height: 6px;
+  background-color: var(--lake-fog);
   border-radius: 999px;
   overflow: hidden;
 }
 
 .mini-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--ocean-600), var(--green-600));
+  background: linear-gradient(90deg, var(--safety-buoy), var(--kayak-paddle));
   border-radius: 999px;
   transition: width 0.3s ease;
 }
@@ -443,9 +515,10 @@ main {
 
 /* Cabecera de categoría + Chips de subcategorías */
 .categoria-barra {
-  background: linear-gradient(180deg, #0a2542 0%, #0f3257 100%);
+  background: linear-gradient(180deg, var(--deep-lake) 0%, var(--deep-lake-dark) 100%);
   color: var(--white);
-  padding: 1.4rem 1.85rem 1.5rem;
+  padding: 1.45rem 1.85rem 1.55rem;
+  border-bottom: 4px solid var(--safety-buoy);
 }
 
 .categoria-barra-top {
@@ -464,11 +537,12 @@ main {
 }
 
 .categoria-mini-icono {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.12);
-  color: var(--gold-400);
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: rgba(255, 151, 70, 0.16);
+  border: 1px solid rgba(255, 151, 70, 0.4);
+  color: var(--kayak-paddle);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -481,23 +555,29 @@ main {
 }
 
 .categoria-barra-etiqueta {
-  font-size: 0.72rem;
+  font-family: var(--font-subhead);
+  font-size: 0.86rem;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: var(--gold-400);
+  letter-spacing: 0.12em;
+  color: var(--kayak-paddle);
   font-weight: 700;
 }
 
 .categoria-barra-info h2 {
-  font-size: 1.35rem;
-  line-height: 1.2;
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
 }
 
 .subcategorias-label {
-  font-size: 0.78rem;
-  color: var(--text-on-dark);
+  font-family: var(--font-subhead);
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--river-pebble);
   margin-bottom: 0.55rem;
-  opacity: 0.9;
 }
 
 .subcategorias-bar {
@@ -577,32 +657,37 @@ main {
 }
 
 .breadcrumb {
-  font-size: 0.78rem;
+  font-family: var(--font-subhead);
+  font-size: 0.9rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.7px;
-  color: var(--ocean-600);
-  margin-bottom: 0.35rem;
+  letter-spacing: 0.08em;
+  color: var(--safety-buoy);
+  margin-bottom: 0.25rem;
 }
 
 .workspace-titulo-bloque h3 {
-  font-size: clamp(1.32rem, 2.5vw, 1.72rem);
-  color: var(--navy-950);
-  line-height: 1.25;
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--deep-lake);
+  line-height: 1.12;
 }
 
 .workspace-subtitulo {
   color: var(--text-muted);
-  margin-top: 0.25rem;
-  font-size: 0.95rem;
+  margin-top: 0.3rem;
+  font-size: 0.96rem;
 }
 
 /* Pestañas Modo Apunte / Modo Práctica */
 .modo-tabs {
   display: inline-flex;
-  background-color: #e6eef7;
-  padding: 0.3rem;
-  border-radius: 12px;
+  background-color: var(--lake-fog);
+  border: 1px solid var(--river-pebble);
+  padding: 0.28rem;
+  border-radius: 8px;
   gap: 0.25rem;
 }
 
@@ -612,11 +697,14 @@ main {
   gap: 0.45rem;
   border: none;
   background: transparent;
-  color: var(--navy-800);
-  padding: 0.58rem 1.05rem;
-  border-radius: 9px;
-  font-size: 0.92rem;
-  font-weight: 600;
+  color: var(--deep-lake);
+  padding: 0.56rem 1.05rem;
+  border-radius: 6px;
+  font-family: var(--font-subhead);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -626,13 +714,13 @@ main {
 }
 
 .tab-btn:hover {
-  color: var(--navy-950);
+  color: var(--safety-buoy);
 }
 
 .tab-btn.is-active {
-  background-color: var(--navy-900);
+  background-color: var(--deep-lake);
   color: var(--white);
-  box-shadow: 0 3px 10px rgba(10, 37, 66, 0.22);
+  box-shadow: 0 3px 10px rgba(36, 61, 102, 0.24);
 }
 
 .vista-contenido {
@@ -667,8 +755,12 @@ main {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  font-size: 1.08rem;
-  color: var(--navy-950);
+  font-family: var(--font-subhead);
+  font-size: 1.24rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--deep-lake);
   margin-bottom: 0.85rem;
 }
 
@@ -678,11 +770,12 @@ main {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 8px;
-  background-color: var(--navy-900);
-  color: var(--gold-400);
-  font-size: 0.78rem;
-  font-weight: 800;
+  border-radius: 6px;
+  background-color: var(--deep-lake);
+  color: var(--kayak-paddle);
+  font-family: var(--font-subhead);
+  font-size: 0.9rem;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
@@ -712,8 +805,8 @@ main {
 
 /* Cuadro resaltado de Fórmulas */
 .formulas-box {
-  background-color: var(--ocean-50);
-  border: 1.5px solid #bdd9ef;
+  background-color: var(--lake-fog-soft);
+  border: 1.5px solid var(--river-pebble);
   border-radius: var(--radius-md);
   padding: 1.35rem 1.45rem;
   margin-bottom: 1.5rem;
@@ -724,7 +817,7 @@ main {
   align-items: center;
   gap: 0.55rem;
   margin-bottom: 0.95rem;
-  color: var(--ocean-600);
+  color: var(--safety-buoy);
 }
 
 .formulas-header svg {
@@ -734,8 +827,12 @@ main {
 }
 
 .formulas-header h4 {
-  font-size: 1.06rem;
-  color: var(--navy-950);
+  font-family: var(--font-subhead);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--deep-lake);
 }
 
 .formulas-grid {
@@ -746,17 +843,18 @@ main {
 
 .formula-card {
   background-color: var(--white);
-  border: 1px solid #cce0f1;
+  border: 1px solid var(--river-pebble);
   border-radius: var(--radius-sm);
   padding: 0.95rem 1.1rem;
 }
 
 .formula-titulo {
-  font-size: 0.82rem;
+  font-family: var(--font-subhead);
+  font-size: 0.94rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--ocean-600);
+  letter-spacing: 0.05em;
+  color: var(--safety-buoy);
   margin-bottom: 0.4rem;
 }
 
@@ -764,8 +862,8 @@ main {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--navy-950);
-  background-color: var(--ocean-100);
+  color: var(--deep-lake-dark);
+  background-color: var(--lake-fog);
   padding: 0.45rem 0.65rem;
   border-radius: 6px;
   margin-bottom: 0.45rem;
@@ -882,7 +980,7 @@ main {
 .progreso-track {
   width: 100%;
   height: 8px;
-  background-color: #e4edf6;
+  background-color: var(--lake-fog);
   border-radius: 999px;
   overflow: hidden;
   margin-bottom: 1.65rem;
@@ -891,7 +989,7 @@ main {
 .progreso-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--ocean-600), var(--green-600));
+  background: linear-gradient(90deg, var(--safety-buoy), var(--kayak-paddle));
   border-radius: 999px;
   transition: width 0.35s ease;
 }
@@ -1001,11 +1099,14 @@ main {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.62rem 1.15rem;
+  padding: 0.62rem 1.2rem;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-family: var(--font-subhead);
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
@@ -1019,12 +1120,12 @@ main {
 }
 
 .btn-primary {
-  background-color: var(--navy-900);
+  background-color: var(--safety-buoy);
   color: var(--white);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--navy-800);
+  background-color: #d15f11;
 }
 
 .btn-outline {
@@ -1145,28 +1246,32 @@ main {
 .quiz-tipo-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 0.75rem;
-  font-weight: 800;
+  font-family: var(--font-subhead);
+  font-size: 0.88rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  padding: 0.28rem 0.72rem;
-  border-radius: 999px;
-  background-color: var(--ocean-100);
-  color: var(--navy-800);
+  letter-spacing: 0.07em;
+  padding: 0.24rem 0.75rem;
+  border-radius: 5px;
+  background-color: var(--deep-lake);
+  color: var(--white);
 }
 
 .quiz-tipo-badge.is-vof {
-  background-color: var(--gold-100);
-  color: #7a5210;
+  background-color: var(--safety-buoy);
+  color: var(--white);
 }
 
 .quiz-estado-badge {
-  font-size: 0.78rem;
+  font-family: var(--font-subhead);
+  font-size: 0.88rem;
   font-weight: 700;
-  padding: 0.24rem 0.68rem;
-  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.22rem 0.7rem;
+  border-radius: 5px;
   background-color: var(--white);
-  border: 1px solid var(--border);
+  border: 1px solid var(--river-pebble);
   color: var(--text-muted);
 }
 
@@ -1381,10 +1486,10 @@ main {
 
 /* Pie de página */
 .footer {
-  background-color: var(--navy-950);
-  color: var(--text-on-dark);
+  background-color: var(--deep-lake-dark);
+  color: var(--lake-fog);
   padding: 1.45rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid var(--safety-buoy);
 }
 
 .footer-content {
@@ -1397,8 +1502,11 @@ main {
 }
 
 .footer-brand {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
   color: var(--white);
-  font-weight: 700;
+  font-weight: 400;
 }
 
 /* Adaptación tablet y móvil */
@@ -1454,7 +1562,11 @@ main {
 
 @media (max-width: 520px) {
   .hero {
-    padding: 2.2rem 0 2.5rem;
+    padding: 1.85rem 0.9rem 2.25rem;
+  }
+
+  .hero-content {
+    padding: 1.55rem 1.15rem;
   }
 
   .subcat-chip {
@@ -1486,8 +1598,8 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--ocean-600) 100%);
-  color: var(--text-on-dark);
+  background: linear-gradient(135deg, var(--deep-lake-dark) 0%, var(--deep-lake) 68%, #34527f 100%);
+  color: var(--lake-fog);
   padding: 1.5rem;
 }
 
@@ -1504,8 +1616,8 @@ main {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.22);
-  border-top-color: var(--gold-400);
+  border: 3px solid rgba(226, 225, 231, 0.25);
+  border-top-color: var(--kayak-paddle);
   animation: spin 0.8s linear infinite;
 }
 
@@ -1522,9 +1634,9 @@ main {
   justify-content: center;
   padding: 1.75rem 1.15rem;
   background:
-    radial-gradient(circle at 18% 18%, rgba(200, 150, 62, 0.16), transparent 44%),
-    radial-gradient(circle at 82% 84%, rgba(37, 123, 184, 0.28), transparent 46%),
-    linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 58%, var(--ocean-600) 100%);
+    radial-gradient(circle at 15% 15%, rgba(255, 151, 70, 0.26), transparent 44%),
+    radial-gradient(circle at 85% 85%, rgba(234, 112, 25, 0.24), transparent 46%),
+    linear-gradient(135deg, var(--deep-lake-dark) 0%, var(--deep-lake) 62%, #2f4e80 100%);
 }
 
 .auth-gate-card {
@@ -1533,8 +1645,9 @@ main {
   background-color: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 2.15rem 2rem;
-  box-shadow: 0 24px 60px rgba(4, 16, 32, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 24px 60px rgba(15, 26, 46, 0.45);
+  border: 1.5px solid var(--river-pebble);
+  border-top: 5px solid var(--safety-buoy);
 }
 
 .auth-gate-brand {
@@ -1547,14 +1660,14 @@ main {
 .auth-brand-icon {
   width: 46px;
   height: 46px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
-  color: var(--gold-400);
+  border-radius: 10px;
+  background: var(--deep-lake);
+  color: var(--kayak-paddle);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 2px solid var(--gold-500);
+  border: 2px solid var(--safety-buoy);
 }
 
 .auth-brand-icon svg {
@@ -1563,24 +1676,30 @@ main {
 }
 
 .auth-gate-eyebrow {
+  font-family: var(--font-subhead);
   text-transform: uppercase;
-  letter-spacing: 1.4px;
-  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: var(--ocean-600);
-  margin-bottom: 0.1rem;
+  color: var(--safety-buoy);
+  margin-bottom: 0.05rem;
 }
 
 .auth-gate-logo-text {
-  font-size: 1.18rem;
-  font-weight: 800;
-  color: var(--navy-950);
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--deep-lake);
 }
 
 .auth-gate-title {
-  font-size: 1.5rem;
-  line-height: 1.25;
-  color: var(--navy-950);
+  font-family: var(--font-heading);
+  font-size: 1.95rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  color: var(--deep-lake);
   margin-bottom: 0.65rem;
 }
 
@@ -1761,18 +1880,19 @@ main {
 }
 
 .user-curso-badge {
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-family: var(--font-subhead);
+  font-size: 0.82rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
-  padding: 0.14rem 0.48rem;
-  border-radius: 999px;
-  background-color: var(--gold-500);
-  color: var(--navy-950);
+  letter-spacing: 0.06em;
+  padding: 0.12rem 0.52rem;
+  border-radius: 5px;
+  background-color: var(--kayak-paddle);
+  color: var(--deep-lake-dark);
 }
 
 .user-curso-badge[data-curso="patron"] {
-  background-color: var(--ocean-500);
+  background-color: var(--safety-buoy);
   color: var(--white);
 }
 
@@ -1881,30 +2001,37 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin-bottom: 0.95rem;
-  padding: 0.32rem 0.45rem 0.32rem 0.85rem;
+  margin-bottom: 1rem;
+  padding: 0.34rem 0.48rem 0.34rem 0.9rem;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  font-size: 0.84rem;
+  background-color: var(--deep-lake);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  font-family: var(--font-subhead);
+  font-size: 0.95rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--white);
+  box-shadow: 0 4px 12px rgba(24, 42, 71, 0.22);
 }
 
 .hero-curso-cambiar {
   border: none;
   border-radius: 999px;
-  padding: 0.2rem 0.65rem;
-  background-color: var(--gold-500);
-  color: var(--navy-950);
-  font-size: 0.76rem;
-  font-weight: 800;
+  padding: 0.18rem 0.7rem;
+  background-color: var(--kayak-paddle);
+  color: var(--deep-lake-dark);
+  font-family: var(--font-subhead);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   transition: background-color 0.15s ease;
 }
 
 .hero-curso-cambiar:hover,
 .hero-curso-cambiar:focus-visible {
-  background-color: var(--gold-400);
+  background-color: var(--white);
   outline: none;
 }
 
@@ -1913,7 +2040,7 @@ main {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background-color: rgba(6, 24, 44, 0.72);
+  background-color: rgba(24, 42, 71, 0.74);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -1927,8 +2054,9 @@ main {
   background-color: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 1.85rem;
-  box-shadow: 0 24px 60px rgba(4, 16, 32, 0.42);
-  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(15, 26, 46, 0.45);
+  border: 1.5px solid var(--river-pebble);
+  border-top: 5px solid var(--safety-buoy);
 }
 
 .course-modal-header {
@@ -1940,18 +2068,22 @@ main {
 }
 
 .course-modal-eyebrow {
+  font-family: var(--font-subhead);
   text-transform: uppercase;
-  letter-spacing: 1.3px;
-  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  font-size: 0.88rem;
   font-weight: 700;
-  color: var(--ocean-600);
-  margin-bottom: 0.2rem;
+  color: var(--safety-buoy);
+  margin-bottom: 0.15rem;
 }
 
 .course-modal-title {
-  font-size: 1.38rem;
-  line-height: 1.25;
-  color: var(--navy-950);
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  color: var(--deep-lake);
 }
 
 .course-modal-close {
@@ -2018,18 +2150,23 @@ main {
 }
 
 .course-option-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--navy-950);
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--deep-lake);
 }
 
 .course-option-tag {
-  font-size: 0.72rem;
+  font-family: var(--font-subhead);
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.16rem 0.6rem;
+  border-radius: 5px;
   background-color: var(--ocean-100);
-  color: var(--navy-800);
+  color: var(--safety-buoy);
   white-space: nowrap;
 }
 
