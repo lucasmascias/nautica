@@ -619,6 +619,7 @@
 
   // ---- Controles dinámicos según Modo ----
   function renderControlesModo() {
+    actualizarBotonesModo();
     const strip = document.getElementById("plan-controls-strip");
     if (!strip || !state.region) return;
     const puertosOpts = (state.region.puertos || [])
@@ -3286,14 +3287,40 @@
     }, 30);
   }
 
-  function ejecutarComparativaHorarios(rango) {
+  let compareRunToken = 0;
+
+  async function ejecutarComparativaHorarios(rango) {
     const ctx = construirContextoComparativa();
     const wrap = document.getElementById("plan-cmp-table-wrap");
+    const best = document.getElementById("plan-cmp-best-banner");
+    const modal = document.getElementById("plan-modal-compare");
     if (!ctx || !wrap) return;
 
+    const myToken = ++compareRunToken;
     state.compareRango = rango || "dia_2h";
     const candidatos = generarHorariosCandidatos(state.fechaZarpada, state.compareRango);
-    state.compareResultados = candidatos.map((f) => evaluarVentanaZarpada(f, ctx));
+    const E = window.HorizonteEstima;
+    const resultados = [];
+
+    if (best) best.hidden = true;
+
+    for (let i = 0; i < candidatos.length; i++) {
+      if (myToken !== compareRunToken || (modal && modal.hidden)) return;
+      const f = candidatos[i];
+      const pct = Math.round(((i + 1) / candidatos.length) * 100);
+      wrap.innerHTML = `
+        <div class="plan-cmp-loading">
+          <div>Evaluando ventana ${i + 1} de ${candidatos.length} (${esc(E.formatoFechaHoraCorta(f))})...</div>
+          <div class="plan-cmp-progress"><span style="width:${pct}%"></span></div>
+        </div>
+      `;
+      await new Promise((resolve) => window.setTimeout(resolve, 0));
+      if (myToken !== compareRunToken || (modal && modal.hidden)) return;
+      resultados.push(evaluarVentanaZarpada(f, ctx));
+    }
+
+    if (myToken !== compareRunToken) return;
+    state.compareResultados = resultados;
     renderTablaComparativa();
   }
 

@@ -80,7 +80,7 @@
 
   function renderFiguraHtml(figura) {
     if (!figura || !figura.src) return "";
-    const url = resolverUrlAbsoluta(`${figura.src}?v=3`);
+    const url = resolverUrlAbsoluta(`${figura.src}?v=4`);
     return `
       <figure class="pdf-figure">
         <div class="pdf-figure-frame">
@@ -368,7 +368,7 @@
     }
     .pdf-block {
       background: #fafcfd; border: 1px solid #d5e2e7; border-radius: 7px;
-      padding: 9px 12px; margin-bottom: 9px; break-inside: avoid;
+      padding: 9px 12px; margin-bottom: 9px;
     }
     .pdf-block h4 {
       margin: 0 0 6px; font-size: 11.4px; color: #0a2030;
@@ -384,7 +384,7 @@
       border-radius: 4px; background: #fdf3e7; color: #a64b0d; border: 1px solid #ef9a56;
     }
     .pdf-block ul { margin: 0; padding-left: 15px; }
-    .pdf-block li { margin-bottom: 3.5px; }
+    .pdf-block li { margin-bottom: 3.5px; break-inside: avoid; }
     .pdf-figure, .pdf-gallery {
       margin: 9px 0 2px; padding: 8px; background: #fff;
       border: 1px solid #d4e1e7; border-radius: 6px; break-inside: avoid;

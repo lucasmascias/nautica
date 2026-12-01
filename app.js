@@ -52,9 +52,17 @@
     indiceTarjeta: new Map(), // subId -> índice actual
     cardMetaById: new Map(), // cardId -> { categoryId, subcategoryId }
     opcionesOrdenadas: new Map(), // cardId -> [{ clave, texto, esCorrecta }]
+    bancosOrdenados: new Map(), // cardId -> array estable de palabras para etiquetado
     respuestasSesion: new Map(), // cardId -> resultado de la sesión
     pistasAbiertas: new Set(), // cardId con banco de palabras visible
     ultimoInputEtiquetado: null,
+    lightbox: {
+      abierto: false,
+      src: "",
+      caption: "",
+      escala: 1
+    },
+    buscadorAbierto: false,
     dominadas: new Set(),
     falladas: new Set(),
     prevScores: new Map(), // subId -> { pct, dominadas, total, fecha }
@@ -173,7 +181,24 @@
     btnSiguiente: document.getElementById("btn-siguiente"),
     btnMezclar: document.getElementById("btn-mezclar"),
     btnReiniciar: document.getElementById("btn-reiniciar"),
-    indicadores: document.getElementById("flashcard-indicadores")
+    quizControles: document.querySelector("#vista-practica .quiz-controles"),
+    indicadores: document.getElementById("flashcard-indicadores"),
+    // Buscador global y Lightbox
+    btnGlobalSearch: document.getElementById("btn-global-search"),
+    searchModal: document.getElementById("global-search-modal"),
+    searchInput: document.getElementById("global-search-input"),
+    searchClose: document.getElementById("global-search-close"),
+    searchMeta: document.getElementById("global-search-meta"),
+    searchResults: document.getElementById("global-search-results"),
+    lightboxModal: document.getElementById("img-lightbox-modal"),
+    lightboxStage: document.getElementById("lightbox-stage"),
+    lightboxImg: document.getElementById("lightbox-img"),
+    lightboxCaption: document.getElementById("lightbox-caption"),
+    lightboxZoomIn: document.getElementById("lightbox-zoom-in"),
+    lightboxZoomOut: document.getElementById("lightbox-zoom-out"),
+    lightboxZoomReset: document.getElementById("lightbox-zoom-reset"),
+    lightboxDownload: document.getElementById("lightbox-download"),
+    lightboxClose: document.getElementById("lightbox-close")
   };
 
   function obtenerUserKey() {
@@ -399,6 +424,7 @@
       const sub = obtenerSubcategoriaActiva();
       if (state.vistaActual === "estudio" && cat && sub) {
         renderBarraSubcategorias(cat, sub);
+        renderApunte(cat, sub);
         renderPractica(sub);
       } else if (state.vistaActual === "entrenamiento" && state.entrenamiento.fase === "setup") {
         renderEntrenamiento();
@@ -673,6 +699,11 @@
       chip.addEventListener("click", () => seleccionarSubcategoria(cat.id, sub.id));
       dom.subcategoriasBar.appendChild(chip);
     });
+
+    const chipActivo = dom.subcategoriasBar.querySelector(".subcat-chip.is-active");
+    if (chipActivo && typeof chipActivo.scrollIntoView === "function") {
+      chipActivo.scrollIntoView({ inline: "nearest", block: "nearest" });
+    }
   }
 
   function crearPuntoApunte(texto) {
@@ -702,11 +733,22 @@
     frame.className = "apunte-figura-frame";
 
     const img = document.createElement("img");
-    img.className = "apunte-figura-img";
-    img.src = `${figura.src}?v=3`;
+    img.className = "apunte-figura-img is-zoomable-img";
+    img.src = `${figura.src}?v=4`;
     img.alt = figura.alt || figura.pie || "Diagrama explicativo";
     img.loading = "lazy";
+    img.title = "Tocá para ampliar el diagrama";
+    img.addEventListener("click", () => {
+      abrirLightbox(img.src, figura.pie || figura.alt || "Diagrama náutico", false, figura.src);
+    });
     frame.appendChild(img);
+
+    const hint = document.createElement("span");
+    hint.className = "img-zoom-hint";
+    hint.setAttribute("aria-hidden", "true");
+    hint.textContent = "🔍 Ampliar";
+    frame.appendChild(hint);
+
     figure.appendChild(frame);
 
     if (figura.pie) {
@@ -765,9 +807,15 @@
       const imgWrap = document.createElement("div");
       imgWrap.className = "apunte-galeria-media";
       const img = document.createElement("img");
+      img.className = "is-zoomable-img";
       img.src = item.src;
       img.alt = item.titulo || "Referencia visual";
+      img.title = "Tocá para ampliar";
       img.loading = "lazy";
+      img.addEventListener("click", () => {
+        const cap = item.subtitulo ? `${item.titulo} — ${item.subtitulo}` : (item.titulo || "Referencia visual");
+        abrirLightbox(item.src, cap, item.src.includes("assets/luces/"), item.src);
+      });
       imgWrap.appendChild(img);
 
       const titulo = document.createElement("p");
@@ -883,7 +931,52 @@
     dom.apunteSecciones.hidden = false;
     dom.apunteSecciones.innerHTML = "";
     const secciones = Array.isArray(sub.teoria.secciones) ? sub.teoria.secciones : [];
+    const esPerfilTimonel = obtenerCursoPerfil() === "timonel";
+
     secciones.forEach((seccion, idx) => {
+      const esSeccionPatron = /patr[oó]n/i.test(seccion.titulo || "");
+      const numStr = String(idx + 1).padStart(2, "0");
+
+      const ul = document.createElement("ul");
+      ul.className = "apunte-lista";
+      (seccion.puntos || []).forEach((punto) => {
+        ul.appendChild(crearPuntoApunte(punto));
+      });
+
+      if (esPerfilTimonel && esSeccionPatron) {
+        const details = document.createElement("details");
+        details.className = "apunte-patron-collapsible";
+
+        const summary = document.createElement("summary");
+        summary.className = "apunte-patron-summary";
+        const numSpan = document.createElement("span");
+        numSpan.className = "apunte-numero";
+        numSpan.textContent = numStr;
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = seccion.titulo;
+        const patronTag = document.createElement("span");
+        patronTag.className = "apunte-patron-badge";
+        patronTag.textContent = "SOLO PATRÓN";
+        summary.appendChild(numSpan);
+        summary.appendChild(titleSpan);
+        summary.appendChild(patronTag);
+
+        const body = document.createElement("div");
+        body.className = "apunte-patron-collapsible-body";
+        body.appendChild(ul);
+        if (seccion.figura && seccion.figura.src) {
+          body.appendChild(crearFiguraApunte(seccion.figura));
+        }
+        if (seccion.galeria && Array.isArray(seccion.galeria.items) && seccion.galeria.items.length > 0) {
+          body.appendChild(crearGaleriaApunte(seccion.galeria));
+        }
+
+        details.appendChild(summary);
+        details.appendChild(body);
+        dom.apunteSecciones.appendChild(details);
+        return;
+      }
+
       const article = document.createElement("article");
       article.className = "apunte-bloque";
 
@@ -891,24 +984,18 @@
       heading.className = "apunte-bloque-titulo";
       const numSpan = document.createElement("span");
       numSpan.className = "apunte-numero";
-      numSpan.textContent = String(idx + 1).padStart(2, "0");
+      numSpan.textContent = numStr;
       const titleSpan = document.createElement("span");
       titleSpan.textContent = seccion.titulo;
       heading.appendChild(numSpan);
       heading.appendChild(titleSpan);
 
-      if (/patr[oó]n/i.test(seccion.titulo || "")) {
+      if (esSeccionPatron) {
         const patronTag = document.createElement("span");
         patronTag.className = "apunte-patron-badge";
         patronTag.textContent = "PATRÓN";
         heading.appendChild(patronTag);
       }
-
-      const ul = document.createElement("ul");
-      ul.className = "apunte-lista";
-      (seccion.puntos || []).forEach((punto) => {
-        ul.appendChild(crearPuntoApunte(punto));
-      });
 
       article.appendChild(heading);
       article.appendChild(ul);
@@ -1054,9 +1141,25 @@
     dom.btnTogglePista.hidden = evaluada;
     dom.etiquetadoBanco.hidden = evaluada || !pistaVisible;
 
+    const sincronizarChipsUsados = () => {
+      const inputs = Array.from(dom.etiquetadoGrid.querySelectorAll(".etiquetado-input"));
+      const usados = new Set(
+        inputs.map((inp) => normalizarTextoNautico(inp.value)).filter(Boolean)
+      );
+      dom.etiquetadoBanco.querySelectorAll(".pista-chip").forEach((chip) => {
+        const usada = usados.has(normalizarTextoNautico(chip.textContent));
+        chip.classList.toggle("is-used", usada);
+        chip.title = usada ? "Tocá para quitar de la casilla" : "Tocá para completar la casilla activa";
+      });
+    };
+
     dom.etiquetadoBanco.innerHTML = "";
     if (!evaluada) {
-      const palabras = mezclarArray(items.map((it) => it.respuesta));
+      let palabras = state.bancosOrdenados.get(pregunta.id);
+      if (!Array.isArray(palabras) || palabras.length !== items.length) {
+        palabras = mezclarArray(items.map((it) => it.respuesta));
+        state.bancosOrdenados.set(pregunta.id, palabras);
+      }
       palabras.forEach((palabra) => {
         const chip = document.createElement("button");
         chip.type = "button";
@@ -1064,16 +1167,32 @@
         chip.textContent = palabra;
         chip.addEventListener("click", () => {
           const inputs = Array.from(dom.etiquetadoGrid.querySelectorAll(".etiquetado-input"));
+          const normPal = normalizarTextoNautico(palabra);
+          const yaEnInput = inputs.find((inp) => !inp.disabled && normalizarTextoNautico(inp.value) === normPal);
+          if (yaEnInput) {
+            yaEnInput.value = "";
+            yaEnInput.focus();
+            state.ultimoInputEtiquetado = yaEnInput;
+            sincronizarChipsUsados();
+            return;
+          }
+
           const objetivo =
             (state.ultimoInputEtiquetado &&
               inputs.includes(state.ultimoInputEtiquetado) &&
               !state.ultimoInputEtiquetado.disabled &&
+              !state.ultimoInputEtiquetado.value.trim() &&
               state.ultimoInputEtiquetado) ||
             inputs.find((inp) => !inp.disabled && !inp.value.trim()) ||
-            inputs[0];
+            (state.ultimoInputEtiquetado &&
+              inputs.includes(state.ultimoInputEtiquetado) &&
+              !state.ultimoInputEtiquetado.disabled &&
+              state.ultimoInputEtiquetado) ||
+            null;
 
           if (objetivo) {
             objetivo.value = palabra;
+            sincronizarChipsUsados();
             const siguienteVacio = inputs.find((inp) => !inp.disabled && !inp.value.trim());
             if (siguienteVacio) {
               siguienteVacio.focus();
@@ -1123,6 +1242,7 @@
         input.addEventListener("focus", () => {
           state.ultimoInputEtiquetado = input;
         });
+        input.addEventListener("input", sincronizarChipsUsados);
         input.addEventListener("keydown", (event) => {
           if (event.key === "Enter") {
             event.preventDefault();
@@ -1142,6 +1262,9 @@
       dom.etiquetadoGrid.appendChild(fila);
     });
 
+    if (!evaluada) {
+      sincronizarChipsUsados();
+    }
     dom.btnComprobarEtiquetado.hidden = evaluada;
   }
 
@@ -1278,11 +1401,14 @@
         wrap.appendChild(btnVolver);
         dom.quizOpciones.appendChild(wrap);
       }
+      if (dom.quizControles) dom.quizControles.hidden = true;
       dom.btnAnterior.disabled = true;
       dom.btnSiguiente.disabled = true;
       dom.indicadores.innerHTML = "";
       return;
     }
+
+    if (dom.quizControles) dom.quizControles.hidden = false;
 
     const indice = state.indiceTarjeta.get(sub.id) || 0;
     const preguntaActual = mazo[indice];
@@ -1326,6 +1452,8 @@
     if (preguntaActual.imagen && preguntaActual.imagen.src) {
       dom.quizImagen.src = preguntaActual.imagen.src;
       dom.quizImagen.alt = preguntaActual.imagen.alt || "Imagen de la pregunta";
+      dom.quizImagen.classList.add("is-zoomable-img");
+      dom.quizImagen.title = "Tocá para ampliar la imagen";
       if (preguntaActual.imagen.caption) {
         dom.quizImagenCaption.textContent = preguntaActual.imagen.caption;
         dom.quizImagenCaption.hidden = false;
@@ -1501,7 +1629,24 @@
     renderPractica(sub);
   }
 
-  function cambiarModo(nuevoModo) {
+  function sincronizarHashEstudio(usarReplace = true) {
+    if (state.vistaActual !== "estudio") return;
+    const cat = obtenerCategoriaActiva();
+    const sub = obtenerSubcategoriaActiva();
+    if (!cat || !sub) return;
+    const hashObjetivo =
+      sub.tipoEspecial === "meteo15"
+        ? `#categoria/${encodeURIComponent(cat.id)}/${encodeURIComponent(sub.id)}`
+        : `#categoria/${encodeURIComponent(cat.id)}/${encodeURIComponent(sub.id)}/${state.modoActivo}`;
+    if (window.location.hash === hashObjetivo) return;
+    if (usarReplace && window.history && typeof window.history.replaceState === "function") {
+      window.history.replaceState(null, "", hashObjetivo);
+    } else {
+      window.location.hash = hashObjetivo;
+    }
+  }
+
+  function cambiarModo(nuevoModo, actualizarHash = true) {
     if (nuevoModo !== "apunte" && nuevoModo !== "practica") return;
     state.modoActivo = nuevoModo;
 
@@ -1521,6 +1666,9 @@
 
     if (!esApunte && sub) {
       renderPractica(sub);
+    }
+    if (actualizarHash && state.vistaActual === "estudio") {
+      sincronizarHashEstudio(true);
     }
   }
 
@@ -1590,7 +1738,7 @@
     }
   }
 
-  function seleccionarCategoria(catId, actualizarHash = true) {
+  function seleccionarCategoria(catId, actualizarHash = true, subIdForzado = null, modoForzado = null) {
     const cat = state.categorias.find((c) => c.id === catId);
     if (!cat || !cat.subcategorias.length) return;
 
@@ -1599,9 +1747,12 @@
     state.vistaActual = "estudio";
     state.categoriaActivaId = cat.id;
     state.soloFalladasSub = false;
-    const subIdGuardada = state.subcategoriaActivaPorCat.get(cat.id);
-    const subObjetivo = cat.subcategorias.find((s) => s.id === subIdGuardada) || cat.subcategorias[0];
+    const subIdObjetivo = subIdForzado || state.subcategoriaActivaPorCat.get(cat.id);
+    const subObjetivo = cat.subcategorias.find((s) => s.id === subIdObjetivo) || cat.subcategorias[0];
     state.subcategoriaActivaPorCat.set(cat.id, subObjetivo.id);
+    if (modoForzado === "apunte" || modoForzado === "practica") {
+      state.modoActivo = modoForzado;
+    }
 
     dom.vistaHome.hidden = true;
     dom.estudioPanel.hidden = false;
@@ -1623,11 +1774,13 @@
     renderNavegacion();
     renderBarraSubcategorias(cat, subObjetivo);
     renderApunte(cat, subObjetivo);
-    renderPractica(subObjetivo);
+    cambiarModo(state.modoActivo, false);
+    if (state.modoActivo === "apunte") {
+      renderPractica(subObjetivo);
+    }
 
-    const hashObjetivo = `#categoria/${cat.id}`;
-    if (actualizarHash && window.location.hash !== hashObjetivo) {
-      window.location.hash = hashObjetivo;
+    if (actualizarHash) {
+      sincronizarHashEstudio(false);
     }
     window.scrollTo({ top: 0, behavior: "auto" });
   }
@@ -1647,12 +1800,14 @@
       abrirEntrenamiento("falladas", false);
       return;
     }
-    const match = hash.match(/^#categoria\/([^/]+)$/);
+    const match = hash.match(/^#categoria\/([^/]+)(?:\/([^/]+))?(?:\/(apunte|practica))?$/);
     if (match) {
       const catId = decodeURIComponent(match[1]);
+      const subId = match[2] ? decodeURIComponent(match[2]) : null;
+      const modo = match[3] || null;
       const existe = state.categorias.some((c) => c.id === catId);
       if (existe) {
-        seleccionarCategoria(catId, false);
+        seleccionarCategoria(catId, false, subId, modo);
         return;
       }
     }
@@ -1674,6 +1829,7 @@
     renderBarraSubcategorias(cat, sub);
     renderApunte(cat, sub);
     renderPractica(sub);
+    sincronizarHashEstudio(true);
   }
 
   function navegarSubcategoriaVecina(delta) {
@@ -1704,7 +1860,11 @@
     const sub = obtenerSubcategoriaActiva();
     if (!sub) return;
     const copia = mezclarArray(state.mazos.get(sub.id) || obtenerFlashcardsFiltradas(sub));
-    copia.forEach((c) => state.opcionesOrdenadas.delete(c.id));
+    copia.forEach((c) => {
+      if (!state.respuestasSesion.has(c.id)) {
+        state.opcionesOrdenadas.delete(c.id);
+      }
+    });
     state.mazos.set(sub.id, copia);
     state.indiceTarjeta.set(sub.id, 0);
     renderPractica(sub);
@@ -1747,17 +1907,18 @@
       guardarPrevScores();
     }
 
-    sub.flashcards.forEach((c) => {
+    filtradas.forEach((c) => {
       state.dominadas.delete(c.id);
       state.falladas.delete(c.id);
       state.respuestasSesion.delete(c.id);
       state.opcionesOrdenadas.delete(c.id);
+      state.bancosOrdenados.delete(c.id);
     });
     guardarFalladas();
     state.soloFalladasSub = false;
 
     if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
-      const cardsMeta = sub.flashcards.map((c) => ({
+      const cardsMeta = filtradas.map((c) => ({
         cardId: c.id,
         categoryId: cat.id,
         subcategoryId: sub.id
@@ -2017,7 +2178,7 @@
           </div>
           ${
             item.card.imagen?.src
-              ? `<figure class="quiz-media ${item.card.imagen.src.includes("assets/luces/") ? "is-dark" : ""}"><img class="quiz-imagen" src="${escHtml(item.card.imagen.src)}" alt="${escHtml(item.card.imagen.alt || "")}"></figure>`
+              ? `<figure class="quiz-media ${item.card.imagen.src.includes("assets/luces/") ? "is-dark" : ""}"><img class="quiz-imagen is-zoomable-img" title="Tocá para ampliar" src="${escHtml(item.card.imagen.src)}" alt="${escHtml(item.card.imagen.alt || "")}"></figure>`
               : ""
           }
           <p class="quiz-pregunta">${escHtml(item.card.pregunta)}</p>
@@ -2159,7 +2320,7 @@
           </div>
           ${
             item.card.imagen?.src
-              ? `<figure class="quiz-media ${item.card.imagen.src.includes("assets/luces/") ? "is-dark" : ""}"><img class="quiz-imagen" src="${escHtml(item.card.imagen.src)}" alt="${escHtml(item.card.imagen.alt || "")}"></figure>`
+              ? `<figure class="quiz-media ${item.card.imagen.src.includes("assets/luces/") ? "is-dark" : ""}"><img class="quiz-imagen is-zoomable-img" title="Tocá para ampliar" src="${escHtml(item.card.imagen.src)}" alt="${escHtml(item.card.imagen.alt || "")}"></figure>`
               : ""
           }
           <p class="quiz-pregunta">${escHtml(item.card.pregunta)}</p>
@@ -2316,6 +2477,268 @@
     });
     dom.entrenamientoBody.querySelector("#btn-sim-repasar-err")?.addEventListener("click", () => abrirEntrenamiento("falladas", true));
     dom.entrenamientoBody.querySelector("#btn-sim-home")?.addEventListener("click", () => mostrarHome(true));
+  }
+
+  // ============================================================================
+  // Lightbox Zoom para Diagramas e Imágenes + Buscador Global (Ctrl+K)
+  // ============================================================================
+  function normalizarBusqueda(txt) {
+    return String(txt || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function aplicarEscalaLightbox() {
+    if (!dom.lightboxImg || !dom.lightboxZoomReset) return;
+    const s = state.lightbox.escala;
+    dom.lightboxImg.style.transform = `scale(${s})`;
+    dom.lightboxZoomReset.textContent = `${Math.round(s * 100)}%`;
+  }
+
+  function abrirLightbox(src, caption = "", esOscura = false, rawSrc = "") {
+    if (!dom.lightboxModal || !dom.lightboxImg || !src) return;
+    cerrarMenusFlotantes();
+    state.lightbox = {
+      abierto: true,
+      src: rawSrc || src,
+      caption: caption || "Diagrama náutico",
+      escala: 1
+    };
+    dom.lightboxImg.src = src;
+    dom.lightboxImg.alt = state.lightbox.caption;
+    if (dom.lightboxCaption) {
+      dom.lightboxCaption.textContent = state.lightbox.caption;
+    }
+    if (dom.lightboxStage) {
+      dom.lightboxStage.classList.toggle("is-dark-img", Boolean(esOscura));
+    }
+    aplicarEscalaLightbox();
+    dom.lightboxModal.hidden = false;
+  }
+
+  function cerrarLightbox() {
+    if (!dom.lightboxModal || dom.lightboxModal.hidden) return;
+    dom.lightboxModal.hidden = true;
+    state.lightbox.abierto = false;
+    state.lightbox.escala = 1;
+    if (dom.lightboxImg) {
+      dom.lightboxImg.style.transform = "scale(1)";
+    }
+  }
+
+  function abrirBuscadorGlobal() {
+    if (!dom.searchModal || !dom.searchInput) return;
+    if (window.HorizonteAuth && (!window.HorizonteAuth.isAuthenticated() || window.HorizonteAuth.isModalOpen())) {
+      return;
+    }
+    cerrarMenusFlotantes();
+    cerrarLightbox();
+    state.buscadorAbierto = true;
+    dom.searchModal.hidden = false;
+    dom.searchInput.value = "";
+    renderResultadosBusqueda("");
+    window.setTimeout(() => dom.searchInput.focus(), 10);
+  }
+
+  function cerrarBuscadorGlobal() {
+    if (!dom.searchModal || dom.searchModal.hidden) return;
+    dom.searchModal.hidden = true;
+    state.buscadorAbierto = false;
+  }
+
+  function buscarEnPrograma(queryRaw) {
+    const q = normalizarBusqueda(queryRaw);
+    if (q.length < 2) return [];
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const coincideTodos = (textoNorm) => tokens.every((t) => textoNorm.includes(t));
+
+    const hits = [];
+    const vistos = new Set();
+
+    state.categorias.forEach((cat) => {
+      cat.subcategorias.forEach((sub) => {
+        const tituloSubNorm = normalizarBusqueda(`${cat.titulo} ${sub.titulo} ${sub.resumen || ""}`);
+        if (coincideTodos(tituloSubNorm)) {
+          const key = `sub:${sub.id}`;
+          if (!vistos.has(key)) {
+            vistos.add(key);
+            hits.push({
+              score: normalizarBusqueda(sub.titulo).includes(q) ? 100 : 80,
+              tipo: sub.tipoEspecial === "meteo15" ? "Herramienta" : "Tema · Apunte",
+              esPractica: false,
+              titulo: sub.titulo,
+              snippet: `${cat.titulo} — ${sub.resumen || sub.teoria?.introduccion || ""}`,
+              catId: cat.id,
+              subId: sub.id,
+              modo: "apunte"
+            });
+          }
+        }
+
+        // Fórmulas
+        (sub.teoria?.formulas || []).forEach((f) => {
+          const blob = normalizarBusqueda(`${f.titulo} ${f.expresion} ${f.explicacion}`);
+          if (coincideTodos(blob)) {
+            const key = `form:${sub.id}:${f.titulo}`;
+            if (!vistos.has(key)) {
+              vistos.add(key);
+              hits.push({
+                score: 76,
+                tipo: "Fórmula",
+                esPractica: false,
+                titulo: `${f.titulo} (${f.expresion})`,
+                snippet: `${cat.titulo} · ${sub.titulo} — ${f.explicacion || ""}`,
+                catId: cat.id,
+                subId: sub.id,
+                modo: "apunte"
+              });
+            }
+          }
+        });
+
+        // Reglas mnemotécnicas
+        (sub.teoria?.mnemotecnias || []).forEach((m) => {
+          const blob = normalizarBusqueda(`${m.regla} ${m.significado}`);
+          if (coincideTodos(blob)) {
+            const key = `mn:${sub.id}:${m.regla}`;
+            if (!vistos.has(key)) {
+              vistos.add(key);
+              hits.push({
+                score: 74,
+                tipo: "Mnemotecnia",
+                esPractica: false,
+                titulo: m.regla,
+                snippet: `${cat.titulo} · ${sub.titulo} — ${m.significado || ""}`,
+                catId: cat.id,
+                subId: sub.id,
+                modo: "apunte"
+              });
+            }
+          }
+        });
+
+        // Secciones de teoría
+        (sub.teoria?.secciones || []).forEach((sec) => {
+          const puntosTxt = (sec.puntos || []).join(" ");
+          const blob = normalizarBusqueda(`${sec.titulo} ${puntosTxt}`);
+          if (coincideTodos(blob)) {
+            const key = `sec:${sub.id}:${sec.titulo}`;
+            if (!vistos.has(key)) {
+              vistos.add(key);
+              const puntoMatch =
+                (sec.puntos || []).find((p) => coincideTodos(normalizarBusqueda(p))) ||
+                (sec.puntos || [])[0] ||
+                "";
+              hits.push({
+                score: normalizarBusqueda(sec.titulo).includes(q) ? 72 : 55,
+                tipo: "Apunte",
+                esPractica: false,
+                titulo: `${sec.titulo} · ${sub.titulo}`,
+                snippet: puntoMatch.length > 130 ? `${puntoMatch.slice(0, 129)}…` : puntoMatch,
+                catId: cat.id,
+                subId: sub.id,
+                modo: "apunte"
+              });
+            }
+          }
+        });
+
+        // Flashcards filtradas por perfil activo
+        obtenerFlashcardsFiltradas(sub).forEach((card) => {
+          const blob = normalizarBusqueda(`${card.pregunta} ${card.explicacion || ""}`);
+          if (coincideTodos(blob)) {
+            const key = `card:${card.id}`;
+            if (!vistos.has(key)) {
+              vistos.add(key);
+              hits.push({
+                score: 48,
+                tipo: "Pregunta · Práctica",
+                esPractica: true,
+                titulo: card.pregunta,
+                snippet: `${cat.titulo} · ${sub.titulo}`,
+                catId: cat.id,
+                subId: sub.id,
+                modo: "practica",
+                cardId: card.id
+              });
+            }
+          }
+        });
+      });
+    });
+
+    hits.sort((a, b) => b.score - a.score);
+    return hits.slice(0, 18);
+  }
+
+  function abrirResultadoBusqueda(hit) {
+    cerrarBuscadorGlobal();
+    if (!hit) return;
+    seleccionarCategoria(hit.catId, true, hit.subId, hit.modo);
+    if (hit.modo === "practica" && hit.cardId) {
+      const mazo = state.mazos.get(hit.subId) || [];
+      const idx = mazo.findIndex((c) => c.id === hit.cardId);
+      if (idx >= 0) {
+        state.indiceTarjeta.set(hit.subId, idx);
+        const sub = obtenerSubcategoriaActiva();
+        if (sub) renderPractica(sub);
+      }
+    }
+  }
+
+  function renderResultadosBusqueda(queryRaw) {
+    if (!dom.searchResults || !dom.searchMeta) return;
+    const q = String(queryRaw || "").trim();
+    if (q.length < 2) {
+      dom.searchMeta.textContent =
+        "Escribí al menos 2 letras para buscar en las 5 áreas, apuntes, fórmulas, mnemotecnias y flashcards.";
+      dom.searchResults.innerHTML =
+        `<div class="search-empty">Probá con <strong>boya cardinal</strong>, <strong>pampero</strong>, <strong>declinación</strong>, <strong>remolque</strong> o <strong>fondeo</strong>.</div>`;
+      return;
+    }
+
+    const resultados = buscarEnPrograma(q);
+    dom.searchMeta.textContent = resultados.length
+      ? `${resultados.length} resultado${resultados.length === 1 ? "" : "s"} para «${q}»`
+      : `Sin resultados para «${q}»`;
+
+    dom.searchResults.innerHTML = "";
+    if (!resultados.length) {
+      dom.searchResults.innerHTML = `<div class="search-empty">No encontramos coincidencias. Probá con otra palabra clave náutica.</div>`;
+      return;
+    }
+
+    resultados.forEach((hit) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "search-result-item";
+      btn.setAttribute("role", "option");
+
+      const top = document.createElement("div");
+      top.className = "search-result-top";
+
+      const title = document.createElement("span");
+      title.className = "search-result-title";
+      title.textContent = hit.titulo;
+
+      const badge = document.createElement("span");
+      badge.className = `search-result-badge${hit.esPractica ? " is-practica" : ""}`;
+      badge.textContent = hit.tipo;
+
+      top.appendChild(title);
+      top.appendChild(badge);
+
+      const snip = document.createElement("p");
+      snip.className = "search-result-snippet";
+      snip.textContent = hit.snippet || "";
+
+      btn.appendChild(top);
+      btn.appendChild(snip);
+      btn.addEventListener("click", () => abrirResultadoBusqueda(hit));
+      dom.searchResults.appendChild(btn);
+    });
   }
 
   function registrarEventos() {
@@ -2476,11 +2899,92 @@
       });
     }
 
+    // Buscador global (botón navbar + modal)
+    dom.btnGlobalSearch?.addEventListener("click", abrirBuscadorGlobal);
+    dom.searchClose?.addEventListener("click", cerrarBuscadorGlobal);
+    dom.searchModal?.addEventListener("click", (event) => {
+      if (event.target === dom.searchModal) cerrarBuscadorGlobal();
+    });
+    dom.searchInput?.addEventListener("input", () => {
+      renderResultadosBusqueda(dom.searchInput.value);
+    });
+    dom.searchInput?.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        const primero = dom.searchResults?.querySelector(".search-result-item");
+        if (primero) {
+          event.preventDefault();
+          primero.click();
+        }
+      }
+    });
+
+    // Lightbox Zoom para diagramas e imágenes (Apunte, Práctica y Simulacro)
+    dom.quizImagen?.addEventListener("click", () => {
+      if (!dom.quizImagen.src) return;
+      const esOscura = dom.quizMedia?.classList.contains("is-dark");
+      const cap =
+        (dom.quizImagenCaption && !dom.quizImagenCaption.hidden && dom.quizImagenCaption.textContent) ||
+        dom.quizImagen.alt ||
+        "Imagen de práctica";
+      abrirLightbox(dom.quizImagen.src, cap, esOscura, dom.quizImagen.getAttribute("src"));
+    });
+
+    dom.entrenamientoBody?.addEventListener("click", (event) => {
+      const img = event.target?.closest?.("img.quiz-imagen");
+      if (!img || !img.src) return;
+      const fig = img.closest(".quiz-media");
+      abrirLightbox(img.src, img.alt || "Imagen de examen", Boolean(fig?.classList.contains("is-dark")), img.getAttribute("src"));
+    });
+
+    dom.lightboxClose?.addEventListener("click", cerrarLightbox);
+    dom.lightboxStage?.addEventListener("click", (event) => {
+      if (event.target === dom.lightboxStage) cerrarLightbox();
+    });
+    dom.lightboxImg?.addEventListener("dblclick", () => {
+      state.lightbox.escala = state.lightbox.escala > 1.2 ? 1 : 1.85;
+      aplicarEscalaLightbox();
+    });
+    dom.lightboxZoomIn?.addEventListener("click", () => {
+      state.lightbox.escala = Math.min(3, Number((state.lightbox.escala + 0.35).toFixed(2)));
+      aplicarEscalaLightbox();
+    });
+    dom.lightboxZoomOut?.addEventListener("click", () => {
+      state.lightbox.escala = Math.max(0.75, Number((state.lightbox.escala - 0.35).toFixed(2)));
+      aplicarEscalaLightbox();
+    });
+    dom.lightboxZoomReset?.addEventListener("click", () => {
+      state.lightbox.escala = 1;
+      aplicarEscalaLightbox();
+    });
+    dom.lightboxDownload?.addEventListener("click", () => {
+      if (!state.lightbox.src) return;
+      if (window.HorizonteExportApuntes && typeof window.HorizonteExportApuntes.descargarFiguraHD === "function") {
+        window.HorizonteExportApuntes.descargarFiguraHD(state.lightbox.src, state.lightbox.caption, "png");
+      } else {
+        window.open(state.lightbox.src, "_blank", "noopener");
+      }
+    });
+
     document.addEventListener("keydown", (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (state.buscadorAbierto) cerrarBuscadorGlobal();
+        else abrirBuscadorGlobal();
+        return;
+      }
       if (event.key === "Escape") {
+        if (state.lightbox.abierto) {
+          cerrarLightbox();
+          return;
+        }
+        if (state.buscadorAbierto) {
+          cerrarBuscadorGlobal();
+          return;
+        }
         cerrarMenusFlotantes();
         return;
       }
+      if (state.lightbox.abierto || state.buscadorAbierto) return;
       if (
         window.HorizonteAuth &&
         (!window.HorizonteAuth.isAuthenticated() || window.HorizonteAuth.isModalOpen())

@@ -86,5 +86,6 @@
     <text x="261" y="154" text-anchor="middle" font-size="8.5" fill="#4b6273">2º/3º Rizo</text>
     <text x="261" y="165" text-anchor="middle" font-size="8.5" fill="#4b6273">+ Tormentín</text>
   </g>
-  <text x="631" y="254" text-anchor="middle" font-size="9.8" font-weight="700" fill="#116268">Regla de oro: si pensás "¿tendría que tomar un rizo?", ya es hora de tomarlo.</text>
+  <text x="631" y="246" text-anchor="middle" font-size="9.5" font-weight="700" fill="#116268">Regla de oro: si pensás "¿tendría que tomar un rizo?",</text>
+  <text x="631" y="260" text-anchor="middle" font-size="9.5" font-weight="700" fill="#116268">ya es hora de tomarlo.</text>
 </svg>

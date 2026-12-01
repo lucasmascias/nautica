@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=15">
-  <link rel="stylesheet" href="planificador/planificador.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="planificador/planificador.css?v=10">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -42,7 +42,7 @@
       </p>
 
       <ul class="auth-gate-benefits">
-        <li>5 áreas oficiales y 30 temas en Modo Apunte y Práctica</li>
+        <li>5 áreas oficiales y 31 temas en Modo Apunte y Práctica</li>
         <li>Progreso guardado en la nube asociado a tu cuenta</li>
         <li>Cambiá de Timonel a Patrón cuando apruebes tu examen</li>
       </ul>
@@ -86,6 +86,21 @@
       </nav>
 
       <div class="nav-actions">
+        <button
+          id="btn-global-search"
+          type="button"
+          class="nav-search-btn"
+          aria-label="Buscar temas, fórmulas y preguntas (Ctrl+K)"
+          title="Buscar en todo el programa (Ctrl+K)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="nav-search-label">Buscar</span>
+          <kbd class="nav-search-kbd">Ctrl+K</kbd>
+        </button>
+
         <div id="progreso-global-wrap" class="nav-progreso-wrap">
           <button
             id="progreso-global"
@@ -188,7 +203,7 @@
           <p class="hero-eyebrow">Programa oficial · Timonel y Patrón de Yate</p>
           <h1>Estudiá náutica con estructura clara y práctica activa</h1>
           <p class="hero-description">
-            Recorré las 5 áreas oficiales y sus 30 temas en <strong>Modo Apunte</strong> con diagramas, fórmulas y reglas
+            Recorré las 5 áreas oficiales y sus 31 temas en <strong>Modo Apunte</strong> con diagramas, fórmulas y reglas
             mnemotécnicas, o entrená para el examen en <strong>Modo Práctica</strong> y <strong>Simulacro</strong>.
           </p>
           <div class="hero-quick-actions">
@@ -535,19 +550,74 @@
     </div>
   </div>
 
+  <!-- Modal de Buscador Global (Ctrl+K) -->
+  <div
+    id="global-search-modal"
+    class="search-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="global-search-label"
+    hidden
+  >
+    <div class="search-modal-card">
+      <div class="search-modal-head">
+        <label id="global-search-label" for="global-search-input" class="search-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </label>
+        <input
+          id="global-search-input"
+          type="search"
+          class="search-modal-input"
+          placeholder="Buscar tema, fórmula, regla o pregunta (ej. boya cardinal, pampero, Dm, remolque)..."
+          autocomplete="off"
+        />
+        <button id="global-search-close" type="button" class="btn-icon-close" aria-label="Cerrar buscador">&times;</button>
+      </div>
+      <div id="global-search-meta" class="search-modal-meta">Escribí al menos 2 letras para buscar en las 5 áreas, apuntes, fórmulas y flashcards.</div>
+      <div id="global-search-results" class="search-modal-results" role="listbox" aria-label="Resultados de búsqueda"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox de Zoom para Diagramas e Imágenes -->
+  <div
+    id="img-lightbox-modal"
+    class="lightbox-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Vista ampliada de diagrama"
+    hidden
+  >
+    <div class="lightbox-toolbar">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <div class="lightbox-actions">
+        <button id="lightbox-zoom-out" type="button" class="lightbox-btn" aria-label="Alejar">&minus;</button>
+        <button id="lightbox-zoom-reset" type="button" class="lightbox-btn" aria-label="Tamaño normal">100%</button>
+        <button id="lightbox-zoom-in" type="button" class="lightbox-btn" aria-label="Acercar">+</button>
+        <button id="lightbox-download" type="button" class="lightbox-btn lightbox-btn-accent">Descargar PNG</button>
+        <button id="lightbox-close" type="button" class="lightbox-btn lightbox-btn-close" aria-label="Cerrar vista ampliada">&times;</button>
+      </div>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <script src="supabase-config.js?v=10" defer></script>
   <script src="auth.js?v=12" defer></script>
-  <script src="exportador-apuntes.js?v=1" defer></script>
+  <script src="exportador-apuntes.js?v=2" defer></script>
   <script src="meteo-asistente.js?v=1" defer></script>
-  <script src="planificador/estima.js?v=3" defer></script>
-  <script src="planificador/ruteo.js?v=3" defer></script>
+  <script src="planificador/estima.js?v=4" defer></script>
+  <script src="planificador/ruteo.js?v=4" defer></script>
   <script src="planificador/carta-shn.js?v=5" defer></script>
   <script src="planificador/meteo.js?v=2" defer></script>
   <script src="planificador/storage.js?v=1" defer></script>
   <script src="planificador/exportador.js?v=5" defer></script>
-  <script src="planificador/planificador.js?v=10" defer></script>
-  <script src="app.js?v=18" defer></script>
+  <script src="planificador/planificador.js?v=11" defer></script>
+  <script src="app.js?v=19" defer></script>
 </body>
 </html>

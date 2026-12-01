@@ -21,59 +21,80 @@
   }) {
     const E = window.HorizonteEstima;
     const dist = E.distanciaMN(p1.lat, p1.lon, p2.lat, p2.lon);
-    const pasos = Math.max(4, Math.min(24, Math.ceil(dist * 2.2)));
+    const pasos = Math.max(3, Math.min(20, Math.ceil(dist * 2.0)));
     const margenMN = Number(velero.margen_respeto_mn || 0.15);
+    const margenTierra = Math.max(0.08, margenMN * 0.7);
+    const margenBanco = margenMN * 0.65;
+    const margenRef = margenMN * 0.75;
     const caladoMin = Number(velero.calado_m || 1.2) + Number(velero.resguardo_quilla_m || 0.35);
-    const tierras = region?.tierras_exclusion || [];
-    const bancos = region?.bancos_peligros || [];
-    const refulados = region?.refulados || [];
 
-    for (let s = 1; s <= pasos; s++) {
-      const f = s / pasos;
-      const lat = p1.lat + (p2.lat - p1.lat) * f;
-      const lon = p1.lon + (p2.lon - p1.lon) * f;
+    const segMinLat = p1.lat < p2.lat ? p1.lat : p2.lat;
+    const segMaxLat = p1.lat > p2.lat ? p1.lat : p2.lat;
+    const segMinLon = p1.lon < p2.lon ? p1.lon : p2.lon;
+    const segMaxLon = p1.lon > p2.lon ? p1.lon : p2.lon;
+    const padLat = Math.max(margenMN, 0.2) / 60 + 0.002;
+    const padLon = Math.max(margenMN, 0.2) / 42 + 0.003;
 
-      // 1. Tierra e islas con margen de respeto
-      for (let i = 0; i < tierras.length; i++) {
-        if (E.distanciaPuntoAPoligonoMN(lat, lon, tierras[i].poligono) < Math.max(0.08, margenMN * 0.7)) {
-          return false;
-        }
-      }
-
-      // 2. Profundidad real (sonda + marea) en ese punto y horario
-      const tS = new Date(horaInicio.getTime() + duracionH * f * 3600000);
-      const marea = obtenerMarea(lat, lon, tS);
-      const env = E.evaluarSondaYEntorno(region, lat, lon);
-      if (env.enTierra) return false;
-      if (env.sonda_prs_m + marea.altura_m < caladoMin) {
-        return false;
-      }
-
-      // 3. Respeto lateral a bancos y refulados no navegables para este calado
-      if (!env.canal) {
-        for (let i = 0; i < bancos.length; i++) {
-          const b = bancos[i];
-          if (b.sonda_prs_m + marea.altura_m < caladoMin) {
-            if (E.distanciaPuntoAPoligonoMN(lat, lon, b.poligono) < margenMN * 0.65) {
-              return false;
-            }
-          }
-        }
-        for (let i = 0; i < refulados.length; i++) {
-          const r = refulados[i];
-          if (r.sonda_prs_m + marea.altura_m < caladoMin) {
-            if (E.distanciaPuntoAPoligonoMN(lat, lon, r.poligono) < margenMN * 0.75) {
-              return false;
-            }
-          }
-        }
+    // Prefiltrar polígonos por AABB del segmento (descarta >90% de polígonos en O(1))
+    const tierrasRaw = region?.tierras_exclusion || [];
+    const tierrasCerca = [];
+    for (let i = 0; i < tierrasRaw.length; i++) {
+      const bb = E.obtenerBboxPoligono(tierrasRaw[i].poligono);
+      if (
+        bb &&
+        segMaxLat + padLat >= bb.minLat &&
+        segMinLat - padLat <= bb.maxLat &&
+        segMaxLon + padLon >= bb.minLon &&
+        segMinLon - padLon <= bb.maxLon
+      ) {
+        tierrasCerca.push(tierrasRaw[i]);
       }
     }
 
-    // 4. Margen de respeto a peligros puntuales (pecios, rocas, boyas de peligro)
+    const bancosRaw = region?.bancos_peligros || [];
+    const bancosCerca = [];
+    for (let i = 0; i < bancosRaw.length; i++) {
+      const bb = E.obtenerBboxPoligono(bancosRaw[i].poligono);
+      if (
+        bb &&
+        segMaxLat + padLat >= bb.minLat &&
+        segMinLat - padLat <= bb.maxLat &&
+        segMaxLon + padLon >= bb.minLon &&
+        segMinLon - padLon <= bb.maxLon
+      ) {
+        bancosCerca.push(bancosRaw[i]);
+      }
+    }
+
+    const refuladosRaw = region?.refulados || [];
+    const refuladosCerca = [];
+    for (let i = 0; i < refuladosRaw.length; i++) {
+      const bb = E.obtenerBboxPoligono(refuladosRaw[i].poligono);
+      if (
+        bb &&
+        segMaxLat + padLat >= bb.minLat &&
+        segMinLat - padLat <= bb.maxLat &&
+        segMaxLon + padLon >= bb.minLon &&
+        segMinLon - padLon <= bb.maxLon
+      ) {
+        refuladosCerca.push(refuladosRaw[i]);
+      }
+    }
+
+    // 4. Margen de respeto a peligros puntuales (pecios, rocas, boyas de peligro) con prefiltro AABB
     if (Array.isArray(peligrosPuntuales)) {
+      const pelPadLat = margenMN / 60 + 0.001;
+      const pelPadLon = margenMN / 42 + 0.002;
       for (let i = 0; i < peligrosPuntuales.length; i++) {
         const pel = peligrosPuntuales[i];
+        if (
+          pel.lat < segMinLat - pelPadLat ||
+          pel.lat > segMaxLat + pelPadLat ||
+          pel.lon < segMinLon - pelPadLon ||
+          pel.lon > segMaxLon + pelPadLon
+        ) {
+          continue;
+        }
         const dSeg = E.distanciaPuntoASegmentoMN(pel.lat, pel.lon, p1.lat, p1.lon, p2.lat, p2.lon);
         if (dSeg < margenMN) {
           return false;
@@ -82,7 +103,7 @@
     }
 
     // 5. Zonas de evitación reportadas por el navegante / comunidad
-    if (Array.isArray(reportesEvitar)) {
+    if (Array.isArray(reportesEvitar) && reportesEvitar.length) {
       for (let i = 0; i < reportesEvitar.length; i++) {
         const rep = reportesEvitar[i];
         if (!rep.evitar_en_simulacion) continue;
@@ -90,9 +111,75 @@
         const rLon = Number(rep.lon);
         if (!Number.isFinite(rLat) || !Number.isFinite(rLon)) continue;
         const rad = Math.max(0.15, Number(rep.radio_evitar_mn || 0.35));
+        const rPadLat = rad / 60 + 0.001;
+        const rPadLon = rad / 42 + 0.002;
+        if (
+          rLat < segMinLat - rPadLat ||
+          rLat > segMaxLat + rPadLat ||
+          rLon < segMinLon - rPadLon ||
+          rLon > segMaxLon + rPadLon
+        ) {
+          continue;
+        }
         const dSeg = E.distanciaPuntoASegmentoMN(rLat, rLon, p1.lat, p1.lon, p2.lat, p2.lon);
         if (dSeg < rad) {
           return false;
+        }
+      }
+    }
+
+    // Evaluar marea una sola vez para pasos cortos (<= 1.5 h) o interpolando inicio/fin en tramos largos
+    const midLat = (p1.lat + p2.lat) * 0.5;
+    const midLon = (p1.lon + p2.lon) * 0.5;
+    const tIniMs = horaInicio.getTime();
+    const usarMareaUnica = (duracionH || 0) <= 1.5;
+    const mareaMid = usarMareaUnica
+      ? obtenerMarea(midLat, midLon, new Date(tIniMs + (duracionH || 0) * 1800000))
+      : null;
+    const mareaIni = usarMareaUnica ? mareaMid : obtenerMarea(p1.lat, p1.lon, horaInicio);
+    const mareaFin = usarMareaUnica
+      ? mareaMid
+      : obtenerMarea(p2.lat, p2.lon, new Date(tIniMs + (duracionH || 0) * 3600000));
+
+    for (let s = 1; s <= pasos; s++) {
+      const f = s / pasos;
+      const lat = p1.lat + (p2.lat - p1.lat) * f;
+      const lon = p1.lon + (p2.lon - p1.lon) * f;
+
+      // 1. Tierra e islas con margen de respeto
+      for (let i = 0; i < tierrasCerca.length; i++) {
+        if (E.distanciaPuntoAPoligonoMN(lat, lon, tierrasCerca[i].poligono, margenTierra) < margenTierra) {
+          return false;
+        }
+      }
+
+      // 2. Profundidad real (sonda + marea) en ese punto y horario (modo rápido sin calidad de fondo)
+      const alturaMarea = usarMareaUnica
+        ? mareaMid.altura_m
+        : mareaIni.altura_m + (mareaFin.altura_m - mareaIni.altura_m) * f;
+      const env = E.evaluarSondaYEntorno(region, lat, lon, true);
+      if (env.enTierra) return false;
+      if (env.sonda_prs_m + alturaMarea < caladoMin) {
+        return false;
+      }
+
+      // 3. Respeto lateral a bancos y refulados no navegables para este calado
+      if (!env.canal) {
+        for (let i = 0; i < bancosCerca.length; i++) {
+          const b = bancosCerca[i];
+          if (b.sonda_prs_m + alturaMarea < caladoMin) {
+            if (E.distanciaPuntoAPoligonoMN(lat, lon, b.poligono, margenBanco) < margenBanco) {
+              return false;
+            }
+          }
+        }
+        for (let i = 0; i < refuladosCerca.length; i++) {
+          const r = refuladosCerca[i];
+          if (r.sonda_prs_m + alturaMarea < caladoMin) {
+            if (E.distanciaPuntoAPoligonoMN(lat, lon, r.poligono, margenRef) < margenRef) {
+              return false;
+            }
+          }
         }
       }
     }
@@ -108,11 +195,13 @@
     velero,
     obtenerViento,
     obtenerMarea,
-    obtenerCorriente
+    obtenerCorriente,
+    vientoPre,
+    corrientePre
   }) {
     const E = window.HorizonteEstima;
-    const viento = obtenerViento(nodo.lat, nodo.lon, nodo.tiempo);
-    const corriente = obtenerCorriente(nodo.lat, nodo.lon, nodo.tiempo);
+    const viento = vientoPre || obtenerViento(nodo.lat, nodo.lon, nodo.tiempo);
+    const corriente = corrientePre || obtenerCorriente(nodo.lat, nodo.lon, nodo.tiempo);
     const angMin = Number(velero.angulo_cenida_deg || 40);
     const umbral = Number(velero.umbral_motor_kt || 5.0);
     // Histéresis (+0.8 kt para izar velas al salir de motor)
@@ -307,11 +396,12 @@
     const isocronasVis = [];
     let mejorLlegada = null;
 
-    // Abanico relativo al rumbo hacia destino
+    // Abanico relativo al rumbo hacia destino (paso 10° + laylines exactos de ceñida por nodo)
     const offsets = [];
-    for (let o = -105; o <= 105; o += 7.5) {
+    for (let o = -100; o <= 100; o += 10) {
       offsets.push(o);
     }
+    const angMinVelero = Number(velero.angulo_cenida_deg || 40);
 
     for (let paso = 0; paso < maxPasos; paso++) {
       const candidatos = [];
@@ -321,6 +411,8 @@
         const nodo = frente[i];
         const distAlFin = E.distanciaMN(nodo.lat, nodo.lon, pB.lat, pB.lon);
         const rumboAlFin = E.rumboVerdadero(nodo.lat, nodo.lon, pB.lat, pB.lon);
+        const vientoNodo = obtenerViento(nodo.lat, nodo.lon, nodo.tiempo);
+        const corrienteNodo = obtenerCorriente(nodo.lat, nodo.lon, nodo.tiempo);
 
         // Probar llegada directa al destino si estamos cerca o en buena amura
         if (distAlFin <= distUmbralLlegada * 1.45) {
@@ -372,9 +464,16 @@
           }
         }
 
-        // Expandir abanico de rumbos
+        // Expandir abanico de rumbos + laylines exactos de ceñida (Babor y Estribor)
+        const rumbosProbar = new Array(offsets.length + 2);
         for (let k = 0; k < offsets.length; k++) {
-          const rv = E.normalizarAngulo(rumboAlFin + offsets[k]);
+          rumbosProbar[k] = E.normalizarAngulo(rumboAlFin + offsets[k]);
+        }
+        rumbosProbar[offsets.length] = E.normalizarAngulo(vientoNodo.dir + angMinVelero + 1);
+        rumbosProbar[offsets.length + 1] = E.normalizarAngulo(vientoNodo.dir - angMinVelero - 1);
+
+        for (let k = 0; k < rumbosProbar.length; k++) {
+          const rv = rumbosProbar[k];
           const av = avanzarPaso({
             nodo,
             rumboProa: rv,
@@ -382,7 +481,9 @@
             velero,
             obtenerViento,
             obtenerMarea,
-            obtenerCorriente
+            obtenerCorriente,
+            vientoPre: vientoNodo,
+            corrientePre: corrienteNodo
           });
           if (!av) continue;
 
@@ -449,7 +550,7 @@
 
       const nuevoFrente = Array.from(mejoresPorSector.values())
         .sort((a, b) => a.score - b.score)
-        .slice(0, 34)
+        .slice(0, 24)
         .map((x) => x.nodo);
 
       if (!nuevoFrente.length) break;

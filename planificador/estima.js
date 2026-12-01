@@ -383,16 +383,24 @@
   // ---- Mareas (SHN tabla anual + síntesis armónica de respaldo) ----
   function encontrarEstacionMarea(mareasData, lat, lon) {
     if (!mareasData || !mareasData.estaciones) return null;
-    let mejorKey = null;
-    let mejorDist = Infinity;
-    Object.entries(mareasData.estaciones).forEach(([key, est]) => {
-      const d = distanciaMN(lat, lon, est.lat, est.lon);
-      if (d < mejorDist) {
-        mejorDist = d;
-        mejorKey = key;
+    if (!mareasData._estList) {
+      mareasData._estList = Object.entries(mareasData.estaciones).map(([id, est]) => ({ id, ...est }));
+    }
+    const list = mareasData._estList;
+    const cosL = Math.cos(lat * DEG2RAD);
+    let mejor = null;
+    let mejorDistSq = Infinity;
+    for (let i = 0; i < list.length; i++) {
+      const est = list[i];
+      const dLat = lat - est.lat;
+      const dLon = (lon - est.lon) * cosL;
+      const d2 = dLat * dLat + dLon * dLon;
+      if (d2 < mejorDistSq) {
+        mejorDistSq = d2;
+        mejor = est;
       }
-    });
-    return mejorKey ? { id: mejorKey, ...mareasData.estaciones[mejorKey] } : null;
+    }
+    return mejor;
   }
 
   function alturaArmonica(estacion, fecha) {
@@ -567,7 +575,30 @@
   }
 
   // ---- Geometría para bancos, tierra, calado, fondo y peligros ----
+  function obtenerBboxPoligono(poly) {
+    if (!poly || !poly.length) return null;
+    if (poly._bbox) return poly._bbox;
+    let minLat = Infinity;
+    let maxLat = -Infinity;
+    let minLon = Infinity;
+    let maxLon = -Infinity;
+    for (let i = 0; i < poly.length; i++) {
+      const la = poly[i][0];
+      const lo = poly[i][1];
+      if (la < minLat) minLat = la;
+      if (la > maxLat) maxLat = la;
+      if (lo < minLon) minLon = lo;
+      if (lo > maxLon) maxLon = lo;
+    }
+    poly._bbox = { minLat, maxLat, minLon, maxLon };
+    return poly._bbox;
+  }
+
   function puntoEnPoligono(lat, lon, poly) {
+    const bb = obtenerBboxPoligono(poly);
+    if (!bb || lat < bb.minLat || lat > bb.maxLat || lon < bb.minLon || lon > bb.maxLon) {
+      return false;
+    }
     let inside = false;
     for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
       const yi = poly[i][0];
@@ -601,22 +632,39 @@
     return Math.hypot(px - projX, py - projY) * 60;
   }
 
-  function distanciaPuntoAPoligonoMN(lat, lon, poly) {
+  function distanciaPuntoAPoligonoMN(lat, lon, poly, maxDistMN) {
+    const bb = obtenerBboxPoligono(poly);
+    if (!bb) return Infinity;
+    if (maxDistMN > 0) {
+      const padLat = maxDistMN / 60;
+      const padLon = maxDistMN / 42; // conservador hasta ~45° de latitud
+      if (
+        lat < bb.minLat - padLat ||
+        lat > bb.maxLat + padLat ||
+        lon < bb.minLon - padLon ||
+        lon > bb.maxLon + padLon
+      ) {
+        return Infinity;
+      }
+    }
     if (puntoEnPoligono(lat, lon, poly)) return 0;
     let minD = Infinity;
     for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
       const d = distanciaPuntoASegmentoMN(lat, lon, poly[j][0], poly[j][1], poly[i][0], poly[i][1]);
-      if (d < minD) minD = d;
+      if (d < minD) {
+        minD = d;
+        if (maxDistMN > 0 && minD < maxDistMN) return minD;
+      }
     }
     return minD;
   }
 
-  function evaluarSondaYEntorno(region, lat, lon) {
+  function evaluarSondaYEntorno(region, lat, lon, soloProfundidad = false) {
     if (!region) {
       return { sonda_prs_m: 4.0, enTierra: false, banco: null, canal: null, fondo: "F / A (M / S)" };
     }
 
-    // 1. Chequear tierra/islas
+    // 1. Chequear tierra/islas (con prefiltro AABB)
     const tierras = region.tierras_exclusion || [];
     for (let i = 0; i < tierras.length; i++) {
       if (puntoEnPoligono(lat, lon, tierras[i].poligono)) {
@@ -630,15 +678,28 @@
       }
     }
 
-    // 2. Chequear si está sobre un canal dragado o paso seguro
+    // 2. Chequear si está sobre un canal dragado o paso seguro (con prefiltro AABB)
     const canales = region.canales || [];
     let canalEncontrado = null;
     for (let i = 0; i < canales.length; i++) {
       const c = canales[i];
       const traza = c.traza || [];
+      if (traza.length < 2) continue;
+      const bb = obtenerBboxPoligono(traza);
+      const ancho = c.ancho_mn || 0.2;
+      const padLat = ancho / 60 + 0.002;
+      const padLon = ancho / 42 + 0.003;
+      if (
+        lat < bb.minLat - padLat ||
+        lat > bb.maxLat + padLat ||
+        lon < bb.minLon - padLon ||
+        lon > bb.maxLon + padLon
+      ) {
+        continue;
+      }
       for (let k = 0; k < traza.length - 1; k++) {
         const d = distanciaPuntoASegmentoMN(lat, lon, traza[k][0], traza[k][1], traza[k + 1][0], traza[k + 1][1]);
-        if (d <= (c.ancho_mn || 0.2)) {
+        if (d <= ancho) {
           canalEncontrado = c;
           break;
         }
@@ -646,16 +707,21 @@
       if (canalEncontrado) break;
     }
 
-    // 3. Calidad de fondo más cercana
-    const fondos = region.calidad_fondos || [];
+    // 3. Calidad de fondo más cercana (se omite en modo rápido de ruteo donde solo importa sonda/entorno)
     let fondoTexto = "F / A (M / S)";
-    let bestFondoDist = Infinity;
-    for (let i = 0; i < fondos.length; i++) {
-      const f = fondos[i];
-      const d = distanciaMN(lat, lon, f.lat, f.lon);
-      if (d < bestFondoDist) {
-        bestFondoDist = d;
-        fondoTexto = `${f.nombre} [${f.codigo_es} · ${f.codigo_en}]`;
+    const cosL = Math.cos(lat * DEG2RAD);
+    if (!soloProfundidad) {
+      const fondos = region.calidad_fondos || [];
+      let bestFondoDistSq = Infinity;
+      for (let i = 0; i < fondos.length; i++) {
+        const f = fondos[i];
+        const dLat = lat - f.lat;
+        const dLon = (lon - f.lon) * cosL;
+        const d2 = dLat * dLat + dLon * dLon;
+        if (d2 < bestFondoDistSq) {
+          bestFondoDistSq = d2;
+          fondoTexto = `${f.nombre} [${f.codigo_es} · ${f.codigo_en}]`;
+        }
       }
     }
 
@@ -707,15 +773,18 @@
       };
     }
 
-    // 6. Interpolación IDW de sondas puntuales del Río de la Plata
+    // 6. Interpolación IDW rápida de sondas puntuales del Río de la Plata
     const sondas = region.sondas || [];
     if (sondas.length) {
       let sumW = 0;
       let sumV = 0;
+      const cosScale = 60 * cosL;
       for (let i = 0; i < sondas.length; i++) {
         const s = sondas[i];
-        const d = Math.max(0.15, distanciaMN(lat, lon, s.lat, s.lon));
-        const w = 1 / (d * d);
+        const dLat = (lat - s.lat) * 60;
+        const dLon = (lon - s.lon) * cosScale;
+        const d2 = dLat * dLat + dLon * dLon;
+        const w = 1 / (d2 > 0.0225 ? d2 : 0.0225);
         sumW += w;
         sumV += w * s.m;
       }
@@ -1278,6 +1347,7 @@
     calcularMareaEnInstante,
     generarCurvaMarea24h,
     calcularCorrientePorCarta,
+    obtenerBboxPoligono,
     puntoEnPoligono,
     distanciaPuntoASegmentoMN,
     distanciaPuntoAPoligonoMN,

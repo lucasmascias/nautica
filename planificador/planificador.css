@@ -1252,11 +1252,11 @@
 .plan-modal-card {
   width: 100%;
   max-width: 760px;
-  max-height: 90vh;
+  max-height: calc(100vh - 2rem);
   overflow-y: auto;
   background: #fff;
   border-radius: 14px;
-  padding: 1.25rem 1.4rem;
+  padding: 1.15rem 1.35rem 0;
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
 }
 
@@ -1265,13 +1265,17 @@
 }
 
 .plan-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #fff;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
   border-bottom: 1px solid var(--border);
-  padding-bottom: 0.65rem;
-  margin-bottom: 0.9rem;
+  margin: -1.15rem -1.35rem 0.85rem;
+  padding: 0.95rem 1.35rem 0.65rem;
 }
 
 .plan-modal-head h3 {
@@ -1315,11 +1319,15 @@
 }
 
 .plan-modal-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  background: #fff;
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
-  margin-top: 1rem;
-  padding-top: 0.75rem;
+  margin: 0.9rem -1.35rem 0;
+  padding: 0.75rem 1.35rem 0.95rem;
   border-top: 1px solid var(--border);
   flex-wrap: wrap;
 }
@@ -1378,6 +1386,46 @@
   .plan-hud-wind {
     flex-direction: column;
     gap: 5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .plan-map-shell {
+    height: 430px;
+  }
+  .plan-hud-card {
+    min-width: 112px;
+    padding: 5px 8px;
+    gap: 6px;
+  }
+  .plan-hud-arrow-box {
+    width: 28px;
+    height: 28px;
+  }
+  .plan-hud-value {
+    font-size: 0.76rem;
+  }
+  .plan-map-bottom-left {
+    bottom: 26px;
+    left: 8px;
+    right: 88px;
+    gap: 4px;
+  }
+  .plan-coords-pill,
+  .plan-bathy-legend {
+    display: none;
+  }
+  .plan-tide-pill,
+  .plan-meteo-pill {
+    font-size: 0.69rem;
+    padding: 3px 7px;
+  }
+  .plan-map-shell .leaflet-bottom.leaflet-left .leaflet-control-scale {
+    margin-bottom: 58px;
+  }
+  .plan-controls-cta {
+    margin-left: 0;
+    width: 100%;
   }
 }
 
@@ -2173,6 +2221,26 @@
   text-align: center;
   font-size: 0.86rem;
   color: #475569;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.plan-cmp-progress {
+  width: min(320px, 85%);
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.plan-cmp-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal-700, #116268), var(--safety-buoy, #d96b1f));
+  border-radius: 999px;
+  transition: width 0.16s ease;
 }
 
 .plan-cmp-table {
