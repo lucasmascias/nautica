@@ -80,15 +80,121 @@
     return "#fecaca";
   }
 
-  // Descarga pronóstico horario de las 3 zonas en un solo request (con fallback a 1 punto si Open-Meteo limita)
-  async function fetchPronostico3Zonas() {
-    const lats = ZONAS_METEO.map((z) => z.lat.toFixed(2)).join(",");
-    const lons = ZONAS_METEO.map((z) => z.lon.toFixed(2)).join(",");
-    const urlMulti =
-      `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}` +
-      `&hourly=${HOURLY_VARS}&wind_speed_unit=kn&timezone=auto&forecast_days=14`;
+  function symbolMetNoAWMO(sym) {
+    const s = String(sym || "").toLowerCase();
+    if (s.includes("thunder")) return 95;
+    if (s.includes("heavyrain")) return 65;
+    if (s.includes("rainshowers")) return 80;
+    if (s.includes("lightrain")) return 51;
+    if (s.includes("rain") || s.includes("sleet")) return 61;
+    if (s.includes("fog")) return 45;
+    if (s.includes("cloudy") && !s.includes("partly")) return 3;
+    if (s.includes("partlycloudy") || s.includes("fair")) return 2;
+    return 0;
+  }
 
-    const parseZonas = (json) => {
+  async function fetchMetNorway3Zonas() {
+    const MS_TO_KT = 1.943844;
+    const reqs = ZONAS_METEO.map(async (meta) => {
+      const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${meta.lat.toFixed(3)}&lon=${meta.lon.toFixed(3)}`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`MET.no HTTP ${resp.status}`);
+      const json = await resp.json();
+      const ts = json?.properties?.timeseries;
+      if (!Array.isArray(ts) || !ts.length) throw new Error("Sin timeseries MET.no");
+
+      const timesMs = [];
+      const time = [];
+      const wind_speed_10m = [];
+      const wind_gusts_10m = [];
+      const wind_direction_10m = [];
+      const pressure_msl = [];
+      const precipitation = [];
+      const precipitation_probability = [];
+      const weather_code = [];
+      const temperature_2m = [];
+      const cloud_cover = [];
+
+      for (let i = 0; i < ts.length; i++) {
+        const entry = ts[i];
+        const det = entry?.data?.instant?.details;
+        if (!det) continue;
+        const ms = new Date(entry.time).getTime();
+        const kt = Number((Number(det.wind_speed || 0) * MS_TO_KT).toFixed(1));
+        const gustRaw = Number(det.wind_speed_of_gust);
+        const gustKt = Number.isFinite(gustRaw)
+          ? Number((gustRaw * MS_TO_KT).toFixed(1))
+          : Number((kt * (kt >= 14 ? 1.32 : 1.24)).toFixed(1));
+        const n1 = entry?.data?.next_1_hours;
+        const n6 = entry?.data?.next_6_hours;
+        const prec = Number(n1?.details?.precipitation_amount ?? (n6?.details?.precipitation_amount ? n6.details.precipitation_amount / 6 : 0));
+        const sym = n1?.summary?.symbol_code || n6?.summary?.symbol_code || "";
+
+        timesMs.push(ms);
+        time.push(entry.time);
+        wind_speed_10m.push(kt);
+        wind_gusts_10m.push(Math.max(kt, gustKt));
+        wind_direction_10m.push(Number(det.wind_from_direction ?? 135));
+        pressure_msl.push(Number(det.air_pressure_at_sea_level ?? 1013.5));
+        precipitation.push(Number(prec.toFixed(2)));
+        precipitation_probability.push(prec > 0.1 ? 70 : 10);
+        weather_code.push(symbolMetNoAWMO(sym));
+        temperature_2m.push(Number(det.air_temperature ?? 20));
+        cloud_cover.push(Number(det.cloud_area_fraction ?? 25));
+      }
+
+      return {
+        ...meta,
+        timesMs,
+        hourly: {
+          time,
+          wind_speed_10m,
+          wind_gusts_10m,
+          wind_direction_10m,
+          pressure_msl,
+          precipitation,
+          precipitation_probability,
+          weather_code,
+          temperature_2m,
+          cloud_cover
+        }
+      };
+    });
+
+    const settled = await Promise.allSettled(reqs);
+    const zonas = settled.filter((r) => r.status === "fulfilled" && r.value?.timesMs?.length).map((r) => r.value);
+    if (!zonas.length) return null;
+    return {
+      fetchedAt: Date.now(),
+      proveedor: "MET Norway (ECMWF · 3 zonas)",
+      zonas,
+      aviso: ""
+    };
+  }
+
+  // Descarga pronóstico horario con redundancia automática: Open-Meteo -> MET Norway (ECMWF) -> Caché local
+  async function fetchPronostico3Zonas() {
+    const LS_KEY = "hn_meteo_cache_v2";
+    try {
+      const raw = window.localStorage.getItem(LS_KEY);
+      if (raw) {
+        const cached = JSON.parse(raw);
+        if (cached?.zonas?.length && Date.now() - cached.fetchedAt < 25 * 60000) {
+          return cached;
+        }
+      }
+    } catch (_e) {
+      // Ignorar errores de storage
+    }
+
+    const guardarCache = (obj) => {
+      try {
+        window.localStorage.setItem(LS_KEY, JSON.stringify(obj));
+      } catch (_e) {}
+      return obj;
+    };
+
+    const parseZonasOM = (json) => {
       const arr = Array.isArray(json) ? json : [json];
       const zonas = [];
       for (let i = 0; i < arr.length; i++) {
@@ -105,43 +211,42 @@
       return zonas;
     };
 
+    // 1. Intentar Open-Meteo (3 zonas)
     try {
+      const lats = ZONAS_METEO.map((z) => z.lat.toFixed(2)).join(",");
+      const lons = ZONAS_METEO.map((z) => z.lon.toFixed(2)).join(",");
+      const urlMulti =
+        `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}` +
+        `&hourly=${HOURLY_VARS}&wind_speed_unit=kn&timezone=auto&forecast_days=14`;
       const resp = await fetch(urlMulti);
       if (resp.ok) {
         const json = await resp.json();
         if (!json?.error) {
-          const zonas = parseZonas(json);
+          const zonas = parseZonasOM(json);
           if (zonas.length) {
-            return { fetchedAt: Date.now(), zonas, aviso: "" };
+            return guardarCache({ fetchedAt: Date.now(), proveedor: "Open-Meteo (3 zonas)", zonas, aviso: "" });
           }
         }
       }
     } catch (_e) {
-      // Intentar fallback de 1 punto
+      // Continuar con respaldo MET Norway
     }
 
+    // 2. Respaldo oficial automático: MET Norway (ECMWF · 3 zonas del Río de la Plata)
     try {
-      const urlSingle =
-        `https://api.open-meteo.com/v1/forecast?latitude=-34.55&longitude=-58.10` +
-        `&hourly=${HOURLY_VARS}&wind_speed_unit=kn&timezone=auto&forecast_days=14`;
-      const resp2 = await fetch(urlSingle);
-      if (resp2.ok) {
-        const json2 = await resp2.json();
-        if (!json2?.error) {
-          const zonas = parseZonas(json2);
-          if (zonas.length) {
-            return { fetchedAt: Date.now(), zonas, aviso: "" };
-          }
-        }
+      const metNo = await fetchMetNorway3Zonas();
+      if (metNo?.zonas?.length) {
+        return guardarCache(metNo);
       }
     } catch (_e2) {
-      // Offline / servicio sobrecargado
+      // Continuar a fallback final
     }
 
     return {
       fetchedAt: Date.now(),
+      proveedor: "Referencia (offline)",
       zonas: [],
-      aviso: "Open-Meteo no respondió en este instante; usando viento de referencia (SE 12 kt). Podés reintentar o usar Escenario ficticio."
+      aviso: "No se pudo conectar con los servidores meteorológicos en este instante; usando viento de referencia (SE 12 kt). Podés reintentar o usar Escenario ficticio."
     };
   }
 
@@ -324,7 +429,7 @@
       climaIcono: wmo.icono,
       climaTexto: wmo.texto,
       ola_m: estimarOlaRdP(kt, dir, lon),
-      fuente: "Open-Meteo 3 zonas",
+      fuente: cache?.proveedor || "Pronóstico real (3 zonas)",
       fueraRango
     };
   }
