@@ -2106,3 +2106,248 @@
   box-shadow: 0 0 0 3px rgba(234, 112, 25, 0.38), 0 2px 6px rgba(15, 23, 42, 0.45);
   pointer-events: none;
 }
+
+/* ---- Comparativa de Horarios (Ventana Óptima de Zarpada) & Superposición 2 Rutas ---- */
+.plan-modal-card-wide {
+  max-width: 980px;
+  width: min(96vw, 980px);
+}
+
+.plan-cmp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.plan-cmp-best-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+  border: 1px solid #86efac;
+  border-left: 4px solid #16a34a;
+  border-radius: 9px;
+  padding: 0.58rem 0.8rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  color: #14532d;
+}
+
+.cmp-best-pill {
+  display: inline-block;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+.plan-cmp-table-wrap {
+  max-height: 52vh;
+  overflow: auto;
+  border: 1px solid #dbe4ee;
+  border-radius: 9px;
+}
+
+.plan-cmp-loading {
+  padding: 1.6rem 1rem;
+  text-align: center;
+  font-size: 0.86rem;
+  color: #475569;
+}
+
+.plan-cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.plan-cmp-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f1f5f9;
+  color: var(--navy-950);
+  text-align: left;
+  padding: 0.52rem 0.6rem;
+  border-bottom: 1.5px solid #cbd5e1;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.plan-cmp-table tbody td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.plan-cmp-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.plan-cmp-table tbody tr.is-best-row {
+  background: #f0fdf4;
+}
+
+.plan-cmp-table tbody tr.is-overlay-row {
+  background: #eff6ff;
+}
+
+.cmp-time-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cmp-sub {
+  font-size: 0.71rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.cmp-badge-star {
+  font-size: 0.65rem;
+  font-weight: 800;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+
+.cmp-badge-now {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: #ffedd5;
+  color: #9a3412;
+  border: 1px solid #fdba74;
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+
+.cmp-pill {
+  display: inline-block;
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.cmp-pill.is-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cmp-pill.is-precaucion {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cmp-pill.is-peligro {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.cmp-alerts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.cmp-alert-chip {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.cmp-alert-chip.is-peligro {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.cmp-alert-chip.is-precaucion {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.cmp-alert-chip.is-info {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.cmp-corr {
+  font-weight: 700;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.cmp-corr.is-favor {
+  color: #15803d;
+}
+
+.cmp-corr.is-contra {
+  color: #b91c1c;
+}
+
+.cmp-corr.is-cruzada {
+  color: #475569;
+}
+
+.cmp-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.plan-compare-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 530;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid #2563eb;
+  border-radius: 999px;
+  padding: 5px 10px 5px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy-950);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+}
+
+.cmp-dot-orange,
+.cmp-dot-blue {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.cmp-dot-orange {
+  background: #ea7019;
+}
+
+.cmp-dot-blue {
+  background: #2563eb;
+}

@@ -114,8 +114,11 @@
     const viento = obtenerViento(nodo.lat, nodo.lon, nodo.tiempo);
     const corriente = obtenerCorriente(nodo.lat, nodo.lon, nodo.tiempo);
     const angMin = Number(velero.angulo_cenida_deg || 40);
+    const umbral = Number(velero.umbral_motor_kt || 5.0);
+    // Histéresis (+0.8 kt para izar velas al salir de motor)
     const usaMotor = Boolean(
-      velero.usar_motor_bajo_viento && viento.kt < Number(velero.umbral_motor_kt || 5.0)
+      velero.usar_motor_bajo_viento &&
+      (nodo.usaMotor ? viento.kt < umbral + 0.8 : viento.kt < umbral)
     );
 
     const twaConSigno = E.diferenciaAngularConSigno(viento.dir, rumboProa);
@@ -153,7 +156,9 @@
       sog,
       amura,
       usaMotor,
-      vientoDir: viento.dir
+      vientoDir: viento.dir,
+      vientoKt: viento.kt,
+      corrEstado: corriente?.estado || "estoa"
     };
   }
 
@@ -248,7 +253,7 @@
     });
 
     const directaLimpia =
-      (!pruebaDirecta.en_zona_muerta || pruebaDirecta.usa_motor) &&
+      !pruebaDirecta.en_zona_muerta &&
       segmentLibreDeObstaculos({
         p1: pA,
         p2: pB,
@@ -261,7 +266,13 @@
         reportesEvitar
       });
 
-    if (directaLimpia && distDirecta <= 14) {
+    const estableDirecto =
+      !pruebaDirecta.es_mixto &&
+      !pruebaDirecta.cambio_marea &&
+      (pruebaDirecta.delta_viento_dir || 0) < 25 &&
+      (pruebaDirecta.delta_viento_kt || 0) < 5;
+
+    if (directaLimpia && distDirecta <= 12 && estableDirecto) {
       return {
         puntos: [pA, pB],
         isocronas: [],
@@ -276,6 +287,8 @@
     const numSectores = 48;
     const sectorDeg = 360 / numSectores;
 
+    const wIni = obtenerViento(pA.lat, pA.lon, horaInicio);
+    const cIni = obtenerCorriente(pA.lat, pA.lon, horaInicio);
     const nodoRaiz = {
       lat: pA.lat,
       lon: pA.lon,
@@ -283,6 +296,10 @@
       costoH: 0,
       amura: null,
       rumboProa: null,
+      usaMotor: Boolean(velero.usar_motor_bajo_viento && wIni.kt < Number(velero.umbral_motor_kt || 5.0)),
+      vientoDir: wIni.dir,
+      vientoKt: wIni.kt,
+      corrEstado: cIni?.estado || "estoa",
       padre: null
     };
 
@@ -321,7 +338,7 @@
             reportesEvitar
           });
           if (
-            (!tramoFin.en_zona_muerta || tramoFin.usa_motor) &&
+            !tramoFin.en_zona_muerta &&
             segmentLibreDeObstaculos({
               p1: nodo,
               p2: pB,
@@ -345,6 +362,10 @@
                 tiempo: tramoFin.eta,
                 costoH: costoTotal,
                 amura: tramoFin.usa_motor ? "M" : (tramoFin.amura.banda === "Estribor" ? "E" : "B"),
+                usaMotor: tramoFin.usa_motor,
+                vientoDir: tramoFin.viento?.dir,
+                vientoKt: tramoFin.viento?.kt,
+                corrEstado: tramoFin.corriente?.estado || "estoa",
                 padre: nodo
               };
             }
@@ -393,6 +414,10 @@
             tiempo: av.tiempo,
             costoH,
             amura: av.amura,
+            usaMotor: av.usaMotor,
+            vientoDir: av.vientoDir,
+            vientoKt: av.vientoKt,
+            corrEstado: av.corrEstado,
             rumboProa: av.rumboProa,
             distFin: nuevaDistFin,
             padre: nodo
@@ -553,6 +578,82 @@
     };
   }
 
+  function hayTransicionSignificativa(nodos, i, j, E) {
+    const ref = nodos[i + 1];
+    if (!ref) return false;
+    const distIJ = E.distanciaMN(nodos[i].lat, nodos[i].lon, nodos[j].lat, nodos[j].lon);
+    if (distIJ > 16) return true;
+    const tIni = nodos[i].tiempo ? nodos[i].tiempo.getTime() : 0;
+    const tFin = nodos[j].tiempo ? nodos[j].tiempo.getTime() : 0;
+    if (tIni && tFin && (tFin - tIni) / 3600000 > 3.2) return true;
+
+    for (let k = i + 2; k <= j; k++) {
+      const nk = nodos[k];
+      if (!nk) continue;
+      // 1. Nunca colapsar a través de un cambio Motor <-> Vela
+      if (typeof nk.usaMotor === "boolean" && typeof ref.usaMotor === "boolean" && nk.usaMotor !== ref.usaMotor) {
+        return true;
+      }
+      // 2. No colapsar a través de una inversión de corriente (creciente <-> bajante)
+      if (
+        ref.corrEstado &&
+        nk.corrEstado &&
+        ref.corrEstado !== "estoa" &&
+        nk.corrEstado !== "estoa" &&
+        nk.corrEstado !== ref.corrEstado
+      ) {
+        return true;
+      }
+      // 3. No colapsar frente a un borneo fuerte o cambio marcado de intensidad
+      if (Number.isFinite(ref.vientoDir) && Number.isFinite(nk.vientoDir)) {
+        if (Math.abs(E.diferenciaAngularConSigno(nk.vientoDir, ref.vientoDir)) >= 25) {
+          return true;
+        }
+      }
+      if (Number.isFinite(ref.vientoKt) && Number.isFinite(nk.vientoKt)) {
+        if (Math.abs(nk.vientoKt - ref.vientoKt) >= 5.5) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function nombreWaypointTransicion(ref, sig, distPrev, E) {
+    if (!ref || !sig) return "";
+    if (ref.usaMotor === true && sig.usaMotor === false) {
+      return `Izado de velas (${Math.round(sig.vientoKt || 0)} kt)`;
+    }
+    if (ref.usaMotor === false && sig.usaMotor === true) {
+      return `Motor auxiliar (${(sig.vientoKt || 0).toFixed(1)} kt)`;
+    }
+    if (ref.amura && sig.amura && ref.amura !== sig.amura && ref.amura !== "M" && sig.amura !== "M") {
+      return "Virada";
+    }
+    if (
+      ref.corrEstado &&
+      sig.corrEstado &&
+      ref.corrEstado !== "estoa" &&
+      sig.corrEstado !== "estoa" &&
+      ref.corrEstado !== sig.corrEstado
+    ) {
+      return `Cambio marea (${sig.corrEstado})`;
+    }
+    const dDir = Number.isFinite(ref.vientoDir) && Number.isFinite(sig.vientoDir)
+      ? Math.abs(E.diferenciaAngularConSigno(sig.vientoDir, ref.vientoDir))
+      : 0;
+    const dKt = Number.isFinite(ref.vientoKt) && Number.isFinite(sig.vientoKt)
+      ? Math.abs(sig.vientoKt - ref.vientoKt)
+      : 0;
+    if (dDir >= 25 || dKt >= 5.5) {
+      return `Borneo / Ajuste (${Math.round(sig.vientoKt || 0)} kt)`;
+    }
+    if (distPrev >= 13) {
+      return "Ajuste derrota";
+    }
+    return "Virada";
+  }
+
   function simplificarDerrotaNautica({
     nodos,
     velero,
@@ -567,13 +668,15 @@
       return nodos.map((n) => ({ lat: n.lat, lon: n.lon, nombre: n.nombre || "" }));
     }
     const E = window.HorizonteEstima;
-    const resultado = [nodos[0]];
+    const resultado = [{ ...nodos[0] }];
     let i = 0;
 
     while (i < nodos.length - 1) {
       let mejorJ = i + 1;
-      // Buscar el nodo más lejano alcanzable directamente en una sola pierna navegable y segura
+      // Buscar el nodo más lejano alcanzable directamente sin cruzar cambios de motor/vela,
+      // marea ni borneos fuertes, y libre de obstáculos
       for (let j = nodos.length - 1; j > i + 1; j--) {
+        if (hayTransicionSignificativa(nodos, i, j, E)) continue;
         const tramo = E.resolverPierna({
           indice: 0,
           p1: nodos[i],
@@ -587,7 +690,8 @@
           senales: peligrosPuntuales,
           reportesEvitar
         });
-        if (tramo.en_zona_muerta && !tramo.usa_motor) continue;
+        if (tramo.en_zona_muerta) continue;
+        if (tramo.es_mixto || tramo.cambio_marea) continue;
         const libre = segmentLibreDeObstaculos({
           p1: nodos[i],
           p2: nodos[j],
@@ -604,7 +708,14 @@
           break;
         }
       }
-      resultado.push(nodos[mejorJ]);
+      const nodoElegido = { ...nodos[mejorJ] };
+      if (mejorJ < nodos.length - 1 && !nodoElegido.nombre) {
+        const refPaso = nodos[i + 1];
+        const sigPaso = nodos[mejorJ + 1];
+        const distPrev = E.distanciaMN(nodos[i].lat, nodos[i].lon, nodoElegido.lat, nodoElegido.lon);
+        nodoElegido.nombre = nombreWaypointTransicion(refPaso, sigPaso, distPrev, E);
+      }
+      resultado.push(nodoElegido);
       i = mejorJ;
     }
 

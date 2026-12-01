@@ -82,6 +82,10 @@
     columnasVisibles: { ...COLUMNAS_DEFAULT },
     gruposMapa: {},
     routeLayerGroup: null,
+    compareLayer: null,
+    compareOverlay: null,
+    compareResultados: [],
+    compareRango: "dia_2h",
     hoverTrackLayer: null,
     directLineLayer: null,
     isocronasLayer: null,
@@ -349,6 +353,13 @@
             <button id="plan-ruler-clear" type="button" class="plan-btn plan-btn-primary plan-btn-sm">Salir</button>
           </div>
 
+          <!-- Banner de Superposición de 2 Horarios en Carta -->
+          <div id="plan-compare-banner" class="plan-compare-banner" hidden>
+            <span id="plan-compare-banner-text">Comparando 2 horarios en carta</span>
+            <button id="plan-compare-swap" type="button" class="plan-btn plan-btn-primary plan-btn-sm">Aplicar azul</button>
+            <button id="plan-compare-clear" type="button" class="plan-btn plan-btn-outline plan-btn-sm">&times; Quitar</button>
+          </div>
+
           <!-- Pie izquierdo: Coordenadas del cursor + Pill de Marea + Pill Meteo + Leyenda batimétrica SHN -->
           <div class="plan-map-bottom-left">
             <span id="plan-coords-pill" class="plan-coords-pill">34° 36.000' S · 058° 00.000' W</span>
@@ -570,6 +581,39 @@
           </div>
         </div>
       </div>
+
+      <!-- Modal 4: Comparativa de Horarios (Ventana Óptima de Zarpada) -->
+      <div id="plan-modal-compare" class="plan-modal-backdrop" role="dialog" aria-modal="true" hidden>
+        <div class="plan-modal-card plan-modal-card-wide">
+          <div class="plan-modal-head">
+            <div>
+              <h3>&#9201; Comparativa de Horarios · Ventana Óptima de Zarpada</h3>
+              <p id="plan-cmp-subtitle" style="font-size:0.8rem;color:#64748b;margin:2px 0 0;">Evaluando mareas, corrientes, viento y seguridad de calado hora por hora.</p>
+            </div>
+            <button type="button" class="btn-icon-close" data-close-modal="plan-modal-compare">&times;</button>
+          </div>
+          <div class="plan-cmp-toolbar">
+            <div class="plan-field" style="min-width:240px;">
+              <label for="plan-cmp-rango">Ventanas a evaluar</label>
+              <select id="plan-cmp-rango">
+                <option value="dia_2h">Día elegido cada 2 h (06:00 a 20:00)</option>
+                <option value="dia_1h">Día elegido cada 1 h (06:00 a 20:00)</option>
+                <option value="48h_3h">Día elegido + día siguiente cada 3 h</option>
+              </select>
+            </div>
+            <div class="plan-controls-cta">
+              <button id="plan-cmp-recalc" type="button" class="plan-btn plan-btn-primary plan-btn-sm">Recalcular ventanas</button>
+              <button id="plan-cmp-clear-overlay" type="button" class="plan-btn plan-btn-outline plan-btn-sm" hidden>Quitar superposición azul</button>
+            </div>
+          </div>
+          <div id="plan-cmp-best-banner" class="plan-cmp-best-banner" hidden></div>
+          <div id="plan-cmp-table-wrap" class="plan-cmp-table-wrap"></div>
+          <div class="plan-modal-footer">
+            <span style="font-size:0.75rem;color:#64748b;margin-right:auto;">Tip: tocá <strong>Superponer</strong> para ver una segunda ventana en azul punteado sobre la carta junto a tu derrota naranja.</span>
+            <button type="button" class="plan-btn plan-btn-outline" data-close-modal="plan-modal-compare">Cerrar</button>
+          </div>
+        </div>
+      </div>
     `;
   }
 
@@ -598,6 +642,7 @@
         </div>
         <div class="plan-controls-cta">
           <button id="plan-btn-simular" type="button" class="plan-btn plan-btn-primary">Simular derrota óptima</button>
+          <button id="plan-btn-comparar" type="button" class="plan-btn plan-btn-navy">&#9201; Comparar horarios</button>
           <button id="plan-btn-limpiar" type="button" class="plan-btn plan-btn-outline">Limpiar</button>
         </div>
       `;
@@ -611,6 +656,7 @@
         }
       });
       document.getElementById("plan-btn-simular").addEventListener("click", ejecutarSimulacionOptima);
+      document.getElementById("plan-btn-comparar").addEventListener("click", abrirModalComparativa);
       document.getElementById("plan-btn-limpiar").addEventListener("click", limpiarDerrota);
     } else if (state.modo === "manual") {
       strip.innerHTML = `
@@ -786,6 +832,7 @@
               <button id="plan-btn-reg-cargar" type="button" class="plan-btn plan-btn-outline">Cargar regata</button>
               <button id="plan-btn-reg-libre" type="button" class="plan-btn plan-btn-outline">Nueva libre</button>
               <button id="plan-btn-reg-simular" type="button" class="plan-btn plan-btn-primary">&#127942; Simular regata</button>
+              <button id="plan-btn-reg-comparar" type="button" class="plan-btn plan-btn-navy">&#9201; Comparar largadas</button>
             </div>
           </div>
           <div class="plan-regata-marks-strip">
@@ -847,6 +894,7 @@
         mostrarToast("Regata libre iniciada: hacé clic en la carta para fijar Largada, luego Boyas y Llegada.");
       });
       document.getElementById("plan-btn-reg-simular").addEventListener("click", simularRegata);
+      document.getElementById("plan-btn-reg-comparar").addEventListener("click", abrirModalComparativa);
 
       strip.querySelectorAll("[data-reg-toggle-side]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1296,6 +1344,7 @@
 
     state.laylinesLayer = window.L.layerGroup().addTo(state.map);
     state.regataLayer = window.L.layerGroup().addTo(state.map);
+    state.compareLayer = window.L.layerGroup().addTo(state.map);
     state.routeLayerGroup = window.L.layerGroup().addTo(state.map);
     state.hoverTrackLayer = window.L.layerGroup().addTo(state.map);
     state.boatNightLayer = window.L.layerGroup().addTo(state.map);
@@ -2333,6 +2382,20 @@
     const wPt = consultarVientoEnHora(latPt, lonPt, horaPt);
     const mPt = consultarMareaEnHora(latPt, lonPt, horaPt);
     const cPt = consultarCorrienteEnHora(latPt, lonPt, horaPt);
+    const dmPt = state.modo === "ficticio"
+      ? Number(state.ficticio.dm)
+      : E.declinacionMagnetica(latPt, lonPt, horaPt);
+    const inst = E.resolverTrianguloEnInstante({
+      cog: p.cog,
+      viento: wPt,
+      corriente: cPt,
+      dm: dmPt,
+      desvio: Number(state.veleroActivo?.desvio_compas_deg || 0),
+      velero: state.veleroActivo,
+      motorPrevio: false
+    });
+    const envPt = E.evaluarSondaYEntorno(state.region, latPt, lonPt);
+    const profPt = envPt ? (envPt.sonda_prs_m + mPt.altura_m).toFixed(2) : p.calado_determinante_m.toFixed(2);
 
     // Marcador deslizante sobre la línea de derrota
     if (state.hoverTrackLayer) {
@@ -2359,13 +2422,13 @@
     const html = `
       <div class="plan-insp-grid">
         <div class="plan-insp-kv"><span>Posición (${distPt}/${p.distancia_mn} MN)</span><strong style="font-size:0.74rem;font-family:monospace;">${E.formatoCoordNautica(latPt, true)}<br>${E.formatoCoordNautica(lonPt, false)}</strong></div>
-        <div class="plan-insp-kv"><span>Rumbo (Rv / Rm)</span><strong>${E.formatoGrados(p.rv)} / ${E.formatoGrados(p.rm)}</strong><span style="text-transform:none;font-weight:600;">COG ${E.formatoGrados(p.cog)} · ${p.sog} kt</span></div>
+        <div class="plan-insp-kv"><span>Rumbo instantáneo (Rv / Rm)</span><strong>${E.formatoGrados(inst.rv)} / ${E.formatoGrados(inst.rm)}</strong><span style="text-transform:none;font-weight:600;">COG ${E.formatoGrados(p.cog)} · ${inst.sog} kt (Vp ${inst.vp})</span></div>
         <div class="plan-insp-kv"><span>Viento a las ${E.formatoHoraLocal(horaPt)}</span><strong>${wPt.kt} kt${rachaTxt} · ${E.direccionCardinal(wPt.dir)}</strong><span style="text-transform:none;font-weight:600;">Desde ${E.formatoGrados(wPt.dir)}${wPt.ola_m ? ` · Ola ${wPt.ola_m}m` : ""}</span></div>
         <div class="plan-insp-kv"><span>Marea y Corriente</span><strong>→ ${E.formatoGrados(cPt.dir)} (${E.direccionCardinal(cPt.dir)}) · ${cPt.kt} kt</strong><span style="text-transform:none;font-weight:600;">${flechaMarea} (${mPt.altura_m >= 0 ? "+" : ""}${mPt.altura_m.toFixed(2)} m)</span></div>
       </div>
-      <div style="font-size:0.71rem;color:#475569;">${wPt.climaIcono || ""} ${esc(wPt.climaTexto || "")}${wPt.pressure ? ` · ${wPt.pressure} hPa` : ""} · Calado det.: <strong>${p.calado_determinante_m.toFixed(2)} m</strong></div>
+      <div style="font-size:0.71rem;color:#475569;">${wPt.climaIcono || ""} ${esc(wPt.climaTexto || "")}${wPt.pressure ? ` · ${wPt.pressure} hPa` : ""} · Prof. punto: <strong>${profPt} m</strong> (mín. borde ${p.calado_determinante_m.toFixed(2)} m)</div>
     `;
-    mostrarPreviewLateral(`Borde ${p.indice + 1}: ${w1} → ${w2}`, `Instante ${E.formatoHoraLocal(horaPt)} hs · ${p.amura.texto}`, html);
+    mostrarPreviewLateral(`Borde ${p.indice + 1}: ${w1} → ${w2}`, `Instante ${E.formatoHoraLocal(horaPt)} hs · ${inst.amura.texto}`, html);
   }
 
   function dibujarDerrotaEnMapa() {
@@ -2868,8 +2931,499 @@
     state.waypoints = [];
     state.piernas = [];
     state.isocronas = [];
+    quitarSuperposicionComparativa();
     cerrarFichaLateral();
     recalcularDerrota();
+  }
+
+  // ---- Comparativa de Horarios (Ventana Óptima de Zarpada) + Superposición en Carta ----
+  function dibujarRutaComparativaEnMapa() {
+    if (!state.compareLayer) return;
+    state.compareLayer.clearLayers();
+    const banner = document.getElementById("plan-compare-banner");
+    const bannerTxt = document.getElementById("plan-compare-banner-text");
+    const clearBtnModal = document.getElementById("plan-cmp-clear-overlay");
+
+    const ov = state.compareOverlay;
+    if (!ov || !ov.waypoints || ov.waypoints.length < 2) {
+      if (banner) banner.hidden = true;
+      if (clearBtnModal) clearBtnModal.hidden = true;
+      return;
+    }
+
+    const L = window.L;
+    const E = window.HorizonteEstima;
+    const coords = ov.waypoints.map((w) => [w.lat, w.lon]);
+    const poly = L.polyline(coords, {
+      color: "#2563eb",
+      weight: 3.6,
+      dashArray: "8 6",
+      opacity: 0.9
+    }).addTo(state.compareLayer);
+
+    vincularPanelInfo(poly, {
+      preview: () => ({
+        titulo: `Ruta comparada (azul): ${ov.label}`,
+        subtitulo: `Duración ${E.formatoDuracion(ov.durTotalH)} · ${ov.distTotal} MN · Calado mín. ${ov.caladoMin.toFixed(2)} m`,
+        html: `<div class="plan-insp-grid">
+          <div class="plan-insp-kv"><span>Zarpada → ETA</span><strong>${E.formatoHoraLocal(ov.fecha)} → ${E.formatoHoraLocal(ov.eta)}</strong></div>
+          <div class="plan-insp-kv"><span>Viento</span><strong>${ov.vientoIniKt}→${ov.vientoMaxKt} kt</strong></div>
+          <div class="plan-insp-kv"><span>Corriente</span><strong>${esc(ov.corrTexto)}</strong></div>
+          <div class="plan-insp-kv"><span>Motor / Viradas</span><strong>${ov.pctMotor}% · ${ov.viradas} vir.</strong></div>
+        </div>`
+      })
+    });
+
+    ov.waypoints.forEach((wp, idx) => {
+      if (idx === 0 || idx === ov.waypoints.length - 1) return;
+      L.circleMarker([wp.lat, wp.lon], {
+        radius: 4.5,
+        color: "#1d4ed8",
+        fillColor: "#dbeafe",
+        fillOpacity: 1,
+        weight: 2
+      }).addTo(state.compareLayer);
+    });
+
+    const primTxt = state.fechaZarpada ? E.formatoFechaHoraCorta(state.fechaZarpada) : "Principal";
+    if (banner && bannerTxt) {
+      bannerTxt.innerHTML = `<span class="cmp-dot-orange"></span>Principal (${esc(primTxt)}) vs <span class="cmp-dot-blue"></span>Comparada (${esc(ov.label)} · ${E.formatoDuracion(ov.durTotalH)})`;
+      banner.hidden = false;
+    }
+    if (clearBtnModal) clearBtnModal.hidden = false;
+  }
+
+  function quitarSuperposicionComparativa() {
+    state.compareOverlay = null;
+    dibujarRutaComparativaEnMapa();
+  }
+
+  function construirContextoComparativa() {
+    if (state.modo === "regata") {
+      if (!state.regata.largada || !state.regata.llegada) {
+        mostrarToast("Cargá una regata o marcá Largada y Llegada antes de comparar horarios.");
+        return null;
+      }
+      const secuencia = [
+        { nombre: state.regata.largada.nombre || "Largada", lat: state.regata.largada.lat, lon: state.regata.largada.lon },
+        ...state.regata.marcas.map((m, i) => ({ nombre: `B${i + 1} ${m.nombre} (${m.dejar_por})`, lat: m.lat, lon: m.lon })),
+        { nombre: state.regata.llegada.nombre || "Llegada", lat: state.regata.llegada.lat, lon: state.regata.llegada.lon }
+      ];
+      return {
+        tipo: "regata",
+        titulo: state.regata.nombre || "Regata",
+        secuencia
+      };
+    }
+
+    const origId = document.getElementById("plan-sel-origen")?.value;
+    const destId = document.getElementById("plan-sel-destino")?.value;
+    let pA = state.region?.puertos?.find((p) => p.id === origId);
+    let pB = state.region?.puertos?.find((p) => p.id === destId);
+    if ((!pA || !pB) && state.waypoints.length >= 2) {
+      pA = state.waypoints[0];
+      pB = state.waypoints[state.waypoints.length - 1];
+    }
+    if (!pA || !pB || (pA.lat === pB.lat && pA.lon === pB.lon)) {
+      mostrarToast("Elegí un origen y destino distintos para comparar ventanas de zarpada.");
+      return null;
+    }
+    return {
+      tipo: "travesia",
+      titulo: `${pA.nombre} → ${pB.nombre}`,
+      secuencia: [pA, pB]
+    };
+  }
+
+  function generarHorariosCandidatos(fechaBase, rango) {
+    const lista = [];
+    const base = new Date(fechaBase.getTime());
+    base.setMinutes(0, 0, 0);
+
+    if (rango === "dia_1h") {
+      for (let h = 6; h <= 20; h += 1) {
+        const d = new Date(base.getTime());
+        d.setHours(h, 0, 0, 0);
+        lista.push(d);
+      }
+    } else if (rango === "48h_3h") {
+      const inicio = new Date(base.getTime());
+      inicio.setHours(6, 0, 0, 0);
+      for (let step = 0; step <= 11; step++) {
+        lista.push(new Date(inicio.getTime() + step * 3 * 3600000));
+      }
+    } else {
+      // dia_2h por defecto (06 a 20 cada 2 h)
+      for (let h = 6; h <= 20; h += 2) {
+        const d = new Date(base.getTime());
+        d.setHours(h, 0, 0, 0);
+        lista.push(d);
+      }
+    }
+    return lista;
+  }
+
+  function evaluarVentanaZarpada(fechaCand, ctx) {
+    const E = window.HorizonteEstima;
+    const R = window.HorizonteRuteo;
+    const M = window.HorizonteMeteo;
+
+    const vientoCand = (lat, lon, f) => {
+      if (M) {
+        return M.consultarMeteo(
+          state.pronosticoCache,
+          lat,
+          lon,
+          f,
+          state.modo,
+          state.ficticio,
+          fechaCand
+        );
+      }
+      return consultarVientoEnHora(lat, lon, f);
+    };
+
+    const todosWps = [ctx.secuencia[0]];
+    let todasIso = [];
+    let reloj = new Date(fechaCand.getTime());
+
+    for (let i = 0; i < ctx.secuencia.length - 1; i++) {
+      const pA = ctx.secuencia[i];
+      const pB = ctx.secuencia[i + 1];
+      const res = R.simularDerrotaOptima({
+        origen: pA,
+        destino: pB,
+        horaZarpada: reloj,
+        velero: state.veleroActivo,
+        obtenerViento: vientoCand,
+        obtenerMarea: consultarMareaEnHora,
+        obtenerCorriente: consultarCorrienteEnHora,
+        region: state.region,
+        senales: state.senales,
+        reportesEvitar: state.reportes
+      });
+      if (res?.waypoints?.length >= 2) {
+        for (let k = 1; k < res.waypoints.length; k++) {
+          const wp = { ...res.waypoints[k] };
+          if (k === res.waypoints.length - 1) wp.nombre = pB.nombre;
+          todosWps.push(wp);
+        }
+        if (res.isocronas?.length) todasIso = todasIso.concat(res.isocronas);
+        const distTr = E.distanciaMN(pA.lat, pA.lon, pB.lat, pB.lon);
+        reloj = new Date(reloj.getTime() + (distTr / 5.2) * 3600000);
+      } else {
+        todosWps.push(pB);
+      }
+    }
+
+    // Resolver todas las piernas de esta ventana para obtener métricas exactas
+    const piernas = [];
+    let horaAct = new Date(fechaCand.getTime());
+    const dmOverride = state.modo === "ficticio" ? Number(state.ficticio.dm) : NaN;
+    for (let i = 0; i < todosWps.length - 1; i++) {
+      const p = E.resolverPierna({
+        indice: i,
+        p1: todosWps[i],
+        p2: todosWps[i + 1],
+        horaSalida: horaAct,
+        velero: state.veleroActivo,
+        obtenerViento: vientoCand,
+        obtenerMarea: consultarMareaEnHora,
+        obtenerCorriente: consultarCorrienteEnHora,
+        declinacionOverride: dmOverride,
+        region: state.region,
+        senales: state.senales,
+        reportesEvitar: state.reportes
+      });
+      piernas.push(p);
+      horaAct = p.eta;
+    }
+
+    const distTotal = Number(piernas.reduce((a, p) => a + p.distancia_mn, 0).toFixed(1));
+    const durTotalH = Number(piernas.reduce((a, p) => a + p.duracion_h, 0).toFixed(2));
+    const eta = piernas.length ? piernas[piernas.length - 1].eta : fechaCand;
+    const caladoMin = piernas.length ? Math.min(...piernas.map((p) => p.calado_determinante_m)) : 0;
+    const caladoBarco = Number(state.veleroActivo.calado_m || 1.2);
+    const caladoReq = caladoBarco + Number(state.veleroActivo.resguardo_quilla_m || 0.35);
+    const caladoEstado = caladoMin < caladoBarco ? "peligro" : caladoMin < caladoReq ? "precaucion" : "ok";
+
+    let viradas = 0;
+    let horasMotor = 0;
+    let corrParaPond = 0;
+    let vientoMaxKt = 0;
+    let vientoMaxDir = 0;
+    piernas.forEach((p, idx) => {
+      if (idx > 0 && p.amura.banda !== piernas[idx - 1].amura.banda && p.amura.banda !== "Motor" && piernas[idx - 1].amura.banda !== "Motor") {
+        viradas++;
+      }
+      horasMotor += p.duracion_h * ((p.pct_motor ?? (p.usa_motor ? 100 : 0)) / 100);
+      const cPara = (p.corriente?.kt || 0) * Math.cos(((p.corriente?.dir || 0) - p.cog) * Math.PI / 180);
+      corrParaPond += cPara * p.duracion_h;
+      const wPk = Math.max(p.viento?.kt || 0, p.viento_max_kt || 0);
+      if (wPk > vientoMaxKt) {
+        vientoMaxKt = wPk;
+        vientoMaxDir = p.viento?.dir || 0;
+      }
+    });
+    const pctMotor = durTotalH > 0 ? Math.round((horasMotor / durTotalH) * 100) : 0;
+    const corrMedia = durTotalH > 0 ? corrParaPond / durTotalH : 0;
+    const corrClase = corrMedia >= 0.12 ? "favor" : corrMedia <= -0.12 ? "contra" : "cruzada";
+    const corrTexto = corrClase === "favor"
+      ? `▲ A favor (+${corrMedia.toFixed(2)} kt)`
+      : corrClase === "contra"
+        ? `▼ En contra (${corrMedia.toFixed(2)} kt)`
+        : `⇄ Cruzada (${corrMedia >= 0 ? "+" : ""}${corrMedia.toFixed(2)} kt)`;
+
+    const vientoIniKt = Number((piernas[0]?.viento?.kt || 0).toFixed(1));
+    const vientoIniDir = piernas[0]?.viento?.dir || 0;
+    const tramosNoche = piernas.filter((p) => p.es_nocturno).length;
+    const llegaDeDia = piernas.length ? !piernas[piernas.length - 1].es_nocturno : true;
+
+    let alertasMeteo = [];
+    if (M) {
+      const serie = M.generarSerieMeteograma({
+        cache: state.pronosticoCache,
+        waypoints: todosWps,
+        piernas,
+        fechaZarpada: fechaCand,
+        modo: state.modo,
+        ficticio: state.ficticio
+      });
+      // Filtrar solo el tramo de viaje (desde -1h hasta fin de travesía) para puntuar alertas relevantes
+      const serieViaje = serie.filter((pt) => pt.horasRel >= -1 && pt.horasRel <= durTotalH + 2);
+      alertasMeteo = M.analizarAlertasMeteo(serieViaje.length >= 2 ? serieViaje : serie);
+    }
+
+    const cantPelMeteo = alertasMeteo.filter((a) => a.nivel === "peligro").length;
+    const cantPrecMeteo = alertasMeteo.filter((a) => a.nivel === "precaucion").length;
+
+    // Puntaje compuesto (menor = mejor ventana)
+    let score = durTotalH * 10;
+    if (caladoEstado === "peligro") score += 1000;
+    else if (caladoEstado === "precaucion") score += 120;
+    score += cantPelMeteo * 500 + cantPrecMeteo * 90;
+    if (vientoMaxKt >= 26) score += 160;
+    score += (pctMotor / 100) * 14;
+    score += viradas * 1.6;
+    if (!llegaDeDia) score += 8;
+
+    return {
+      fecha: fechaCand,
+      label: E.formatoFechaHoraCorta(fechaCand),
+      eta,
+      distTotal,
+      durTotalH,
+      caladoMin: Number(caladoMin.toFixed(2)),
+      caladoEstado,
+      vientoIniKt,
+      vientoIniDir,
+      vientoMaxKt: Number(vientoMaxKt.toFixed(1)),
+      vientoMaxDir,
+      alertasMeteo,
+      corrMedia,
+      corrClase,
+      corrTexto,
+      viradas,
+      pctMotor,
+      tramosNoche,
+      llegaDeDia,
+      waypoints: todosWps,
+      isocronas: todasIso,
+      score
+    };
+  }
+
+  function aplicarVentanaComparada(res) {
+    if (!res) return;
+    state.fechaZarpada = new Date(res.fecha.getTime());
+    const inp = document.getElementById("plan-inp-fecha");
+    if (inp) inp.value = fechaLocalParaInput(state.fechaZarpada);
+
+    state.waypoints = res.waypoints.map((w) => ({ ...w }));
+    state.isocronas = res.isocronas || [];
+    state.piernaSeleccionadaIdx = 0;
+
+    // Si la azul era la misma que acabamos de aplicar, quitar superposición redundante
+    if (state.compareOverlay && state.compareOverlay.fecha.getTime() === res.fecha.getTime()) {
+      quitarSuperposicionComparativa();
+    } else {
+      dibujarRutaComparativaEnMapa();
+    }
+
+    recalcularDerrota();
+    if (state.waypoints.length >= 2 && state.map) {
+      state.map.fitBounds(window.L.latLngBounds(state.waypoints.map((w) => [w.lat, w.lon])).pad(0.18));
+    }
+    const modal = document.getElementById("plan-modal-compare");
+    if (modal) modal.hidden = true;
+    mostrarToast(`Zarpada aplicada: ${res.label} (${window.HorizonteEstima.formatoDuracion(res.durTotalH)} · ${res.distTotal} MN).`);
+  }
+
+  async function abrirModalComparativa() {
+    const ctx = construirContextoComparativa();
+    if (!ctx) return;
+
+    const modal = document.getElementById("plan-modal-compare");
+    const sub = document.getElementById("plan-cmp-subtitle");
+    const sel = document.getElementById("plan-cmp-rango");
+    const wrap = document.getElementById("plan-cmp-table-wrap");
+    const best = document.getElementById("plan-cmp-best-banner");
+    if (!modal || !wrap) return;
+
+    if (sel) sel.value = state.compareRango || "dia_2h";
+    if (sub) {
+      sub.textContent = `${ctx.titulo} · Velero: ${state.veleroActivo.nombre} (calado ${Number(state.veleroActivo.calado_m).toFixed(2)} m + ${Number(state.veleroActivo.resguardo_quilla_m || 0.35).toFixed(2)} m resguardo)`;
+    }
+    if (best) best.hidden = true;
+    wrap.innerHTML = `<div class="plan-cmp-loading">Simulando ventanas de zarpada con mareas, corrientes y pronóstico horario...</div>`;
+    modal.hidden = false;
+
+    if (state.modo !== "ficticio") {
+      await obtenerPronosticoReal();
+    }
+    window.setTimeout(() => {
+      ejecutarComparativaHorarios(sel ? sel.value : "dia_2h");
+    }, 30);
+  }
+
+  function ejecutarComparativaHorarios(rango) {
+    const ctx = construirContextoComparativa();
+    const wrap = document.getElementById("plan-cmp-table-wrap");
+    if (!ctx || !wrap) return;
+
+    state.compareRango = rango || "dia_2h";
+    const candidatos = generarHorariosCandidatos(state.fechaZarpada, state.compareRango);
+    state.compareResultados = candidatos.map((f) => evaluarVentanaZarpada(f, ctx));
+    renderTablaComparativa();
+  }
+
+  function renderTablaComparativa() {
+    const wrap = document.getElementById("plan-cmp-table-wrap");
+    const bestEl = document.getElementById("plan-cmp-best-banner");
+    const resultados = state.compareResultados || [];
+    if (!wrap) return;
+    const E = window.HorizonteEstima;
+
+    if (!resultados.length) {
+      wrap.innerHTML = `<div class="plan-cmp-loading">No se pudieron evaluar ventanas para esta ruta.</div>`;
+      return;
+    }
+
+    let mejorIdx = 0;
+    for (let i = 1; i < resultados.length; i++) {
+      if (resultados[i].score < resultados[mejorIdx].score) mejorIdx = i;
+    }
+    const best = resultados[mejorIdx];
+
+    if (bestEl && best) {
+      const calTxt = best.caladoEstado === "ok"
+        ? `Calado OK (${best.caladoMin} m)`
+        : best.caladoEstado === "precaucion"
+          ? `Resguardo justo (${best.caladoMin} m)`
+          : `Atención calado (${best.caladoMin} m)`;
+      const metTxt = best.alertasMeteo.length
+        ? `${best.alertasMeteo.length} aviso(s) meteo`
+        : "Sin alertas meteo";
+      bestEl.innerHTML = `
+        <div>
+          <span class="cmp-best-pill">&#11088; Ventana recomendada</span>
+          <strong>${esc(best.label)} &rarr; ETA ${E.formatoHoraLocal(best.eta)}</strong>
+          <span>· ${E.formatoDuracion(best.durTotalH)} · ${best.distTotal} MN · ${calTxt} · ${esc(best.corrTexto)} · ${metTxt}</span>
+        </div>
+        <button id="plan-cmp-apply-best" type="button" class="plan-btn plan-btn-primary plan-btn-sm">Aplicar recomendada</button>
+      `;
+      bestEl.hidden = false;
+      const btnBest = document.getElementById("plan-cmp-apply-best");
+      if (btnBest) btnBest.addEventListener("click", () => aplicarVentanaComparada(best));
+    }
+
+    const actualMs = state.fechaZarpada ? state.fechaZarpada.getTime() : 0;
+    const rowsHtml = resultados
+      .map((r, idx) => {
+        const esBest = idx === mejorIdx;
+        const esActual = Math.abs(r.fecha.getTime() - actualMs) < 35 * 60000;
+        const esAzul = state.compareOverlay && state.compareOverlay.fecha.getTime() === r.fecha.getTime();
+        const calIcon = r.caladoEstado === "ok" ? "✓ OK" : r.caladoEstado === "precaucion" ? "⚠ Justo" : "✕ Varada";
+        const meteoBadges = r.alertasMeteo
+          .slice(0, 2)
+          .map((a) => `<span class="cmp-alert-chip is-${a.nivel}">${esc(a.titulo)}</span>`)
+          .join("");
+        const diaIcon = r.tramosNoche === 0 ? "☀ Día" : r.llegaDeDia ? "🌗 Mixta" : "🌙 Noct.";
+
+        return `
+          <tr class="${esBest ? "is-best-row" : ""} ${esAzul ? "is-overlay-row" : ""}">
+            <td>
+              <div class="cmp-time-main">
+                <strong>${esc(r.label)}</strong>
+                ${esBest ? '<span class="cmp-badge-star">&#11088; Recomendada</span>' : ""}
+                ${esActual ? '<span class="cmp-badge-now">Actual</span>' : ""}
+              </div>
+              <div class="cmp-sub">ETA ${E.formatoHoraLocal(r.eta)} · <strong>${E.formatoDuracion(r.durTotalH)}</strong></div>
+            </td>
+            <td>
+              <span class="cmp-pill is-${r.caladoEstado}">${calIcon}</span>
+              <div class="cmp-sub">Mín. ${r.caladoMin.toFixed(2)} m</div>
+            </td>
+            <td>
+              <div><strong>${r.vientoIniKt}→${r.vientoMaxKt} kt</strong> <span class="cmp-sub">${E.direccionCardinal(r.vientoIniDir)}→${E.direccionCardinal(r.vientoMaxDir)}</span></div>
+              <div class="cmp-alerts-row">${meteoBadges || '<span class="cmp-sub">Sin alertas</span>'}</div>
+            </td>
+            <td>
+              <span class="cmp-corr is-${r.corrClase}">${esc(r.corrTexto)}</span>
+            </td>
+            <td>
+              <div><strong>${r.distTotal} MN</strong> · ${r.viradas} vir.</div>
+              <div class="cmp-sub">${r.pctMotor}% motor · ${diaIcon}</div>
+            </td>
+            <td>
+              <div class="cmp-actions">
+                <button type="button" class="plan-btn plan-btn-primary plan-btn-sm" data-cmp-apply="${idx}">Aplicar</button>
+                <button type="button" class="plan-btn ${esAzul ? "plan-btn-navy" : "plan-btn-outline"} plan-btn-sm" data-cmp-overlay="${idx}" title="Superponer en azul punteado sobre la carta">${esAzul ? "Azul ✓" : "Superponer"}</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    wrap.innerHTML = `
+      <table class="plan-cmp-table">
+        <thead>
+          <tr>
+            <th>Zarpada &rarr; ETA</th>
+            <th>Calado / Agua</th>
+            <th>Viento y Meteo</th>
+            <th>Corriente</th>
+            <th>Derrota</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `;
+
+    wrap.querySelectorAll("[data-cmp-apply]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.cmpApply);
+        aplicarVentanaComparada(state.compareResultados[idx]);
+      });
+    });
+
+    wrap.querySelectorAll("[data-cmp-overlay]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.cmpOverlay);
+        const elegido = state.compareResultados[idx];
+        if (!elegido) return;
+        if (state.compareOverlay && state.compareOverlay.fecha.getTime() === elegido.fecha.getTime()) {
+          quitarSuperposicionComparativa();
+        } else {
+          state.compareOverlay = elegido;
+          dibujarRutaComparativaEnMapa();
+          mostrarToast(`Superpuesta en azul: zarpada ${elegido.label} (${E.formatoDuracion(elegido.durTotalH)}).`);
+        }
+        renderTablaComparativa();
+      });
+    });
   }
 
   // ---- Resumen, Tabla de Piernas con Columnas Desactivables y Triángulo SVG ----
@@ -3821,6 +4375,34 @@
     document.getElementById("plan-btn-report-sim").addEventListener("click", abrirModalReporte);
     document.getElementById("plan-btn-rep-enviar").addEventListener("click", enviarReporteSimulacion);
 
+    // Eventos de Comparativa de Horarios y Superposición Visual
+    const cmpRango = document.getElementById("plan-cmp-rango");
+    const cmpRecalc = document.getElementById("plan-cmp-recalc");
+    const cmpClearOv = document.getElementById("plan-cmp-clear-overlay");
+    const cmpBannerClear = document.getElementById("plan-compare-clear");
+    const cmpBannerSwap = document.getElementById("plan-compare-swap");
+
+    if (cmpRango) {
+      cmpRango.addEventListener("change", () => ejecutarComparativaHorarios(cmpRango.value));
+    }
+    if (cmpRecalc) {
+      cmpRecalc.addEventListener("click", () => ejecutarComparativaHorarios(cmpRango ? cmpRango.value : state.compareRango));
+    }
+    if (cmpClearOv) {
+      cmpClearOv.addEventListener("click", () => {
+        quitarSuperposicionComparativa();
+        renderTablaComparativa();
+      });
+    }
+    if (cmpBannerClear) {
+      cmpBannerClear.addEventListener("click", quitarSuperposicionComparativa);
+    }
+    if (cmpBannerSwap) {
+      cmpBannerSwap.addEventListener("click", () => {
+        if (state.compareOverlay) aplicarVentanaComparada(state.compareOverlay);
+      });
+    }
+
     // Cerrar modales y popovers con botón, backdrop o tecla Escape
     rootEl.querySelectorAll("[data-close-modal]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -3829,7 +4411,7 @@
       });
     });
 
-    ["plan-modal-boat", "plan-modal-pdf", "plan-modal-report"].forEach((id) => {
+    ["plan-modal-boat", "plan-modal-pdf", "plan-modal-report", "plan-modal-compare"].forEach((id) => {
       const m = document.getElementById(id);
       if (m) {
         m.addEventListener("click", (ev) => {
@@ -3854,7 +4436,7 @@
         }
         window.setTimeout(() => state.map && state.map.invalidateSize(), 100);
       }
-      ["plan-modal-boat", "plan-modal-pdf", "plan-modal-report"].forEach((id) => {
+      ["plan-modal-boat", "plan-modal-pdf", "plan-modal-report", "plan-modal-compare"].forEach((id) => {
         const m = document.getElementById(id);
         if (m && !m.hidden) m.hidden = true;
       });

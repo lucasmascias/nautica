@@ -86,8 +86,8 @@
       preset_base: "nautico_2",
       descripcion: "Velero clásico de gran eslora (diseño Germán Frers), alto rendimiento en travesía.",
       eslora_ft: 61,
-      calado_m: 2.40,
-      resguardo_quilla_m: 0.60,
+      calado_m: 1.70,
+      resguardo_quilla_m: 0.45,
       margen_respeto_mn: 0.25,
       angulo_cenida_deg: 38,
       desvio_compas_deg: 0,
@@ -745,42 +745,25 @@
     return `${c.organismo} ${c.codigo}`;
   }
 
-  // ---- Resolución matemática de Estima para una pierna (WP1 -> WP2) ----
-  function resolverPierna({
-    indice,
-    p1,
-    p2,
-    horaSalida,
+  // ---- Resolución instantánea del triángulo de velocidades para un punto/instante ----
+  function resolverTrianguloEnInstante({
+    cog,
+    viento,
+    corriente,
+    dm,
+    desvio = 0,
     velero,
-    obtenerViento,
-    obtenerMarea,
-    obtenerCorriente,
-    declinacionOverride,
-    region,
-    senales,
-    reportesEvitar
+    motorPrevio = false
   }) {
-    const dist = distanciaMN(p1.lat, p1.lon, p2.lat, p2.lon);
-    const cog = rumboVerdadero(p1.lat, p1.lon, p2.lat, p2.lon);
-    const midLat = (p1.lat + p2.lat) / 2;
-    const midLon = (p1.lon + p2.lon) / 2;
-
-    const viento = obtenerViento(midLat, midLon, horaSalida);
-    const marea = obtenerMarea(midLat, midLon, horaSalida);
-    const corriente = obtenerCorriente(midLat, midLon, horaSalida);
-    const dm = Number.isFinite(declinacionOverride)
-      ? declinacionOverride
-      : declinacionMagnetica(midLat, midLon, horaSalida);
-    const desvio = Number(velero.desvio_compas_deg || 0);
     const angMin = Number(velero.angulo_cenida_deg || 40);
-
+    const umbral = Number(velero.umbral_motor_kt || 5.0);
+    // Histéresis de +0.8 kt al salir de motor para evitar alternar en el límite exacto
+    const umbralIzado = umbral + 0.8;
     const usaMotor = Boolean(
-      velero.usar_motor_bajo_viento && viento.kt < Number(velero.umbral_motor_kt || 5.0)
+      velero.usar_motor_bajo_viento &&
+      (motorPrevio ? viento.kt < umbralIzado : viento.kt < umbral)
     );
 
-    // Resolución iterativa del triángulo de velocidades:
-    // Buscamos (Rv, Vp, Ab) tal que vector(Vp, Rs) + vector(Ic, DirC) = vector(SOG, COG)
-    // donde Rs = rumbo de superficie (tras abatimiento por viento).
     let rv = cog;
     let rs = cog;
     let vp = usaMotor ? Number(velero.velocidad_motor_kt || 5.5) : 4.5;
@@ -790,9 +773,8 @@
     let imposiblePorCorriente = false;
     let twaConSigno = diferenciaAngularConSigno(viento.dir, rv);
 
-    const ic = corriente.kt;
-    const dirC = corriente.dir;
-    // Componente de corriente perpendicular y paralela al COG
+    const ic = Number(corriente?.kt || 0);
+    const dirC = Number(corriente?.dir || 0);
     const angCvsCOG = (dirC - cog) * DEG2RAD;
     const cPerp = ic * Math.sin(angCvsCOG); // + empuja a estribor del COG
     const cPara = ic * Math.cos(angCvsCOG); // + a favor del COG
@@ -814,7 +796,6 @@
       }
       twaConSigno = diferenciaAngularConSigno(viento.dir, rv);
     } else {
-      // Iterar 6 pasos para acoplar Rv -> TWA -> Vp & Ab -> Rs -> deriva
       for (let iter = 0; iter < 6; iter++) {
         twaConSigno = diferenciaAngularConSigno(viento.dir, rv);
         const twaAbs = Math.abs(twaConSigno);
@@ -840,24 +821,176 @@
           sog = Math.max(0.2, vp * Math.cos(corrDeriva * DEG2RAD) + cPara);
         }
 
-        // Compensación de abatimiento hacia barlovento:
-        // si twaConSigno > 0 (viento entra por estribor -> abate a babor), orzamos a estribor (+)
         const signoViento = twaConSigno >= 0 ? 1 : -1;
         rv = normalizarAngulo(rs + signoViento * ab);
       }
 
-      // Verificación final de ángulo al viento con Rv convergente
       twaConSigno = diferenciaAngularConSigno(viento.dir, rv);
       if (Math.abs(twaConSigno) < angMin - 0.5) {
         enZonaMuerta = true;
       }
     }
 
-    // Rm = Rv - Dm (W negativo => suma |Dm|) ; Rc = Rm - Δ
     const rm = normalizarAngulo(rv - dm);
     const rc = normalizarAngulo(rm - desvio);
+    const amura = usaMotor
+      ? {
+          banda: "Motor",
+          punto: "Motor auxiliar",
+          texto: `Motor auxiliar (viento ${viento.kt.toFixed(1)} kt < ${umbral} kt)`
+        }
+      : nombreAmuraYPopa(twaConSigno, angMin);
 
-    const duracionH = dist > 0 ? dist / Math.max(0.2, sog) : 0;
+    return {
+      rv: Number(rv.toFixed(1)),
+      rs: Number(rs.toFixed(1)),
+      rm: Number(rm.toFixed(1)),
+      rc: Number(rc.toFixed(1)),
+      vp: Number(vp.toFixed(2)),
+      ab: Number(ab.toFixed(1)),
+      sog: Number(sog.toFixed(2)),
+      usaMotor,
+      enZonaMuerta,
+      imposiblePorCorriente,
+      twaConSigno,
+      twa_deg: Math.round(twaConSigno),
+      amura
+    };
+  }
+
+  // ---- Resolución matemática de Estima para una pierna (WP1 -> WP2) ----
+  // Integra por sub-pasos en bordes largos (> 4,5 MN) para reflejar evolución de viento,
+  // cambios de marea/corriente y transiciones Motor <-> Vela durante la navegación.
+  function resolverPierna({
+    indice,
+    p1,
+    p2,
+    horaSalida,
+    velero,
+    obtenerViento,
+    obtenerMarea,
+    obtenerCorriente,
+    declinacionOverride,
+    region,
+    senales,
+    reportesEvitar
+  }) {
+    const dist = distanciaMN(p1.lat, p1.lon, p2.lat, p2.lon);
+    const cog = rumboVerdadero(p1.lat, p1.lon, p2.lat, p2.lon);
+    const midLat = (p1.lat + p2.lat) / 2;
+    const midLon = (p1.lon + p2.lon) / 2;
+    const desvio = Number(velero.desvio_compas_deg || 0);
+    const angMin = Number(velero.angulo_cenida_deg || 40);
+
+    const numSub = dist > 4.5 ? Math.min(16, Math.max(2, Math.ceil(dist / 5.5))) : 1;
+    const subDist = dist / numSub;
+    const midSubIdx = Math.floor(numSub / 2);
+
+    let tActualMs = horaSalida.getTime();
+    let duracionH = 0;
+    let tiempoMotorH = 0;
+    let tiempoVelaH = 0;
+    let vpPond = 0;
+    let abPond = 0;
+    let motorEstado = false;
+    let enZonaMuerta = false;
+    let imposiblePorCorriente = false;
+
+    let repSol = null;
+    let repViento = null;
+    let repMarea = null;
+    let repCorriente = null;
+    let repDm = 0;
+
+    let vientoInicio = null;
+    let vientoFin = null;
+    let vientoMaxKt = -1;
+    let corrEstadosSet = new Set();
+    const transiciones = [];
+
+    for (let s = 0; s < numSub; s++) {
+      const fMid = (s + 0.5) / numSub;
+      const latS = p1.lat + (p2.lat - p1.lat) * fMid;
+      const lonS = p1.lon + (p2.lon - p1.lon) * fMid;
+      const tS = new Date(tActualMs);
+
+      const wS = obtenerViento(latS, lonS, tS);
+      const mS = obtenerMarea(latS, lonS, tS);
+      const cS = obtenerCorriente(latS, lonS, tS);
+      const dmS = Number.isFinite(declinacionOverride)
+        ? declinacionOverride
+        : declinacionMagnetica(latS, lonS, tS);
+
+      const solS = resolverTrianguloEnInstante({
+        cog,
+        viento: wS,
+        corriente: cS,
+        dm: dmS,
+        desvio,
+        velero,
+        motorPrevio: s > 0 ? motorEstado : false
+      });
+
+      if (s === 0) {
+        vientoInicio = wS;
+      } else if (solS.usaMotor !== motorEstado) {
+        transiciones.push({
+          tipo: solS.usaMotor ? "vela_a_motor" : "motor_a_vela",
+          hora: new Date(tActualMs),
+          dist_mn: Number((s * subDist).toFixed(1)),
+          viento_kt: Number(wS.kt.toFixed(1)),
+          viento_dir: Math.round(wS.dir)
+        });
+      }
+      motorEstado = solS.usaMotor;
+      vientoFin = wS;
+      if (wS.kt > vientoMaxKt) vientoMaxKt = wS.kt;
+      if (cS?.estado && cS.estado !== "estoa") corrEstadosSet.add(cS.estado);
+
+      if (solS.enZonaMuerta && !solS.usaMotor) enZonaMuerta = true;
+      if (solS.imposiblePorCorriente) imposiblePorCorriente = true;
+
+      const dtSub = dist > 0 ? subDist / Math.max(0.2, solS.sog) : 0;
+      duracionH += dtSub;
+      if (solS.usaMotor) tiempoMotorH += dtSub;
+      else tiempoVelaH += dtSub;
+      vpPond += solS.vp * dtSub;
+      abPond += solS.ab * dtSub;
+
+      if (s === midSubIdx || !repSol) {
+        repSol = solS;
+        repViento = wS;
+        repMarea = mS;
+        repCorriente = cS;
+        repDm = dmS;
+      }
+
+      tActualMs += dtSub * 3600000;
+    }
+
+    const viento = repViento;
+    const marea = repMarea;
+    const corriente = repCorriente;
+    const dm = repDm;
+    const rv = repSol.rv;
+    const rs = repSol.rs;
+    const rm = repSol.rm;
+    const rc = repSol.rc;
+    const twaConSigno = repSol.twaConSigno;
+    const vp = duracionH > 0 ? vpPond / duracionH : repSol.vp;
+    const ab = duracionH > 0 ? abPond / duracionH : repSol.ab;
+    const sog = duracionH > 0 ? dist / duracionH : repSol.sog;
+    const pctMotor = duracionH > 0
+      ? Math.round((tiempoMotorH / duracionH) * 100)
+      : (repSol.usaMotor ? 100 : 0);
+    const esMixto = tiempoMotorH > 0.02 && tiempoVelaH > 0.02;
+    const usaMotor = esMixto ? (pctMotor >= 50) : (tiempoMotorH > 0 || repSol.usaMotor);
+    const cambioMarea = corrEstadosSet.has("creciente") && corrEstadosSet.has("bajante");
+    const deltaVientoKt = vientoInicio && vientoFin ? Math.abs(vientoFin.kt - vientoInicio.kt) : 0;
+    const deltaVientoDir = vientoInicio && vientoFin
+      ? Math.abs(diferenciaAngularConSigno(vientoFin.dir, vientoInicio.dir))
+      : 0;
+
     const eta = new Date(horaSalida.getTime() + duracionH * 3600000);
     const horaMedia = new Date(horaSalida.getTime() + (duracionH / 2) * 3600000);
     const sol = calcularSol(midLat, midLon, horaMedia);
@@ -963,7 +1096,7 @@
       if (estado !== "peligro") estado = "precaucion";
       alertas.push(`Poco resguardo bajo quilla (${caladoDetMin.toFixed(2)} m vs ${caladoMinRequerido.toFixed(2)} m recomendados).`);
     }
-    if (enZonaMuerta && !usaMotor) {
+    if (enZonaMuerta) {
       estado = "peligro";
       alertas.push(`Rumbo dentro del ángulo muerto de ceñida (${Math.round(Math.abs(twaConSigno))}° < ${angMin}°): necesitás bordejear.`);
     }
@@ -976,9 +1109,24 @@
       alertas.push("Corriente transversal muy intensa respecto a la velocidad del barco.");
     }
 
-    const amuraInfo = usaMotor
-      ? { banda: "Motor", punto: "Motor auxiliar", texto: `Motor auxiliar (viento ${viento.kt.toFixed(1)} kt < ${velero.umbral_motor_kt} kt)` }
-      : nombreAmuraYPopa(twaConSigno, angMin);
+    let amuraInfo;
+    if (esMixto) {
+      const primeraTrans = transiciones[0];
+      const flecha = primeraTrans?.tipo === "motor_a_vela" ? "Motor → Vela" : "Vela → Motor";
+      amuraInfo = {
+        banda: pctMotor >= 50 ? "Motor" : nombreAmuraYPopa(twaConSigno, angMin).banda,
+        punto: `Mixto (${flecha})`,
+        texto: `${flecha} (${100 - pctMotor}% vela · viento ${vientoInicio.kt.toFixed(0)}→${vientoFin.kt.toFixed(0)} kt)`
+      };
+    } else if (usaMotor) {
+      amuraInfo = {
+        banda: "Motor",
+        punto: "Motor auxiliar",
+        texto: `Motor auxiliar (viento ${viento.kt.toFixed(1)} kt < ${velero.umbral_motor_kt} kt)`
+      };
+    } else {
+      amuraInfo = nombreAmuraYPopa(twaConSigno, angMin);
+    }
 
     return {
       indice,
@@ -1000,10 +1148,17 @@
       viento,
       marea,
       corriente,
-      abatimiento_deg: ab,
+      abatimiento_deg: Number(ab.toFixed(1)),
       twa_deg: Math.round(twaConSigno),
       amura: amuraInfo,
       usa_motor: usaMotor,
+      es_mixto: esMixto,
+      pct_motor: pctMotor,
+      cambio_marea: cambioMarea,
+      delta_viento_kt: Number(deltaVientoKt.toFixed(1)),
+      delta_viento_dir: Math.round(deltaVientoDir),
+      viento_max_kt: Number(Math.max(viento.kt, vientoMaxKt).toFixed(1)),
+      transiciones,
       en_zona_muerta: enZonaMuerta,
       es_nocturno: sol.esNoche,
       sol,
@@ -1128,6 +1283,7 @@
     distanciaPuntoAPoligonoMN,
     evaluarSondaYEntorno,
     cartaOficialParaPunto,
+    resolverTrianguloEnInstante,
     resolverPierna,
     renderTrianguloVelocidadesSVG
   };
