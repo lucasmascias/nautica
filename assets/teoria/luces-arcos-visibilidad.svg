@@ -2,15 +2,6 @@
   <rect x="0" y="0" width="820" height="285" rx="10" fill="#ffffff"/>
   <rect x="12" y="12" width="796" height="261" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
 
-  <!-- Left: Light sectors circle centered at (240, 142), R=94 -->
-  <!-- Tope outer arc 225° (from -112.5° to +112.5° around top 0°) -->
-  <!-- Center: 240, 142. Radius 94.
-       Top (0°): (240, 48)
-       +112.5° (112.5° CW from top -> angle 22.5° below horizontal right):
-         cos(22.5°)=0.9239, sin(22.5°)=0.3827 -> x = 240 + 86.8 = 326.8, y = 142 + 36.0 = 178.0
-       -112.5° (112.5° CCW from top -> left side):
-         x = 240 - 86.8 = 153.2, y = 142 + 36.0 = 178.0 -->
-
   <!-- Outer dashed arc for Tope 225° (R=108) -->
   <path d="M 140.2 183.3 A 108 108 0 1 1 339.8 183.3" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/>
   <text x="240" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Luz de Tope (Blanca): 225°</text>
@@ -22,12 +13,26 @@
   <!-- Stern/Alcance sector (White/Slate, 135°) -->
   <path d="M 240 142 L 326.8 178 A 94 94 0 0 1 153.2 178 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
 
-  <!-- Boat silhouette at center -->
-  <path d="M 240 105 C 254 122 256 148 252 172 L 228 172 C 224 148 226 122 240 105 Z" fill="#183446"/>
-  <circle cx="240" cy="126" r="4" fill="#fbbf24" stroke="#ffffff" stroke-width="1.2"/>
-  <circle cx="228" cy="144" r="3.5" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
-  <circle cx="252" cy="144" r="3.5" fill="#22c55e" stroke="#ffffff" stroke-width="1"/>
-  <circle cx="240" cy="170" r="3.5" fill="#ffffff" stroke="#183446" stroke-width="1"/>
+  <!-- Detailed top-down boat at center (240, 142) facing UP -->
+  <g transform="translate(240, 142) rotate(-90) scale(0.72)">
+    <path d="M-46,-19 L8,-21 Q40,-17 58,0 Q40,17 8,21 L-46,19 Z" fill="#183446" stroke="#0f172a" stroke-width="2.4"/>
+    <rect x="-38" y="-11" width="22" height="22" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+    <path d="M-10,-10 L18,-10 Q32,-7 38,0 Q32,7 18,10 L-10,10 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+  </g>
+
+  <!-- Light halos + bulbs -->
+  <!-- Tope (white/amber halo) -->
+  <circle cx="240" cy="126" r="8.5" fill="#fde047" opacity="0.45"/>
+  <circle cx="240" cy="126" r="4.2" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <!-- Port Red -->
+  <circle cx="225" cy="142" r="7.5" fill="#ef4444" opacity="0.38"/>
+  <circle cx="225" cy="142" r="3.8" fill="#ef4444" stroke="#ffffff" stroke-width="1.2"/>
+  <!-- Starboard Green -->
+  <circle cx="255" cy="142" r="7.5" fill="#22c55e" opacity="0.38"/>
+  <circle cx="255" cy="142" r="3.8" fill="#22c55e" stroke="#ffffff" stroke-width="1.2"/>
+  <!-- Stern White -->
+  <circle cx="240" cy="175" r="7.5" fill="#f8fafc" opacity="0.7"/>
+  <circle cx="240" cy="175" r="3.8" fill="#ffffff" stroke="#183446" stroke-width="1.3"/>
 
   <!-- Sector Labels -->
   <text x="84" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Babor (Roja)</text>
@@ -38,7 +43,6 @@
 
   <text x="240" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#183446">Alcance / Popa (Blanca): 135°</text>
 
-  <!-- Vertical divider -->
   <line x1="478" y1="34" x2="478" y2="252" stroke="#dbe4ee" stroke-width="1.2"/>
 
   <!-- Right: Rules summary -->

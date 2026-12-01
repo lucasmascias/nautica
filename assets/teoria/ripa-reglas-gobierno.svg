@@ -16,79 +16,80 @@
 
   <rect x="0" y="0" width="820" height="285" rx="10" fill="#ffffff"/>
 
-  <!-- Panel 1: De Frente (Motor) -->
+  <!-- Panel 1: De Frente (Motor) — cascos náuticos estilizados con cabina y luces -->
   <rect x="14" y="14" width="248" height="257" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
   <text x="138" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">De Frente (Motor)</text>
 
   <!-- Boat left going right -->
-  <path d="M 34 122 L 70 122 L 86 132 L 70 142 L 34 142 Z" fill="#1e3a5f"/>
-  <circle cx="68" cy="126" r="2.8" fill="#ef4444"/>
-  <circle cx="68" cy="138" r="2.8" fill="#22c55e"/>
-  <path d="M 90 132 Q 114 132 122 168" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <g transform="translate(60, 132) scale(0.56)">
+    <path d="M-42,-17 L-4,-19 Q28,-16 48,0 Q28,16 -4,19 L-42,17 Z" fill="#dbeafe" stroke="#183446" stroke-width="3.2"/>
+    <rect x="-32" y="-9" width="26" height="18" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="22" cy="-10" r="4.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>
+    <circle cx="22" cy="10" r="4.5" fill="#22c55e" stroke="#14532d" stroke-width="1"/>
+  </g>
+  <path d="M 90 132 Q 116 132 124 168" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-green)"/>
 
   <!-- Boat right going left -->
-  <path d="M 242 122 L 206 122 L 190 132 L 206 142 L 242 142 Z" fill="#1e3a5f"/>
-  <circle cx="208" cy="126" r="2.8" fill="#22c55e"/>
-  <circle cx="208" cy="138" r="2.8" fill="#ef4444"/>
-  <path d="M 186 132 Q 162 132 154 96" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <g transform="translate(216, 132) rotate(180) scale(0.56)">
+    <path d="M-42,-17 L-4,-19 Q28,-16 48,0 Q28,16 -4,19 L-42,17 Z" fill="#dbeafe" stroke="#183446" stroke-width="3.2"/>
+    <rect x="-32" y="-9" width="26" height="18" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="22" cy="-10" r="4.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>
+    <circle cx="22" cy="10" r="4.5" fill="#22c55e" stroke="#14532d" stroke-width="1"/>
+  </g>
+  <path d="M 186 132 Q 160 132 152 96" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-green)"/>
 
   <text x="138" y="218" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Ambos caen a estribor</text>
   <text x="138" y="238" text-anchor="middle" font-size="11.5" fill="#475569">(se pasan babor con babor)</text>
 
-  <!-- Panel 2: Cruce (Motor) -->
+  <!-- Panel 2: Cruce (Motor) — cascos náuticos estilizados -->
   <rect x="274" y="14" width="248" height="257" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
   <text x="398" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Cruce (Motor)</text>
 
-  <!-- Priority boat going left -->
-  <line x1="472" y1="114" x2="334" y2="114" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-green)"/>
-  <path d="M 486 105 L 452 105 L 438 114 L 452 123 L 486 123 Z" fill="#15803d"/>
-  <circle cx="456" cy="119" r="3" fill="#ef4444"/>
-  <text x="454" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Prioridad</text>
-  <text x="454" y="140" text-anchor="middle" font-size="10.5" fill="#dc2626">muestra luz roja</text>
+  <!-- Priority boat coming from starboard (going left) -->
+  <line x1="436" y1="114" x2="328" y2="114" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <g transform="translate(466, 114) rotate(180) scale(0.56)">
+    <path d="M-42,-17 L-4,-19 Q28,-16 48,0 Q28,16 -4,19 L-42,17 Z" fill="#bbf7d0" stroke="#14532d" stroke-width="3.2"/>
+    <rect x="-32" y="-9" width="26" height="18" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+    <circle cx="22" cy="-10" r="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.2"/>
+  </g>
+  <text x="462" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Prioridad</text>
+  <text x="462" y="140" text-anchor="middle" font-size="10.2" fill="#dc2626">muestra luz roja</text>
 
   <!-- Give-way boat going up -->
-  <path d="M 368 206 L 368 176 L 377 162 L 386 176 L 386 206 Z" fill="#dc2626"/>
-  <path d="M 377 158 Q 382 130 428 128" fill="none" stroke="#dc2626" stroke-width="2.3" stroke-dasharray="5 4" marker-end="url(#arr-red)"/>
-  <text x="334" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Cede</text>
+  <g transform="translate(376, 184) rotate(-90) scale(0.54)">
+    <path d="M-42,-17 L-4,-19 Q28,-16 48,0 Q28,16 -4,19 L-42,17 Z" fill="#fecaca" stroke="#991b1b" stroke-width="3.2"/>
+    <rect x="-32" y="-9" width="26" height="18" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  </g>
+  <path d="M 376 154 Q 382 128 426 126" fill="none" stroke="#dc2626" stroke-width="2.3" stroke-dasharray="5 4" marker-end="url(#arr-red)"/>
+  <text x="332" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Cede</text>
 
   <text x="398" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#183446">Pasa el que viene por estribor</text>
   <text x="398" y="250" text-anchor="middle" font-size="11" fill="#475569">Evitar cruzarle por la proa</text>
 
-  <!-- Panel 3: Veleros entre sí (vista cenital clara con casco, proa, flecha de rumbo y vela) -->
+  <!-- Panel 3: Veleros entre sí -->
   <rect x="534" y="14" width="272" height="257" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
   <text x="670" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Veleros entre sí</text>
 
-  <!-- Wind arrow at top center -->
   <g transform="translate(670, 48)">
     <line x1="0" y1="0" x2="0" y2="30" stroke="#0369a1" stroke-width="3" marker-end="url(#arr-blue)"/>
     <text x="12" y="18" font-size="11.5" font-weight="700" fill="#0369a1">Viento</text>
   </g>
 
-  <!-- Left Sailboat: Amurado a Babor (CEDE) — Bow pointing up-right (-32°), Wind hits PORT (upper-left), Sail fills to STARBOARD (lower-right) -->
   <g transform="translate(594, 128) rotate(-32) scale(0.62)">
-    <!-- Heading arrow out of bow -->
     <line x1="48" y1="0" x2="88" y2="0" stroke="#dc2626" stroke-width="3.2" stroke-dasharray="6,4"/>
     <polygon points="96,0 82,-8 82,8" fill="#dc2626"/>
-    <!-- Top-down sailboat hull -->
     <path d="M-42,-17 L-4,-19 Q28,-16 48,0 Q28,16 -4,19 L-42,17 Z" fill="#fecaca" stroke="#991b1b" stroke-width="2.8"/>
-    <!-- Curved filled sail bulging to leeward (starboard / +Y) -->
     <path d="M12,0 Q-14,19 -44,28 Q-20,34 12,0 Z" fill="#ffffff" stroke="#183446" stroke-width="2.4"/>
-    <!-- Mast -->
     <circle cx="12" cy="0" r="4" fill="#183446"/>
   </g>
   <text x="598" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Amurado a Babor</text>
   <text x="598" y="181" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">(CEDE)</text>
 
-  <!-- Right Sailboat: Amurado a Estribor (PASA) — Bow pointing up-left (-148°), Wind hits STARBOARD (upper-right), Sail fills to PORT (lower-left) -->
   <g transform="translate(746, 128) rotate(-148) scale(0.62)">
-    <!-- Heading arrow out of bow -->
     <line x1="48" y1="0" x2="88" y2="0" stroke="#15803d" stroke-width="3.2" stroke-dasharray="6,4"/>
     <polygon points="96,0 82,-8 82,8" fill="#15803d"/>
-    <!-- Top-down sailboat hull -->
     <path d="M-42,-17 L-4,-19 Q28,-16 48,0 Q28,16 -4,19 L-42,17 Z" fill="#bbf7d0" stroke="#14532d" stroke-width="2.8"/>
-    <!-- Curved filled sail bulging to leeward (port / -Y in rotated frame -> lower-left on screen) -->
     <path d="M12,0 Q-14,-19 -44,-28 Q-20,-34 12,0 Z" fill="#ffffff" stroke="#183446" stroke-width="2.4"/>
-    <!-- Mast -->
     <circle cx="12" cy="0" r="4" fill="#183446"/>
   </g>
   <text x="742" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Amurado a Estribor</text>

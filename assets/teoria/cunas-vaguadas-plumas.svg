@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" width="820" height="270" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="270" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Cuña vs Vaguada en Carta Sinóptica -->
+  <rect x="14" y="14" width="268" height="242" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="148" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Cuñas y Vaguadas (Sinóptica)</text>
+
+  <!-- Alta + Cuña (top) -->
+  <path d="M 38 118 Q 148 56 258 118" fill="none" stroke="#0369a1" stroke-width="2"/>
+  <path d="M 66 122 Q 148 76 230 122" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+  <circle cx="148" cy="112" r="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+  <text x="148" y="117" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">A</text>
+  <line x1="148" y1="62" x2="148" y2="96" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <text x="148" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">CUÑA (prolongación de Alta)</text>
+
+  <!-- Divider -->
+  <line x1="34" y1="138" x2="262" y2="138" stroke="#dbe4ee" stroke-width="1"/>
+
+  <!-- Baja + Vaguada (bottom) -->
+  <path d="M 38 156 Q 148 220 258 156" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <path d="M 66 152 Q 148 200 230 152" fill="none" stroke="#f87171" stroke-width="1.6"/>
+  <circle cx="148" cy="164" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="148" y="169" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">B</text>
+  <line x1="148" y1="180" x2="148" y2="216" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <text x="148" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">VAGUADA (prolongación de Baja)</text>
+  <text x="148" y="246" text-anchor="middle" font-size="9.8" fill="#475569">Aquí se ubican los frentes e inestabilidad</text>
+
+  <!-- Panel 2: Viento Teórico vs Viento Real (rozamiento 20°-30°) -->
+  <rect x="294" y="14" width="252" height="242" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="420" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Viento Teórico vs. Real</text>
+
+  <!-- Baja pressure center at top -->
+  <circle cx="420" cy="70" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="420" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">B</text>
+  <text x="486" y="74" font-size="10.2" font-weight="700" fill="#dc2626">1004 hPa</text>
+
+  <!-- Parallel isobars -->
+  <line x1="316" y1="116" x2="524" y2="116" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="520" y="111" text-anchor="end" font-size="9.5" fill="#64748b">1008 hPa</text>
+  <line x1="316" y1="160" x2="524" y2="160" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="520" y="155" text-anchor="end" font-size="9.5" fill="#64748b">1012 hPa</text>
+
+  <!-- Theoretical wind parallel to isobar -->
+  <line x1="336" y1="160" x2="478" y2="160" stroke="#0369a1" stroke-width="2.6" stroke-dasharray="5 3" marker-end="url(#arr-b)"/>
+  <text x="414" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Viento teórico (paralelo a isobaras)</text>
+
+  <!-- Real wind deflected 20-30° toward Low -->
+  <line x1="336" y1="160" x2="474" y2="112" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-r)"/>
+  <path d="M 412 160 A 76 76 0 0 0 406 136" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="428" y="148" font-size="10.5" font-weight="800" fill="#dc2626">20°–30°</text>
+  <text x="404" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Viento REAL (por fricción)</text>
+
+  <text x="420" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">El rozamiento con la superficie</text>
+  <text x="420" y="234" text-anchor="middle" font-size="10.2" fill="#475569">desvía el viento hacia la Baja Presión</text>
+
+  <!-- Panel 3: Simbología de Plumas / Barbas de Viento -->
+  <rect x="558" y="14" width="248" height="242" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="682" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Plumas de Viento (Cartas)</text>
+  <text x="682" y="54" text-anchor="middle" font-size="10" fill="#64748b">Indican de dónde VIENE y su intensidad</text>
+
+  <!-- 5 kt: half barb -->
+  <g transform="translate(586, 86)">
+    <circle cx="0" cy="0" r="4.5" fill="#183446"/>
+    <line x1="4.5" y1="0" x2="62" y2="0" stroke="#183446" stroke-width="2.4"/>
+    <line x1="50" y1="0" x2="55" y2="-11" stroke="#183446" stroke-width="2.4"/>
+    <text x="78" y="4" font-size="11.5" font-weight="700" fill="#183446">5 nudos <tspan font-weight="400" fill="#475569">(pluma corta)</tspan></text>
+  </g>
+
+  <!-- 10 kt: full barb -->
+  <g transform="translate(586, 126)">
+    <circle cx="0" cy="0" r="4.5" fill="#183446"/>
+    <line x1="4.5" y1="0" x2="62" y2="0" stroke="#183446" stroke-width="2.4"/>
+    <line x1="60" y1="0" x2="68" y2="-18" stroke="#183446" stroke-width="2.4"/>
+    <text x="78" y="4" font-size="11.5" font-weight="700" fill="#183446">10 nudos <tspan font-weight="400" fill="#475569">(pluma larga)</tspan></text>
+  </g>
+
+  <!-- 25 kt example: 2 full + 1 half -->
+  <g transform="translate(586, 168)">
+    <circle cx="0" cy="0" r="4.5" fill="#0369a1"/>
+    <line x1="4.5" y1="0" x2="62" y2="0" stroke="#0369a1" stroke-width="2.4"/>
+    <line x1="60" y1="0" x2="68" y2="-18" stroke="#0369a1" stroke-width="2.4"/>
+    <line x1="49" y1="0" x2="57" y2="-18" stroke="#0369a1" stroke-width="2.4"/>
+    <line x1="38" y1="0" x2="43" y2="-10" stroke="#0369a1" stroke-width="2.4"/>
+    <text x="78" y="4" font-size="11.5" font-weight="700" fill="#0369a1">Ej. 25 kt <tspan font-weight="400" fill="#475569">(10+10+5)</tspan></text>
+  </g>
+
+  <!-- 50 kt: solid pennant triangle -->
+  <g transform="translate(586, 212)">
+    <circle cx="0" cy="0" r="4.5" fill="#dc2626"/>
+    <line x1="4.5" y1="0" x2="62" y2="0" stroke="#dc2626" stroke-width="2.4"/>
+    <polygon points="62,0 44,0 56,-19" fill="#dc2626"/>
+    <text x="78" y="4" font-size="11.5" font-weight="700" fill="#dc2626">50 nudos <tspan font-weight="400" fill="#475569">(triángulo)</tspan></text>
+  </g>
+
+  <text x="682" y="244" text-anchor="middle" font-size="9.8" fill="#475569">Las plumas apuntan hacia la dirección de origen</text>
+</svg>

@@ -1,63 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 265" width="820" height="265" font-family="Segoe UI, Arial, Helvetica, sans-serif">
-  <rect x="0" y="0" width="820" height="265" rx="10" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 275" width="820" height="275" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
 
-  <!-- Left Panel: Pata de Gallo (Vista cenital) -->
-  <rect x="14" y="14" width="396" height="237" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <rect x="0" y="0" width="820" height="275" rx="10" fill="#ffffff"/>
+
+  <!-- Left Panel: Pata de Gallo (Vista cenital con cascos náuticos y timón libre) -->
+  <rect x="14" y="14" width="396" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
   <text x="212" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Pata de Gallo ("Y") en Remolcador y Remolcado</text>
 
-  <!-- Towing boat (right) -->
-  <path d="M 280 112 L 352 112 C 374 112 386 122 392 132 C 386 142 374 152 352 152 L 280 152 Z" fill="#183446"/>
-  <text x="334" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Remolcador</text>
-  <!-- Cleats on stern of towing boat -->
-  <circle cx="284" cy="117" r="3.5" fill="#fbbf24"/>
-  <circle cx="284" cy="147" r="3.5" fill="#fbbf24"/>
+  <!-- Direction of travel arrow at top -->
+  <line x1="176" y1="62" x2="248" y2="62" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="212" y="55" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0369a1">Sentido de avance</text>
 
-  <!-- Towed boat (left) -->
-  <path d="M 32 114 L 106 114 C 124 114 138 122 146 132 C 138 142 124 150 106 150 L 32 150 Z" fill="#334155"/>
-  <text x="82" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Remolcado</text>
-  <!-- Cleats on bow of towed boat -->
-  <circle cx="122" cy="120" r="3.5" fill="#fbbf24"/>
-  <circle cx="122" cy="144" r="3.5" fill="#fbbf24"/>
+  <!-- Towed boat (left, clear top-down hull + bow cleats) -->
+  <g transform="translate(82, 134)">
+    <path d="M -54 -17 L 18 -19 Q 46 -15 62 0 Q 46 15 18 19 L -54 17 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>
+    <rect x="-46" y="-9" width="22" height="18" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+    <path d="M -18 -9 L 12 -9 Q 24 -6 28 0 Q 24 6 12 9 L -18 9 Z" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+    <!-- Bow cleats -->
+    <circle cx="38" cy="-11" r="3.5" fill="#d97706" stroke="#78350f" stroke-width="1"/>
+    <circle cx="38" cy="11" r="3.5" fill="#d97706" stroke="#78350f" stroke-width="1"/>
+  </g>
+  <text x="82" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Remolcado</text>
+
+  <!-- Towing boat (right, clear top-down hull + stern cleats + free rudder!) -->
+  <g transform="translate(332, 134)">
+    <path d="M -52 -18 L 16 -20 Q 46 -16 62 0 Q 46 16 16 20 L -52 18 Z" fill="#dbeafe" stroke="#183446" stroke-width="2.2"/>
+    <rect x="-44" y="-10" width="22" height="20" rx="3" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1"/>
+    <path d="M -16 -10 L 14 -10 Q 26 -7 30 0 Q 26 7 14 10 L -16 10 Z" fill="#ffffff" stroke="#183446" stroke-width="1"/>
+    <!-- Stern cleats -->
+    <circle cx="-46" cy="-14" r="3.5" fill="#d97706" stroke="#78350f" stroke-width="1"/>
+    <circle cx="-46" cy="14" r="3.5" fill="#d97706" stroke="#78350f" stroke-width="1"/>
+    <!-- Free rudder shown clearly centered at stern -->
+    <line x1="-52" y1="0" x2="-66" y2="0" stroke="#15803d" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+  <text x="334" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Remolcador</text>
+  <text x="278" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Timón libre</text>
+  <line x1="274" y1="178" x2="274" y2="140" stroke="#15803d" stroke-width="1" stroke-dasharray="2 2"/>
 
   <!-- Bridles ("Y") and main towline -->
-  <line x1="122" y1="120" x2="170" y2="132" stroke="#c2410c" stroke-width="2.6"/>
-  <line x1="122" y1="144" x2="170" y2="132" stroke="#c2410c" stroke-width="2.6"/>
-  <line x1="170" y1="132" x2="246" y2="132" stroke="#0369a1" stroke-width="3"/>
-  <line x1="246" y1="132" x2="284" y2="117" stroke="#c2410c" stroke-width="2.6"/>
-  <line x1="246" y1="132" x2="284" y2="147" stroke="#c2410c" stroke-width="2.6"/>
-  <circle cx="170" cy="132" r="4" fill="#0369a1"/>
-  <circle cx="246" cy="132" r="4" fill="#0369a1"/>
+  <line x1="120" y1="123" x2="168" y2="134" stroke="#c2410c" stroke-width="2.5"/>
+  <line x1="120" y1="145" x2="168" y2="134" stroke="#c2410c" stroke-width="2.5"/>
+  <line x1="168" y1="134" x2="246" y2="134" stroke="#0369a1" stroke-width="3"/>
+  <line x1="246" y1="134" x2="286" y2="120" stroke="#c2410c" stroke-width="2.5"/>
+  <line x1="246" y1="134" x2="286" y2="148" stroke="#c2410c" stroke-width="2.5"/>
+  <circle cx="168" cy="134" r="4" fill="#0369a1"/>
+  <circle cx="246" cy="134" r="4" fill="#0369a1"/>
 
-  <text x="150" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">Pata de gallo</text>
-  <text x="266" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">Pata de gallo</text>
-  <text x="208" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Cabo elástico (Nylon)</text>
+  <text x="148" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Pata de gallo</text>
+  <text x="266" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Pata de gallo</text>
+  <text x="206" y="156" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0369a1">Cabo Nylon</text>
 
-  <text x="212" y="206" text-anchor="middle" font-size="11" fill="#334155">Reparte el tiro entre dos herrajes y deja libre el timón</text>
-  <text x="212" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Nadie en la línea de tiro · Cuchillo a mano para emergencias</text>
+  <text x="212" y="220" text-anchor="middle" font-size="10.8" fill="#334155">Reparte el tiro entre dos herrajes y deja libre el timón</text>
+  <text x="212" y="238" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b91c1c">Nadie en la línea de tiro · Cuchillo a mano para emergencias</text>
 
   <!-- Right Panel: Cabo en Fase con el Período de Ola -->
-  <rect x="424" y="14" width="382" height="237" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <rect x="424" y="14" width="382" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
   <text x="615" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Largo del Cabo "En Fase" con la Ola</text>
 
-  <!-- Sine wave representing sea swell -->
-  <path d="M 442 138 Q 486 90 530 138 T 618 138 T 706 138 T 792 138 L 792 194 L 442 194 Z" fill="#bae6fd" opacity="0.6"/>
-  <path d="M 442 138 Q 486 90 530 138 T 618 138 T 706 138 T 792 138" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+  <!-- Sea wave -->
+  <path d="M 442 142 Q 488 94 534 142 T 626 142 T 718 142 T 792 142 L 792 198 L 442 198 Z" fill="#bae6fd" opacity="0.65"/>
+  <path d="M 442 142 Q 488 94 534 142 T 626 142 T 718 142 T 792 142" fill="none" stroke="#0284c7" stroke-width="2.4"/>
 
-  <!-- Boat 1 on crest 1 (x=486, y=104) -->
-  <path d="M 464 104 L 510 104 L 504 114 L 470 114 Z" fill="#334155"/>
-  <!-- Boat 2 on crest 2 (x=662, y=104) -->
-  <path d="M 640 104 L 686 104 L 680 114 L 646 114 Z" fill="#183446"/>
+  <!-- Boat 1 (Remolcado) on crest 1 (x=488, y=104), facing right -->
+  <g transform="translate(460, 90)">
+    <line x1="28" y1="-10" x2="28" y2="12" stroke="#475569" stroke-width="1.6"/>
+    <path d="M 16 12 L 22 4 L 38 4 L 42 12 Z" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+    <path d="M 2 12 L 54 12 Q 50 22 42 22 L 8 22 Z" fill="#334155"/>
+  </g>
+  <text x="488" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Remolcado</text>
+
+  <!-- Boat 2 (Remolcador) on crest 2 (x=672, y=104), facing right -->
+  <g transform="translate(644, 90)">
+    <path d="M 14 12 L 20 2 L 38 2 L 44 12 Z" fill="#ffffff" stroke="#183446" stroke-width="1.4"/>
+    <path d="M 2 12 L 56 12 Q 52 22 44 22 L 8 22 Z" fill="#183446"/>
+    <!-- Forward arrow -->
+    <line x1="60" y1="14" x2="80" y2="14" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-b)"/>
+  </g>
+  <text x="674" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#183446">Remolcador →</text>
 
   <!-- Catenary towline dipping into trough -->
-  <path d="M 508 108 Q 574 166 642 108" fill="none" stroke="#c2410c" stroke-width="2.6"/>
-  <text x="574" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">Catenaria amortigua tirones</text>
+  <path d="M 514 106 Q 580 164 646 106" fill="none" stroke="#c2410c" stroke-width="2.6"/>
+  <text x="580" y="176" text-anchor="middle" font-size="10.8" font-weight="700" fill="#c2410c">Catenaria amortigua tirones</text>
 
   <!-- Wavelength bracket -->
-  <line x1="486" y1="78" x2="662" y2="78" stroke="#15803d" stroke-width="1.8"/>
-  <line x1="486" y1="72" x2="486" y2="84" stroke="#15803d" stroke-width="1.8"/>
-  <line x1="662" y1="72" x2="662" y2="84" stroke="#15803d" stroke-width="1.8"/>
-  <text x="574" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Ambos en cresta (o ambos en seno)</text>
+  <line x1="488" y1="74" x2="672" y2="74" stroke="#15803d" stroke-width="1.8"/>
+  <line x1="488" y1="68" x2="488" y2="80" stroke="#15803d" stroke-width="1.8"/>
+  <line x1="672" y1="68" x2="672" y2="80" stroke="#15803d" stroke-width="1.8"/>
+  <text x="580" y="67" text-anchor="middle" font-size="10.8" font-weight="700" fill="#15803d">Ambos en cresta (o ambos en seno)</text>
 
-  <text x="615" y="214" text-anchor="middle" font-size="11" fill="#334155">Regular largo del cabo al período de ola evita tirones secos</text>
-  <text x="615" y="232" text-anchor="middle" font-size="10.5" fill="#475569">El remolcado gobierna siempre siguiendo la estela del remolcador</text>
+  <text x="615" y="220" text-anchor="middle" font-size="10.8" fill="#334155">Regular largo del cabo al período de ola evita tirones secos</text>
+  <text x="615" y="238" text-anchor="middle" font-size="10.3" fill="#475569">El remolcado gobierna siempre siguiendo la estela del remolcador</text>
 </svg>

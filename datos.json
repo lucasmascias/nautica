@@ -4736,7 +4736,12 @@
                                                                                                          "Cuñas y Vaguadas: las cuñas son prolongaciones de una Alta presión (curvatura anticiclónica); las vaguadas son prolongaciones de una Baja presión (curvatura ciclónica, donde se ubican los frentes).",
                                                                                                          "Viento teórico vs. viento real: el viento teórico corre paralelo a las isobaras, pero por rozamiento con la superficie el viento REAL se desvía entre 20° y 30° hacia el centro de Baja Presión.",
                                                                                                          "Simbología de barbas/plumas de viento en cartas sinópticas: pluma corta = 5 nudos · pluma larga = 10 nudos · triángulo relleno = 50 nudos."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/cunas-vaguadas-plumas.svg",
+                                                                                                         "alt":  "Cuñas y vaguadas, desviación del viento real por fricción y código de plumas de viento",
+                                                                                                         "pie":  "Figura 5.2 — Cuñas y vaguadas en cartas sinópticas (izq.), desvío del viento real por rozamiento (centro) y código de plumas de viento (der.)."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "formulas":  [
@@ -4855,7 +4860,7 @@
                                                                                           "figura":  {
                                                                                                          "src":  "assets/teoria/frentes-frio-calido.svg",
                                                                                                          "alt":  "Corte vertical de Frente Frío vs Frente Cálido",
-                                                                                                         "pie":  "Figura 5.2 — Estructura vertical, nubosidad asociada y tipo de precipitación en un Frente Frío (izq.) frente a un Frente Cálido (der.)."
+                                                                                                         "pie":  "Figura 5.3 — Estructura vertical, nubosidad asociada y tipo de precipitación en un Frente Frío (izq.) frente a un Frente Cálido (der.)."
                                                                                                      }
                                                                                       },
                                                                                       {
@@ -5047,7 +5052,7 @@
                                                                                           "figura":  {
                                                                                                          "src":  "assets/teoria/vientos-rio-de-la-plata.svg",
                                                                                                          "alt":  "Efecto de Pampero, Sudestada y brisas térmicas en el Río de la Plata",
-                                                                                                         "pie":  "Figura 5.3 — Efecto opuesto de Pampero (bajante) y Sudestada (crecida) sobre el Río de la Plata y esquema diario de Virazón y Terral."
+                                                                                                         "pie":  "Figura 5.4 — Efecto opuesto de Pampero (bajante) y Sudestada (crecida) sobre el Río de la Plata y esquema diario de Virazón y Terral."
                                                                                                      }
                                                                                       },
                                                                                       {
@@ -5057,7 +5062,12 @@
                                                                                                          "Pamperito (Línea de Inestabilidad): fenómeno menos duradero que precede al frente frío. También trae nube cigarro/Cb y ráfaga del Sur, pero luego el viento VUELVE al sector Norte y la temperatura vuelve a subir (¡el frente frío real aún viene detrás!).",
                                                                                                          "Onda de Gravedad: nube tubular alargada SIN Cumulonimbus arriba y con cielo despejado atrás; suele ser señal de una tormenta lejana, no un frente frío pasando encima.",
                                                                                                          "Detalle local de Virazón: en la costa argentina se llama Virazón al inicio de la brisa de río hacia tierra (E/SE); en la costa uruguaya suele llamarse así al inicio del terral, siendo en ambos casos viento del sector Este."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/pampero-nauta-pamperito-onda.svg",
+                                                                                                         "alt":  "Comparativa visual entre Pampero Nauta, Pamperito y Onda de Gravedad en el Río de la Plata",
+                                                                                                         "pie":  "Figura 5.5 — Diferencias clave entre Pampero Nauta (frente frío real), Pamperito (línea de inestabilidad previa) y Onda de Gravedad."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "mnemotecnias":  [
@@ -5200,7 +5210,7 @@
                                                                                           "figura":  {
                                                                                                          "src":  "assets/teoria/nubes-por-altura.svg",
                                                                                                          "alt":  "Familias de nubes por altura y desarrollo vertical de Cumulonimbus",
-                                                                                                         "pie":  "Figura 5.4 — Clasificación vertical de las familias de nubes por altura y estructura del Cumulonimbus con yunque y nube Roll."
+                                                                                                         "pie":  "Figura 5.6 — Clasificación vertical de las familias de nubes por altura y estructura del Cumulonimbus con yunque y nube Roll."
                                                                                                      }
                                                                                       },
                                                                                       {

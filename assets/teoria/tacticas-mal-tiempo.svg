@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 265" width="820" height="265" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" width="820" height="290" font-family="Segoe UI, Arial, Helvetica, sans-serif">
   <defs>
     <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
@@ -6,64 +6,115 @@
     <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
     </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
   </defs>
 
-  <rect x="0" y="0" width="820" height="265" rx="10" fill="#ffffff"/>
+  <rect x="0" y="0" width="820" height="290" rx="10" fill="#ffffff"/>
 
-  <!-- Left Panel: 1. Ponerse a la Capa (Fig 3.3 izq. Drive) -->
-  <rect x="14" y="14" width="388" height="237" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <!-- Left Panel: 1. Ponerse a la Capa (Velero en vista cenital detallada) -->
+  <rect x="14" y="14" width="388" height="262" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
   <text x="208" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">1. Ponerse a la Capa (Velero)</text>
 
-  <!-- Wind arrow -->
-  <text x="86" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Viento / Ola</text>
-  <line x1="48" y1="88" x2="112" y2="88" stroke="#0369a1" stroke-width="3" marker-end="url(#arr-b)"/>
+  <!-- Wind & Wave arrows coming from left -->
+  <text x="72" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Viento / Olas</text>
+  <line x1="34" y1="80" x2="96" y2="80" stroke="#0369a1" stroke-width="2.6" marker-end="url(#arr-b)"/>
+  <line x1="34" y1="96" x2="96" y2="96" stroke="#0369a1" stroke-width="2.6" marker-end="url(#arr-b)"/>
+  <!-- Subtle wave crests on left -->
+  <path d="M 106 68 Q 112 88 106 108" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
 
-  <!-- Boat angled ~50° to wind -->
-  <g transform="translate(204, 134) rotate(-25)">
-    <!-- Hull -->
-    <path d="M 0 -52 C 16 -24 18 16 14 48 L -14 48 C -18 16 -16 -24 0 -52 Z" fill="#183446"/>
-    <!-- Backed Jib (Foque acuartelado to windward / left) -->
-    <path d="M 0 -48 Q -24 -22 -14 -4" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round"/>
-    <!-- Reefed Main (Mayor rizada to leeward / right) -->
-    <path d="M 0 -10 Q 16 14 20 34" fill="none" stroke="#0284c7" stroke-width="3.4" stroke-linecap="round"/>
-    <!-- Rudder / Tiller: Caña a sotavento (right), Pala a barlovento (left) -->
-    <line x1="0" y1="48" x2="-18" y2="62" stroke="#15803d" stroke-width="3.2" stroke-linecap="round"/>
-    <line x1="0" y1="48" x2="14" y2="38" stroke="#15803d" stroke-width="2.4" stroke-dasharray="3 2"/>
+  <!-- Sailboat angled ~45° into the wind (bow pointing UP-LEFT, wind hits Port/left side)
+       Center at (204, 146), rotate(-38):
+       In local coords: Bow at (0,-56), Stern at (0,52).
+       Left (-X) is windward (barlovento); Right (+X) is leeward (sotavento). -->
+  <g transform="translate(204, 146) rotate(-38)">
+    <!-- Hull (clear nautical top-down deck with dark outline) -->
+    <path d="M 0 -56 C 18 -30 22 14 16 50 L -16 50 C -22 14 -18 -30 0 -56 Z" fill="#e2e8f0" stroke="#183446" stroke-width="2.4"/>
+    <!-- Cockpit / bañera -->
+    <rect x="-9" y="14" width="18" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+    <!-- Cabin coachroof -->
+    <path d="M 0 -22 C 8 -14 9 0 8 10 L -8 10 C -9 0 -8 -14 0 -22 Z" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+
+    <!-- Backed Jib (Foque acuartelado — cazado a BARLOVENTO / -X, wind fills it pushing bow to leeward) -->
+    <path d="M 0 -53 Q -25 -30 -18 -6 Q -7 -18 0 -53 Z" fill="#fecaca" stroke="#dc2626" stroke-width="2.2"/>
+
+    <!-- Reefed Mainsail (Mayor muy rizada — filada a SOTAVENTO / +X) -->
+    <line x1="0" y1="-16" x2="18" y2="28" stroke="#183446" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 0 -16 Q 22 4 18 28 Q 9 10 0 -16 Z" fill="#dbeafe" stroke="#0369a1" stroke-width="2.2"/>
+    <!-- Mast -->
+    <circle cx="0" cy="-16" r="4.2" fill="#183446"/>
+
+    <!-- Rudder pivot at transom (0, 50):
+         Caña a SOTAVENTO (+X, inside cockpit toward right)
+         Pala a BARLOVENTO (-X, behind stern toward left) -> pushes stern to leeward / tries to luff (orzar) -->
+    <line x1="0" y1="50" x2="13" y2="30" stroke="#183446" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="0" y1="50" x2="-15" y2="70" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="50" r="3.6" fill="#ffffff" stroke="#183446" stroke-width="1.8"/>
   </g>
 
-  <!-- Labels -->
-  <text x="148" y="128" text-anchor="end" font-size="11.5" font-weight="700" fill="#dc2626">Foque acuartelado</text>
-  <text x="148" y="143" text-anchor="end" font-size="10.5" fill="#475569">(cazado a barlovento)</text>
+  <!-- Gentle leeward drift arrow -->
+  <line x1="256" y1="184" x2="314" y2="184" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-s)"/>
+  <text x="318" y="188" font-size="10" font-weight="700" fill="#475569">Deriva suave</text>
 
-  <text x="256" y="144" font-size="11.5" font-weight="700" fill="#0369a1">Mayor muy rizada</text>
-  <text x="256" y="159" font-size="10.5" fill="#475569">(filada a sotavento)</text>
+  <!-- Clear labels with pointer lines (zero overlap) -->
+  <text x="150" y="140" text-anchor="end" font-size="11.5" font-weight="700" fill="#dc2626">Foque acuartelado</text>
+  <text x="150" y="155" text-anchor="end" font-size="10" fill="#475569">(cazado a barlovento)</text>
 
-  <text x="190" y="206" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">Pala a barlovento</text>
-  <text x="236" y="206" font-size="11.5" font-weight="700" fill="#183446">Caña a sotavento</text>
+  <text x="262" y="122" font-size="11.5" font-weight="700" fill="#0369a1">Mayor muy rizada</text>
+  <text x="262" y="137" font-size="10" fill="#475569">(filada a sotavento)</text>
 
-  <text x="208" y="236" text-anchor="middle" font-size="11" fill="#475569">Deriva suave y controlada · Requiere agua libre a sotavento</text>
+  <!-- Rudder & Tiller labels -->
+  <text x="194" y="224" text-anchor="end" font-size="11" font-weight="700" fill="#15803d">Pala a barlovento</text>
+  <text x="242" y="224" font-size="11" font-weight="700" fill="#183446">Caña a sotavento</text>
+  <text x="208" y="242" text-anchor="middle" font-size="10.2" fill="#334155">Foque empuja proa ↔ timón orza = equilibrio estable</text>
+  <text x="208" y="260" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Requiere agua libre a sotavento</text>
 
-  <!-- Right Panel: 2. Correr el Temporal con Estacha (Fig 3.3 der. Drive) -->
-  <rect x="418" y="14" width="388" height="237" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <!-- Right Panel: 2. Correr el Temporal con Estacha por Popa -->
+  <rect x="418" y="14" width="388" height="262" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
   <text x="612" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">2. Correr el Temporal (Estacha por Popa)</text>
 
-  <!-- Wave / Wind from astern (left to right) -->
-  <text x="488" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Ola / Viento</text>
-  <line x1="446" y1="128" x2="516" y2="128" stroke="#0369a1" stroke-width="3" marker-end="url(#arr-b)"/>
+  <!-- Waves coming from astern (left to right) -->
+  <text x="484" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Ola / Viento por popa</text>
+  <line x1="436" y1="84" x2="500" y2="84" stroke="#0369a1" stroke-width="2.6" marker-end="url(#arr-b)"/>
+  <line x1="436" y1="100" x2="500" y2="100" stroke="#0369a1" stroke-width="2.6" marker-end="url(#arr-b)"/>
+  <!-- Wave crest curves behind boat -->
+  <path d="M 454 116 Q 464 148 454 182" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 476 116 Q 486 148 476 182" fill="none" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/>
 
-  <!-- Drogue / Estacha dashed line trailing astern -->
-  <path d="M 520 144 Q 560 156 602 142" fill="none" stroke="#c2410c" stroke-width="3" stroke-dasharray="6 4"/>
-  <!-- Drogue cone -->
-  <polygon points="502,136 524,144 502,152" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
-  <text x="554" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">Estacha / cabos por popa</text>
+  <!-- Drogue / Estacha cone + bridle line to stern -->
+  <polygon points="498,138 524,148 498,158" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
+  <path d="M 524 148 Q 558 158 594 148" fill="none" stroke="#c2410c" stroke-width="2.8" stroke-dasharray="6 4"/>
+  <!-- Bridle at stern cleats -->
+  <line x1="594" y1="148" x2="612" y2="136" stroke="#c2410c" stroke-width="2"/>
+  <line x1="594" y1="148" x2="612" y2="160" stroke="#c2410c" stroke-width="2"/>
+  <text x="536" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">Estacha / cabos por popa</text>
+  <text x="536" y="211" text-anchor="middle" font-size="10" fill="#475569">(frenan y afirman la popa)</text>
 
-  <!-- Boat running downwind (pointing right) -->
-  <path d="M 602 126 L 696 126 C 722 126 738 134 746 142 C 738 150 722 158 696 158 L 602 158 Z" fill="#183446"/>
-  <!-- Small storm jib at bow -->
-  <path d="M 744 142 Q 764 114 756 88" fill="none" stroke="#15803d" stroke-width="3.6" stroke-linecap="round"/>
-  <text x="736" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Solo vela de proa</text>
-  <text x="736" y="92" text-anchor="middle" font-size="10.5" fill="#475569">(peso a popa)</text>
+  <!-- Boat running downwind (pointing right, clear hull + cockpit + bow heading arrow) -->
+  <g transform="translate(674, 148)">
+    <!-- Heading arrow -->
+    <line x1="68" y1="0" x2="102" y2="0" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5 3" marker-end="url(#arr-g)"/>
+    <!-- Hull -->
+    <path d="M -62 -17 L 14 -19 Q 48 -16 66 0 Q 48 16 14 19 L -62 17 Z" fill="#e2e8f0" stroke="#183446" stroke-width="2.4"/>
+    <!-- Cockpit (weight aft) -->
+    <rect x="-54" y="-10" width="28" height="20" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+    <text x="-40" y="3" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">PESO</text>
+    <!-- Cabin -->
+    <path d="M -18 -9 L 12 -9 Q 24 -7 28 0 Q 24 7 12 9 L -18 9 Z" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+    <!-- Mast (no mainsail hoisted!) -->
+    <circle cx="14" cy="0" r="3.8" fill="#183446"/>
+    <!-- Small storm jib at bow filled forward-starboard -->
+    <path d="M 64 0 Q 44 -28 24 -36 Q 40 -14 64 0 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2.2"/>
+    <line x1="64" y1="0" x2="24" y2="-36" stroke="#15803d" stroke-width="1.6" stroke-dasharray="3 2"/>
+  </g>
 
-  <text x="612" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#183446">Frena la embarcación y mantiene la popa firme</text>
-  <text x="612" y="233" text-anchor="middle" font-size="11" fill="#475569">Evita guiñadas (broaching) o irse por ojo (pitchpoling)</text>
+  <text x="720" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">Solo tormentín / vela de proa</text>
+  <text x="720" y="103" text-anchor="middle" font-size="10" fill="#475569">(mayor arriada · peso a popa)</text>
+
+  <text x="612" y="242" text-anchor="middle" font-size="11.5" font-weight="700" fill="#183446">Frena la embarcación y mantiene la popa firme</text>
+  <text x="612" y="260" text-anchor="middle" font-size="10.5" fill="#475569">Evita guiñadas (broaching) o irse por ojo (pitchpoling)</text>
 </svg>

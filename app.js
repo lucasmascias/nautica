@@ -145,7 +145,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=14", { cache: "no-store" });
+    const response = await fetch("datos.json?v=15", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }
@@ -392,7 +392,7 @@
     if (!cat) return;
     const meta = obtenerMetaPdfPorFiltro(state.filtroNivel);
     if (dom.btnExportarPdf) {
-      dom.btnExportarPdf.href = `assets/apuntes/apuntes-${cat.id}-${meta.sufijo}.pdf?v=3`;
+      dom.btnExportarPdf.href = `assets/apuntes/apuntes-${cat.id}-${meta.sufijo}.pdf?v=4`;
       dom.btnExportarPdf.download = `Horizonte-Nautico-Apuntes-${cat.id}-${meta.archivo}.pdf`;
       dom.btnExportarPdf.setAttribute("aria-label", `Exportar ${meta.aria} de ${cat.titulo} en PDF`);
       dom.btnExportarPdf.title = `Descargar PDF de ${cat.titulo} (${meta.etiqueta})`;
@@ -464,7 +464,7 @@
 
     const img = document.createElement("img");
     img.className = "apunte-figura-img";
-    img.src = figura.src;
+    img.src = `${figura.src}?v=2`;
     img.alt = figura.alt || figura.pie || "Diagrama explicativo";
     img.loading = "lazy";
     frame.appendChild(img);
