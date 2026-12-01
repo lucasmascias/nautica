@@ -7,9 +7,9 @@
 
   <!-- Fire triangle shifted slightly left so COMBUSTIBLE has generous clearance from right boxes -->
   <polygon points="96,66 44,162 148,162" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-  <polygon points="96,104 72,148 120,148" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="96" y="131" text-anchor="middle" font-size="9" font-weight="800" fill="#b91c1c">Reacción</text>
-  <text x="96" y="142" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b91c1c">en cadena</text>
+  <polygon points="96,96 64,154 128,154" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="96" y="137" text-anchor="middle" font-size="8.4" font-weight="800" fill="#b91c1c">Reacción</text>
+  <text x="96" y="148" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">en cadena</text>
   <text x="96" y="59" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">CALOR</text>
   <text x="52" y="177" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">OXÍGENO</text>
   <text x="140" y="177" text-anchor="middle" font-size="9.5" font-weight="700" fill="#183446">COMBUSTIBLE</text>

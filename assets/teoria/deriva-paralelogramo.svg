@@ -64,8 +64,8 @@
     <circle cx="10" cy="0" r="4" fill="#183446"/>
   </g>
 
-  <path d="M 596 92 A 104 104 0 0 1 638 100" fill="none" stroke="#15803d" stroke-width="1.8"/>
-  <text x="624" y="90" font-size="10.8" font-weight="700" fill="#15803d">+Ab</text>
+  <path d="M 596 98 A 98 98 0 0 1 634 106" fill="none" stroke="#15803d" stroke-width="1.8"/>
+  <text x="615" y="88" text-anchor="middle" font-size="10.8" font-weight="700" fill="#15803d">+Ab</text>
 
   <!-- Reference values box -->
   <rect x="692" y="92" width="102" height="96" rx="6" fill="#ffffff" stroke="#dbe4ee" stroke-width="1.2"/>

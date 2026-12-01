@@ -77,7 +77,8 @@
 
   <!-- Boat at t1 on M1, moving right along course to t2 -->
   <line x1="544" y1="214" x2="646" y2="214" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr-b)"/>
-  <text x="606" y="231" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0369a1">Rumbo y dist. (t₁→t₂)</text>
+  <rect x="550" y="220" width="96" height="14" rx="3" fill="#f8fafc" fill-opacity="0.95"/>
+  <text x="598" y="230.5" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0369a1">Rumbo y dist. (t₁→t₂)</text>
   <g transform="translate(544, 214) scale(0.24)">
     <path d="M-42,-17 L-4,-19 Q28,-16 48,0 Q28,16 -4,19 L-42,17 Z" fill="#e2e8f0" stroke="#475569" stroke-width="5"/>
   </g>

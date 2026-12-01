@@ -39,13 +39,13 @@
   <text x="434" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Cirrocumulus (Cc)</text>
 
   <!-- MID CLOUDS: As (organic layer), Ac -->
-  <path d="M 124 142 C 114 142 114 128 128 126 C 142 118 170 116 192 122 C 216 116 246 118 258 126 C 272 128 272 142 258 142 Z" fill="#94a3b8" stroke="#64748b" stroke-width="1"/>
-  <text x="193" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Altostratus (As · vela el sol)</text>
+  <path d="M 124 137 C 114 137 114 123 128 121 C 142 113 170 111 192 117 C 216 111 246 113 258 121 C 272 123 272 137 258 137 Z" fill="#94a3b8" stroke="#64748b" stroke-width="1"/>
+  <text x="193" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Altostratus (As · vela el sol)</text>
 
   <g fill="#cbd5e1" stroke="#64748b" stroke-width="1">
-    <circle cx="332" cy="132" r="10"/><circle cx="350" cy="128" r="11"/><circle cx="368" cy="132" r="10"/><circle cx="386" cy="130" r="10"/>
+    <circle cx="332" cy="127" r="10"/><circle cx="350" cy="123" r="11"/><circle cx="368" cy="127" r="10"/><circle cx="386" cy="125" r="10"/>
   </g>
-  <text x="358" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Altocumulus (Ac · borreguitos)</text>
+  <text x="358" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Altocumulus (Ac · borreguitos)</text>
 
   <!-- LOW CLOUDS: St (organic), Ns (organic), Cu -->
   <path d="M 122 198 C 110 198 110 184 126 182 C 146 174 190 174 214 182 C 230 184 228 198 214 198 Z" fill="#94a3b8" stroke="#64748b" stroke-width="1"/>

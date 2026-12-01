@@ -33,8 +33,9 @@
   <!-- 60° turn to side of fall -->
   <path d="M 134 154 Q 194 154 226 190" fill="none" stroke="#c2410c" stroke-width="2.6" marker-end="url(#arr-o)"/>
   <!-- 60° angle arc -->
-  <path d="M 192 154 A 34 34 0 0 1 184 176" fill="none" stroke="#c2410c" stroke-width="1.6"/>
-  <text x="204" y="170" font-size="10" font-weight="800" fill="#c2410c">60°</text>
+  <path d="M 184 154 A 24 24 0 0 1 178 169" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+  <rect x="184" y="160" width="24" height="13" rx="3" fill="#f8fafc" fill-opacity="0.95"/>
+  <text x="196" y="170" text-anchor="middle" font-size="9.8" font-weight="800" fill="#c2410c">60°</text>
   <!-- Boat 2 at 60° turn -->
   <g transform="translate(230, 194) rotate(56) scale(0.28)">
     <path d="M-42,-17 L-4,-19 Q28,-16 48,0 Q28,16 -4,19 L-42,17 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="4.5"/>
