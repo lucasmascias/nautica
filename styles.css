@@ -3409,7 +3409,9 @@ main {
    ========================================================================== */
 .meteo15-shell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.35rem;
+  min-width: 0;
 }
 
 .meteo15-toolbar {
@@ -3422,6 +3424,7 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 0.9rem 1.1rem;
+  min-width: 0;
 }
 
 .meteo15-zone-controls {
@@ -3429,6 +3432,8 @@ main {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.55rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .meteo15-zone-select {
@@ -3440,6 +3445,8 @@ main {
   font-size: 0.88rem;
   font-weight: 700;
   font-family: inherit;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .meteo15-meta-status {
@@ -3454,6 +3461,8 @@ main {
   border-radius: var(--radius-md);
   padding: 1.15rem 1.25rem;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .meteo15-card-head {

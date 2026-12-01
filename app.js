@@ -742,13 +742,6 @@
       abrirLightbox(img.src, figura.pie || figura.alt || "Diagrama náutico", false, figura.src);
     });
     frame.appendChild(img);
-
-    const hint = document.createElement("span");
-    hint.className = "img-zoom-hint";
-    hint.setAttribute("aria-hidden", "true");
-    hint.textContent = "🔍 Ampliar";
-    frame.appendChild(hint);
-
     figure.appendChild(frame);
 
     if (figura.pie) {
@@ -758,10 +751,20 @@
       figure.appendChild(caption);
     }
 
-    if (window.HorizonteExportApuntes) {
-      const bar = document.createElement("div");
-      bar.className = "apunte-figura-toolbar";
+    const bar = document.createElement("div");
+    bar.className = "apunte-figura-toolbar";
 
+    const btnZoom = document.createElement("button");
+    btnZoom.type = "button";
+    btnZoom.className = "btn-descargar-fig";
+    btnZoom.textContent = "🔍 Ampliar";
+    btnZoom.title = "Abrir diagrama en pantalla completa con zoom";
+    btnZoom.addEventListener("click", () => {
+      abrirLightbox(img.src, figura.pie || figura.alt || "Diagrama náutico", false, figura.src);
+    });
+    bar.appendChild(btnZoom);
+
+    if (window.HorizonteExportApuntes) {
       const btnPng = document.createElement("button");
       btnPng.type = "button";
       btnPng.className = "btn-descargar-fig";
@@ -783,9 +786,9 @@
         });
         bar.appendChild(btnSvg);
       }
-
-      figure.appendChild(bar);
     }
+
+    figure.appendChild(bar);
 
     return figure;
   }
