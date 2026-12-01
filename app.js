@@ -363,20 +363,51 @@
     });
   }
 
+  function obtenerMetaPdfPorFiltro(filtro) {
+    if (filtro === "timonel") {
+      return {
+        sufijo: "timonel",
+        archivo: "Timonel",
+        etiqueta: "Timonel",
+        aria: "apuntes de Solo Timonel"
+      };
+    }
+    if (filtro === "patron") {
+      return {
+        sufijo: "patron",
+        archivo: "Patron",
+        etiqueta: "Patrón",
+        aria: "apuntes de Solo Patrón"
+      };
+    }
+    return {
+      sufijo: "todos",
+      archivo: "Completo",
+      etiqueta: "Todo",
+      aria: "apuntes completos (Timonel y Patrón)"
+    };
+  }
+
+  function actualizarBotonExportarPdf(cat) {
+    if (!cat) return;
+    const meta = obtenerMetaPdfPorFiltro(state.filtroNivel);
+    if (dom.btnExportarPdf) {
+      dom.btnExportarPdf.href = `assets/apuntes/apuntes-${cat.id}-${meta.sufijo}.pdf?v=3`;
+      dom.btnExportarPdf.download = `Horizonte-Nautico-Apuntes-${cat.id}-${meta.archivo}.pdf`;
+      dom.btnExportarPdf.setAttribute("aria-label", `Exportar ${meta.aria} de ${cat.titulo} en PDF`);
+      dom.btnExportarPdf.title = `Descargar PDF de ${cat.titulo} (${meta.etiqueta})`;
+    }
+    if (dom.btnExportarPdfTexto) {
+      dom.btnExportarPdfTexto.textContent = `Exportar PDF · ${cat.titulo} (${meta.etiqueta})`;
+    }
+  }
+
   function renderBarraSubcategorias(cat, subActiva) {
     const { dominadas, total } = contarEstadisticasCategoria(cat);
     if (dom.categoriaActivaProgreso) {
       dom.categoriaActivaProgreso.textContent = `${dominadas} / ${total} dominadas en ${cat.titulo}`;
     }
-    if (dom.btnExportarPdf) {
-      const pdfUrl = `assets/apuntes/apuntes-${cat.id}.pdf?v=2`;
-      dom.btnExportarPdf.href = pdfUrl;
-      dom.btnExportarPdf.download = `Horizonte-Nautico-Apuntes-${cat.id}.pdf`;
-      dom.btnExportarPdf.setAttribute("aria-label", `Exportar apuntes completos de ${cat.titulo} en PDF`);
-    }
-    if (dom.btnExportarPdfTexto) {
-      dom.btnExportarPdfTexto.textContent = `Exportar PDF · ${cat.titulo}`;
-    }
+    actualizarBotonExportarPdf(cat);
 
     dom.subcategoriasBar.innerHTML = "";
     cat.subcategorias.forEach((sub) => {
