@@ -66,6 +66,7 @@
     resumenCatalogo: document.getElementById("resumen-catalogo"),
     vistaHome: document.getElementById("vista-home"),
     estudioPanel: document.getElementById("estudio-panel"),
+    planificadorPanel: document.getElementById("planificador-panel"),
     btnVolverInicio: document.getElementById("btn-volver-inicio"),
     btnExportarPdf: document.getElementById("btn-exportar-pdf"),
     btnExportarPdfTexto: document.getElementById("btn-exportar-pdf-texto"),
@@ -313,7 +314,7 @@
       btn.type = "button";
       btn.className = "nav-cat-btn";
       btn.textContent = cat.titulo;
-      if (cat.id === state.categoriaActivaId) {
+      if (state.vistaActual === "estudio" && cat.id === state.categoriaActivaId) {
         btn.classList.add("is-active");
         btn.setAttribute("aria-current", "true");
       }
@@ -321,6 +322,20 @@
       li.appendChild(btn);
       dom.navCategorias.appendChild(li);
     });
+
+    // 6ta solapa: Planificá tu Viaje (disponible para Timonel y Patrón)
+    const liPlan = document.createElement("li");
+    const btnPlan = document.createElement("button");
+    btnPlan.type = "button";
+    btnPlan.className = "nav-cat-btn nav-cat-btn-plan";
+    btnPlan.textContent = "Planificá tu Viaje";
+    if (state.vistaActual === "planificador") {
+      btnPlan.classList.add("is-active");
+      btnPlan.setAttribute("aria-current", "true");
+    }
+    btnPlan.addEventListener("click", () => mostrarPlanificador(true));
+    liPlan.appendChild(btnPlan);
+    dom.navCategorias.appendChild(liPlan);
   }
 
   function renderTarjetasCategorias() {
@@ -361,6 +376,30 @@
       card.addEventListener("click", () => seleccionarCategoria(cat.id, true));
       dom.categoriasGrid.appendChild(card);
     });
+
+    // 6ta tarjeta destacada en el inicio: Planificá tu Viaje
+    const planCard = document.createElement("button");
+    planCard.type = "button";
+    planCard.className = `categoria-card categoria-card-plan${state.vistaActual === "planificador" ? " is-active" : ""}`;
+    planCard.setAttribute("role", "listitem");
+    planCard.innerHTML = `
+      <div class="categoria-card-top">
+        <span class="categoria-icono">${ICONOS.map}</span>
+        <span class="categoria-badge-count">Carta &amp; Estima</span>
+      </div>
+      <h3 class="categoria-card-titulo">Planificá tu Viaje</h3>
+      <p class="categoria-card-desc">
+        Carta GPS interactiva hasta Montevideo con boyas IALA-B, mareas SHN, pronóstico real, polares de velero, modo noche, triángulo de velocidades y derrotero PDF / GPX.
+      </p>
+      <div class="categoria-card-footer">
+        <div class="categoria-mini-meta">
+          <span>Simulador + Escenario libre</span>
+          <span>Abrir &rarr;</span>
+        </div>
+      </div>
+    `;
+    planCard.addEventListener("click", () => mostrarPlanificador(true));
+    dom.categoriasGrid.appendChild(planCard);
   }
 
   function obtenerMetaPdfPorFiltro(filtro) {
@@ -1176,6 +1215,9 @@
     state.vistaActual = "home";
     dom.vistaHome.hidden = false;
     dom.estudioPanel.hidden = true;
+    if (dom.planificadorPanel) {
+      dom.planificadorPanel.hidden = true;
+    }
     if (dom.navCategoriasWrapper) {
       dom.navCategoriasWrapper.hidden = true;
     }
@@ -1192,6 +1234,32 @@
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
+  function mostrarPlanificador(actualizarHash = true) {
+    state.vistaActual = "planificador";
+    dom.vistaHome.hidden = true;
+    dom.estudioPanel.hidden = true;
+    if (dom.planificadorPanel) {
+      dom.planificadorPanel.hidden = false;
+    }
+    if (dom.navCategoriasWrapper) {
+      dom.navCategoriasWrapper.hidden = false;
+    }
+    if (dom.subnavBarWrapper) {
+      dom.subnavBarWrapper.hidden = true;
+    }
+
+    renderNavegacion();
+
+    if (actualizarHash && window.location.hash !== "#planificador") {
+      window.location.hash = "#planificador";
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+
+    if (window.HorizontePlanificador && typeof window.HorizontePlanificador.abrir === "function") {
+      window.HorizontePlanificador.abrir();
+    }
+  }
+
   function seleccionarCategoria(catId, actualizarHash = true) {
     const cat = state.categorias.find((c) => c.id === catId);
     if (!cat || !cat.subcategorias.length) return;
@@ -1204,6 +1272,9 @@
 
     dom.vistaHome.hidden = true;
     dom.estudioPanel.hidden = false;
+    if (dom.planificadorPanel) {
+      dom.planificadorPanel.hidden = true;
+    }
     if (dom.navCategoriasWrapper) {
       dom.navCategoriasWrapper.hidden = false;
     }
@@ -1226,6 +1297,10 @@
   function aplicarRutaDesdeHash() {
     if (!state.datosCargados) return;
     const hash = window.location.hash || "";
+    if (hash === "#planificador") {
+      mostrarPlanificador(false);
+      return;
+    }
     const match = hash.match(/^#categoria\/([^/]+)$/);
     if (match) {
       const catId = decodeURIComponent(match[1]);

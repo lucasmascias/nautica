@@ -103,10 +103,10 @@ body.modal-open {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 68px;
-  gap: 1rem;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  min-height: 58px;
+  gap: 0.65rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
 }
 
 .logo {
@@ -133,18 +133,19 @@ body.modal-open {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.22rem;
 }
 
 .nav-cat-btn {
   background: transparent;
   border: 1px solid transparent;
   color: var(--lake-fog);
-  padding: 0.42rem 0.85rem;
+  padding: 0.36rem 0.66rem;
   border-radius: 6px;
   font-family: var(--font-subhead);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 

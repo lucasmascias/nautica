@@ -1,0 +1,2107 @@
+/* ============================================================================
+   Horizonte Náutico — Módulo "Planificá tu Viaje" (Chartplotter & Estima)
+   ============================================================================ */
+
+.plan-section {
+  padding: 0.6rem 0 2rem;
+}
+
+.plan-container {
+  max-width: 1380px;
+}
+
+/* Botón destacado de 6ta solapa en navbar y Home */
+.nav-cat-btn-plan {
+  border: 1px solid rgba(255, 151, 70, 0.45);
+  color: #fff2e6;
+}
+
+.nav-cat-btn-plan:hover {
+  background-color: rgba(234, 112, 25, 0.28);
+}
+
+.categoria-card-plan {
+  border: 2px solid rgba(234, 112, 25, 0.45);
+  background: linear-gradient(155deg, #ffffff 0%, #fff8f2 100%);
+}
+
+.categoria-card-plan .categoria-icono {
+  background: var(--navy-900);
+  color: var(--kayak-paddle);
+}
+
+.categoria-card-plan .categoria-badge-count {
+  background: var(--safety-buoy);
+  color: #fff;
+}
+
+/* Cabecera y barra de controles */
+.plan-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.45rem;
+}
+
+.plan-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.plan-title-wrap h2 {
+  font-size: 1.15rem;
+  color: var(--navy-950);
+  line-height: 1.15;
+}
+
+.plan-title-wrap p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.plan-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+/* Selector de modos */
+.plan-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 0.48rem 0.8rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.plan-modes-group {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.plan-mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.46rem 0.9rem;
+  border-radius: 7px;
+  transition: all 0.16s ease;
+}
+
+.plan-mode-btn:hover {
+  color: var(--navy-950);
+}
+
+.plan-mode-btn.is-active {
+  background: var(--navy-900);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(24, 42, 71, 0.18);
+}
+
+.plan-boat-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.plan-boat-select {
+  padding: 0.42rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.plan-boat-specs-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  background: #eef3f9;
+  border: 1px solid #d2dde9;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* Barra de parámetros de viaje (cambia según modo) */
+.plan-controls-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.55rem;
+  background: #f8fafc;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0.8rem;
+}
+
+.plan-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 140px;
+}
+
+.plan-field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.plan-field input,
+.plan-field select {
+  padding: 0.42rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.85rem;
+  background: #fff;
+  color: var(--text-main);
+}
+
+.plan-field-compact {
+  min-width: 105px;
+  max-width: 130px;
+}
+
+.plan-controls-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.plan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.plan-btn-primary {
+  background: var(--safety-buoy);
+  color: #fff;
+}
+
+.plan-btn-primary:hover {
+  background: #d36110;
+}
+
+.plan-btn-navy {
+  background: var(--navy-900);
+  color: #fff;
+}
+
+.plan-btn-navy:hover {
+  background: var(--navy-950);
+}
+
+.plan-btn-outline {
+  background: #fff;
+  border-color: var(--border);
+  color: var(--navy-950);
+}
+
+.plan-btn-outline:hover {
+  background: #f1f5f9;
+  border-color: var(--navy-800);
+}
+
+.plan-btn-outline.is-active {
+  background: var(--navy-900);
+  color: #fff;
+  border-color: var(--navy-900);
+}
+
+.plan-btn-danger {
+  background: #fff5f5;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.plan-btn-danger:hover {
+  background: #fee2e2;
+}
+
+.plan-btn-sm {
+  padding: 0.34rem 0.68rem;
+  font-size: 0.78rem;
+}
+
+/* Banner de estado / pronóstico */
+.plan-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 1rem;
+  background: #eef4fa;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-size: 0.81rem;
+  color: var(--navy-900);
+}
+
+.plan-status-bar.is-warn {
+  background: #fff4ed;
+  color: #9a3412;
+}
+
+.plan-status-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================================================
+   MAPA GPS / CHARTPLOTTER (Ajustado al viewport + Pantalla Completa)
+   ============================================================================ */
+.plan-map-shell {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, calc(100vh - 245px), 560px);
+  border: 1px solid var(--border);
+  background: #dceffa;
+  overflow: hidden;
+  transition: height 0.18s ease;
+}
+
+.plan-map-shell.is-fullscreen,
+.plan-map-shell:fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-height: none !important;
+  z-index: 9999 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.plan-fs-exit-pill {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 560;
+  background: rgba(24, 42, 71, 0.94);
+  color: #fff;
+  border: 1px solid rgba(255, 151, 70, 0.7);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.35);
+}
+
+.plan-fs-exit-pill:hover {
+  background: var(--safety-buoy);
+}
+
+#plan-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Modo Noche en la carta (SHN usa paleta ECDIS nativa; solo invierte en base OSM) */
+.plan-map-shell.is-night {
+  background: #050c17;
+}
+
+.plan-map-shell.is-night.is-osm-base .leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(185deg) brightness(0.62) contrast(1.18) saturate(0.75);
+}
+
+.plan-map-shell.is-night .plan-hud-card,
+.plan-map-shell.is-night .plan-layers-panel,
+.plan-map-shell.is-night .plan-scale-btn,
+.plan-map-shell.is-night .plan-scale-popover,
+.plan-map-shell.is-night .plan-coords-pill,
+.plan-map-shell.is-night .plan-tide-pill {
+  background: rgba(11, 21, 38, 0.92);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.plan-map-shell.is-night .plan-layers-panel label,
+.plan-map-shell.is-night .plan-layers-group-title {
+  color: #cbd5e1;
+}
+
+/* HUD flotante superior derecho: Flecha de Viento + Corriente */
+.plan-hud-wind {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 500;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.plan-hud-card {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(24, 42, 71, 0.2);
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  min-width: 132px;
+}
+
+.plan-hud-arrow-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.plan-hud-arrow-box.is-current {
+  background: #ffedd5;
+  border-color: #fdba74;
+}
+
+.plan-hud-arrow-svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.3s ease;
+}
+
+.plan-hud-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.plan-hud-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.plan-hud-value {
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.plan-hud-sub {
+  font-size: 0.7rem;
+  color: #475569;
+}
+
+.plan-map-shell.is-night .plan-hud-sub,
+.plan-map-shell.is-night .plan-hud-label {
+  color: #94a3b8;
+}
+
+/* Barra flotante izquierda: Herramientas GPS (Capas, Regla, Modo Noche, Centrar) */
+.plan-map-tools {
+  position: absolute;
+  top: 88px;
+  left: 10px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plan-tool-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(24, 42, 71, 0.22);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--navy-950);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  transition: all 0.15s ease;
+}
+
+.plan-tool-btn:hover {
+  background: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+.plan-tool-btn.is-active {
+  background: var(--safety-buoy);
+  color: #fff;
+  border-color: var(--safety-buoy);
+}
+
+/* Panel desplegable de Capas (estilo plotter, 100% granular) */
+.plan-layers-panel {
+  position: absolute;
+  top: 12px;
+  left: 54px;
+  z-index: 520;
+  width: 280px;
+  max-height: calc(100% - 62px);
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(24, 42, 71, 0.2);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+}
+
+.plan-layers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.plan-layers-header h4 {
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.plan-layers-quick {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.plan-layers-group {
+  margin-bottom: 0.55rem;
+}
+
+.plan-layers-group-title {
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy-800);
+  margin-bottom: 0.28rem;
+}
+
+.plan-layer-check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  padding: 0.17rem 0;
+  cursor: pointer;
+}
+
+.plan-layer-check input {
+  accent-color: var(--safety-buoy);
+  cursor: pointer;
+}
+
+/* Pie discreto del mapa: Coordenadas + Pill de Marea + Escala Cartográfica Clickable */
+.plan-map-bottom-left {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.plan-coords-pill {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(24, 42, 71, 0.18);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--navy-950);
+}
+
+.plan-tide-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(24, 42, 71, 0.22);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.plan-tide-pill:hover {
+  border-color: var(--safety-buoy);
+}
+
+.plan-map-bottom-right {
+  position: absolute;
+  bottom: 26px;
+  right: 10px;
+  z-index: 510;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.plan-map-shell .leaflet-bottom.leaflet-left .leaflet-control-scale {
+  margin-bottom: 40px;
+  margin-left: 10px;
+}
+
+/* Escala cartográfica discreta y clickable */
+.plan-scale-btn {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(24, 42, 71, 0.16);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #334155;
+  opacity: 0.86;
+  transition: all 0.16s ease;
+}
+
+.plan-scale-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.97);
+  border-color: var(--safety-buoy);
+}
+
+.plan-scale-popover {
+  position: absolute;
+  bottom: 34px;
+  right: 0;
+  width: 300px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(24, 42, 71, 0.22);
+  border-radius: 10px;
+  padding: 0.65rem;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+}
+
+.plan-scale-search {
+  width: 100%;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-bottom: 0.45rem;
+}
+
+.plan-scale-center-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  margin-bottom: 0.45rem;
+  color: var(--text-muted);
+}
+
+.plan-chart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.plan-chart-item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.35rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.77rem;
+  color: inherit;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.plan-chart-item:hover {
+  background: rgba(234, 112, 25, 0.12);
+  border-color: rgba(234, 112, 25, 0.35);
+}
+
+.plan-chart-scale-tag {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--safety-buoy);
+  white-space: nowrap;
+}
+
+/* Banner flotante herramienta Regla / Marcación */
+.plan-ruler-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 515;
+  background: rgba(24, 42, 71, 0.94);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+}
+
+/* ============================================================================
+   MARCADORES NAUTICOS, DESTELLOS MODO NOCHE Y LUCES DEL BARCO (RIPA)
+   ============================================================================ */
+.wp-circle-marker {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--safety-buoy);
+  color: var(--navy-950);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.38);
+  cursor: grab;
+}
+
+.wp-circle-marker.is-origin {
+  background: #15803d;
+  border-color: #fff;
+  color: #fff;
+}
+
+.wp-circle-marker.is-dest {
+  background: #dc2626;
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Señales IALA-B (día y noche) */
+.seamark-pin {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.25s ease;
+}
+
+.seamark-pin.c-green { background: #16a34a; }
+.seamark-pin.c-red { background: #dc2626; }
+.seamark-pin.c-yellow { background: #eab308; border-color: #1e293b; }
+.seamark-pin.c-cardinal { background: linear-gradient(180deg, #111827 50%, #facc15 50%); border-color: #fff; }
+.seamark-pin.c-danger { background: repeating-linear-gradient(180deg, #111827 0 4px, #dc2626 4px 8px); border-color: #fff; }
+.seamark-pin.c-safe { background: repeating-linear-gradient(90deg, #dc2626 0 4px, #ffffff 4px 8px); border-color: #1e293b; }
+.seamark-pin.c-faro { width: 17px; height: 17px; background: #fef08a; border: 2px solid #9a3412; }
+.seamark-pin.c-wreck { width: 15px; height: 15px; background: #1f2937; border: 2px solid #f97316; border-radius: 3px; transform: rotate(45deg); }
+
+/* Halo de luz que titila en Modo Noche */
+.seamark-light-halo {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.seamark-pin.c-faro .seamark-light-halo {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+}
+
+.plan-map-shell.is-night .seamark-pin.is-blind {
+  opacity: 0.14;
+  box-shadow: none;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.plan-map-shell.is-night .seamark-pin.is-lit .seamark-light-halo {
+  display: block;
+}
+
+.halo-W { background: radial-gradient(circle, rgba(255, 252, 220, 0.95) 0%, rgba(255, 250, 190, 0.45) 45%, rgba(255, 250, 190, 0) 75%); }
+.halo-R { background: radial-gradient(circle, rgba(255, 65, 65, 0.95) 0%, rgba(239, 68, 68, 0.45) 45%, rgba(239, 68, 68, 0) 75%); }
+.halo-G { background: radial-gradient(circle, rgba(52, 245, 125, 0.95) 0%, rgba(34, 197, 94, 0.45) 45%, rgba(34, 197, 94, 0) 75%); }
+.halo-Y { background: radial-gradient(circle, rgba(253, 224, 71, 0.95) 0%, rgba(234, 179, 8, 0.45) 45%, rgba(234, 179, 8, 0) 75%); }
+
+@keyframes iala-fl1 { 0%, 14% { opacity: 1; transform: scale(1.1); } 20%, 100% { opacity: 0.06; transform: scale(0.75); } }
+@keyframes iala-fl2 { 0%, 8% { opacity: 1; transform: scale(1.1); } 13%, 18% { opacity: 0.06; } 22%, 30% { opacity: 1; transform: scale(1.1); } 36%, 100% { opacity: 0.06; transform: scale(0.75); } }
+@keyframes iala-fl3 { 0%, 7% { opacity: 1; } 11%, 15% { opacity: 0.06; } 19%, 26% { opacity: 1; } 30%, 34% { opacity: 0.06; } 38%, 45% { opacity: 1; } 50%, 100% { opacity: 0.06; } }
+@keyframes iala-fl4 { 0%, 6% { opacity: 1; } 10%, 13% { opacity: 0.06; } 16%, 22% { opacity: 1; } 26%, 29% { opacity: 0.06; } 32%, 38% { opacity: 1; } 42%, 45% { opacity: 0.06; } 48%, 54% { opacity: 1; } 60%, 100% { opacity: 0.06; } }
+@keyframes iala-iso { 0%, 48% { opacity: 1; transform: scale(1.05); } 52%, 100% { opacity: 0.06; transform: scale(0.8); } }
+@keyframes iala-moa { 0%, 10% { opacity: 1; } 16%, 22% { opacity: 0.06; } 28%, 56% { opacity: 1; } 62%, 100% { opacity: 0.06; } }
+@keyframes iala-q6 { 0%, 6%, 12%, 18%, 24%, 30% { opacity: 1; } 3%, 9%, 15%, 21%, 27%, 34% { opacity: 0.08; } 38%, 56% { opacity: 1; } 62%, 100% { opacity: 0.06; } }
+@keyframes iala-alwr {
+  0%, 14% { opacity: 1; background: radial-gradient(circle, rgba(255,252,220,0.95) 0%, rgba(255,250,190,0) 75%); }
+  20%, 48% { opacity: 0.06; }
+  50%, 64% { opacity: 1; background: radial-gradient(circle, rgba(255,65,65,0.95) 0%, rgba(239,68,68,0) 75%); }
+  70%, 100% { opacity: 0.06; }
+}
+
+.anim-fl1 { animation: iala-fl1 var(--dur, 5s) infinite; }
+.anim-fl2 { animation: iala-fl2 var(--dur, 8s) infinite; }
+.anim-fl3 { animation: iala-fl3 var(--dur, 10s) infinite; }
+.anim-fl4 { animation: iala-fl4 var(--dur, 10s) infinite; }
+.anim-iso { animation: iala-iso var(--dur, 4s) infinite; }
+.anim-moa { animation: iala-moa var(--dur, 10s) infinite; }
+.anim-q6  { animation: iala-q6  var(--dur, 15s) infinite; }
+.anim-alwr { animation: iala-alwr var(--dur, 10s) infinite; }
+
+/* Etiquetas de sondas, calidad de fondo y corrientes de carta */
+.sonda-label {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #1e3a5f;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+  white-space: nowrap;
+}
+
+.plan-map-shell.is-night .sonda-label {
+  color: #93c5fd;
+  text-shadow: 0 0 4px #020617;
+}
+
+.fondo-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: #7c2d12;
+  background: rgba(255, 247, 237, 0.78);
+  border: 1px solid rgba(194, 65, 12, 0.35);
+  border-radius: 4px;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.plan-map-shell.is-night .fondo-label {
+  color: #fed7aa;
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.chart-current-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.chart-current-badge {
+  font-size: 9px;
+  font-weight: 700;
+  color: #0f4c81;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0 3px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* Tooltip compacto sobre bordes y boyas (nunca se recorta) */
+.leaflet-tooltip.plan-rich-tooltip {
+  background: rgba(24, 42, 71, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 151, 70, 0.55);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 11px;
+  line-height: 1.32;
+  max-width: 268px;
+  max-height: 220px;
+  overflow: hidden;
+  white-space: normal;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.34);
+}
+
+.plan-rich-tooltip h5 {
+  margin: 0 0 3px;
+  font-size: 11.8px;
+  color: #ff9746;
+  line-height: 1.25;
+}
+
+.plan-rich-tooltip .tt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+  margin-bottom: 3px;
+}
+
+.plan-rich-tooltip .tt-more-hint {
+  margin-top: 4px;
+  padding-top: 3px;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  font-size: 10px;
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.plan-rich-tooltip .tt-warn {
+  color: #fca5a5;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.plan-rich-tooltip .tt-ok {
+  color: #86efac;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   CAJÓN COLAPSABLE DE CURVA DE MAREAS (DEBAJO DEL MAPA)
+   ============================================================================ */
+.plan-tide-drawer {
+  background: #fff;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.1rem;
+}
+
+.plan-tide-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.plan-tide-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+}
+
+.plan-tide-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.plan-tide-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.plan-tide-svg {
+  width: 100%;
+  min-width: 560px;
+  height: 170px;
+  display: block;
+}
+
+.plan-tide-extremos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.plan-tide-chip {
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  background: #eef4fa;
+  color: var(--navy-900);
+}
+
+/* ============================================================================
+   PANEL INFERIOR: RESUMEN, TABLA DE PIERNAS, TRIANGULO, SEGURIDAD/VHF, VIAJES
+   ============================================================================ */
+.plan-results-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: 1rem 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.plan-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.plan-kpi {
+  background: #f8fafc;
+  border: 1px solid #dbe4ee;
+  border-radius: 10px;
+  padding: 0.6rem 0.78rem;
+}
+
+.plan-kpi-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.plan-kpi-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy-950);
+  margin-top: 2px;
+}
+
+.plan-kpi-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.plan-kpi.is-danger {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.plan-kpi.is-danger .plan-kpi-value {
+  color: #b91c1c;
+}
+
+.plan-kpi.is-warn {
+  border-color: #fdba74;
+  background: #fff7ed;
+}
+
+.plan-subtabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.plan-subtabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.plan-subtab-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 7px;
+}
+
+.plan-subtab-btn.is-active {
+  background: var(--navy-900);
+  color: #fff;
+  border-color: var(--navy-900);
+}
+
+/* Selector de columnas desactivables en tabla */
+.plan-col-toggle-wrap {
+  position: relative;
+}
+
+.plan-col-popover {
+  position: absolute;
+  right: 0;
+  top: 34px;
+  z-index: 40;
+  width: 230px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.6rem 0.75rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Tabla de piernas */
+.plan-table-scroll {
+  overflow-x: auto;
+}
+
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.plan-table th {
+  background: var(--navy-950);
+  color: #fff;
+  text-align: left;
+  padding: 0.52rem 0.58rem;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.plan-table td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.52rem 0.58rem;
+  vertical-align: middle;
+}
+
+.plan-table tbody tr {
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.plan-table tbody tr:hover {
+  background: #f1f5f9;
+}
+
+.plan-table tbody tr.is-selected {
+  background: #fff4ea;
+}
+
+.plan-table tbody tr.row-peligro {
+  background: #fef2f2;
+}
+
+.plan-table tbody tr.row-precaucion {
+  background: #fffbeb;
+}
+
+.plan-badge {
+  display: inline-block;
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.plan-badge-ok { background: #dcfce7; color: #166534; }
+.plan-badge-warn { background: #ffedd5; color: #9a3412; }
+.plan-badge-danger { background: #fee2e2; color: #b91c1c; }
+.plan-badge-motor { background: #e0f2fe; color: #0369a1; }
+.plan-badge-night { background: #1e293b; color: #fde047; }
+
+/* Panel del Triángulo de Velocidades */
+.plan-triangulo-box {
+  margin-top: 1rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.triangulo-svg {
+  width: 100%;
+  max-width: 340px;
+  background: #fff;
+  border: 1px solid #dbe4ee;
+  border-radius: 10px;
+}
+
+.plan-triangulo-formulas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+}
+
+.plan-formula-row {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--navy-800);
+  border-radius: 6px;
+  padding: 0.42rem 0.68rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.plan-formula-row.c-blue { border-left-color: #2563eb; }
+.plan-formula-row.c-orange { border-left-color: #ea7019; }
+.plan-formula-row.c-green { border-left-color: #15803d; }
+
+.plan-section .box-warn {
+  background: #fff4ed;
+  border: 1px solid #fdba74;
+  border-left: 4px solid #dc2626;
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.8rem;
+  color: #9a3412;
+}
+
+/* Seguridad y VHF */
+.plan-safety-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 0.85rem;
+}
+
+.plan-safety-card {
+  border: 1px solid #dbe4ee;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background: #fafbfd;
+}
+
+.plan-safety-card h4 {
+  font-size: 0.92rem;
+  color: var(--navy-950);
+  margin-bottom: 0.5rem;
+}
+
+.plan-safety-list {
+  padding-left: 1.1rem;
+  font-size: 0.83rem;
+}
+
+.plan-safety-list li {
+  margin-bottom: 0.32rem;
+}
+
+/* Modales del Planificador */
+.plan-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.plan-modal-card {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+}
+
+.plan-modal-card-sm {
+  max-width: 560px;
+}
+
+.plan-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.plan-modal-head h3 {
+  font-size: 1.12rem;
+  color: var(--navy-950);
+}
+
+.plan-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.plan-polar-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin: 0.5rem 0 0.85rem;
+}
+
+.plan-polar-table th,
+.plan-polar-table td {
+  border: 1px solid #cbd5e1;
+  padding: 4px 5px;
+  text-align: center;
+}
+
+.plan-polar-table th {
+  background: var(--navy-900);
+  color: #fff;
+}
+
+.plan-polar-table input {
+  width: 56px;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 0.8rem;
+}
+
+.plan-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.plan-textarea {
+  width: 100%;
+  min-height: 86px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  resize: vertical;
+}
+
+.plan-saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.plan-saved-item {
+  border: 1px solid #dbe4ee;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: #fafbfd;
+}
+
+.plan-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1400;
+  background: var(--navy-950);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--safety-buoy);
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.32);
+}
+
+@media (max-width: 900px) {
+  .plan-map-shell {
+    height: 480px;
+  }
+  .plan-triangulo-box {
+    grid-template-columns: 1fr;
+  }
+  .plan-hud-wind {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+
+/* ============================================================================
+   ESTILOS CARTOGRÁFICOS SHN H-118 / S-52 (Sondas, Fondos, Refulados, INT-1)
+   ============================================================================ */
+.plan-basemap-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 0.6rem;
+}
+
+.plan-basemap-btn {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--navy-900);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.35rem;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.plan-basemap-btn.is-active {
+  background: var(--navy-900);
+  color: #fff;
+  border-color: var(--navy-900);
+}
+
+/* Símbolos INT-1 / IALA-B compactos con escala automática por zoom */
+.shn-sym {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, opacity 0.25s ease;
+  pointer-events: auto;
+}
+
+.plan-map-shell.zoom-low .shn-sym-buoy {
+  transform: scale(0.88);
+}
+
+.plan-map-shell.zoom-mid .shn-sym-buoy {
+  transform: scale(1.04);
+}
+
+.plan-map-shell.zoom-high .shn-sym-buoy {
+  transform: scale(1.22);
+}
+
+.shn-sym-wreck {
+  transform: scale(1.05);
+}
+
+.shn-sym-faro {
+  transform: scale(1.05);
+}
+
+/* En Modo Noche dar leve brillo a trazos oscuros H-5000 para máxima legibilidad */
+.plan-map-shell.is-night .shn-sym svg {
+  filter: drop-shadow(0 0 1.4px rgba(226, 232, 240, 0.55));
+}
+
+/* Panel traslúcido lateral de información (ubicado entre HUD Corriente y Escala) */
+.plan-inspector-drawer {
+  position: absolute;
+  top: 72px;
+  right: 12px;
+  max-height: calc(100% - 132px);
+  width: 292px;
+  max-width: calc(100% - 68px);
+  z-index: 540;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  border: 1px solid rgba(24, 42, 71, 0.22);
+  border-radius: 11px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.plan-inspector-drawer.is-preview {
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.plan-inspector-drawer.is-pinned {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(234, 112, 25, 0.55);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
+}
+
+.plan-map-shell.is-night .plan-inspector-drawer {
+  background: rgba(11, 21, 38, 0.80);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.34);
+}
+
+.plan-map-shell.is-night .plan-inspector-drawer.is-pinned {
+  background: rgba(11, 21, 38, 0.88);
+  border-color: rgba(255, 151, 70, 0.55);
+}
+
+.plan-inspector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0.5rem 0.72rem;
+  background: rgba(24, 42, 71, 0.88);
+  color: #fff;
+  border-bottom: 2px solid var(--safety-buoy);
+}
+
+.plan-inspector-head h4 {
+  font-size: 0.82rem;
+  line-height: 1.22;
+  margin: 0;
+  color: #fff;
+}
+
+.plan-inspector-sub {
+  font-size: 0.69rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.plan-inspector-close {
+  border: 0;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.plan-inspector-close:hover {
+  background: var(--safety-buoy);
+}
+
+.plan-inspector-drawer.is-preview .plan-inspector-close {
+  display: none;
+}
+
+.plan-inspector-body {
+  padding: 0.58rem 0.72rem;
+  overflow-y: auto;
+  font-size: 0.76rem;
+  line-height: 1.38;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.plan-insp-hint {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--navy-800);
+  background: rgba(234, 112, 25, 0.12);
+  border: 1px dashed rgba(234, 112, 25, 0.45);
+  border-radius: 6px;
+  padding: 3px 7px;
+  text-align: center;
+}
+
+.plan-map-shell.is-night .plan-insp-hint {
+  color: #fdba74;
+  background: rgba(234, 112, 25, 0.18);
+}
+
+.plan-insp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.plan-insp-kv {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 5px 7px;
+}
+
+.plan-map-shell.is-night .plan-insp-kv {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.plan-insp-kv span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.plan-map-shell.is-night .plan-insp-kv span {
+  color: #94a3b8;
+}
+
+.plan-insp-kv strong {
+  font-size: 0.84rem;
+  color: var(--navy-950);
+}
+
+.plan-map-shell.is-night .plan-insp-kv strong {
+  color: #f8fafc;
+}
+
+.plan-insp-sec {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 0.45rem;
+}
+
+.plan-map-shell.is-night .plan-insp-sec {
+  border-top-color: rgba(148, 163, 184, 0.22);
+}
+
+.plan-insp-sec h5 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy-800);
+  margin: 0 0 4px;
+}
+
+.plan-map-shell.is-night .plan-insp-sec h5 {
+  color: #93c5fd;
+}
+
+.plan-insp-warn {
+  background: #fef2f2;
+  border-left: 3px solid #dc2626;
+  color: #991b1b;
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-size: 0.76rem;
+}
+
+.plan-map-shell.is-night .plan-insp-warn {
+  background: rgba(127, 29, 29, 0.35);
+  color: #fecaca;
+}
+
+.plan-insp-ok {
+  background: #f0fdf4;
+  border-left: 3px solid #16a34a;
+  color: #166534;
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-size: 0.76rem;
+}
+
+.plan-map-shell.is-night .plan-insp-ok {
+  background: rgba(20, 83, 45, 0.35);
+  color: #bbf7d0;
+}
+
+.plan-insp-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.plan-map-shell.is-night .shn-sym.is-blind {
+  opacity: 0.15;
+}
+
+.plan-map-shell.is-night .shn-sym.is-lit .seamark-light-halo {
+  display: block;
+}
+
+.shn-sym-faro .seamark-light-halo {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+}
+
+/* Sondas auténticas SHN (entero + subíndice decímetro, subrayado si vela) */
+.sonda-shn {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #163759;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-shadow: 0 0 2.5px rgba(255, 255, 255, 0.9), 0 0 4px rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.sonda-shn sub {
+  font-size: 7.8px;
+  font-weight: 700;
+  vertical-align: -2px;
+}
+
+.sonda-shn .is-drying {
+  text-decoration: underline;
+  color: #2f5e24;
+}
+
+.plan-map-shell.is-night .sonda-shn {
+  color: #8cc4f0;
+  text-shadow: 0 0 3px #020617;
+}
+
+.plan-map-shell.is-night .sonda-shn .is-drying {
+  color: #86efac;
+}
+
+/* Calidad de fondo auténtica SHN (serif itálica sepia/ámbar sin cajas pesadas) */
+.fondo-shn {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 10px;
+  font-weight: 700;
+  color: #6b4618;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.92), 0 0 4px rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  cursor: help;
+}
+
+.plan-map-shell.is-night .fondo-shn {
+  color: #fcd34d;
+  text-shadow: 0 0 3px #020617;
+}
+
+/* Etiquetas y tramado diagonal SHN de Refulados de Canales */
+.shn-refulado-poly {
+  fill: url(#shn-ref-hatch) !important;
+  fill-opacity: 0.92 !important;
+}
+
+.shn-refulado-label {
+  font-size: 8.8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #831843;
+  background: rgba(253, 242, 248, 0.84);
+  border: 1px dashed rgba(157, 23, 77, 0.65);
+  border-radius: 3px;
+  padding: 1px 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.plan-map-shell.is-night .shn-refulado-label {
+  color: #f9a8d4;
+  background: rgba(56, 12, 34, 0.85);
+  border-color: rgba(244, 114, 182, 0.6);
+}
+
+/* Etiquetas geográficas limpias de carta SHN */
+.shn-chart-label {
+  font-family: Georgia, "Times New Roman", serif;
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: center;
+}
+
+.shn-chart-label.t-mar {
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(22, 68, 112, 0.62);
+}
+
+.shn-chart-label.t-banco {
+  font-size: 9.5px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(24, 82, 138, 0.88);
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+.shn-chart-label.t-ciudad_mayor {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #4a3d28;
+  text-shadow: 0 0 3px rgba(236, 226, 192, 0.95);
+}
+
+.shn-chart-label.t-ciudad,
+.shn-chart-label.t-isla,
+.shn-chart-label.t-tierra {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 9.2px;
+  font-weight: 700;
+  color: #5b4d34;
+  text-shadow: 0 0 3px rgba(236, 226, 192, 0.95);
+}
+
+.plan-map-shell.is-night .shn-chart-label.t-mar,
+.plan-map-shell.is-night .shn-chart-label.t-banco {
+  color: rgba(147, 197, 253, 0.78);
+  text-shadow: 0 0 3px #020617;
+}
+
+.plan-map-shell.is-night .shn-chart-label.t-ciudad_mayor,
+.plan-map-shell.is-night .shn-chart-label.t-ciudad,
+.plan-map-shell.is-night .shn-chart-label.t-isla,
+.plan-map-shell.is-night .shn-chart-label.t-tierra {
+  color: #d6c8a8;
+  text-shadow: 0 0 3px #020617;
+}
+
+/* Rosa de los vientos SHN */
+.shn-compass-rose {
+  pointer-events: none;
+  opacity: 0.82;
+}
+
+/* Fondeaderos (símbolo ancla magenta SHN) */
+.shn-anchor-pin {
+  font-size: 14px;
+  color: #9b2c7c;
+  font-weight: 800;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+  cursor: help;
+}
+
+.plan-map-shell.is-night .shn-anchor-pin {
+  color: #f0abfc;
+  text-shadow: 0 0 4px #020617;
+}
+
+/* Leyenda batimétrica discreta SHN */
+.plan-bathy-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(24, 42, 71, 0.18);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.plan-bathy-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(15, 23, 42, 0.28);
+  vertical-align: -1px;
+  margin-right: 2px;
+}
+
+.plan-map-shell.is-night .plan-bathy-legend {
+  background: rgba(11, 21, 38, 0.9);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+/* ============================================================================
+   PLANIFICADOR DE REGATAS (Modo 4: Regatas Conocidas + Boyas + Táctica)
+   ============================================================================ */
+.plan-regata-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.plan-regata-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.plan-regata-marks-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.regata-mark-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--navy-950);
+}
+
+.regata-mark-chip .side-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+}
+
+.regata-mark-chip .side-btn.is-babor {
+  background: #dc2626;
+}
+
+.regata-mark-chip .side-btn.is-estribor {
+  background: #16a34a;
+}
+
+.regata-mark-chip .del-btn {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 0 2px;
+}
+
+.regata-mark-chip .del-btn:hover {
+  color: #dc2626;
+}
+
+.regata-tactic-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  background: linear-gradient(90deg, #eff6ff 0%, #fff7ed 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--navy-950);
+}
+
+.regata-tactic-badge {
+  background: var(--navy-900);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.regata-buoy-marker {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f97316;
+  border: 3px solid #fff;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.45);
+}
+
+.regata-buoy-marker.is-babor {
+  box-shadow: 0 0 0 2.5px #dc2626, 0 2px 8px rgba(15, 23, 42, 0.45);
+}
+
+.regata-buoy-marker.is-estribor {
+  box-shadow: 0 0 0 2.5px #16a34a, 0 2px 8px rgba(15, 23, 42, 0.45);
+}
+
+.regata-flag-marker {
+  background: #182a47;
+  color: #fff;
+  border: 1.5px solid #ff9746;
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+}
+
+
+/* ============================================================================
+   METEOROLOGÍA NÁUTICA (Meteograma tipo Windguru, Alertas y Cursor en Derrota)
+   ============================================================================ */
+.plan-meteo-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #0369a1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.plan-meteo-pill:hover {
+  border-color: var(--safety-buoy);
+}
+
+.plan-meteo-pill.has-alert {
+  background: #fff7ed;
+  border-color: #ea580c;
+  color: #9a3412;
+}
+
+.plan-map-shell.is-night .plan-meteo-pill {
+  background: rgba(11, 21, 38, 0.92);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.plan-meteo-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.plan-meteo-alert {
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.plan-meteo-alert.is-peligro {
+  background: #fef2f2;
+  border-left: 4px solid #dc2626;
+  color: #991b1b;
+}
+
+.plan-meteo-alert.is-precaucion {
+  background: #fff7ed;
+  border-left: 4px solid #ea580c;
+  color: #9a3412;
+}
+
+.plan-meteo-alert.is-info {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  color: #1e3a8a;
+}
+
+.wg-scroll {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.wg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.wg-table th,
+.wg-table td {
+  border: 1px solid #dbe4ee;
+  padding: 3px 5px;
+  white-space: nowrap;
+}
+
+.wg-table thead th {
+  background: #f1f5f9;
+  color: var(--navy-950);
+  font-weight: 700;
+}
+
+.wg-table thead th.is-trip {
+  background: #182a47;
+  color: #fff;
+}
+
+.wg-table tbody th {
+  text-align: left;
+  background: #f8fafc;
+  color: var(--navy-900);
+  font-weight: 700;
+  position: sticky;
+  left: 0;
+}
+
+.wg-dir {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.plan-meteo-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+/* Punto deslizante sobre la línea de derrota al pasar el mouse */
+.track-hover-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ea7019;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 0 3px rgba(234, 112, 25, 0.38), 0 2px 6px rgba(15, 23, 42, 0.45);
+  pointer-events: none;
+}

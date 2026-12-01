@@ -839,6 +839,7 @@
     CURSOS,
     isAuthenticated: () => Boolean(authState.user),
     isModalOpen: () => Boolean(dom.courseModal && !dom.courseModal.hidden),
+    getClient: () => authState.client,
     getUser: () => authState.user,
     getProfile: () => authState.profile,
     getCourse: () => authState.profile?.curso_objetivo || null,
