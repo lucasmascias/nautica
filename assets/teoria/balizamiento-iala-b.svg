@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 280" width="820" height="280" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-nav" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#183446"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="280" rx="10" fill="#ffffff"/>
+
+  <!-- Left Panel: Marcas Cardinales (Luz Blanca) -->
+  <rect x="14" y="14" width="494" height="252" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="261" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Marcas Cardinales (Luz Blanca — Reloj de Destellos)</text>
+
+  <!-- Center Danger Octagon -->
+  <polygon points="228,118 260,118 278,136 278,156 260,174 228,174 210,156 210,136" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="244" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">Peligro</text>
+
+  <!-- NORTH (top): two cones pointing UP -->
+  <polygon points="244,54 236,68 252,68" fill="#111827"/>
+  <polygon points="244,72 236,86 252,86" fill="#111827"/>
+  <rect x="236" y="90" width="16" height="8" fill="#111827"/>
+  <rect x="236" y="98" width="16" height="8" fill="#facc15" stroke="#111827" stroke-width="0.6"/>
+  <text x="264" y="69" font-size="11.5" font-weight="700" fill="#183446">Norte: continua (Q / VQ)</text>
+  <text x="264" y="84" font-size="10.5" fill="#475569">Negro arriba / Amarillo abajo</text>
+  <text x="264" y="99" font-size="10" font-weight="600" fill="#0369a1">Aguas seguras al NORTE</text>
+
+  <!-- SOUTH (bottom): two cones pointing DOWN -->
+  <polygon points="236,184 252,184 244,198" fill="#111827"/>
+  <polygon points="236,202 252,202 244,216" fill="#111827"/>
+  <rect x="236" y="220" width="16" height="8" fill="#facc15" stroke="#111827" stroke-width="0.6"/>
+  <rect x="236" y="228" width="16" height="8" fill="#111827"/>
+  <text x="264" y="218" font-size="11.5" font-weight="700" fill="#183446">Sur: 6 dest. + 1 largo</text>
+  <text x="264" y="233" font-size="10.5" fill="#475569">Amarillo arriba / Negro abajo</text>
+  <text x="264" y="248" font-size="10" font-weight="600" fill="#0369a1">Aguas seguras al SUR</text>
+
+  <!-- WEST (left): two cones point-to-point (wine glass) -->
+  <polygon points="94,116 110,116 102,130" fill="#111827"/>
+  <polygon points="102,131 94,145 110,145" fill="#111827"/>
+  <rect x="94" y="149" width="16" height="6" fill="#facc15" stroke="#111827" stroke-width="0.5"/>
+  <rect x="94" y="155" width="16" height="6" fill="#111827"/>
+  <rect x="94" y="161" width="16" height="6" fill="#facc15" stroke="#111827" stroke-width="0.5"/>
+  <text x="102" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#183446">Oeste: 9 dest.</text>
+  <text x="102" y="199" text-anchor="middle" font-size="10" fill="#475569">Am – Negro – Am</text>
+
+  <!-- EAST (right): positioned clearly away from South labels -->
+  <polygon points="434,104 426,118 442,118" fill="#111827"/>
+  <polygon points="426,120 442,120 434,134" fill="#111827"/>
+  <rect x="426" y="138" width="16" height="6" fill="#111827"/>
+  <rect x="426" y="144" width="16" height="6" fill="#facc15" stroke="#111827" stroke-width="0.5"/>
+  <rect x="426" y="150" width="16" height="6" fill="#111827"/>
+  <text x="434" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#183446">Este: 3 dest.</text>
+  <text x="434" y="187" text-anchor="middle" font-size="10" fill="#475569">Negro – Am – Negro</text>
+
+  <!-- Right Panel: Laterales (Región B) -->
+  <rect x="522" y="14" width="284" height="252" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="664" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Laterales (Región B — América)</text>
+
+  <!-- Center arrow entering port -->
+  <line x1="664" y1="212" x2="664" y2="82" stroke="#183446" stroke-width="3" marker-end="url(#arr-nav)"/>
+  <text x="664" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="#183446">ENTRANDO A PUERTO</text>
+  <text x="664" y="250" text-anchor="middle" font-size="10.5" fill="#475569">(desde el mar hacia el canal)</text>
+
+  <!-- Port (Babor) Green Cylinder -->
+  <text x="582" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Babor</text>
+  <rect x="562" y="118" width="40" height="48" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.4"/>
+  <text x="582" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Verde</text>
+  <text x="582" y="200" text-anchor="middle" font-size="11" fill="#475569">Cilindro · IMPAR</text>
+
+  <!-- Starboard (Estribor) Red Cone -->
+  <text x="746" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">Estribor</text>
+  <polygon points="746,116 722,166 770,166" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+  <text x="746" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Roja</text>
+  <text x="746" y="200" text-anchor="middle" font-size="11" fill="#475569">Cono · PAR</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 265" width="820" height="265" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-nv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#183446"/>
+    </marker>
+    <marker id="arr-nm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arr-rv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="265" rx="10" fill="#ffffff"/>
+
+  <!-- Left Panel: Declinación Magnética (Dm Oeste) — Fig 1.1 Drive -->
+  <rect x="14" y="14" width="396" height="237" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="212" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Declinación Magnética (Dₘ Oeste)</text>
+
+  <!-- Origin (200, 198) -->
+  <!-- NV line straight up -->
+  <line x1="200" y1="198" x2="200" y2="58" stroke="#183446" stroke-width="2.6" marker-end="url(#arr-nv)"/>
+  <text x="212" y="72" font-size="13" font-weight="700" fill="#183446">NV (000°)</text>
+
+  <!-- NM line tilted West (-24° from vertical) -->
+  <line x1="200" y1="198" x2="146" y2="66" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arr-nm)"/>
+  <text x="128" y="74" text-anchor="end" font-size="13" font-weight="700" fill="#c2410c">NM</text>
+
+  <!-- Dm(W) angle arc -->
+  <path d="M 171 127 A 76 76 0 0 1 200 122" fill="none" stroke="#c2410c" stroke-width="2"/>
+  <text x="166" y="114" text-anchor="end" font-size="12" font-weight="700" fill="#c2410c">Dₘ (W)</text>
+
+  <!-- Course line Rv -->
+  <line x1="200" y1="198" x2="328" y2="124" stroke="#0369a1" stroke-width="2.8" marker-end="url(#arr-rv)"/>
+  <!-- Rv arc from NV -->
+  <path d="M 200 144 A 54 54 0 0 1 247 171" fill="none" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="298" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#183446">Rᵥ = Rₘ − Dₘ(W)</text>
+
+  <rect x="40" y="212" width="344" height="28" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="212" y="230" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">Ej.: Rₘ 118° con Dₘ 13°W → Rᵥ = 105°</text>
+
+  <!-- Right Panel: Los Tres Nortes y Regla de Conversión -->
+  <rect x="424" y="14" width="382" height="237" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="615" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Cadena de Conversión y Signos</text>
+
+  <!-- Step boxes: Rc <-> Rm <-> Rv -->
+  <rect x="444" y="64" width="96" height="58" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+  <text x="492" y="88" text-anchor="middle" font-size="15" font-weight="800" fill="#183446">R𝒸</text>
+  <text x="492" y="108" text-anchor="middle" font-size="10.5" fill="#475569">Compás (barco)</text>
+
+  <rect x="567" y="64" width="96" height="58" rx="7" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+  <text x="615" y="88" text-anchor="middle" font-size="15" font-weight="800" fill="#c2410c">Rₘ</text>
+  <text x="615" y="108" text-anchor="middle" font-size="10.5" fill="#9a3412">Magnético</text>
+
+  <rect x="690" y="64" width="96" height="58" rx="7" fill="#eff6ff" stroke="#0369a1" stroke-width="1.6"/>
+  <text x="738" y="88" text-anchor="middle" font-size="15" font-weight="800" fill="#0369a1">Rᵥ</text>
+  <text x="738" y="108" text-anchor="middle" font-size="10.5" fill="#075985">Verdadero (carta)</text>
+
+  <!-- Arrows between boxes -->
+  <line x1="542" y1="84" x2="564" y2="84" stroke="#15803d" stroke-width="2" marker-end="url(#arr-rv)"/>
+  <text x="553" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">+Δ</text>
+  <line x1="665" y1="84" x2="687" y2="84" stroke="#15803d" stroke-width="2" marker-end="url(#arr-rv)"/>
+  <text x="676" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">+Dₘ</text>
+
+  <line x1="565" y1="104" x2="543" y2="104" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-nm)"/>
+  <text x="553" y="119" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">−Δ</text>
+  <line x1="688" y1="104" x2="666" y2="104" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-nm)"/>
+  <text x="676" y="119" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">−Dₘ</text>
+
+  <!-- Sign convention box -->
+  <rect x="444" y="142" width="342" height="94" rx="7" fill="#ffffff" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="615" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#183446">Regla de Signos y Variación Total (Vt)</text>
+  <text x="615" y="186" text-anchor="middle" font-size="12" fill="#15803d" font-weight="700">Este (E) = POSITIVO (+)   ·   <tspan fill="#dc2626">Oeste (W) = NEGATIVO (−)</tspan></text>
+  <text x="615" y="207" text-anchor="middle" font-size="12" fill="#334155"><tspan font-weight="700">Vt = Dm + Desv (Δ)</tspan>   |   <tspan font-weight="700">C → V: SUMO</tspan>   |   <tspan font-weight="700">V → C: RESTO</tspan></text>
+  <text x="615" y="226" text-anchor="middle" font-size="11" fill="#64748b">Dm depende del lugar y año · Desvío depende del barco y rumbo</text>
+</svg>

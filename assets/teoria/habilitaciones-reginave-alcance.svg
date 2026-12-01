@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="820" height="250" rx="10" fill="#ffffff"/>
+  <rect x="14" y="14" width="792" height="222" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="410" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Escalera de Habilitaciones Náuticas y Alcance Marítimo (REGINAVE 2025/2026)</text>
+
+  <!-- Coast block on left -->
+  <rect x="30" y="56" width="62" height="148" rx="4" fill="#d6c5a9" stroke="#92400e" stroke-width="1.2"/>
+  <text x="61" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f" transform="rotate(-90 61 135)">COSTA / PUERTO</text>
+
+  <!-- Progressive ocean distance bands -->
+  <!-- 2 MN: Sin habilitación -->
+  <rect x="92" y="56" width="114" height="148" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1"/>
+  <text x="149" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#183446">Sin habilit.</text>
+  <text x="149" y="102" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">2 MN</text>
+  <text x="149" y="122" text-anchor="middle" font-size="10" fill="#334155">Solo diurna</text>
+  <text x="149" y="144" text-anchor="middle" font-size="9.5" fill="#475569">Motor ≤ 5 m</text>
+  <text x="149" y="158" text-anchor="middle" font-size="9.5" fill="#475569">Vela ≤ 6 m</text>
+  <text x="149" y="172" text-anchor="middle" font-size="9.5" fill="#475569">(máx. 10 HP)</text>
+
+  <!-- 5 MN: Conductor Náutico -->
+  <rect x="206" y="56" width="136" height="148" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="274" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#183446">Conductor Náutico</text>
+  <text x="274" y="102" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">5 MN</text>
+  <text x="274" y="122" text-anchor="middle" font-size="10" fill="#1e3a5f">Hasta Canal Mitre</text>
+  <text x="274" y="146" text-anchor="middle" font-size="9.5" fill="#334155">Solo Motor</text>
+  <text x="274" y="160" text-anchor="middle" font-size="9.5" fill="#334155">Hasta 10 m eslora</text>
+  <text x="274" y="174" text-anchor="middle" font-size="9.5" fill="#334155">y 150 HP</text>
+
+  <!-- 10 MN: Timonel -->
+  <rect x="342" y="56" width="150" height="148" fill="#93c5fd" stroke="#60a5fa" stroke-width="1"/>
+  <text x="417" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Timonel de Yate</text>
+  <text x="417" y="102" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">10 MN</text>
+  <text x="417" y="122" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">R. Plata hasta</text>
+  <text x="417" y="136" text-anchor="middle" font-size="9.5" fill="#1e3a8a">Pta. Atalaya – Pta. Rosario</text>
+  <text x="417" y="158" text-anchor="middle" font-size="9.5" fill="#1e293b">Hasta 20 m eslora</text>
+  <text x="417" y="172" text-anchor="middle" font-size="9.5" fill="#1e293b">Sin límite de potencia</text>
+
+  <!-- 30 MN: Patrón -->
+  <rect x="492" y="56" width="150" height="148" fill="#3b82f6" stroke="#2563eb" stroke-width="1"/>
+  <text x="567" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Patrón de Yate</text>
+  <text x="567" y="102" text-anchor="middle" font-size="16" font-weight="800" fill="#fef08a">30 MN</text>
+  <text x="567" y="122" text-anchor="middle" font-size="10" font-weight="600" fill="#eff6ff">Río de la Plata</text>
+  <text x="567" y="136" text-anchor="middle" font-size="10" font-weight="600" fill="#eff6ff">COMPLETO</text>
+  <text x="567" y="158" text-anchor="middle" font-size="9.5" fill="#dbeafe">Sin límite de eslora</text>
+  <text x="567" y="172" text-anchor="middle" font-size="9.5" fill="#dbeafe">Req: 1 año Timonel</text>
+
+  <!-- Oceánica: Piloto -->
+  <rect x="642" y="56" width="148" height="148" rx="0" fill="#183446" stroke="#0f172a" stroke-width="1"/>
+  <text x="716" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Piloto de Yate</text>
+  <text x="716" y="102" text-anchor="middle" font-size="15.5" font-weight="800" fill="#fbbf24">SIN LÍMITE</text>
+  <text x="716" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#e2e8f0">Navegación</text>
+  <text x="716" y="138" text-anchor="middle" font-size="10" font-weight="600" fill="#e2e8f0">OCEÁNICA</text>
+  <text x="716" y="160" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Sin límite de eslora</text>
+  <text x="716" y="174" text-anchor="middle" font-size="9.5" fill="#cbd5e1">ni de potencia</text>
+
+  <text x="410" y="224" text-anchor="middle" font-size="11" fill="#475569">Matrícula: ≤ 3 ton arqueo → Registro Jurisdiccional (ej. SISI)  ·  &gt; 3 ton → REY  ·  Validez habilitación: 10 años</text>
+</svg>

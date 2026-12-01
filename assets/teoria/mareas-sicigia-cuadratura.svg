@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="820" height="250" rx="10" fill="#ffffff"/>
+
+  <!-- Left Panel: Sicigia (Alineados: Máxima Amplitud) — Fig 1.3 izq. Drive -->
+  <rect x="14" y="14" width="388" height="222" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="208" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Sicigia (Alineados: Máxima Amplitud)</text>
+
+  <!-- Gravitational alignment dashed line -->
+  <line x1="58" y1="126" x2="360" y2="126" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+  <!-- Elongated water bulge around Earth -->
+  <ellipse cx="166" cy="126" rx="68" ry="30" fill="#bae6fd" opacity="0.65" stroke="#0284c7" stroke-width="1.4"/>
+  <!-- Earth -->
+  <circle cx="166" cy="126" r="22" fill="#0369a1" stroke="#183446" stroke-width="1.5"/>
+  <text x="166" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Tierra</text>
+
+  <!-- Moon (Full / Opposition - left) -->
+  <circle cx="62" cy="126" r="14" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="62" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Luna Llena</text>
+
+  <!-- Moon (New / Conjunction - right) -->
+  <circle cx="268" cy="126" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+  <text x="268" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Luna Nueva</text>
+
+  <!-- Sun -->
+  <circle cx="348" cy="126" r="28" fill="#fef08a" stroke="#d97706" stroke-width="2.2"/>
+  <text x="348" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Sol</text>
+
+  <text x="208" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Atracción combinada → Mareas Vivas</text>
+  <text x="208" y="223" text-anchor="middle" font-size="10.5" fill="#475569">Pleamares más altas y bajamares más bajas</text>
+
+  <!-- Right Panel: Cuadratura (90°: Mínima Amplitud) — Fig 1.3 der. Drive (fixed spacing!) -->
+  <rect x="418" y="14" width="388" height="222" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="612" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Cuadratura (90°: Mínima Amplitud)</text>
+
+  <!-- 90° dashed lines -->
+  <line x1="566" y1="68" x2="566" y2="180" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="566" y1="124" x2="730" y2="124" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <!-- Rounder smaller water bulge -->
+  <circle cx="566" cy="124" r="32" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <!-- Earth -->
+  <circle cx="566" cy="124" r="22" fill="#0369a1" stroke="#183446" stroke-width="1.5"/>
+  <text x="566" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Tierra</text>
+
+  <!-- Moon top (First quarter) -->
+  <circle cx="566" cy="68" r="13" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="590" y="72" font-size="11" font-weight="600" fill="#334155">Luna (C. Creciente)</text>
+
+  <!-- Moon bottom (Last quarter) -->
+  <circle cx="566" cy="178" r="13" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="590" y="182" font-size="11" font-weight="600" fill="#334155">Luna (C. Menguante)</text>
+
+  <!-- 90° indicator -->
+  <text x="612" y="114" font-size="11" font-weight="700" fill="#dc2626">90°</text>
+
+  <!-- Sun -->
+  <circle cx="734" cy="124" r="28" fill="#fef08a" stroke="#d97706" stroke-width="2.2"/>
+  <text x="734" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Sol</text>
+
+  <text x="612" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Fuerzas contrapuestas a 90° → Mareas Muertas</text>
+  <text x="612" y="227" text-anchor="middle" font-size="10.5" fill="#475569">Mínima diferencia entre pleamar y bajamar</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 295" width="820" height="295" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="295" rx="10" fill="#ffffff"/>
+
+  <!-- Left Panel: Rosa de Rumbos respecto al Viento -->
+  <rect x="14" y="14" width="440" height="267" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="234" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Rumbos de Vela Respecto al Viento</text>
+
+  <!-- Wind arrow at top -->
+  <line x1="234" y1="44" x2="234" y2="76" stroke="#0369a1" stroke-width="3" marker-end="url(#arr-b)"/>
+  <text x="248" y="64" font-size="11.5" font-weight="700" fill="#0369a1">VIENTO</text>
+
+  <!-- Center (234, 168), Radius 88 -->
+  <circle cx="234" cy="168" r="88" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <!-- No-go zone (±45° around top): angle -45° to +45°
+       234 ± 88*sin(45°) = 234 ± 62.2 -> 171.8 and 296.2
+       y = 168 - 62.2 = 105.8 -->
+  <path d="M 234 168 L 171.8 105.8 A 88 88 0 0 1 296.2 105.8 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="234" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">ZONA MUERTA</text>
+  <text x="234" y="127" text-anchor="middle" font-size="9.5" fill="#b91c1c">(~45° por banda)</text>
+
+  <!-- Angle guides -->
+  <line x1="146" y1="168" x2="322" y2="168" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="234" y1="168" x2="234" y2="256" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- 135° lines -->
+  <line x1="234" y1="168" x2="171.8" y2="230.2" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="234" y1="168" x2="296.2" y2="230.2" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Mini boat silhouettes showing sail trim at key points on right side -->
+  <!-- Ceñida (45°) -->
+  <g transform="translate(294, 114) rotate(45)">
+    <path d="M 0 -13 C 5 -5 5 5 4 12 L -4 12 C -5 5 -5 -5 0 -13 Z" fill="#183446"/>
+    <line x1="0" y1="-4" x2="3" y2="12" stroke="#0369a1" stroke-width="2.2"/>
+  </g>
+  <!-- Través (90°) -->
+  <g transform="translate(322, 168) rotate(90)">
+    <path d="M 0 -13 C 5 -5 5 5 4 12 L -4 12 C -5 5 -5 -5 0 -13 Z" fill="#183446"/>
+    <line x1="0" y1="-4" x2="9" y2="10" stroke="#0369a1" stroke-width="2.2"/>
+  </g>
+  <!-- Aleta / Largo (135°) -->
+  <g transform="translate(294, 224) rotate(135)">
+    <path d="M 0 -13 C 5 -5 5 5 4 12 L -4 12 C -5 5 -5 -5 0 -13 Z" fill="#183446"/>
+    <line x1="0" y1="-4" x2="12" y2="6" stroke="#0369a1" stroke-width="2.2"/>
+  </g>
+  <!-- Popa redonda (180°) — Orejas de burro -->
+  <g transform="translate(234, 250) rotate(180)">
+    <path d="M 0 -13 C 5 -5 5 5 4 12 L -4 12 C -5 5 -5 -5 0 -13 Z" fill="#183446"/>
+    <line x1="0" y1="-2" x2="14" y2="-2" stroke="#0369a1" stroke-width="2.2"/>
+    <line x1="0" y1="-6" x2="-13" y2="-4" stroke="#15803d" stroke-width="2.2"/>
+  </g>
+
+  <!-- Point of sail labels -->
+  <text x="316" y="106" font-size="11" font-weight="700" fill="#183446">Ceñida (~45°)</text>
+  <text x="342" y="136" font-size="10.5" fill="#475569">Descuartelar (~60°)</text>
+  <text x="344" y="172" font-size="11" font-weight="700" fill="#183446">Través (90°)</text>
+  <text x="316" y="232" font-size="11" font-weight="700" fill="#183446">Largo / Aleta</text>
+  <text x="316" y="246" font-size="10" fill="#475569">(120°–150°)</text>
+  <text x="234" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#183446">Popa Redonda (180° · Orejas de burro)</text>
+
+  <!-- Left labels: Orzar vs Arribar -->
+  <text x="122" y="136" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">↑ ORZAR</text>
+  <text x="122" y="150" text-anchor="end" font-size="10" fill="#475569">(acercar proa</text>
+  <text x="122" y="162" text-anchor="end" font-size="10" fill="#475569">al viento)</text>
+
+  <text x="122" y="202" text-anchor="end" font-size="11.5" font-weight="700" fill="#c2410c">↓ ARRIBAR</text>
+  <text x="122" y="216" text-anchor="end" font-size="10" fill="#475569">(alejar proa</text>
+  <text x="122" y="228" text-anchor="end" font-size="10" fill="#475569">del viento)</text>
+
+  <!-- Right Panel: Virada por Avante vs Trasluchada -->
+  <rect x="468" y="14" width="338" height="267" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="637" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Virada por Avante vs. Trasluchada</text>
+
+  <!-- Top: Virada por Avante -->
+  <rect x="484" y="50" width="306" height="98" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.4"/>
+  <text x="637" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">1. Virada por Avante (Proa cruza el viento)</text>
+  <line x1="637" y1="74" x2="637" y2="104" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-b)"/>
+  <path d="M 556 126 Q 637 86 718 126" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-g)"/>
+  <text x="637" y="139" text-anchor="middle" font-size="10.5" fill="#334155">Maniobra segura: la vela flamea al pasar la proa</text>
+
+  <!-- Bottom: Trasluchada -->
+  <rect x="484" y="160" width="306" height="108" rx="6" fill="#ffffff" stroke="#fecaca" stroke-width="1.4"/>
+  <text x="637" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">2. Trasluchada (Popa cruza el viento)</text>
+  <line x1="637" y1="184" x2="637" y2="212" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-b)"/>
+  <path d="M 556 202 Q 637 242 718 202" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-r)"/>
+  <text x="637" y="246" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">¡Cuidado con la botavara!</text>
+  <text x="637" y="261" text-anchor="middle" font-size="10" fill="#475569">Cazar al centro → Pasar popa → Filar controlado</text>
+</svg>

@@ -727,6 +727,200 @@ main {
   background-color: var(--ocean-600);
 }
 
+.apunte-lista li strong {
+  color: var(--deep-lake-dark);
+  font-weight: 700;
+}
+
+.apunte-patron-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  background-color: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Diagramas y figuras embebidas en Modo Apunte (estilo Bloques del Drive) */
+.apunte-figura,
+.apunte-galeria-box {
+  margin-top: 1.15rem;
+  background-color: var(--white);
+  border: 1px solid #d5dfe9;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem 0.8rem;
+  box-shadow: 0 2px 6px rgba(15, 36, 54, 0.04);
+}
+
+.apunte-figura-frame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.apunte-figura-img {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.apunte-figura-pie {
+  margin-top: 0.65rem;
+  text-align: center;
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Galería visual compacta dentro del apunte (boyas, banderas, anclas, nudos) */
+.apunte-galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.apunte-galeria-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.apunte-galeria-item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.55rem 0.45rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.apunte-galeria-media {
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.4rem;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+
+.apunte-galeria-grid.cols-4 .apunte-galeria-media {
+  height: 92px;
+}
+
+.apunte-galeria-media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.apunte-galeria-titulo {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--deep-lake);
+  line-height: 1.25;
+}
+
+.apunte-galeria-sub {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  margin-top: 0.12rem;
+  line-height: 1.2;
+}
+
+/* Tablas resumen en Modo Apunte (estilo Bloques del Drive) */
+.apunte-tabla-box {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+}
+
+.apunte-tabla-titulo {
+  font-family: var(--font-subhead);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--deep-lake);
+  margin-bottom: 0.75rem;
+}
+
+.apunte-tabla-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+.apunte-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  text-align: left;
+  min-width: 480px;
+}
+
+.apunte-tabla thead th {
+  background-color: var(--deep-lake);
+  color: var(--white);
+  font-weight: 700;
+  padding: 0.62rem 0.8rem;
+  border-bottom: 2px solid var(--deep-lake-dark);
+}
+
+.apunte-tabla tbody td {
+  padding: 0.58rem 0.8rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.apunte-tabla tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.apunte-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.apunte-tabla-col-clave {
+  font-weight: 700;
+  color: var(--deep-lake-dark);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .apunte-galeria-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .apunte-galeria-grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .apunte-galeria-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .apunte-tabla-col-clave {
+    white-space: normal;
+  }
+}
+
 /* Cuadro resaltado de Fórmulas */
 .formulas-box {
   background-color: var(--lake-fog-soft);

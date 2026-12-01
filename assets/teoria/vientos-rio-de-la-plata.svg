@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 275" width="820" height="275" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="275" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Pampero (SW -> BAJANTE) -->
+  <rect x="14" y="14" width="268" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="148" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">Pampero (Sudoeste — SW)</text>
+
+  <!-- Coast on left, River sloping down toward ocean right -->
+  <rect x="28" y="128" width="44" height="62" fill="#d6c5a9" stroke="#92400e" stroke-width="1.2"/>
+  <text x="50" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">COSTA</text>
+
+  <!-- Normal water level dashed -->
+  <line x1="72" y1="144" x2="266" y2="144" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <!-- Lowered water level (Bajante) -->
+  <polygon points="72,172 266,154 266,190 72,190" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="168" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">↓ BAJANTE (−0,5 a −1,5 m)</text>
+
+  <!-- Strong SW wind pushing water out -->
+  <line x1="68" y1="106" x2="232" y2="106" stroke="#dc2626" stroke-width="3.2" marker-end="url(#arr-r)"/>
+  <text x="150" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">Viento SW frío y seco →</text>
+  <text x="150" y="74" text-anchor="middle" font-size="10.5" fill="#475569">Empuja el agua hacia el océano</text>
+
+  <text x="148" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#183446">Alto riesgo de varadura en bancos</text>
+  <text x="148" y="233" text-anchor="middle" font-size="10.5" fill="#475569">Previo: viento Norte + caída de presión</text>
+  <text x="148" y="248" text-anchor="middle" font-size="10.5" fill="#475569">Llega con nube Roll/Cb y despeja frío</text>
+
+  <!-- Panel 2: Sudestada (SE -> CRECIDA) -->
+  <rect x="294" y="14" width="268" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="428" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0369a1">Sudestada (Sudeste — SE)</text>
+
+  <!-- Coast on left -->
+  <rect x="308" y="128" width="44" height="62" fill="#d6c5a9" stroke="#92400e" stroke-width="1.2"/>
+  <text x="330" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">COSTA</text>
+
+  <!-- Raised water level (Crecida / tapón hidráulico) -->
+  <polygon points="352,118 546,138 546,190 352,190" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.6"/>
+  <!-- Normal level dashed -->
+  <line x1="352" y1="154" x2="546" y2="154" stroke="#1e3a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="448" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">↑ CRECIDA (+1 a +2,5 m)</text>
+
+  <!-- Persistent SE wind pushing water onto coast -->
+  <line x1="518" y1="98" x2="364" y2="98" stroke="#0369a1" stroke-width="3.2" marker-end="url(#arr-b)"/>
+  <text x="442" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">← Viento SE húmedo persistente</text>
+  <text x="442" y="70" text-anchor="middle" font-size="10.5" fill="#475569">Tapón hidráulico impide desagüe</text>
+
+  <text x="428" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#183446">Inundaciones costeras · Ola corta</text>
+  <text x="428" y="233" text-anchor="middle" font-size="10.5" fill="#475569">Dura 1 a 3 días · Cielo gris y llovizna</text>
+  <text x="428" y="248" text-anchor="middle" font-size="10.5" fill="#475569">Baja litoral + Anticiclón Atlántico</text>
+
+  <!-- Panel 3: Virazón (día) vs Terral (noche) -->
+  <rect x="574" y="14" width="232" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="690" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">Brisas Térmicas</text>
+
+  <!-- Top: Virazón (tarde) -->
+  <rect x="588" y="52" width="204" height="90" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="690" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">Virazón (Tarde soleada)</text>
+  <rect x="598" y="110" width="66" height="22" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+  <text x="631" y="125" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Tierra cálida</text>
+  <rect x="664" y="110" width="118" height="22" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>
+  <text x="723" y="125" text-anchor="middle" font-size="9.5" font-weight="700" fill="#075985">Río fresco</text>
+  <line x1="756" y1="94" x2="652" y2="94" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-g)"/>
+  <text x="706" y="87" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Agua → Tierra (E/SE)</text>
+
+  <!-- Bottom: Terral (noche) -->
+  <rect x="588" y="152" width="204" height="96" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="690" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#183446">Terral (Noche)</text>
+  <rect x="598" y="210" width="66" height="22" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+  <text x="631" y="225" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">Tierra fría</text>
+  <rect x="664" y="210" width="118" height="22" fill="#93c5fd" stroke="#0369a1" stroke-width="1"/>
+  <text x="723" y="225" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Río templado</text>
+  <line x1="652" y1="194" x2="756" y2="194" stroke="#0369a1" stroke-width="2.6" marker-end="url(#arr-b)"/>
+  <text x="706" y="187" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Tierra → Agua</text>
+</svg>

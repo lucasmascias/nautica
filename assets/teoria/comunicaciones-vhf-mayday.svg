@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="260" rx="10" fill="#ffffff"/>
+
+  <!-- Top / Left: Secuencia MAYDAY (M-I-P-N-A-P) -->
+  <rect x="14" y="14" width="792" height="232" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="410" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Protocolo de Llamada MAYDAY en VHF Canal 16 (25 W) — Regla M-I-P-N-A-P</text>
+
+  <!-- 6 sequential step cards across -->
+  <!-- 1: M -->
+  <rect x="28" y="54" width="114" height="94" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="85" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">1. MAYDAY</text>
+  <text x="85" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#183446">"MAYDAY ×3"</text>
+  <text x="85" y="113" text-anchor="middle" font-size="10" fill="#475569">Peligro grave</text>
+  <text x="85" y="128" text-anchor="middle" font-size="10" fill="#475569">e inminente</text>
+
+  <!-- arrow -->
+  <line x1="144" y1="101" x2="155" y2="101" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-r)"/>
+
+  <!-- 2: I -->
+  <rect x="158" y="54" width="114" height="94" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="215" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">2. Identidad</text>
+  <text x="215" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">"Aquí [Nombre ×3]"</text>
+  <text x="215" y="113" text-anchor="middle" font-size="10" fill="#475569">+ Matrícula / MMSI</text>
+  <text x="215" y="128" text-anchor="middle" font-size="10" fill="#475569">+ "MAYDAY [Nom.]"</text>
+
+  <line x1="274" y1="101" x2="285" y2="101" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-r)"/>
+
+  <!-- 3: P -->
+  <rect x="288" y="54" width="114" height="94" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="345" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">3. Posición</text>
+  <text x="345" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Lat / Lon GPS</text>
+  <text x="345" y="113" text-anchor="middle" font-size="10" fill="#475569">o marcación y</text>
+  <text x="345" y="128" text-anchor="middle" font-size="10" fill="#475569">distancia a punto</text>
+
+  <line x1="404" y1="101" x2="415" y2="101" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-r)"/>
+
+  <!-- 4: N -->
+  <rect x="418" y="54" width="114" height="94" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="475" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">4. Naturaleza</text>
+  <text x="475" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Tipo de peligro</text>
+  <text x="475" y="113" text-anchor="middle" font-size="10" fill="#475569">Incendio, vía de</text>
+  <text x="475" y="128" text-anchor="middle" font-size="10" fill="#475569">agua, hundimiento</text>
+
+  <line x1="534" y1="101" x2="545" y2="101" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-r)"/>
+
+  <!-- 5: A -->
+  <rect x="548" y="54" width="114" height="94" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="605" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">5. Auxilio</text>
+  <text x="605" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Qué necesitás</text>
+  <text x="605" y="113" text-anchor="middle" font-size="10" fill="#475569">Evacuación,</text>
+  <text x="605" y="128" text-anchor="middle" font-size="10" fill="#475569">bomba, rescate</text>
+
+  <line x1="664" y1="101" x2="675" y2="101" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-r)"/>
+
+  <!-- 6: P -->
+  <rect x="678" y="54" width="114" height="94" rx="7" fill="#eff6ff" stroke="#183446" stroke-width="1.5"/>
+  <text x="735" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#183446">6. Personas</text>
+  <text x="735" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Tripulantes +</text>
+  <text x="735" y="113" text-anchor="middle" font-size="10" fill="#475569">color casco / balsa</text>
+  <text x="735" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">... "CAMBIO"</text>
+
+  <!-- Bottom Priority Ladder & Channels -->
+  <rect x="28" y="164" width="240" height="66" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="148" y="185" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">1° MAYDAY (×3) — SOCORRO</text>
+  <text x="148" y="203" text-anchor="middle" font-size="10.5" fill="#475569">Peligro grave para la vida o el buque</text>
+  <text x="148" y="219" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Silencio: "SEELONCE MAYDAY / FEENEE"</text>
+
+  <rect x="282" y="164" width="246" height="66" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="405" y="185" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">2° PAN-PAN (×3) — URGENCIA</text>
+  <text x="405" y="203" text-anchor="middle" font-size="10.5" fill="#475569">Problema serio sin riesgo mortal inmediato</text>
+  <text x="405" y="219" text-anchor="middle" font-size="10" fill="#92400e">Ej.: avería a la deriva segura / herido estable</text>
+
+  <rect x="542" y="164" width="250" height="66" rx="6" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.2"/>
+  <text x="667" y="185" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">3° SECURITÉ (×3) — SEGURIDAD</text>
+  <text x="667" y="203" text-anchor="middle" font-size="10.5" fill="#475569">Aviso a la navegación / alerta meteo</text>
+  <text x="667" y="219" text-anchor="middle" font-size="10" font-weight="700" fill="#183446">C16: Voz · C70: DSC (sin voz) · Trabajo: 68-77</text>
+</svg>

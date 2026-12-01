@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="820" height="260" rx="10" fill="#ffffff"/>
+  <rect x="14" y="14" width="792" height="232" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="410" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Disposición Completa de Amarras en Puerto (6 Cabos)</text>
+
+  <!-- Dock (Muelle) along top -->
+  <rect x="46" y="54" width="728" height="32" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+  <text x="410" y="75" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155" letter-spacing="2">MUELLE</text>
+
+  <!-- Bollards on dock -->
+  <circle cx="110" cy="86" r="5" fill="#183446"/>
+  <circle cx="248" cy="86" r="5" fill="#183446"/>
+  <circle cx="372" cy="86" r="5" fill="#183446"/>
+  <circle cx="448" cy="86" r="5" fill="#183446"/>
+  <circle cx="572" cy="86" r="5" fill="#183446"/>
+  <circle cx="710" cy="86" r="5" fill="#183446"/>
+
+  <!-- Boat hull (Stern left, Bow right) -->
+  <path d="M 226 138 L 542 138 C 584 138 616 150 634 166 C 616 182 584 194 542 194 L 226 194 Z" fill="#183446"/>
+  <text x="278" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cbd5e1">POPA</text>
+  <text x="556" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">PROA →</text>
+
+  <!-- Fenders -->
+  <ellipse cx="324" cy="133" rx="10" ry="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+  <ellipse cx="410" cy="133" rx="10" ry="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+  <ellipse cx="496" cy="133" rx="10" ry="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+
+  <!-- 1. Largo de popa (Stern -> back on dock) -->
+  <line x1="234" y1="142" x2="110" y2="88" stroke="#0369a1" stroke-width="2.6"/>
+  <text x="122" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Largo de Popa</text>
+  <text x="122" y="147" text-anchor="middle" font-size="10" fill="#475569">(impide avanzar)</text>
+
+  <!-- 2. Través de popa -->
+  <line x1="248" y1="138" x2="248" y2="88" stroke="#15803d" stroke-width="2.4"/>
+  <text x="276" y="114" font-size="10.5" font-weight="700" fill="#15803d">Través</text>
+
+  <!-- 3. Spring de popa (Stern -> forward on dock) -->
+  <line x1="264" y1="138" x2="448" y2="88" stroke="#dc2626" stroke-width="2.6"/>
+
+  <!-- 4. Spring de proa (Bow -> aft on dock) -->
+  <line x1="556" y1="138" x2="372" y2="88" stroke="#d97706" stroke-width="2.6"/>
+
+  <!-- 5. Través de proa -->
+  <line x1="572" y1="138" x2="572" y2="88" stroke="#15803d" stroke-width="2.4"/>
+  <text x="580" y="114" font-size="10.5" font-weight="700" fill="#15803d">Través</text>
+
+  <!-- 6. Largo de proa (Bow -> forward on dock) -->
+  <line x1="598" y1="146" x2="710" y2="88" stroke="#0369a1" stroke-width="2.6"/>
+  <text x="708" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Largo de Proa</text>
+  <text x="708" y="147" text-anchor="middle" font-size="10" fill="#475569">(impide retroceder)</text>
+
+  <!-- Center Spring legend pills -->
+  <rect x="126" y="206" width="272" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="262" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Spring de Proa (proa → atrás): frena avance</text>
+
+  <rect x="422" y="206" width="272" height="28" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1"/>
+  <text x="558" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Spring de Popa (popa → adelante): frena retroceso</text>
+</svg>

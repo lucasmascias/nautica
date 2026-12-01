@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" width="820" height="270" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="270" rx="10" fill="#ffffff"/>
+
+  <!-- Left Panel: A Motor — Curva de Boutakow / Williamson -->
+  <rect x="14" y="14" width="388" height="242" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="208" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">A Motor: Curva de Williamson (Boutakow)</text>
+
+  <line x1="42" y1="154" x2="146" y2="154" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <circle cx="128" cy="154" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="128" y="158" text-anchor="middle" font-size="9" font-weight="800" fill="#b91c1c">MOB</text>
+  <text x="128" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Caída</text>
+
+  <path d="M 146 154 Q 204 154 232 188" fill="none" stroke="#c2410c" stroke-width="2.6" marker-end="url(#arr-o)"/>
+  <text x="214" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">1. Todo timón a banda</text>
+  <text x="214" y="219" text-anchor="middle" font-size="10.5" fill="#c2410c">hasta variar 60°</text>
+
+  <path d="M 236 192 C 282 220 348 184 336 126 C 324 80 252 100 218 140 C 204 154 178 154 146 154" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-g)"/>
+  <text x="296" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">2. Todo timón a banda</text>
+  <text x="296" y="96" text-anchor="middle" font-size="10.5" fill="#15803d">opuesta → Rumbo inverso (180°)</text>
+
+  <text x="208" y="244" text-anchor="middle" font-size="10.2" fill="#475569">Vuelve sobre tu estela (noche/niebla) · Motor en punto muerto</text>
+
+  <!-- Right Panel: A Vela — Maniobra en 8 -->
+  <rect x="418" y="14" width="388" height="242" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="612" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">A Vela: Maniobra en 8 (y Parada Rápida)</text>
+
+  <line x1="612" y1="50" x2="612" y2="86" stroke="#0369a1" stroke-width="2.8" marker-end="url(#arr-b)"/>
+  <text x="626" y="72" font-size="11.5" font-weight="700" fill="#0369a1">Viento</text>
+
+  <circle cx="526" cy="134" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="526" y="138" text-anchor="middle" font-size="9" font-weight="800" fill="#b91c1c">MOB</text>
+
+  <line x1="538" y1="134" x2="692" y2="134" stroke="#0369a1" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <text x="618" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">1. Alejarse al través</text>
+
+  <path d="M 698 134 C 742 134 746 102 710 100 C 674 98 666 154 630 184 C 594 210 554 196 534 150" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr-g)"/>
+  <text x="734" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">2. Virar por avante</text>
+  <text x="668" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">3. Caer a sotavento y llegar</text>
+  <text x="668" y="219" text-anchor="middle" font-size="10.5" fill="#15803d">en ceñida controlando velas</text>
+
+  <text x="612" y="244" text-anchor="middle" font-size="10.2" fill="#475569">Quick Stop: virar sin soltar foque (queda acuartelado cerca)</text>
+</svg>

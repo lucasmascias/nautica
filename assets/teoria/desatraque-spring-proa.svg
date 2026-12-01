@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="250" rx="10" fill="#ffffff"/>
+
+  <!-- Left Panel: Paso 1 - Pivotear sobre Spring de Proa -->
+  <rect x="14" y="14" width="388" height="222" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="208" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Paso 1: Abrir la Popa con Spring de Proa</text>
+
+  <!-- Dock -->
+  <rect x="34" y="54" width="348" height="26" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <text x="208" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">MUELLE</text>
+  <circle cx="196" cy="80" r="4.5" fill="#183446"/>
+
+  <!-- Boat pivoting outward -->
+  <g transform="translate(216, 128) rotate(-22)">
+    <path d="M -86 -16 L 54 -16 C 78 -16 94 -8 104 0 C 94 8 78 16 54 16 L -86 16 Z" fill="#183446"/>
+    <!-- Rudder turned TOWARD dock -->
+    <line x1="-86" y1="0" x2="-106" y2="-12" stroke="#15803d" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <!-- Bow fender pressing dock -->
+  <ellipse cx="294" cy="87" rx="11" ry="5.5" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>
+  <text x="336" y="96" font-size="10.5" font-weight="700" fill="#b45309">Defensa</text>
+
+  <!-- Spring of bow (held fast) -->
+  <line x1="286" y1="94" x2="196" y2="82" stroke="#dc2626" stroke-width="2.8"/>
+  <text x="234" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Solo Spring de proa</text>
+
+  <!-- Curved arrow showing stern swinging out -->
+  <path d="M 118 118 Q 108 160 144 186" fill="none" stroke="#15803d" stroke-width="2.8" marker-end="url(#arr-g)"/>
+  <text x="208" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">Avante suave + Timón HACIA el muelle</text>
+  <text x="208" y="216" text-anchor="middle" font-size="11" fill="#475569">→ La popa se abre limpiamente hacia afuera</text>
+
+  <!-- Right Panel: Paso 2 - Soltar Spring y Salir Atrás -->
+  <rect x="418" y="14" width="388" height="222" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="612" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Paso 2: Soltar Spring y Salir Marcha Atrás</text>
+
+  <!-- Dock -->
+  <rect x="438" y="54" width="348" height="26" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <text x="612" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">MUELLE</text>
+
+  <!-- Boat angled clear, backing out -->
+  <g transform="translate(612, 134) rotate(-32)">
+    <path d="M -78 -15 L 50 -15 C 72 -15 88 -7 96 0 C 88 7 72 15 50 15 L -78 15 Z" fill="#183446"/>
+  </g>
+  <!-- Astern exit arrow -->
+  <line x1="534" y1="180" x2="466" y2="214" stroke="#0369a1" stroke-width="3" marker-end="url(#arr-b)"/>
+  <text x="638" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Largar spring por seno y salir atrás</text>
+  <text x="638" y="214" text-anchor="middle" font-size="11" fill="#475569">Ideal con viento hacia el muelle o barcos pegados</text>
+</svg>

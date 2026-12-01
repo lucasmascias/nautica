@@ -30,7 +30,12 @@
                                                                                                          "Vuelta encontrada (Regla 14): dos buques mecánicos de proa o casi de proa deben caer ambos a ESTRIBOR para pasarse babor con babor.",
                                                                                                          "Situación de cruce (Regla 15): entre mecánicos, cede el paso quien tiene al otro por su banda de ESTRIBOR (le ve el costado de babor / luz roja), evitando cruzarle por la proa.",
                                                                                                          "Veleros entre sí (Regla 12): con amuras distintas, cede el que recibe el viento por babor; con la misma amura, cede el de barlovento al de sotavento."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/ripa-reglas-gobierno.svg",
+                                                                                                         "alt":  "Reglas fundamentales de gobierno y paso para motor y vela",
+                                                                                                         "pie":  "Figura 1.1 — Reglas fundamentales de gobierno y paso para embarcaciones a motor y a vela (RIPA)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Jerarquía de responsabilidades (Regla 18)",
@@ -436,7 +441,12 @@
                                                                                                          "Luces de Costado: Roja a babor y Verde a estribor, cada una cubre 112,5° desde proa hacia su banda.",
                                                                                                          "Luz de Alcance (popa): blanca, 135° hacia popa.",
                                                                                                          "Luz de Remolque: amarilla, 135° hacia popa, colocada en línea vertical por encima de la luz de alcance."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/luces-arcos-visibilidad.svg",
+                                                                                                         "alt":  "Arcos de visibilidad de luces de posición y reglas por eslora",
+                                                                                                         "pie":  "Figura 1.2 — Arcos de visibilidad de las luces de posición (112,5°, 112,5°, 135° y tope 225°) y síntesis según eslora y tipo."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Combinaciones verticales y marcas diurnas equivalentes",
@@ -493,7 +503,57 @@
                                                                                              "regla":  "Bolas negras: 1 Fondeado · 2 Sin Gobierno · 3 Varado",
                                                                                              "significado":  "Progresión directa de esferas negras diurnas según la gravedad de la inmovilidad."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Cuadro comparativo: Luces Nocturnas vs. Marcas Diurnas",
+                                                                                  "columnas":  [
+                                                                                                   "Tipo de Buque",
+                                                                                                   "Luces Nocturnas (vertical)",
+                                                                                                   "Marca Diurna (negra)"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "Sin Gobierno (NUC)",
+                                                                                                    "2 rojas todo horizonte",
+                                                                                                    "2 esferas verticales"
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Maniobra Restringida (RAM)",
+                                                                                                    "Roja – Blanca – Roja",
+                                                                                                    "Esfera – Rombo – Esfera"
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Restringido por Calado (CBD)",
+                                                                                                    "3 rojas verticales",
+                                                                                                    "1 cilindro"
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Pesca (Arrastre / No arrastre)",
+                                                                                                    "Verde/Blanca · Roja/Blanca",
+                                                                                                    "2 conos unidos por vértices"
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Práctico en servicio",
+                                                                                                    "Blanca sobre Roja (aun fondeado)",
+                                                                                                    "Bandera Hotel (H)"
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Varado / Fondeado (\u003c 50 m)",
+                                                                                                    "2 rojas + fondeo · 1 blanca 360°",
+                                                                                                    "3 esferas · 1 esfera en proa"
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Draga (obstruida / libre)",
+                                                                                                    "2 rojas (obs.) · 2 verdes (libre)",
+                                                                                                    "2 esferas (obs.) · 2 rombos (libre)"
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Dragaminas (\u003e 1.000 m)",
+                                                                                                    "3 verdes en triángulo",
+                                                                                                    "3 esferas en triángulo"
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -768,7 +828,12 @@
                                                                                                          "1 corta: \u0027Caigo a estribor\u0027. 2 cortas: \u0027Caigo a babor\u0027. 3 cortas: \u0027Estoy dando atrás\u0027.",
                                                                                                          "5 o más pitadas cortas y rápidas: duda sobre si el otro buque maniobra lo suficiente o advertencia de peligro de abordaje.",
                                                                                                          "1 pitada larga al aproximarse a un recodo u obstrucción sin visibilidad (debe ser contestada con 1 larga por cualquier buque que la escuche del otro lado)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/senales-acusticas.svg",
+                                                                                                         "alt":  "Esquema visual de señales acústicas RIPA",
+                                                                                                         "pie":  "Figura 1.3 — Código visual de pitadas cortas (1 s) y largas (4–6 s) para maniobra, canales angostos y niebla."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Canales angostos (Regla 9) y señales de adelantamiento",
@@ -803,7 +868,52 @@
                                                                                              "regla":  "1 Larga + 2 Cortas = \u0027Soy especial en niebla\u0027",
                                                                                              "significado":  "Todos los buques con prioridad/limitación (vela, pesca, RAM, NUC, CBD, remolcador) usan la misma señal de niebla."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Síntesis de Señales Acústicas (RIPA)",
+                                                                                  "columnas":  [
+                                                                                                   "Señal acústica",
+                                                                                                   "Significado / Situación"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "1 corta (•)",
+                                                                                                    "Caigo a estribor."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "2 cortas (• •)",
+                                                                                                    "Caigo a babor."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "3 cortas (• • •)",
+                                                                                                    "Doy máquinas atrás."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "5 o más cortas (• • • • •)",
+                                                                                                    "Duda, atención o peligro (no entiendo su maniobra)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "2 largas + 1 corta (— — •)",
+                                                                                                    "Solicitud de paso en canal por estribor."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "2 largas + 2 cortas (— — • •)",
+                                                                                                    "Solicitud de paso en canal por babor."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Larga–corta–larga–corta (— • — •)",
+                                                                                                    "Respuesta de aceptación de paso en canal (Morse C)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "1 larga cada ≤ 2 min (—)",
+                                                                                                    "Visibilidad reducida: buque a motor con arrancada."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "1 larga + 2 cortas cada ≤ 2 min (— • •)",
+                                                                                                    "Visibilidad reducida: vela, NUC, RAM, CBD, pesquero o remolcador."
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -881,7 +991,12 @@
                                                                                                          "Este: Negra – Amarilla – Negra · 2 conos opuestos por sus bases (rombo) · Luz blanca grupos de 3 destellos (Q(3) o VQ(3)).",
                                                                                                          "Sur: Amarilla arriba / Negra abajo · 2 conos negros con vértices hacia ABAJO · Luz blanca 6 destellos + 1 largo (Q(6)+LFl).",
                                                                                                          "Oeste: Amarilla – Negra – Amarilla · 2 conos unidos por sus vértices (copa de vino / reloj de arena) · Luz blanca grupos de 9 destellos (Q(9) o VQ(9))."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/balizamiento-iala-b.svg",
+                                                                                                         "alt":  "Marcas cardinales y laterales del sistema IALA Región B",
+                                                                                                         "pie":  "Figura 1.4 — Marcas cardinales (topes negros y reloj de destellos blancos) y marcas laterales entrando en Región B."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Otras marcas IALA fundamentales",
@@ -890,7 +1005,43 @@
                                                                                                          "Aguas Seguras (recalada / eje de canal): franjas verticales rojas y blancas · Tope: 1 esfera roja · Luz blanca Isofase, Ocultación, Destello Largo o Morse \u0027A\u0027 (· —).",
                                                                                                          "Marcas Especiales (zonas de regata, cables, tomas de agua): totalmente AMARILLAS · Tope: aspa amarilla (X) · Luz amarilla.",
                                                                                                          "Nuevo Peligro (casco recién hundido sin cartografiar): franjas verticales azul y amarillo · Tope: cruz amarilla (+) · Luz alterna azul y amarilla cada 1 segundo."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "galeria":  {
+                                                                                                          "pie":  "Referencia visual — Principales marcas del Sistema de Balizamiento IALA Región B (entrando desde el mar).",
+                                                                                                          "cols":  6,
+                                                                                                          "items":  [
+                                                                                                                        {
+                                                                                                                            "titulo":  "Estribor (Par)",
+                                                                                                                            "subtitulo":  "Roja · Cono",
+                                                                                                                            "src":  "assets/boyas/boya-01-estribor.svg"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Babor (Impar)",
+                                                                                                                            "subtitulo":  "Verde · Cilindro",
+                                                                                                                            "src":  "assets/boyas/boya-02-babor.svg"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Cardinal N",
+                                                                                                                            "subtitulo":  "Q / VQ cont.",
+                                                                                                                            "src":  "assets/boyas/boya-05-cardinal-norte.svg"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Cardinal S",
+                                                                                                                            "subtitulo":  "Q(6)+LFl",
+                                                                                                                            "src":  "assets/boyas/boya-07-cardinal-sur.svg"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Peligro Aislado",
+                                                                                                                            "subtitulo":  "Fl(2)W",
+                                                                                                                            "src":  "assets/boyas/boya-09-peligro-aislado.svg"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Aguas Seguras",
+                                                                                                                            "subtitulo":  "Iso / Morse A",
+                                                                                                                            "src":  "assets/boyas/boya-10-aguas-seguras.svg"
+                                                                                                                        }
+                                                                                                                    ]
+                                                                                                      }
                                                                                       }
                                                                                   ],
                                                                     "mnemotecnias":  [
@@ -1164,7 +1315,43 @@
                                                                                                          "HOTEL (H — mitad vertical blanca al asta y roja al batiente): \u0027Tengo práctico a bordo\u0027.",
                                                                                                          "PAPA (P — azul con rectángulo blanco central, llamada \u0027Blue Peter\u0027): \u0027En puerto: todo el personal debe regresar a bordo porque el buque está próximo a zarpar\u0027.",
                                                                                                          "QUEBEC (Q — totalmente amarilla): \u0027Mi buque está sano y pido libre plática\u0027 (trámite sanitario/aduanero al arribar del exterior)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "galeria":  {
+                                                                                                          "pie":  "Referencia visual — Banderas críticas del Código Internacional de Señales (CIS).",
+                                                                                                          "cols":  6,
+                                                                                                          "items":  [
+                                                                                                                        {
+                                                                                                                            "titulo":  "ALFA (A)",
+                                                                                                                            "subtitulo":  "Buzo sumergido",
+                                                                                                                            "src":  "assets/banderas/bandera-alfa.svg"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "BRAVO (B)",
+                                                                                                                            "subtitulo":  "Carga peligrosa",
+                                                                                                                            "src":  "assets/banderas/bandera-bravo.svg"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "OSCAR (O)",
+                                                                                                                            "subtitulo":  "Hombre al agua",
+                                                                                                                            "src":  "assets/banderas/bandera-oscar.svg"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "N sobre C",
+                                                                                                                            "subtitulo":  "Socorro",
+                                                                                                                            "src":  "assets/banderas/bandera-nc.svg"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "PAPA (P)",
+                                                                                                                            "subtitulo":  "Próximo a zarpar",
+                                                                                                                            "src":  "assets/banderas/bandera-papa.svg"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "QUEBEC (Q)",
+                                                                                                                            "subtitulo":  "Libre plática",
+                                                                                                                            "src":  "assets/banderas/bandera-quebec.svg"
+                                                                                                                        }
+                                                                                                                    ]
+                                                                                                      }
                                                                                       }
                                                                                   ],
                                                                     "mnemotecnias":  [
@@ -1313,7 +1500,43 @@
                                                                                                          "Ancla Rocna y Ancla Mantus (nueva generación con barra/arco antivuelco): se auto-adrizan siempre en la posición correcta y ofrecen rendimiento superior en TODO TIPO DE FONDOS, incluidos suelos difíciles y condiciones duras.",
                                                                                                          "Ancla Almirantazgo (de cepo): tradicional y pesada, excelente para atravesar ALGAS/VEGETACIÓN y enganchar en PIEDRA/ROCA.",
                                                                                                          "Ancla Rezón o Grampín (4 brazos plegables): útil únicamente en PIEDRA/ROCA o fondeos breves de botes auxiliares."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "galeria":  {
+                                                                                                          "pie":  "Referencia visual — Principales tipos de anclas utilizadas en navegación deportiva.",
+                                                                                                          "cols":  6,
+                                                                                                          "items":  [
+                                                                                                                        {
+                                                                                                                            "titulo":  "Danforth",
+                                                                                                                            "subtitulo":  "Arena y fango",
+                                                                                                                            "src":  "assets/anclas/danforth.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Arado (CQR)",
+                                                                                                                            "subtitulo":  "Mixto articulada",
+                                                                                                                            "src":  "assets/anclas/arado-cqr.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Bruce",
+                                                                                                                            "subtitulo":  "Agarre rápido",
+                                                                                                                            "src":  "assets/anclas/bruce.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Rocna",
+                                                                                                                            "subtitulo":  "Todo terreno",
+                                                                                                                            "src":  "assets/anclas/rocna.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Almirantazgo",
+                                                                                                                            "subtitulo":  "Piedra y algas",
+                                                                                                                            "src":  "assets/anclas/almirantazgo.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Rezón",
+                                                                                                                            "subtitulo":  "Roca / auxiliar",
+                                                                                                                            "src":  "assets/anclas/rezon.png"
+                                                                                                                        }
+                                                                                                                    ]
+                                                                                                      }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Calidad de fondo (tenederos), cadena, accesorios y fondeos especiales",
@@ -1322,7 +1545,12 @@
                                                                                                          "Línea de fondeo y accesorios: la cadena (en buques mayores lleva CONTRETE para evitar cocas y dar resistencia) forma la catenaria de tiro horizontal; el cabo debe ser de NYLON (20–30% de estiramiento y se hunde). Usar grillete con PRECINTO y grillete GIRATORIO para evitar torsiones.",
                                                                                                          "Orinque y Centinela: el ORINQUE es una boyita atada a la cruz del ancla para señalarla y poder despegarla al revés si se enroca; el CENTINELA es un peso deslizante por la línea de fondeo que mejora la catenaria y amortigua tirones.",
                                                                                                          "Fondeos especiales (Patrón): Anclas engalgadas (dos anclas en serie sobre la misma línea para duplicar agarre), Barbas de gato (dos anclas por proa abiertas ~45°–60° para reducir borneo y soportar viento fuerte) y Entrante y saliente (ancla a proa y otra a popa en zonas de corriente reversible)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/fondeo-catenaria-tecnicas.svg",
+                                                                                                         "alt":  "Catenaria, tiro horizontal, centinela, orinque y fondeos especiales",
+                                                                                                         "pie":  "Figura 1.5 — Catenaria y tiro horizontal sobre el ancla (izq.) y técnicas de fondeo con dos anclas: engalgadas y barbas de gato (der.)."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "formulas":  [
@@ -1341,7 +1569,47 @@
                                                                                              "regla":  "D-A-F: Danforth en Arena y Fango",
                                                                                              "significado":  "El ancla Danforth brilla en arena y fango (los fondos más comunes del Río de la Plata y Delta), pero no en piedra."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Comparativa de Tipos de Ancla según Tenedero",
+                                                                                  "columnas":  [
+                                                                                                   "Tipo de Ancla",
+                                                                                                   "Calidad de fondo recomendada",
+                                                                                                   "Característica clave"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "Danforth",
+                                                                                                    "1° Arena y fango blando (suelo suelto)",
+                                                                                                    "Uñas articuladas; liviana, mala en piedra/algas."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Arado (CQR) / Delta",
+                                                                                                    "Arena, fango, arcilla y fondos mixtos",
+                                                                                                    "CQR articulada (re-agarra); Delta fija de 1 pieza."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Bruce (Garra)",
+                                                                                                    "Arena, fango y fondos irregulares/mixtos",
+                                                                                                    "Sin partes móviles; agarre muy rápido."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Rocna / Mantus",
+                                                                                                    "Todo tipo de fondos y suelos difíciles",
+                                                                                                    "Arco antivuelco auto-adrizante; máximo rendimiento."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Almirantazgo (cepo)",
+                                                                                                    "Piedra/roca y fondos con algas densas",
+                                                                                                    "Pesada, pero atraviesa vegetación/cachiyuyos."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Rezón / Grampín",
+                                                                                                    "Piedra/roca o fondeo breve auxiliar",
+                                                                                                    "4 brazos plegables; bajo agarre en arena/barro."
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -1579,7 +1847,40 @@
                                                                                              "regla":  "SOG (GPS) = Suelo · STW (Corredera) = Agua",
                                                                                              "significado":  "La diferencia entre velocidad de GPS y velocidad de corredera delata la presencia e intensidad de una corriente."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Instrumental Náutico Esencial de a Bordo",
+                                                                                  "columnas":  [
+                                                                                                   "Instrumento",
+                                                                                                   "Función principal y dato de referencia"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "Compás magnético",
+                                                                                                    "Indica el rumbo de compás (línea de fe alineada a crujía; sujeto a desvío)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Pínula (alidada)",
+                                                                                                    "Toma marcaciones magnéticas a puntos notables de la costa."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Corredera vs. GPS",
+                                                                                                    "Corredera mide velocidad respecto al agua (STW); GPS sobre el fondo (SOG)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Ecosonda / Escandallo",
+                                                                                                    "Miden profundidad (el escandallo además extrae muestra del tenedero)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Barómetro / Anemómetro",
+                                                                                                    "Presión atmosférica (normal 1013,2 hPa = 760 mmHg) e intensidad del viento."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Clinómetro",
+                                                                                                    "Mide el ángulo de escora (útil para estimar el abatimiento)."
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -1936,7 +2237,12 @@
                                                                                           "puntos":  [
                                                                                                          "Una hélice dextrógira (gira en sentido horario vista desde popa en marcha avante) genera una presión lateral que tiende a desplazar la POPA hacia estribor en marcha avante y, mucho más notablemente, hacia BABOR al dar marcha atrás.",
                                                                                                          "Conocer este efecto es clave para atracar por la banda favorable en espacios reducidos."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/helice-efecto-evolutivo.svg",
+                                                                                                         "alt":  "Efecto evolutivo de hélice dextrógira en marcha avante y atrás",
+                                                                                                         "pie":  "Figura 1.6 — Desplazamiento lateral de la popa por efecto evolutivo de una hélice dextrógira en avante y marcha atrás."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "mnemotecnias":  [
@@ -2031,7 +2337,53 @@
                                                                                           "puntos":  [
                                                                                                          "Ballestrinque (nudo del barquero): amarre muy rápido sobre un poste, guardamancebo o bita (ideal para defensas o amarre temporal). Como puede aflojarse con tirones intermitentes, conviene asegurarlo con dos medios cotes.",
                                                                                                          "Vuelta redonda y dos medios cotes: amarre fuerte, confiable y muy versátil a argollas, postes o barras; soporta grandes esfuerzos sin azocarse y siempre se puede deshacer con facilidad."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "galeria":  {
+                                                                                                          "pie":  "Referencia visual — Los 8 nudos marineros fundamentales para examen y maniobra a bordo.",
+                                                                                                          "cols":  4,
+                                                                                                          "items":  [
+                                                                                                                        {
+                                                                                                                            "titulo":  "Nudo en Ocho",
+                                                                                                                            "subtitulo":  "Tope en chicotes",
+                                                                                                                            "src":  "assets/nudos/nudo-ocho.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Nudo Llano",
+                                                                                                                            "subtitulo":  "Misma mena",
+                                                                                                                            "src":  "assets/nudos/nudo-llano.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Vuelta de Escota",
+                                                                                                                            "subtitulo":  "Distinta mena",
+                                                                                                                            "src":  "assets/nudos/nudo-vuelta-escota.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Pescador",
+                                                                                                                            "subtitulo":  "Líneas finas",
+                                                                                                                            "src":  "assets/nudos/nudo-pescador.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "As de Guía",
+                                                                                                                            "subtitulo":  "Gaza fija segura",
+                                                                                                                            "src":  "assets/nudos/nudo-as-de-guia.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Margarita",
+                                                                                                                            "subtitulo":  "Acortar / aislar",
+                                                                                                                            "src":  "assets/nudos/nudo-margarita.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Ballestrinque",
+                                                                                                                            "subtitulo":  "Amarre rápido",
+                                                                                                                            "src":  "assets/nudos/nudo-ballestrinque.png"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "titulo":  "Vuelta Redonda",
+                                                                                                                            "subtitulo":  "Amarre firme",
+                                                                                                                            "src":  "assets/nudos/nudo-vuelta-redonda.png"
+                                                                                                                        }
+                                                                                                                    ]
+                                                                                                      }
                                                                                       }
                                                                                   ],
                                                                     "mnemotecnias":  [
@@ -2223,7 +2575,12 @@
                                                                                                          "Veriles o isobatas: líneas que unen puntos de igual profundidad (ej. veril de 2 m, 5 m, 10 m) y delimitan zonas sombreadas en celeste.",
                                                                                                          "Sondajes subrayados: indican alturas que quedan al descubierto (por encima del PR) durante la bajamar.",
                                                                                                          "Naturaleza del fondo: S (arena / sand), M (fango / mud), Cy (arcilla), R (roca), Sh (conchilla), Wd (algas). Peligros: cascos a pique (símbolo de casco con línea y trazos), rocas sumergidas (+), obstrucciones y cables submarinos."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/mercator-escala-latitudes.svg",
+                                                                                                         "alt":  "Medición de distancias en escala de latitudes y simbología H-5000",
+                                                                                                         "pie":  "Figura 2.1 — Medición de distancias sobre la escala de latitudes (izq.) y simbología clave del Catálogo H-5000 (der.)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Clasificación de cartas, abreviaturas y actualización (Patrón)",
@@ -2347,7 +2704,12 @@
                                                                                                          "Norte Magnético (Nm): dirección hacia donde apunta una aguja imantada libre de interferencias. El ángulo entre Nv y Nm es la Declinación Magnética (Dm).",
                                                                                                          "Norte de Compás (Nc): dirección que marca el compás de nuestro barco, afectado por hierros y equipos eléctricos a bordo. El ángulo entre Nm y Nc es el Desvío de Compás (Desv o Δ).",
                                                                                                          "Convención de signos: Oeste (W) es NEGATIVO (−) y Este (E) es POSITIVO (+)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/declinacion-magnetica.svg",
+                                                                                                         "alt":  "Declinación magnética Oeste y cadena de conversión de rumbos",
+                                                                                                         "pie":  "Figura 2.2 — Relación entre Norte Verdadero y Magnético con Dm Oeste (izq.) y cadena de conversión Rc ↔ Rm ↔ Rv (der.)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Actualización de Dm y Tablilla de Desvíos",
@@ -2467,7 +2829,12 @@
                                                                                                          "Marcación y sondaje: cruza la LOP de una marcación (opuesto verdadero) con la isobata de la carta correspondiente al sondaje real medido (corregido previamente por altura de marea).",
                                                                                                          "Arco capaz (ángulos horizontales con sextante): mide dos ángulos horizontales entre 3 puntos notables de la costa y obtiene posición exacta SIN depender del compás magnético.",
                                                                                                          "Marcaciones sucesivas con 3 marcaciones (M1, M2, M3): variante avanzada de traslado de LOP para confirmar posición y detectar deriva sobre un único objeto notable."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/cortes-posicionamiento.svg",
+                                                                                                         "alt":  "Corte limpio vs corte sucio, enfilación y traslado de marcación",
+                                                                                                         "pie":  "Figura 2.3 — Calidad geométrica de cortes de marcaciones (izq.) y técnicas de enfilación y traslado de LOP (der.)."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "formulas":  [
@@ -2604,7 +2971,12 @@
                                                                                           "puntos":  [
                                                                                                          "Estima directa (¿dónde voy a terminar?): trazo vector (Rs, Vb) por 1 hora, desde su extremo trazo el vector corriente (dirección e intensidad); unir el origen con el extremo final da Re y Ve.",
                                                                                                          "Estima inversa (¿qué rumbo debo gobernar para llegar a un punto?): trazo el Re deseado desde el origen; desde el origen trazo el vector corriente; con compás de puntas secas abierto a Vb hago centro en el extremo de la corriente y corto el Re deseado; esa dirección es el Rs a gobernar."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/deriva-paralelogramo.svg",
+                                                                                                         "alt":  "Método del paralelogramo de deriva y convención de signos de abatimiento",
+                                                                                                         "pie":  "Figura 2.4 — Suma vectorial de propulsión y corriente por el método del paralelogramo (izq.) y signo del abatimiento por viento (der.)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Valores de abatimiento, Hoja de Ploteo y lectura visual de corriente (Patrón)",
@@ -2736,7 +3108,12 @@
                                                                                                          "Regla de los Duodécimos (para mareas semidiurnas de ~6 horas entre BM y PM): el agua sube o baja 1/12 en la 1ª hora, 2/12 en la 2ª, 3/12 en la 3ª, 3/12 en la 4ª, 2/12 en la 5ª y 1/12 en la 6ª.",
                                                                                                          "En el Río de la Plata, la marea astronómica suele verse superada por la marea METEOROLÓGICA: la Sudestada apila agua contra la costa (+1 a +2,5 m sobre tabla) y el Pampero/Noroeste retira el agua (−0,5 a −1,5 m bajo tabla, pudiendo quedar por debajo del PR).",
                                                                                                          "Siempre consultar las alturas reales en tiempo real (hidrómetros de PNA / SHN, ej. San Fernando, Buenos Aires, Pilote Norden) antes de zarpar."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/mareas-profundidad-duodecimos.svg",
+                                                                                                         "alt":  "Profundidad real, margen bajo la quilla y Regla de los Duodécimos",
+                                                                                                         "pie":  "Figura 2.5 — Cálculo de Profundidad Real y margen bajo la quilla UKC (izq.) y variación horaria según la Regla de los Duodécimos (der.)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Ciclo lunar, Estoa, Tabla de Doble Entrada y Puertos Secundarios (Patrón)",
@@ -2747,7 +3124,12 @@
                                                                                                          "Tabla de Doble Entrada (columnas romanas I–XV): método oficial de las Tablas de Marea del SHN para calcular la altura exacta en cualquier hora intermedia (o la hora exacta en que alcanzás una altura deseada).",
                                                                                                          "Puertos Secundarios: se calculan aplicando las correcciones de hora y altura de la planilla respecto al Puerto Patrón correspondiente.",
                                                                                                          "Fenómenos particulares: Escarceo (mar picada y confusa por encuentro de corrientes opuestas o viento contra corriente) y Pororoca (ola de marea que remonta un río/estuario)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/mareas-sicigia-cuadratura.svg",
+                                                                                                         "alt":  "Posición de Tierra, Luna y Sol en mareas de sicigia y cuadratura",
+                                                                                                         "pie":  "Figura 2.6 — Posición relativa de Tierra, Luna y Sol en mareas de sicigia o vivas (izq.) y de cuadratura o muertas (der.)."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "formulas":  [
@@ -2891,7 +3273,12 @@
                                                                                                          "Timonel de Yate (Vela, Motor o Vela-Motor): embarcaciones deportivas hasta 20 metros de eslora, sin límite de potencia; lagos, ríos interiores, Río de la Plata hasta la línea Punta Atalaya (RA) – Punta Rosario (ROU) (Carta H-118 y parte de H-116) y marítima en un radio de 10 MN del puerto de zarpada.",
                                                                                                          "Patrón de Yate (Vela, Motor o Vela-Motor): SIN límite de eslora ni de potencia; lagos, ríos, Río de la Plata completo y zona marítima costera hasta 30 MN de la costa. Requisito: 1 año de antigüedad como Timonel (en el REGINAVE 2025 desaparecen los roles previos y la declaración jurada).",
                                                                                                          "Piloto de Yate: máxima categoría deportiva; habilita navegación oceánica sin límites de distancia ni eslora."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/habilitaciones-reginave-alcance.svg",
+                                                                                                         "alt":  "Escalera de habilitaciones náuticas REGINAVE 2025/2026",
+                                                                                                         "pie":  "Figura 3.1 — Alcance marítimo, eslora y potencia permitida por cada habilitación deportiva según REGINAVE 2025/2026."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Matrícula, documentación obligatoria y vigencia (REGINAVE 2025/2026)",
@@ -2908,7 +3295,42 @@
                                                                                              "regla":  "Conductor (10 m / 150 HP · 5 MN) → Timonel (20 m · 10 MN) → Patrón (Sin límite · 30 MN) → Piloto (Océano)",
                                                                                              "significado":  "Escalera progresiva de las cuatro habilitaciones náuticas deportivas de PNA."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Habilitaciones Náuticas Deportivas (REGINAVE 2025/2026)",
+                                                                                  "columnas":  [
+                                                                                                   "Habilitación",
+                                                                                                   "Eslora y Potencia",
+                                                                                                   "Área habilitada y requisitos (REGINAVE 2025/2026)"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "Sin habilitación",
+                                                                                                    "Motor ≤ 5 m (máx. 10 HP) · Vela ≤ 6 m (máx. 10 HP)",
+                                                                                                    "Navegación diurna únicamente, hasta 2 MN del puerto de zarpada."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Conductor Náutico",
+                                                                                                    "Motor hasta 10 m y hasta 150 HP",
+                                                                                                    "Costa hasta Canal Emilio Mitre; marítima hasta 5 MN. Menores de 18 con autorización."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Timonel (Vela/Motor)",
+                                                                                                    "Hasta 20 m · Sin límite de potencia",
+                                                                                                    "Río de la Plata hasta Punta Atalaya (RA) – Punta Rosario (ROU); marítima radio 10 MN."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Patrón (Vela/Motor)",
+                                                                                                    "Sin límite de eslora ni de potencia",
+                                                                                                    "Río de la Plata completo; marítima hasta 30 MN de la costa. Requisito: 1 año como Timonel."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Piloto de Yate",
+                                                                                                    "Sin límite de eslora ni de potencia",
+                                                                                                    "Navegación marítima y oceánica sin límites de distancia."
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -3019,7 +3441,12 @@
                                                                                                          "Río de la Plata Interior (límite jurisdiccional): desde el paralelo de Punta Gorda (ROU) hasta la línea Punta Lara (RA) – Colonia del Sacramento (ROU), con franja costera de 2 MN.",
                                                                                                          "Río de la Plata Exterior: desde la línea Punta Lara – Colonia hasta la línea Punta Rasa (Cabo San Antonio) – Punta del Este, con franja costera de 7 MN.",
                                                                                                          "No confundir el límite jurisdiccional Interior/Exterior (Punta Lara – Colonia) con el límite habilitante de Timonel (Punta Atalaya – Punta Rosario)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/rio-de-la-plata-limites.svg",
+                                                                                                         "alt":  "División jurisdiccional del Río de la Plata Interior y Exterior",
+                                                                                                         "pie":  "Figura 3.2 — División jurisdiccional del Río de la Plata Interior (2 MN) y Exterior (7 MN), y referencia del límite habilitante de Timonel."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Despacho, Rol de Tripulación (24 h) y Normas de Cortesía",
@@ -3035,7 +3462,32 @@
                                                                                              "regla":  "Despacho abierto sin cierre = Alerta SAR en camino",
                                                                                              "significado":  "Siempre avisar al club o a PNA apenas se amarra de regreso o en puerto de destino."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Zonas de Navegación (Ordenanza 1/18)",
+                                                                                  "columnas":  [
+                                                                                                   "Zona (Ordenanza 1/18)",
+                                                                                                   "Alcance operativo y referencias"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "1. Aguas Protegidas",
+                                                                                                    "Canales del Delta, ríos interiores, lagos menores y zonas abrigadas."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "2. Costera Restringida",
+                                                                                                    "Zonas costeras de exposición moderada, grandes lagos y áreas designadas por PNA (GPS obligatorio desde aquí)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "3. Costera Marítima",
+                                                                                                    "Puertos separados \u003e 30 MN sin alejarse \u003e 12 MN de la costa (incluye el Río de la Plata)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "4. Oceánica",
+                                                                                                    "Navegación oceánica sin restricciones (exige balsa salvavidas, EPIRB, etc.)."
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -3143,7 +3595,12 @@
                                                                                                          "3° SECURITÉ (x3): aviso de seguridad a la navegación (alerta meteorológica, tronco/boya a la deriva).",
                                                                                                          "Estructura MAYDAY en Canal 16 (25 W): \u0027MAYDAY, MAYDAY, MAYDAY · Aquí [Nombre x3 + Matrícula/MMSI] · MAYDAY [Nombre] · Mi posición es [Lat/Lon o referencia] · Naturaleza del peligro · Auxilio requerido · Cantidad de personas a bordo e información útil · CAMBIO\u0027.",
                                                                                                          "Control del silencio radioeléctrico: \u0027SEELONCE MAYDAY\u0027 (impone silencio en el canal mientras dura la emergencia) y \u0027SEELONCE FEENEE\u0027 (fin de la emergencia, canal liberado)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/comunicaciones-vhf-mayday.svg",
+                                                                                                         "alt":  "Protocolo paso a paso de llamada MAYDAY y prioridades VHF",
+                                                                                                         "pie":  "Figura 3.3 — Secuencia M-I-P-N-A-P de una llamada MAYDAY en Canal 16 (25 W) y jerarquía de prioridades VHF."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "mnemotecnias":  [
@@ -3155,7 +3612,36 @@
                                                                                              "regla":  "Canal 16 = Voz de socorro · Canal 70 = Digital (DSC, sin voz)",
                                                                                              "significado":  "Los dos canales sagrados del sistema mundial de socorro GMDSS en VHF."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Canales Clave y Prioridades de Radio VHF",
+                                                                                  "columnas":  [
+                                                                                                   "Prioridad / Canal",
+                                                                                                   "Uso reglamentario"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "Canal 16 (156,8 MHz)",
+                                                                                                    "Socorro, Urgencia, Seguridad y Llamada. Escucha permanente; pasar a canal de trabajo (68, 69, 71, 72, 77)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Canal 70 (DSC)",
+                                                                                                    "Exclusivo Llamada Selectiva Digital (alerta automática con GPS y MMSI). PROHIBIDO voz."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "MAYDAY (×3)",
+                                                                                                    "Peligro grave e inminente para la vida o el buque (25 W en Canal 16)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "PAN-PAN (×3)",
+                                                                                                    "Urgencia seria sin riesgo inminente de vida o pérdida del buque."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "SECURITÉ (×3)",
+                                                                                                    "Aviso de seguridad a la navegación (alerta meteorológica, obstrucción)."
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -3360,7 +3846,12 @@
                                                                                                          "2° Cerrar las llaves de fondo correspondientes y poner en marcha bombas de achique eléctricas y manuales.",
                                                                                                          "3° Taponar roturas: introducir espiches cónicos de madera blanda (recomendable llevar uno atado junto a cada pasacasco), trapos o masilla epoxi bajo el agua; en rumbos grandes, pasar una vela o lona por el exterior del casco (pallete de colisión) para que la presión del agua la aplaste contra la abertura.",
                                                                                                          "4° Maniobra de ayuda: si la vía está en una banda cerca de la flotación, escorar el barco hacia la banda opuesta para sacar el rumbo fuera del agua."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/incendio-vias-agua.svg",
+                                                                                                         "alt":  "Tetraedro del fuego, clases A B C y control de vías de agua",
+                                                                                                         "pie":  "Figura 3.4 — Tetraedro del fuego y agentes extintores por clase (izq.) y protocolo de control de vías de agua (der.)."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "mnemotecnias":  [
@@ -3442,7 +3933,12 @@
                                                                                                          "2) Correr el temporal: navegar con la popa/aleta a las olas usando solo una pequeña vela de proa y largando ESTACHAS / cabos largos por POPA (concentrando peso a popa) para frenar y evitar guiñadas (broaching) o irse por ojo (pitchpoling).",
                                                                                                          "3) Ancla de mar: dispositivo cónico/paracaídas que se larga por PROA con cabo elástico, grillete giratorio y pata de gallo para mantener la proa enfrentada a las olas.",
                                                                                                          "4) A palo seco: navegar sin ninguna vela izada, únicamente con el empuje del viento sobre el palo y la obra muerta. NUNCA quedar atravesado al través de olas rompientes."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/tacticas-mal-tiempo.svg",
+                                                                                                         "alt":  "Ponerse a la capa y correr el temporal con estacha por popa",
+                                                                                                         "pie":  "Figura 3.5 — Disposición vélica y de timón para ponerse a la capa (izq.) y corrida de temporal frenada con estacha por popa (der.)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Primeros auxilios náuticos esenciales",
@@ -3555,7 +4051,12 @@
                                                                                                          "3° Dar fondo: bajar el ancla de forma controlada hasta tocar fondo (nunca arrojar toda la cadena amontonada encima del ancla, pues se enreda).",
                                                                                                          "4° Filar y afirmar: dejar caer el barco suavemente hacia atrás (o dar un toque muy suave de marcha atrás) mientras se fila de 3 a 5 veces la profundidad (o 5 a 7 con mal tiempo/cabo), afirmar en la bita/cornamusa de proa.",
                                                                                                          "5° Comprobar agarre (hacer cabeza): dar marcha atrás moderada; la línea debe tensarse y el barco frenar sin vibraciones ni desplazamientos. Tomar marcaciones/enfilaciones en tierra y activar la alarma de fondeo del GPS."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/fondeo-catenaria-tecnicas.svg",
+                                                                                                         "alt":  "Catenaria de fondeo y técnicas con dos anclas",
+                                                                                                         "pie":  "Figura 4.1 — Catenaria para mantener el tiro horizontal sobre el ancla (izq.) y esquemas de fondeo doble (der.)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Garreo y maniobra de levar (izar el ancla)",
@@ -3649,7 +4150,12 @@
                                                                                                          "A motor — Curva de Boutakow / Williamson: ideal con mala visibilidad o de noche; meter todo timón a la banda de caída hasta variar 60° el rumbo, luego todo timón a la banda opuesta hasta quedar en el rumbo exactamente inverso (180°), recorriendo la propia estela.",
                                                                                                          "A vela — Parada rápida (Quick Stop): virar por avante de inmediato sin tocar la escota de foque para quedar al pairo acuartelado muy cerca del náufrago y maniobrar desde allí.",
                                                                                                          "A vela — Maniobra en 8: ponerse al través, alejarse unos largos, virar por avante, caer a sotavento del náufrago y aproximarse en ceñida controlada soltando escotas para llegar casi sin arrancada."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/mob-maniobras-retorno.svg",
+                                                                                                         "alt":  "Curva de Williamson a motor y Maniobra en 8 a vela",
+                                                                                                         "pie":  "Figura 4.2 — Maniobras de retorno ante Hombre al Agua (MOB): Curva de Boutakow/Williamson a motor (izq.) y Maniobra en 8 a vela (der.)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Aproximación final y recogida",
@@ -3739,7 +4245,12 @@
                                                                                                          "Spring de proa (esprín): sale desde proa hacia ATRÁS en el muelle; impide que el barco avance hacia ADELANTE.",
                                                                                                          "Spring de popa: sale desde popa hacia ADELANTE en el muelle; impide que el barco retroceda hacia ATRÁS.",
                                                                                                          "Traveses (de proa y popa): perpendiculares al muelle; mantienen el costado pegado al muelle (dar seno suficiente ante amplitud de marea o crecidas por Sudestada)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/amarras-puerto.svg",
+                                                                                                         "alt":  "Disposición de los 6 cabos de amarre en puerto",
+                                                                                                         "pie":  "Figura 4.3 — Esquema completo de amarras en puerto (largos, traveses y springs de proa y popa) y desplazamiento que impide cada cabo."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Cornamusa, adujado y resistencia de cabos (Fondeo y Amarras)",
@@ -3760,7 +4271,42 @@
                                                                                              "regla":  "Los SPRINGS se cruzan en diagonal y frenan el avance/retroceso paralelo al muelle",
                                                                                              "significado":  "Spring de proa frena hacia adelante; spring de popa frena hacia atrás."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Función de cada Amarra en Puerto",
+                                                                                  "columnas":  [
+                                                                                                   "Amarra en puerto",
+                                                                                                   "Recorrido desde el barco al muelle",
+                                                                                                   "Desplazamiento que impide"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "Largo de proa",
+                                                                                                    "De proa hacia ADELANTE",
+                                                                                                    "Impide retroceder hacia atrás y separar la proa."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Largo de popa",
+                                                                                                    "De popa hacia ATRÁS",
+                                                                                                    "Impide avanzar hacia adelante y separar la popa."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Spring de proa",
+                                                                                                    "De proa hacia ATRÁS",
+                                                                                                    "Impide que el barco avance hacia adelante."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Spring de popa",
+                                                                                                    "De popa hacia ADELANTE",
+                                                                                                    "Impide que el barco retroceda hacia atrás."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Traveses (proa/popa)",
+                                                                                                    "Perpendiculares al muelle",
+                                                                                                    "Mantienen el costado pegado (dar seno por marea)."
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -3829,7 +4375,12 @@
                                                                                                          "Aproximarse al muelle con un ángulo cerrado (20° a 30°), idealmente proa contra la corriente o el viento predominante para mantener mejor control a baja velocidad.",
                                                                                                          "Desatraque con spring de proa (muy útil con viento hacia el muelle o barcos muy pegados adelante y atrás): dejar afirmado SOLO el spring de proa (colocar buena defensa en amura), dar marcha avante muy suave con el timón metido HACIA el muelle → la popa se abrirá limpiamente hacia afuera, permitiendo luego soltar el spring y salir marcha atrás.",
                                                                                                          "Nunca colocar manos ni pies entre el casco y el muelle para frenar la embarcación (usar siempre defensas o bichero)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/desatraque-spring-proa.svg",
+                                                                                                         "alt":  "Desatraque con spring de proa en dos pasos",
+                                                                                                         "pie":  "Figura 4.4 — Maniobra de desatraque pivoteando sobre el spring de proa con timón hacia el muelle para abrir limpiamente la popa."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Atraque y desatraque a vela (sin motor)",
@@ -3930,7 +4481,12 @@
                                                                                                          "Iniciar la tracción MUY lentamente hasta tensar el cabo; mantener siempre un cuchillo afilado a mano para cortar en emergencia y alejar a la tripulación de la línea de tiro (efecto látigo si corta el cabo).",
                                                                                                          "El remolcado debe mantener timonel gobernando en la estela del remolcador; si es remolque abarloado (en puerto), colocar abundantes defensas y posicionar la popa del remolcador ligeramente más atrás que la del remolcado para mejor gobierno.",
                                                                                                          "Pata de gallo en el remolcador: también es clave armarla en las dos cornamusas de popa del remolcador para que el tiro quede centrado y NO bloquee el gobierno del timón; llevar el cabo adujado por largo para filar rápido."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/remolque-pata-de-gallo.svg",
+                                                                                                         "alt":  "Pata de gallo y cabo de remolque en fase con el período de ola",
+                                                                                                         "pie":  "Figura 4.5 — Armado de pata de gallo en ambos barcos (izq.) y ajuste del largo del cabo en fase con el período de ola (der.)."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "mnemotecnias":  [
@@ -4025,7 +4581,12 @@
                                                                                                          "Virada por avante: cruzar la proa por la línea del viento; maniobra segura donde la vela flamea antes de llenarse por la otra banda.",
                                                                                                          "Trasluchada (virada por redondo): cruzar la popa por la línea del viento; maniobra delicada porque la botavara pasa con fuerza de una banda a otra. Para hacerla segura: cazar la mayor al centro ANTES de cruzar el viento, pasar suavemente y filar escota controladamente por la nueva banda.",
                                                                                                          "Barco ardiente (tiende a orzar al viento): exceso de vela en popa (mayor muy cazada o mucha escora); se corrige filando mayor o tomando un rizo. Barco blando (tiende a arribar): exceso de vela en proa."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/velamen-rumbos-viradas.svg",
+                                                                                                         "alt":  "Rosa de rumbos respecto al viento y virada por avante vs trasluchada",
+                                                                                                         "pie":  "Figura 4.6 — Rumbos de vela respecto al viento y zona muerta (izq.) y diferencia entre virada por avante y trasluchada (der.)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Toma de rizos (reducción de superficie de la vela mayor)",
@@ -4162,7 +4723,12 @@
                                                                                                          "Caída moderada a rápida (2 a 4 hPa en 3 h): alerta clara de frente frío o aumento inminente del viento.",
                                                                                                          "Caída brusca (\u003e4 a 5 hPa en 3 h): tormenta fuerte o temporal inminente; buscar refugio de inmediato.",
                                                                                                          "Ascenso rápido tras un mínimo: suele indicar que acaba de pasar un frente frío (pueden mantenerse ráfagas fuertes al inicio antes de mejorar)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/centros-baricos-buys-ballot.svg",
+                                                                                                         "alt":  "Centros de Alta y Baja presión y Ley de Buys-Ballot en Hemisferio Sur",
+                                                                                                         "pie":  "Figura 5.1 — Circulación del viento en centros de Alta y Baja presión en el Hemisferio Sur y aplicación de la Ley de Buys-Ballot."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Cuñas, vaguadas, viento real y plumas en cartas sinópticas (Patrón)",
@@ -4285,7 +4851,12 @@
                                                                                                          "Frente Frío (línea azul con triángulos): la masa de aire frío y denso avanza en cuña levantando bruscamente el aire cálido → nubes de desarrollo vertical (Cumulonimbus), chubascos intensos pero relativamente breves, ráfagas fuertes, rotación brusca del viento (al Sudoeste en nuestra región), descenso térmico y posterior ascenso de presión.",
                                                                                                          "Frente Cálido (línea roja con semicírculos): el aire cálido asciende lentamente sobre una cuña fría → secuencia extensa de nubes estratiformes (Cirrus → Cirrostratus → Altostratus → Nimbostratus), lluvias persistentes y reducción progresiva de visibilidad.",
                                                                                                          "Frente Ocluido (línea violeta alternando triángulos y semicírculos): ocurre cuando un frente frío, más veloz, alcanza al frente cálido elevando por completo la masa de aire cálido."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/frentes-frio-calido.svg",
+                                                                                                         "alt":  "Corte vertical de Frente Frío vs Frente Cálido",
+                                                                                                         "pie":  "Figura 5.2 — Estructura vertical, nubosidad asociada y tipo de precipitación en un Frente Frío (izq.) frente a un Frente Cálido (der.)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Escala Beaufort (viento) y Escala Douglas (mar)",
@@ -4320,7 +4891,47 @@
                                                                                              "regla":  "Beaufort mide Viento (0–12) · Douglas mide Olas (0–9)",
                                                                                              "significado":  "Dos escalas distintas que siempre aparecen juntas en los boletines marítimos."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Escala Beaufort y Referencia Práctica de Velamen",
+                                                                                  "columnas":  [
+                                                                                                   "Escala Beaufort",
+                                                                                                   "Viento (nudos / km/h aprox.)",
+                                                                                                   "Referencia práctica de velamen (Patrón CNSI)"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "F0 a F4",
+                                                                                                    "\u003c 1 a 16 kt (hasta ~29 km/h)",
+                                                                                                    "Todo el paño (F4: brisa moderada ideal para navegar)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "F5 (Brisa fresca)",
+                                                                                                    "17 – 21 kt (~30 – 39 km/h)",
+                                                                                                    "1 rizo en mayor; muchos borreguillos."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "F6 (Viento fuerte)",
+                                                                                                    "22 – 27 kt (~40 – 50 km/h)",
+                                                                                                    "1 rizo y foque 2."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "F7 (Muy fuerte)",
+                                                                                                    "28 – 33 kt (~51 – 61 km/h)",
+                                                                                                    "2 rizos y foque 2."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "F8 a F10 (Temporal)",
+                                                                                                    "34 – 55 kt (~62 – 102 km/h)",
+                                                                                                    "Ponerse a la capa y tormentín."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "F11 – F12",
+                                                                                                    "≥ 56 kt (\u003e 103 km/h)",
+                                                                                                    "A palo seco (F11) / Imposible navegar (F12 Huracán)."
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -4432,7 +5043,12 @@
                                                                                           "puntos":  [
                                                                                                          "Virazón (brisa de agua a tierra): durante tardes soleadas con poco viento sinóptico, la tierra se calienta más rápido que el agua; el aire cálido sube sobre la costa y succiona aire más fresco desde el río hacia la costa (en la costa argentina sopla del E/SE a partir del mediodía/tarde y suele calmar al atardecer).",
                                                                                                          "Terral (brisa nocturna de tierra a agua): por la noche la tierra se enfría más rápido que el agua e invierte suavemente el flujo desde la costa hacia el río."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/vientos-rio-de-la-plata.svg",
+                                                                                                         "alt":  "Efecto de Pampero, Sudestada y brisas térmicas en el Río de la Plata",
+                                                                                                         "pie":  "Figura 5.3 — Efecto opuesto de Pampero (bajante) y Sudestada (crecida) sobre el Río de la Plata y esquema diario de Virazón y Terral."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Pampero Nauta vs. Pamperito vs. Onda de Gravedad (Patrón)",
@@ -4453,7 +5069,37 @@
                                                                                              "regla":  "Virazón = Viento de tarde desde el agua hacia la costa caliente",
                                                                                              "significado":  "Aire cálido sube en tierra → entra brisa fresca del río por la tarde."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Cuadro Comparativo de Vientos Locales del Río de la Plata",
+                                                                                  "columnas":  [
+                                                                                                   "Fenómeno local",
+                                                                                                   "Dirección / Origen",
+                                                                                                   "Efecto en el Río de la Plata y señales clave"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "Pampero (Nauta)",
+                                                                                                    "Sudoeste (SW) · Frente frío activo",
+                                                                                                    "Fuerte BAJANTE (riesgo de varadura). Viento previo del Norte, caída barométrica, nube Roll/Cb; luego queda del Sur y frío."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Pamperito",
+                                                                                                    "Línea de Inestabilidad previa",
+                                                                                                    "Chubasco breve del Sur con Roll, pero luego vuelve al Norte y sube la temperatura (el frente real viene atrás)."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Sudestada",
+                                                                                                    "Sudeste (SE) · Baja litoral + Alta Atlántico",
+                                                                                                    "Gran CRECIDA (tapón hidráulico). Dura 1 a 3 días, cielo gris (Stratus), lloviznas y ola corta y rompiente."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Virazón / Terral",
+                                                                                                    "Brisas térmicas diarias (E/SE vs. costa)",
+                                                                                                    "Virazón: de tarde, agua → tierra (se calienta más la costa). Terral: de noche, tierra → agua."
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -4550,7 +5196,12 @@
                                                                                                          "Medias (2.000 a 6.000 m): Altostratus (As, manto gris que apaga el sol) y Altocumulus (Ac, borreguitos medios).",
                                                                                                          "Bajas (\u003c2.000 m): Stratus (St, capas bajas grises), Stratocumulus (Sc) y Nimbostratus (Ns, gris oscura de lluvia continua y prolongada).",
                                                                                                          "Desarrollo Vertical: Cumulus (Cu, de buen tiempo cuando son pequeños y aislados) y Cumulonimbus (Cb, nube gigante de tormenta con cima plana en forma de yunque)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/nubes-por-altura.svg",
+                                                                                                         "alt":  "Familias de nubes por altura y desarrollo vertical de Cumulonimbus",
+                                                                                                         "pie":  "Figura 5.4 — Clasificación vertical de las familias de nubes por altura y estructura del Cumulonimbus con yunque y nube Roll."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Fenómenos meteorológicos peligrosos para el navegante",

@@ -145,7 +145,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=13", { cache: "no-store" });
+    const response = await fetch("datos.json?v=14", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }
@@ -369,7 +369,7 @@
       dom.categoriaActivaProgreso.textContent = `${dominadas} / ${total} dominadas en ${cat.titulo}`;
     }
     if (dom.btnExportarPdf) {
-      const pdfUrl = `assets/apuntes/apuntes-${cat.id}.pdf?v=1`;
+      const pdfUrl = `assets/apuntes/apuntes-${cat.id}.pdf?v=2`;
       dom.btnExportarPdf.href = pdfUrl;
       dom.btnExportarPdf.download = `Horizonte-Nautico-Apuntes-${cat.id}.pdf`;
       dom.btnExportarPdf.setAttribute("aria-label", `Exportar apuntes completos de ${cat.titulo} en PDF`);
@@ -405,6 +405,146 @@
     });
   }
 
+  function crearPuntoApunte(texto) {
+    const li = document.createElement("li");
+    const str = String(texto || "");
+    const idxDosPuntos = str.indexOf(":");
+    if (idxDosPuntos > 1 && idxDosPuntos <= 82) {
+      const prefijo = str.slice(0, idxDosPuntos + 1);
+      const resto = str.slice(idxDosPuntos + 1);
+      if (!prefijo.includes(". ") && resto.trim().length > 0) {
+        const strong = document.createElement("strong");
+        strong.textContent = prefijo;
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(resto));
+        return li;
+      }
+    }
+    li.textContent = str;
+    return li;
+  }
+
+  function crearFiguraApunte(figura) {
+    const figure = document.createElement("figure");
+    figure.className = "apunte-figura";
+
+    const frame = document.createElement("div");
+    frame.className = "apunte-figura-frame";
+
+    const img = document.createElement("img");
+    img.className = "apunte-figura-img";
+    img.src = figura.src;
+    img.alt = figura.alt || figura.pie || "Diagrama explicativo";
+    img.loading = "lazy";
+    frame.appendChild(img);
+    figure.appendChild(frame);
+
+    if (figura.pie) {
+      const caption = document.createElement("figcaption");
+      caption.className = "apunte-figura-pie";
+      caption.textContent = figura.pie;
+      figure.appendChild(caption);
+    }
+
+    return figure;
+  }
+
+  function crearGaleriaApunte(galeria) {
+    const figure = document.createElement("figure");
+    figure.className = "apunte-galeria-box";
+
+    const grid = document.createElement("div");
+    grid.className = "apunte-galeria-grid";
+    if (galeria.cols === 4) {
+      grid.classList.add("cols-4");
+    }
+
+    (galeria.items || []).forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "apunte-galeria-item";
+
+      const imgWrap = document.createElement("div");
+      imgWrap.className = "apunte-galeria-media";
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.titulo || "Referencia visual";
+      img.loading = "lazy";
+      imgWrap.appendChild(img);
+
+      const titulo = document.createElement("p");
+      titulo.className = "apunte-galeria-titulo";
+      titulo.textContent = item.titulo || "";
+
+      card.appendChild(imgWrap);
+      card.appendChild(titulo);
+
+      if (item.subtitulo) {
+        const sub = document.createElement("p");
+        sub.className = "apunte-galeria-sub";
+        sub.textContent = item.subtitulo;
+        card.appendChild(sub);
+      }
+
+      grid.appendChild(card);
+    });
+
+    figure.appendChild(grid);
+
+    if (galeria.pie) {
+      const caption = document.createElement("figcaption");
+      caption.className = "apunte-figura-pie";
+      caption.textContent = galeria.pie;
+      figure.appendChild(caption);
+    }
+
+    return figure;
+  }
+
+  function crearTablaApunte(tabla) {
+    const box = document.createElement("div");
+    box.className = "apunte-tabla-box";
+
+    if (tabla.titulo) {
+      const title = document.createElement("h4");
+      title.className = "apunte-tabla-titulo";
+      title.textContent = tabla.titulo;
+      box.appendChild(title);
+    }
+
+    const scroll = document.createElement("div");
+    scroll.className = "apunte-tabla-scroll";
+
+    const table = document.createElement("table");
+    table.className = "apunte-tabla";
+
+    const thead = document.createElement("thead");
+    const trHead = document.createElement("tr");
+    (tabla.columnas || []).forEach((col) => {
+      const th = document.createElement("th");
+      th.textContent = col;
+      trHead.appendChild(th);
+    });
+    thead.appendChild(trHead);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    (tabla.filas || []).forEach((fila) => {
+      const tr = document.createElement("tr");
+      (fila || []).forEach((celda, colIdx) => {
+        const td = document.createElement("td");
+        if (colIdx === 0) td.className = "apunte-tabla-col-clave";
+        td.textContent = celda;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+
+    scroll.appendChild(table);
+    box.appendChild(scroll);
+    return box;
+  }
+
   function renderApunte(cat, sub) {
     const idxActual = cat.subcategorias.findIndex((s) => s.id === sub.id);
     dom.subcategoriaBreadcrumb.textContent = `${cat.titulo} · Tema ${idxActual + 1} de ${cat.subcategorias.length}`;
@@ -432,18 +572,37 @@
       heading.appendChild(numSpan);
       heading.appendChild(titleSpan);
 
+      if (/patr[oó]n/i.test(seccion.titulo || "")) {
+        const patronTag = document.createElement("span");
+        patronTag.className = "apunte-patron-badge";
+        patronTag.textContent = "PATRÓN";
+        heading.appendChild(patronTag);
+      }
+
       const ul = document.createElement("ul");
       ul.className = "apunte-lista";
-      seccion.puntos.forEach((punto) => {
-        const li = document.createElement("li");
-        li.textContent = punto;
-        ul.appendChild(li);
+      (seccion.puntos || []).forEach((punto) => {
+        ul.appendChild(crearPuntoApunte(punto));
       });
 
       article.appendChild(heading);
       article.appendChild(ul);
+
+      if (seccion.figura && seccion.figura.src) {
+        article.appendChild(crearFiguraApunte(seccion.figura));
+      }
+
+      if (seccion.galeria && Array.isArray(seccion.galeria.items) && seccion.galeria.items.length > 0) {
+        article.appendChild(crearGaleriaApunte(seccion.galeria));
+      }
+
       dom.apunteSecciones.appendChild(article);
     });
+
+    // Tabla de síntesis del tema (si existe)
+    if (sub.teoria.tabla && Array.isArray(sub.teoria.tabla.filas) && sub.teoria.tabla.filas.length > 0) {
+      dom.apunteSecciones.appendChild(crearTablaApunte(sub.teoria.tabla));
+    }
 
     // Cuadro resaltado de fórmulas (si existen)
     const formulas = Array.isArray(sub.teoria.formulas) ? sub.teoria.formulas : [];

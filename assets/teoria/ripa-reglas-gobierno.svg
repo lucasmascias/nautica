@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 275" width="820" height="275" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#183446"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="275" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: De Frente (Motor) -->
+  <rect x="14" y="14" width="254" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="141" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">De Frente (Motor)</text>
+
+  <!-- Boat left going right -->
+  <path d="M 38 118 L 74 118 L 90 128 L 74 138 L 38 138 Z" fill="#1e3a5f"/>
+  <circle cx="72" cy="122" r="2.8" fill="#ef4444"/>
+  <circle cx="72" cy="134" r="2.8" fill="#22c55e"/>
+  <!-- Turn to starboard (down-right) -->
+  <path d="M 94 128 Q 118 128 126 164" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-green)"/>
+
+  <!-- Boat right going left -->
+  <path d="M 244 118 L 208 118 L 192 128 L 208 138 L 244 138 Z" fill="#1e3a5f"/>
+  <circle cx="210" cy="122" r="2.8" fill="#22c55e"/>
+  <circle cx="210" cy="134" r="2.8" fill="#ef4444"/>
+  <!-- Turn to starboard (up-left) -->
+  <path d="M 188 128 Q 164 128 156 92" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-green)"/>
+
+  <text x="141" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Ambos caen a estribor</text>
+  <text x="141" y="232" text-anchor="middle" font-size="11.5" fill="#475569">(se pasan babor con babor)</text>
+
+  <!-- Panel 2: Cruce (Motor) -->
+  <rect x="283" y="14" width="254" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Cruce (Motor)</text>
+
+  <!-- Boat with priority (coming from starboard, going left) -->
+  <line x1="485" y1="112" x2="345" y2="112" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <path d="M 498 103 L 464 103 L 450 112 L 464 121 L 498 121 Z" fill="#15803d"/>
+  <circle cx="468" cy="117" r="3" fill="#ef4444"/>
+  <text x="466" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Prioridad</text>
+  <text x="466" y="138" text-anchor="middle" font-size="10.5" fill="#dc2626">muestra luz roja</text>
+
+  <!-- Give-way boat (going up, sees other on starboard) -->
+  <path d="M 380 202 L 380 172 L 389 158 L 398 172 L 398 202 Z" fill="#dc2626"/>
+  <path d="M 389 154 Q 394 126 440 124" fill="none" stroke="#dc2626" stroke-width="2.3" stroke-dasharray="5 4" marker-end="url(#arr-red)"/>
+  <text x="344" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Cede</text>
+
+  <text x="410" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#183446">Pasa el que viene por estribor</text>
+  <text x="410" y="244" text-anchor="middle" font-size="11" fill="#475569">Evitar cruzarle por la proa</text>
+
+  <!-- Panel 3: Veleros -->
+  <rect x="552" y="14" width="254" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="679" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#183446">Veleros entre sí</text>
+
+  <!-- Wind arrow -->
+  <line x1="679" y1="54" x2="679" y2="94" stroke="#0369a1" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+  <text x="692" y="78" font-size="12" font-weight="700" fill="#0369a1">Viento</text>
+
+  <!-- Two small sailboats schematic -->
+  <g transform="translate(612, 118)">
+    <path d="M -22 10 Q 0 18 22 10 L 14 2 L -14 2 Z" fill="#dc2626" opacity="0.16" stroke="#dc2626" stroke-width="1.4"/>
+    <path d="M 0 10 Q -12 -4 6 -14" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="0" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Am. Babor (cede)</text>
+  </g>
+  <g transform="translate(744, 118)">
+    <path d="M -22 10 Q 0 18 22 10 L 14 2 L -14 2 Z" fill="#15803d" opacity="0.16" stroke="#15803d" stroke-width="1.4"/>
+    <path d="M 0 10 Q 12 -4 -6 -14" fill="none" stroke="#15803d" stroke-width="2.2"/>
+    <text x="0" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Am. Estribor (pasa)</text>
+  </g>
+
+  <line x1="574" y1="164" x2="784" y2="164" stroke="#dbe4ee" stroke-width="1"/>
+
+  <text x="679" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#183446">Distinta amura:</text>
+  <text x="679" y="201" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">Prioridad amurado a estribor</text>
+  <text x="679" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#183446">Misma amura:</text>
+  <text x="679" y="241" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">Prioridad el de sotavento</text>
+</svg>

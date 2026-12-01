@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 285" width="820" height="285" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="820" height="285" rx="10" fill="#ffffff"/>
+  <rect x="12" y="12" width="796" height="261" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+
+  <!-- Left: Light sectors circle centered at (240, 142), R=94 -->
+  <!-- Tope outer arc 225° (from -112.5° to +112.5° around top 0°) -->
+  <!-- Center: 240, 142. Radius 94.
+       Top (0°): (240, 48)
+       +112.5° (112.5° CW from top -> angle 22.5° below horizontal right):
+         cos(22.5°)=0.9239, sin(22.5°)=0.3827 -> x = 240 + 86.8 = 326.8, y = 142 + 36.0 = 178.0
+       -112.5° (112.5° CCW from top -> left side):
+         x = 240 - 86.8 = 153.2, y = 142 + 36.0 = 178.0 -->
+
+  <!-- Outer dashed arc for Tope 225° (R=108) -->
+  <path d="M 140.2 183.3 A 108 108 0 1 1 339.8 183.3" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="240" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Luz de Tope (Blanca): 225°</text>
+
+  <!-- Port sector (Red, 112.5°) -->
+  <path d="M 240 142 L 240 48 A 94 94 0 0 0 153.2 178 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <!-- Starboard sector (Green, 112.5°) -->
+  <path d="M 240 142 L 240 48 A 94 94 0 0 1 326.8 178 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <!-- Stern/Alcance sector (White/Slate, 135°) -->
+  <path d="M 240 142 L 326.8 178 A 94 94 0 0 1 153.2 178 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+
+  <!-- Boat silhouette at center -->
+  <path d="M 240 105 C 254 122 256 148 252 172 L 228 172 C 224 148 226 122 240 105 Z" fill="#183446"/>
+  <circle cx="240" cy="126" r="4" fill="#fbbf24" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="228" cy="144" r="3.5" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="252" cy="144" r="3.5" fill="#22c55e" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="240" cy="170" r="3.5" fill="#ffffff" stroke="#183446" stroke-width="1"/>
+
+  <!-- Sector Labels -->
+  <text x="84" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Babor (Roja)</text>
+  <text x="84" y="133" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dc2626">112,5°</text>
+
+  <text x="396" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">Estribor (Verde)</text>
+  <text x="396" y="133" text-anchor="middle" font-size="12.5" font-weight="600" fill="#15803d">112,5°</text>
+
+  <text x="240" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#183446">Alcance / Popa (Blanca): 135°</text>
+
+  <!-- Vertical divider -->
+  <line x1="478" y1="34" x2="478" y2="252" stroke="#dbe4ee" stroke-width="1.2"/>
+
+  <!-- Right: Rules summary -->
+  <text x="502" y="54" font-size="14.5" font-weight="700" fill="#183446">Reglas por Tamaño y Tipo:</text>
+
+  <g font-size="12.5" fill="#334155">
+    <circle cx="508" cy="80" r="3" fill="#0e6ba8"/>
+    <text x="519" y="84"><tspan font-weight="700" fill="#183446">Tope (Blanca):</tspan> 225° (indica motor / eslora)</text>
+
+    <circle cx="508" cy="108" r="3" fill="#0e6ba8"/>
+    <text x="519" y="112"><tspan font-weight="700" fill="#183446">&lt; 7 m y &lt; 7 kt:</tspan> solo 1 blanca 360° (ambas)</text>
+
+    <circle cx="508" cy="136" r="3" fill="#0e6ba8"/>
+    <text x="519" y="140"><tspan font-weight="700" fill="#183446">Vela:</tspan> bandas + alcance (o farol tricolor &lt;20 m)</text>
+
+    <circle cx="508" cy="164" r="3" fill="#0e6ba8"/>
+    <text x="519" y="168"><tspan font-weight="700" fill="#183446">Motor &lt; 50 m:</tspan> 1 tope + bandas + alcance</text>
+
+    <circle cx="508" cy="192" r="3" fill="#0e6ba8"/>
+    <text x="519" y="196"><tspan font-weight="700" fill="#183446">Motor ≥ 50 m:</tspan> 2 topes (el de popa más alto)</text>
+
+    <circle cx="508" cy="220" r="3" fill="#dc2626"/>
+    <text x="519" y="224" fill="#b91c1c" font-weight="700">Remolcado: NO lleva luz de tope blanca</text>
+
+    <circle cx="508" cy="248" r="3" fill="#b45309"/>
+    <text x="519" y="252" fill="#92400e"><tspan font-weight="700">Vela + Motor:</tspan> rige como motor (cono ▾ de día)</text>
+  </g>
+</svg>

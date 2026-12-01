@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 275" width="820" height="275" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="820" height="275" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: A la vista -->
+  <rect x="14" y="14" width="256" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="142" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Maniobra a la Vista (R.34)</text>
+  <text x="142" y="55" text-anchor="middle" font-size="10.5" fill="#64748b">● Corta ≈ 1 s  ·  ▬ Larga = 4–6 s</text>
+
+  <g transform="translate(28, 76)">
+    <circle cx="10" cy="6" r="5" fill="#15803d"/>
+    <text x="82" y="10" font-size="12" fill="#183446"><tspan font-weight="700">Caigo a estribor</tspan></text>
+
+    <circle cx="10" cy="40" r="5" fill="#dc2626"/>
+    <circle cx="25" cy="40" r="5" fill="#dc2626"/>
+    <text x="82" y="44" font-size="12" fill="#183446"><tspan font-weight="700">Caigo a babor</tspan></text>
+
+    <circle cx="10" cy="74" r="5" fill="#0369a1"/>
+    <circle cx="25" cy="74" r="5" fill="#0369a1"/>
+    <circle cx="40" cy="74" r="5" fill="#0369a1"/>
+    <text x="82" y="78" font-size="12" fill="#183446"><tspan font-weight="700">Doy máquinas atrás</tspan></text>
+
+    <circle cx="8" cy="108" r="4.5" fill="#d97706"/>
+    <circle cx="20" cy="108" r="4.5" fill="#d97706"/>
+    <circle cx="32" cy="108" r="4.5" fill="#d97706"/>
+    <circle cx="44" cy="108" r="4.5" fill="#d97706"/>
+    <circle cx="56" cy="108" r="4.5" fill="#d97706"/>
+    <text x="82" y="112" font-size="12" fill="#b45309" font-weight="700">Duda / Peligro (≥5)</text>
+
+    <rect x="4" y="138" width="28" height="9" rx="4.5" fill="#475569"/>
+    <text x="82" y="147" font-size="12" fill="#183446"><tspan font-weight="700">Recodo sin vista</tspan></text>
+  </g>
+
+  <!-- Panel 2: Canal Angosto -->
+  <rect x="282" y="14" width="256" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="410" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Adelantamiento en Canal</text>
+  <text x="410" y="55" text-anchor="middle" font-size="10.5" fill="#64748b">Cuando requiere maniobra del alcanzado</text>
+
+  <g transform="translate(298, 82)">
+    <rect x="0" y="0" width="24" height="9" rx="4.5" fill="#183446"/>
+    <rect x="29" y="0" width="24" height="9" rx="4.5" fill="#183446"/>
+    <circle cx="64" cy="4.5" r="4.8" fill="#15803d"/>
+    <text x="0" y="26" font-size="11.5" fill="#183446"><tspan font-weight="700" fill="#15803d">Paso por su ESTRIBOR</tspan> (2L + 1C)</text>
+
+    <rect x="0" y="48" width="24" height="9" rx="4.5" fill="#183446"/>
+    <rect x="29" y="48" width="24" height="9" rx="4.5" fill="#183446"/>
+    <circle cx="64" cy="52.5" r="4.8" fill="#dc2626"/>
+    <circle cx="78" cy="52.5" r="4.8" fill="#dc2626"/>
+    <text x="0" y="74" font-size="11.5" fill="#183446"><tspan font-weight="700" fill="#dc2626">Paso por su BABOR</tspan> (2L + 2C)</text>
+
+    <line x1="0" y1="92" x2="222" y2="92" stroke="#dbe4ee" stroke-width="1"/>
+
+    <rect x="0" y="108" width="24" height="9" rx="4.5" fill="#0369a1"/>
+    <circle cx="35" cy="112.5" r="4.8" fill="#0369a1"/>
+    <rect x="46" y="108" width="24" height="9" rx="4.5" fill="#0369a1"/>
+    <circle cx="81" cy="112.5" r="4.8" fill="#0369a1"/>
+    <text x="0" y="135" font-size="12" font-weight="700" fill="#0369a1">Alcanzado conforme (Morse "C")</text>
+    <text x="0" y="152" font-size="11" fill="#475569">Larga – Corta – Larga – Corta</text>
+  </g>
+
+  <!-- Panel 3: Niebla / Visibilidad Reducida -->
+  <rect x="550" y="14" width="256" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="678" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Visibilidad Reducida (R.35)</text>
+  <text x="678" y="55" text-anchor="middle" font-size="10.5" fill="#64748b">Se repiten cada ≤ 2 minutos</text>
+
+  <g transform="translate(566, 78)">
+    <rect x="0" y="0" width="28" height="9" rx="4.5" fill="#183446"/>
+    <text x="0" y="25" font-size="11.5" fill="#183446"><tspan font-weight="700">Motor con arrancada</tspan> (1L)</text>
+
+    <rect x="0" y="44" width="24" height="9" rx="4.5" fill="#183446"/>
+    <rect x="30" y="44" width="24" height="9" rx="4.5" fill="#183446"/>
+    <text x="0" y="69" font-size="11.5" fill="#183446"><tspan font-weight="700">Motor sin arrancada</tspan> (2L)</text>
+
+    <rect x="0" y="88" width="24" height="9" rx="4.5" fill="#d97706"/>
+    <circle cx="35" cy="92.5" r="4.8" fill="#d97706"/>
+    <circle cx="49" cy="92.5" r="4.8" fill="#d97706"/>
+    <text x="0" y="113" font-size="11.5" fill="#b45309" font-weight="700">Vela / Pesca / NUC / RAM / Rem.</text>
+
+    <rect x="0" y="132" width="24" height="9" rx="4.5" fill="#0369a1"/>
+    <circle cx="35" cy="136.5" r="4.8" fill="#0369a1"/>
+    <circle cx="49" cy="136.5" r="4.8" fill="#0369a1"/>
+    <circle cx="63" cy="136.5" r="4.8" fill="#0369a1"/>
+    <text x="0" y="157" font-size="11.5" fill="#183446"><tspan font-weight="700">Buque remolcado</tspan> (1L + 3C)</text>
+  </g>
+</svg>

@@ -17,7 +17,8 @@
   <!-- Zona sumergida (agua) -->
   <rect x="24" y="236" width="712" height="200" rx="8" fill="#dff3f8" opacity="0.72"/>
   <path d="M 24 236 Q 80 228 136 236 T 248 236 T 360 236 T 472 236 T 584 236 T 736 236" fill="none" stroke="#243d66" stroke-width="2.4" stroke-dasharray="9 6"/>
-  <text x="582" y="224" class="water-txt">Línea de flotación</text>
+  <text x="34" y="207" class="water-txt">Línea de</text>
+  <text x="34" y="222" class="water-txt">flotación</text>
 
   <!-- Casco dividido en obra muerta (blanco) y obra viva (azul oscuro) -->
   <!-- Parte sumergida (obra viva) -->
