@@ -1198,6 +1198,37 @@ main {
   gap: 0.65rem;
 }
 
+.btn-export-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--white);
+  color: var(--deep-lake);
+  border: 1.5px solid var(--deep-lake);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-export-pdf svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.btn-export-pdf:hover,
+.btn-export-pdf:focus-visible {
+  background-color: var(--safety-buoy);
+  border-color: var(--safety-buoy);
+  color: var(--white);
+  transform: translateY(-1px);
+  outline: none;
+}
+
 .nivel-filtro-group {
   display: inline-flex;
   align-items: center;

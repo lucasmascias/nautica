@@ -67,6 +67,8 @@
     vistaHome: document.getElementById("vista-home"),
     estudioPanel: document.getElementById("estudio-panel"),
     btnVolverInicio: document.getElementById("btn-volver-inicio"),
+    btnExportarPdf: document.getElementById("btn-exportar-pdf"),
+    btnExportarPdfTexto: document.getElementById("btn-exportar-pdf-texto"),
     categoriasGrid: document.getElementById("categorias-grid"),
     avisoLocal: document.getElementById("aviso-local"),
     cerrarAviso: document.getElementById("cerrar-aviso"),
@@ -143,7 +145,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=12", { cache: "no-store" });
+    const response = await fetch("datos.json?v=13", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }
@@ -365,6 +367,15 @@
     const { dominadas, total } = contarEstadisticasCategoria(cat);
     if (dom.categoriaActivaProgreso) {
       dom.categoriaActivaProgreso.textContent = `${dominadas} / ${total} dominadas en ${cat.titulo}`;
+    }
+    if (dom.btnExportarPdf) {
+      const pdfUrl = `assets/apuntes/apuntes-${cat.id}.pdf?v=1`;
+      dom.btnExportarPdf.href = pdfUrl;
+      dom.btnExportarPdf.download = `Horizonte-Nautico-Apuntes-${cat.id}.pdf`;
+      dom.btnExportarPdf.setAttribute("aria-label", `Exportar apuntes completos de ${cat.titulo} en PDF`);
+    }
+    if (dom.btnExportarPdfTexto) {
+      dom.btnExportarPdfTexto.textContent = `Exportar PDF · ${cat.titulo}`;
     }
 
     dom.subcategoriasBar.innerHTML = "";

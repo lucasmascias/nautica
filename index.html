@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -190,6 +190,22 @@
             &larr; Volver al inicio
           </button>
           <div class="estudio-topbar-right">
+            <a
+              id="btn-exportar-pdf"
+              class="btn-export-pdf"
+              href="assets/apuntes/apuntes-navegacion.pdf"
+              download="Horizonte-Nautico-Apuntes-Navegacion.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <polyline points="9 15 12 18 15 15"></polyline>
+              </svg>
+              <span id="btn-exportar-pdf-texto">Exportar PDF</span>
+            </a>
             <div id="filtro-nivel-group" class="nivel-filtro-group" role="group" aria-label="Filtrar preguntas por nivel de curso">
               <button type="button" class="nivel-filtro-btn is-active" data-nivel-filtro="todos">Todo (Patrón)</button>
               <button type="button" class="nivel-filtro-btn" data-nivel-filtro="timonel">Solo Timonel</button>
@@ -416,6 +432,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="supabase-config.js?v=10" defer></script>
   <script src="auth.js?v=10" defer></script>
-  <script src="app.js?v=12" defer></script>
+  <script src="app.js?v=13" defer></script>
 </body>
 </html>
