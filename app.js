@@ -143,7 +143,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=11", { cache: "no-store" });
+    const response = await fetch("datos.json?v=12", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }

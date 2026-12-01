@@ -67,9 +67,313 @@
                                                                 },
                                                      "flashcards":  [
                                                                         {
+                                                                            "id":  "nav-ripa-sit-1",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Dos embarcaciones a motor se aproximan de proa (vuelta encontrada). ¿Qué maniobra debe realizar cada una?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-01-vuelta-encontrada.svg",
+                                                                                           "alt":  "Situación 1: dos embarcaciones a motor de vuelta encontrada",
+                                                                                           "caption":  "Situación 1 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Ambos caen a ESTRIBOR para pasarse babor con babor",
+                                                                                             "Ambos caen a BABOR para pasarse estribor con estribor",
+                                                                                             "A mantiene rumbo y velocidad porque es más grande; B cae a estribor",
+                                                                                             "Ambos detienen máquinas y dan marcha atrás"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Regla 14 (Vuelta encontrada): cuando dos buques mecánicos se aproximan de proa o casi de proa con riesgo de abordaje, ambos deben caer a ESTRIBOR para pasarse babor con babor."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-2",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Las embarcaciones a motor A y B se cruzan con riesgo de abordaje. ¿Quién tiene derecho de paso y por qué?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-02-cruce-motor.svg",
+                                                                                           "alt":  "Situación 2: cruce entre dos embarcaciones a motor",
+                                                                                           "caption":  "Situación 2 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Tiene paso B · A lo tiene por su banda de ESTRIBOR y debe ceder (caer a estribor pasando por su popa)",
+                                                                                             "Tiene paso A · B viene desde el sur y debe detenerse",
+                                                                                             "Ambos deben caer a babor simultáneamente",
+                                                                                             "Tiene paso A porque navega con rumbo horizontal"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Regla 15 (Situación de cruce): entre buques mecánicos, cede el paso el que tiene al otro por su banda de estribor (A ve a B a su estribor). B mantiene rumbo y velocidad."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-3",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "El barco A navega a motor y el barco B exclusivamente a vela. ¿Quién tiene derecho de paso?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-03-vela-vs-motor.svg",
+                                                                                           "alt":  "Situación 3: embarcación a motor A frente a velero B",
+                                                                                           "caption":  "Situación 3 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Tiene paso el velero B · El buque a motor A debe mantenerse apartado (Regla 18)",
+                                                                                             "Tiene paso el barco a motor A porque el velero viene amurado a estribor",
+                                                                                             "Ambos caen a estribor como en vuelta encontrada",
+                                                                                             "Tiene paso el que navegue a mayor velocidad"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Regla 18: un buque de propulsión mecánica (A) debe mantenerse apartado de la derrota de un buque de vela (B), siempre que el velero no esté alcanzándolo ni en un canal angosto."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-4",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Observando la flecha del viento (arriba hacia abajo), ¿qué velero tiene derecho de paso?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-04-vela-distinta-amura-cenida.svg",
+                                                                                           "alt":  "Situación 4: dos veleros con distinta amura en ceñida",
+                                                                                           "caption":  "Situación 4 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Tiene paso B porque recibe el viento por ESTRIBOR (amurado a estribor) · A cede el paso",
+                                                                                             "Tiene paso A porque recibe el viento por babor",
+                                                                                             "Tiene paso A porque lleva la vela hacia la banda inferior",
+                                                                                             "Ambos deben virar por avante al mismo tiempo"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Regla 12 (Veleros distinta amura): B recibe el viento por estribor (vela a babor) y A por babor (vela a estribor). Cede el que recibe el viento por babor (A)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-5",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Los veleros A y B navegan con el viento desde arriba. ¿Quién tiene derecho de paso y por qué?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-05-vela-misma-amura.svg",
+                                                                                           "alt":  "Situación 5: dos veleros con la misma amura",
+                                                                                           "caption":  "Situación 5 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Tiene paso B por encontrarse a SOTAVENTO · A (barlovento) debe ceder",
+                                                                                             "Tiene paso A por encontrarse a barlovento (más cerca del viento)",
+                                                                                             "Tiene paso A porque navega más rápido en rumbo abierto",
+                                                                                             "Ninguno: el que llegue primero al punto de cruce pasa"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Regla 12 (Misma amura): cuando dos veleros reciben el viento por la misma banda, el buque que esté a barlovento (A) se mantendrá apartado de la derrota del que esté a sotavento (B)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-6",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "Ambos veleros navegan en popa/aleta con el viento desde arriba. Mirá de qué lado lleva cada uno la vela: ¿cuál tiene derecho de paso?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-06-vela-distinta-amura-popa.svg",
+                                                                                           "alt":  "Situación 6: dos veleros navegando en popa/aleta con velas opuestas",
+                                                                                           "caption":  "Situación 6 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Tiene paso B (rojo): lleva su vela a babor, por lo tanto está amurado a ESTRIBOR · A cede",
+                                                                                             "Tiene paso A (celeste): lleva su vela a la izquierda del dibujo",
+                                                                                             "Están en la misma amura, por lo que pasa el de sotavento",
+                                                                                             "En popa redonda ambos deben trasluchar a la vez"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "¡Clásica trampa de examen! Navegando hacia abajo (popa), el lado derecho del barco (estribor) está hacia la izquierda de la pantalla. B tiene la vela sobre su babor → recibe viento por ESTRIBOR → tiene paso sobre A."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-7",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "El velero A navega más rápido y alcanza por la popa al barco a motor B. ¿Quién tiene derecho de paso?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-07-buque-alcanza.svg",
+                                                                                           "alt":  "Situación 7: velero A alcanzando por popa a embarcación a motor B",
+                                                                                           "caption":  "Situación 7 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Tiene paso el barco a motor B · Todo buque que alcanza (A) debe apartarse, incluso siendo velero",
+                                                                                             "Tiene paso el velero A porque la vela siempre tiene prioridad sobre el motor",
+                                                                                             "B debe caer a estribor y detener su marcha",
+                                                                                             "A puede pasar por cualquier banda sin maniobrar"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Regla 13 (Buque que alcanza): prevalece sobre todas las reglas de jerarquía de la Regla 18. Quien alcanza por popa (A) debe mantenerse apartado hasta haber adelantado y franqueado completamente a B."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-8",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "El velero A converge con el barco B, que exhibe dos esferas negras verticales. ¿Quién tiene derecho de paso?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-08-vela-vs-nuc.svg",
+                                                                                           "alt":  "Situación 8: velero A frente a buque B con dos esferas negras",
+                                                                                           "caption":  "Situación 8 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Tiene paso B · Es un buque Sin Gobierno (NUC) y está primero en la jerarquía del RIPA",
+                                                                                             "Tiene paso A por navegar exclusivamente a vela y amurado a estribor",
+                                                                                             "Tiene paso A porque B está fondeado",
+                                                                                             "Ambos deben caer a estribor"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Dos esferas negras identifican a un buque Sin Gobierno (NUC). Según la Regla 18, un velero debe apartarse de la derrota de un buque NUC."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-9",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "El barco B exhibe un cilindro negro vertical y converge con el velero A. ¿Qué tipo de buque es B y quién tiene derecho de paso?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-09-vela-vs-cbd.svg",
+                                                                                           "alt":  "Situación 9: velero A frente a buque B con cilindro negro",
+                                                                                           "caption":  "Situación 9 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "B está Restringido por su Calado (CBD) · Tiene paso B y el velero A no debe estorbar su tránsito seguro",
+                                                                                             "B es un buque fondeado · A puede pasarle cerca por proa",
+                                                                                             "B es un remolcador · A tiene paso por estar amurado a estribor",
+                                                                                             "B es un buque a motor común · Debe ceder al velero A"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Un cilindro negro indica Buque Restringido por su Calado (CBD). Según la Regla 18(d), todo velero o mecánico debe evitar estorbar el tránsito seguro de un CBD."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-10",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "El velero A converge con el barco B, que lleva un remolque. ¿Quién tiene derecho de paso?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-10-vela-vs-remolque.svg",
+                                                                                           "alt":  "Situación 10: velero A frente a remolcador B con remolque",
+                                                                                           "caption":  "Situación 10 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Tiene paso el remolque B · El velero A debe mantenerse bien apartado y jamás cruzar entre remolcador y remolcado",
+                                                                                             "Tiene paso el velero A por ser embarcación a vela",
+                                                                                             "A puede pasar entre el remolcador y el barco remolcado si tiene buen viento",
+                                                                                             "B debe soltar el cabo de remolque para ceder paso"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Un remolque cuya maniobra se ve severamente restringida tiene prioridad sobre un velero (y por elemental seguridad náutica jamás se cruza por la proa ni entre remolcador y remolcado)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-11",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "El barco B exhibe dos conos negros unidos por sus vértices frente al velero A. ¿Qué embarcación es B y quién tiene derecho de paso?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-11-vela-vs-pesca.svg",
+                                                                                           "alt":  "Situación 11: velero A frente a buque B con dos conos unidos por los vértices",
+                                                                                           "caption":  "Situación 11 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Buque dedicado a la PESCA en faena activa · Tiene paso B y el velero A debe apartarse",
+                                                                                             "Velero navegando a motor · Tiene paso A porque B es mecánico",
+                                                                                             "Buque práctico en servicio · Tiene paso A",
+                                                                                             "Buque dragaminas · Ambos detienen marcha"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Dos conos negros unidos por sus vértices señalan un Buque Dedicado a la Pesca (con redes/aparejos que restringen su maniobra). En la Regla 18 tiene prioridad sobre un velero."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-sit-12",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "El velero A pretende cruzar un canal angosto mientras el buque mercante B navega dentro del canal. ¿Quién tiene derecho de paso?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/sit-12-canal-angosto.svg",
+                                                                                           "alt":  "Situación 12: velero A cruzando un canal angosto frente a buque mercante B",
+                                                                                           "caption":  "Situación 12 de 12 · Derecho de paso"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Tiene paso el mercante B · Los veleros y embarcaciones \u003c 20 m NO deben estorbar a buques que solo pueden navegar con seguridad dentro del canal",
+                                                                                             "Tiene paso el velero A porque navega a vela amurado a estribor",
+                                                                                             "Tiene paso el velero A porque B lo tiene por su banda de estribor",
+                                                                                             "El mercante B debe salir del canal por fuera de las boyas"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Regla 9 (Canales angostos): embarcaciones menores de 20 m, veleros y pesqueros nunca deben estorbar el tránsito de un buque que solo puede navegar con seguridad dentro del canal."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-pat-1",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "Mirá el Ejercicio 1 (flecha de viento de arriba hacia abajo). ¿Quién tiene derecho de paso en los cruces AC, BD y DE respectivamente?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/patron-ej1.png",
+                                                                                           "alt":  "Ejercicio 1 de Patrón (Drive CNSI): barcos A, B, C, D y E",
+                                                                                           "caption":  "Ejercicio 1 · Patrón (CNSI)"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "AC: C (por estribor) · BD: B (restringido por calado) · DE: D (por sotavento)",
+                                                                                             "AC: A (por babor) · BD: D (por velero) · DE: E (por barlovento)",
+                                                                                             "AC: C (por estribor) · BD: D (por velero) · DE: E (amurado a estribor)",
+                                                                                             "AC: A (vuelta encontrada) · BD: B (sin gobierno) · DE: D (distinta amura)"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Resolución oficial del curso de Patrón: entre A y C (motores) pasa C por venir por estribor de A; B (cilindro = CBD) tiene paso sobre todos (incluido D); entre los veleros D y E (ambos amurados a estribor) pasa D por estar a sotavento."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-pat-2",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "En el Ejercicio 2, analizá los cruces AE, BC y DE: ¿quién tiene derecho de paso en cada caso?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/patron-ej2.png",
+                                                                                           "alt":  "Ejercicio 2 de Patrón (Drive CNSI): barcos A, B, C, D y E",
+                                                                                           "caption":  "Ejercicio 2 · Patrón (CNSI)"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "AE: E (amurado a estribor) · BC: C (restringido por calado) · DE: D (por sotavento)",
+                                                                                             "AE: A (amurado a estribor) · BC: B (por babor) · DE: E (por barlovento)",
+                                                                                             "AE: A (por barlovento) · BC: C (sin gobierno) · DE: E (distinta amura)",
+                                                                                             "AE: E (por sotavento) · BC: B (por estribor) · DE: D (por motor)"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "En el Ejercicio 2: A recibe viento por babor y E por estribor → pasa E; C lleva cilindro negro (CBD) → tiene paso sobre B; D y E reciben ambos viento por estribor (misma amura) → pasa D por sotavento."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-pat-3",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "En el Ejercicio 3 (donde B lleva un remolque), ¿quién tiene derecho de paso en los pares AB, AD y DE?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/patron-ej3.png",
+                                                                                           "alt":  "Ejercicio 3 de Patrón (Drive CNSI): barcos A, B (remolque), C, D y E",
+                                                                                           "caption":  "Ejercicio 3 · Patrón (CNSI)"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "AB: B (remolque) · AD: D (amurado a estribor) · DE: D (por sotavento, ambos amurados a estribor)",
+                                                                                             "AB: A (velero) · AD: A (amurado a estribor) · DE: E (por barlovento)",
+                                                                                             "AB: B (remolque) · AD: A (por barlovento) · DE: E (amurado a estribor)",
+                                                                                             "AB: A (velero) · AD: D (por sotavento) · DE: E (por sotavento)"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "En el Ejercicio 3: B (con remolque) tiene paso sobre el velero A; entre A (amurado a babor) y D (amurado a estribor) pasa D; entre E y D (ambos amurados a estribor: reciben el viento por su banda derecha) pasa D por encontrarse a sotavento."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-ripa-pat-4",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "En el TP N° 15, observá los barcos A, B, C, D y E. ¿Qué trío de respuestas sobre los cruces AB, CD y AE es correcto?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/ripa/patron-tp15-1.png",
+                                                                                           "alt":  "TP 15 Ejercicio 1 de Patrón (Drive CNSI): barcos A, B, C, D y E",
+                                                                                           "caption":  "TP N° 15 · Patrón (CNSI)"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "AB: B (viene por estribor de A) · CD: C (restringido por calado) · AE: E (velero sobre motor)",
+                                                                                             "AB: A (viene por babor) · CD: D (velero sobre motor) · AE: A (por estribor)",
+                                                                                             "AB: B (vuelta encontrada) · CD: D (amurado a estribor) · AE: E (por sotavento)",
+                                                                                             "AB: A (más rápido) · CD: C (fondeado) · AE: A (motor sobre vela)"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "En TP N° 15: entre A y B (ambos a motor) B viene por el estribor de A → pasa B; C lleva cilindro negro (CBD) → tiene paso sobre D; entre motor A y velero E → tiene paso el velero E."
+                                                                        },
+                                                                        {
                                                                             "id":  "nav-ripa-1",
                                                                             "tipo":  "multiple_choice",
-                                                                            "pregunta":  "Según la Regla 7 del RIPA, ¿cuál es el indicador más claro de que existe riesgo de abordaje con otro buque que se aproxima?",
+                                                                            "pregunta":  "¿Cuál es el indicador más claro de que existe riesgo de abordaje con otro buque que se aproxima?",
                                                                             "opciones":  [
                                                                                              "Que su marcación (demora de compás) no varíe apreciablemente mientras la distancia disminuye",
                                                                                              "Que su marcación aumente rápidamente hacia proa aunque mantenga la misma distancia",
@@ -83,7 +387,7 @@
                                                                         {
                                                                             "id":  "nav-ripa-2",
                                                                             "tipo":  "multiple_choice",
-                                                                            "pregunta":  "Un velero navega con velas izadas y el motor encendido en marcha avante. Según el RIPA, ¿cómo se lo clasifica y qué marca diurna debe exhibir?",
+                                                                            "pregunta":  "Un velero navega con velas izadas y el motor encendido en marcha avante. ¿Cómo se lo clasifica y qué marca diurna debe exhibir?",
                                                                             "opciones":  [
                                                                                              "Como buque de vela, sin necesidad de marca diurna adicional",
                                                                                              "Como buque de propulsión mecánica, exhibiendo un cono negro con el vértice hacia abajo",
@@ -105,7 +409,7 @@
                                                                         {
                                                                             "id":  "nav-ripa-4",
                                                                             "tipo":  "multiple_choice",
-                                                                            "pregunta":  "Dos veleros se cruzan recibiendo el viento por la misma banda (misma amura). Según la Regla 12 del RIPA, ¿cuál debe ceder el paso?",
+                                                                            "pregunta":  "Dos veleros se cruzan recibiendo el viento por la misma banda (misma amura). ¿Cuál debe ceder el paso?",
                                                                             "opciones":  [
                                                                                              "El que tiene menor eslora",
                                                                                              "El que se encuentra a sotavento",
@@ -115,310 +419,6 @@
                                                                             "correcta":  2,
                                                                             "explicacion":  "Cuando dos veleros navegan con el viento por la misma banda, siempre cede el paso el de barlovento (el más cercano a donde proviene el viento) al de sotavento.",
                                                                             "nivel":  "timonel"
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-1",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "timonel",
-                                                                            "pregunta":  "Observá la situación de vuelta encontrada entre las embarcaciones a motor A y B. ¿Qué maniobra establece la Regla 14 del RIPA?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-01-vuelta-encontrada.svg",
-                                                                                           "alt":  "Situación 1: dos embarcaciones a motor de vuelta encontrada",
-                                                                                           "caption":  "Situación clave 1 · Dos embarcaciones a motor"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Ambos caen a ESTRIBOR para pasarse babor con babor",
-                                                                                             "Ambos caen a BABOR para pasarse estribor con estribor",
-                                                                                             "A mantiene rumbo y velocidad porque es más grande; B cae a estribor",
-                                                                                             "Ambos detienen máquinas y dan marcha atrás"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Regla 14 (Vuelta encontrada): cuando dos buques mecánicos se aproximan de proa o casi de proa con riesgo de abordaje, ambos deben caer a ESTRIBOR para pasarse babor con babor."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-2",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "timonel",
-                                                                            "pregunta":  "En esta situación de cruce entre los barcos a motor A y B, ¿quién tiene derecho de paso y por qué?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-02-cruce-motor.svg",
-                                                                                           "alt":  "Situación 2: cruce entre dos embarcaciones a motor",
-                                                                                           "caption":  "Situación clave 2 · Cruce entre buques a motor"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Tiene paso B · A lo tiene por su banda de ESTRIBOR y debe ceder (caer a estribor pasando por su popa)",
-                                                                                             "Tiene paso A · B viene desde el sur y debe detenerse",
-                                                                                             "Ambos deben caer a babor simultáneamente",
-                                                                                             "Tiene paso A porque navega con rumbo horizontal"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Regla 15 (Situación de cruce): entre buques mecánicos, cede el paso el que tiene al otro por su banda de estribor (A ve a B a su estribor). B mantiene rumbo y velocidad."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-3",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "timonel",
-                                                                            "pregunta":  "El barco A navega a motor y el barco B navega exclusivamente a vela. ¿Quién tiene derecho de paso?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-03-vela-vs-motor.svg",
-                                                                                           "alt":  "Situación 3: embarcación a motor A frente a velero B",
-                                                                                           "caption":  "Situación clave 3 · Motor vs. Velero"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Tiene paso el velero B · El buque a motor A debe mantenerse apartado (Regla 18)",
-                                                                                             "Tiene paso el barco a motor A porque el velero viene amurado a estribor",
-                                                                                             "Ambos caen a estribor como en vuelta encontrada",
-                                                                                             "Tiene paso el que navegue a mayor velocidad"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Regla 18: un buque de propulsión mecánica (A) debe mantenerse apartado de la derrota de un buque de vela (B), siempre que el velero no esté alcanzándolo ni en un canal angosto."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-4",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "timonel",
-                                                                            "pregunta":  "Observando la flecha del viento (arriba hacia abajo), ¿qué velero tiene derecho de paso?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-04-vela-distinta-amura-cenida.svg",
-                                                                                           "alt":  "Situación 4: dos veleros con distinta amura en ceñida",
-                                                                                           "caption":  "Situación clave 4 · Veleros con distinta amura (ceñida)"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Tiene paso B porque recibe el viento por ESTRIBOR (amurado a estribor) · A cede el paso",
-                                                                                             "Tiene paso A porque recibe el viento por babor",
-                                                                                             "Tiene paso A porque lleva la vela hacia la banda inferior",
-                                                                                             "Ambos deben virar por avante al mismo tiempo"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Regla 12 (Veleros distinta amura): B recibe el viento por estribor (vela a babor) y A por babor (vela a estribor). Cede el que recibe el viento por babor (A)."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-5",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "timonel",
-                                                                            "pregunta":  "Los veleros A y B reciben el viento por la misma banda (babor). ¿Quién tiene derecho de paso según la Regla 12?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-05-vela-misma-amura.svg",
-                                                                                           "alt":  "Situación 5: dos veleros con la misma amura",
-                                                                                           "caption":  "Situación clave 5 · Veleros con la misma amura"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Tiene paso B por encontrarse a SOTAVENTO · A (barlovento) debe ceder",
-                                                                                             "Tiene paso A por encontrarse a barlovento (más cerca del viento)",
-                                                                                             "Tiene paso A porque navega más rápido en rumbo abierto",
-                                                                                             "Ninguno: el que llegue primero al punto de cruce pasa"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Regla 12 (Misma amura): cuando dos veleros reciben el viento por la misma banda, el buque que esté a barlovento (A) se mantendrá apartado de la derrota del que esté a sotavento (B)."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-6",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "patron",
-                                                                            "pregunta":  "¡Atención! Ambos veleros navegan en popa/aleta con el viento desde arriba. Mirá de qué lado lleva cada uno la botavara/vela: ¿cuál tiene derecho de paso?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-06-vela-distinta-amura-popa.svg",
-                                                                                           "alt":  "Situación 6: dos veleros navegando en popa/aleta con velas opuestas",
-                                                                                           "caption":  "Situación clave 6 · Veleros en popa (trampa de examen Patrón)"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Tiene paso B (rojo): lleva su vela a babor, por lo tanto está amurado a ESTRIBOR · A cede",
-                                                                                             "Tiene paso A (celeste): lleva su vela a la izquierda del dibujo",
-                                                                                             "Están en la misma amura, por lo que pasa el de sotavento",
-                                                                                             "En popa redonda ambos deben trasluchar a la vez"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "¡Clásica trampa de examen! Navegando hacia abajo (popa), el lado derecho del barco (estribor) está hacia la izquierda de la pantalla. B tiene la vela sobre su babor → recibe viento por ESTRIBOR → tiene paso sobre A."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-7",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "timonel",
-                                                                            "pregunta":  "El velero A navega más rápido y alcanza por la popa al barco a motor B. ¿Quién tiene derecho de paso?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-07-buque-alcanza.svg",
-                                                                                           "alt":  "Situación 7: velero A alcanzando por popa a embarcación a motor B",
-                                                                                           "caption":  "Situación clave 7 · Buque que alcanza (Regla 13)"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Tiene paso el barco a motor B · Todo buque que alcanza (A) debe apartarse, incluso siendo velero",
-                                                                                             "Tiene paso el velero A porque la vela siempre tiene prioridad sobre el motor",
-                                                                                             "B debe caer a estribor y detener su marcha",
-                                                                                             "A puede pasar por cualquier banda sin maniobrar"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Regla 13 (Buque que alcanza): prevalece sobre todas las reglas de jerarquía de la Regla 18. Quien alcanza por popa (A) debe mantenerse apartado hasta haber adelantado y franqueado completamente a B."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-8",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "timonel",
-                                                                            "pregunta":  "El velero A (amurado a estribor) converge con el buque B, que exhibe DOS ESFERAS NEGRAS verticales. ¿Quién tiene derecho de paso?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-08-vela-vs-nuc.svg",
-                                                                                           "alt":  "Situación 8: velero A frente a buque B con dos esferas negras",
-                                                                                           "caption":  "Situación clave 8 · Velero vs. Buque con marca diurna"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Tiene paso B · Es un buque Sin Gobierno (NUC) y está primero en la jerarquía del RIPA",
-                                                                                             "Tiene paso A por navegar exclusivamente a vela y amurado a estribor",
-                                                                                             "Tiene paso A porque B está fondeado",
-                                                                                             "Ambos deben caer a estribor"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Dos esferas negras identifican a un buque Sin Gobierno (NUC). Según la Regla 18, un velero debe apartarse de la derrota de un buque NUC."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-9",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "patron",
-                                                                            "pregunta":  "El buque B exhibe UN CILINDRO NEGRO vertical y converge con el velero A. ¿Qué tipo de buque es B y quién tiene derecho de paso?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-09-vela-vs-cbd.svg",
-                                                                                           "alt":  "Situación 9: velero A frente a buque B con cilindro negro",
-                                                                                           "caption":  "Situación clave 9 · Velero vs. Cilindro negro (CBD)"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "B está Restringido por su Calado (CBD) · Tiene paso B y el velero A no debe estorbar su tránsito seguro",
-                                                                                             "B es un buque fondeado · A puede pasarle cerca por proa",
-                                                                                             "B es un remolcador · A tiene paso por estar amurado a estribor",
-                                                                                             "B es un buque a motor común · Debe ceder al velero A"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Un cilindro negro indica Buque Restringido por su Calado (CBD). Según la Regla 18(d), todo velero o mecánico debe evitar estorbar el tránsito seguro de un CBD."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-10",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "patron",
-                                                                            "pregunta":  "El velero A converge con el convoy de remolque B (con capacidad de maniobra restringida por la operación). ¿Quién tiene paso?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-10-vela-vs-remolque.svg",
-                                                                                           "alt":  "Situación 10: velero A frente a remolcador B con remolque",
-                                                                                           "caption":  "Situación clave 10 · Velero vs. Remolque"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Tiene paso el remolque B · El velero A debe mantenerse bien apartado y jamás cruzar entre remolcador y remolcado",
-                                                                                             "Tiene paso el velero A por ser embarcación a vela",
-                                                                                             "A puede pasar entre el remolcador y el barco remolcado si tiene buen viento",
-                                                                                             "B debe soltar el cabo de remolque para ceder paso"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Un remolque cuya maniobra se ve severamente restringida tiene prioridad sobre un velero (y por elemental seguridad náutica jamás se cruza por la proa ni entre remolcador y remolcado)."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-11",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "patron",
-                                                                            "pregunta":  "El buque B exhibe DOS CONOS NEGROS unidos por sus vértices (reloj de arena). ¿Qué significa esa marca y quién tiene derecho de paso frente al velero A?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-11-vela-vs-pesca.svg",
-                                                                                           "alt":  "Situación 11: velero A frente a buque B con dos conos unidos por los vértices",
-                                                                                           "caption":  "Situación clave 11 · Velero vs. Dos conos unidos por sus vértices"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Buque dedicado a la PESCA en faena activa · Tiene paso B y el velero A debe apartarse",
-                                                                                             "Velero navegando a motor · Tiene paso A porque B es mecánico",
-                                                                                             "Buque práctico en servicio · Tiene paso A",
-                                                                                             "Buque dragaminas · Ambos detienen marcha"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Dos conos negros unidos por sus vértices señalan un Buque Dedicado a la Pesca (con redes/aparejos que restringen su maniobra). En la Regla 18 tiene prioridad sobre un velero."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-sit-12",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "timonel",
-                                                                            "pregunta":  "El velero A pretende cruzar el canal angosto mientras navega el buque mercante B dentro del canal. ¿Qué indica la Regla 9 del RIPA?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/sit-12-canal-angosto.svg",
-                                                                                           "alt":  "Situación 12: velero A cruzando un canal angosto frente a buque mercante B",
-                                                                                           "caption":  "Situación clave 12 · Canal angosto (Regla 9)"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "Tiene paso el mercante B · Los veleros y embarcaciones \u003c 20 m NO deben estorbar a buques que solo pueden navegar con seguridad dentro del canal",
-                                                                                             "Tiene paso el velero A porque navega a vela amurado a estribor",
-                                                                                             "Tiene paso el velero A porque B lo tiene por su banda de estribor",
-                                                                                             "El mercante B debe salir del canal por fuera de las boyas"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Regla 9 (Canales angostos): embarcaciones menores de 20 m, veleros y pesqueros nunca deben estorbar el tránsito de un buque que solo puede navegar con seguridad dentro del canal."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-pat-1",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "patron",
-                                                                            "pregunta":  "Mirá el Ejercicio 1 de Patrón (flecha de viento de arriba hacia abajo). ¿Quién tiene derecho de paso en los cruces AC, BD y DE respectivamente?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/patron-ej1.png",
-                                                                                           "alt":  "Ejercicio 1 de Patrón (Drive CNSI): barcos A, B, C, D y E",
-                                                                                           "caption":  "Ejercicio 1 · Material oficial de Patrón (CNSI)"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "AC: C (por estribor) · BD: B (restringido por calado) · DE: D (por sotavento)",
-                                                                                             "AC: A (por babor) · BD: D (por velero) · DE: E (por barlovento)",
-                                                                                             "AC: C (por estribor) · BD: D (por velero) · DE: E (amurado a estribor)",
-                                                                                             "AC: A (vuelta encontrada) · BD: B (sin gobierno) · DE: D (distinta amura)"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "Resolución oficial del curso de Patrón: entre A y C (motores) pasa C por venir por estribor de A; B (cilindro = CBD) tiene paso sobre todos (incluido D); entre los veleros D y E (ambos amurados a estribor) pasa D por estar a sotavento."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-pat-2",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "patron",
-                                                                            "pregunta":  "En el Ejercicio 2 de Patrón, analizá los cruces AE (velero verde vs. velero amarillo), BC (motor azul vs. barco C con cilindro) y DE (velero blanco vs. velero amarillo):",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/patron-ej2.png",
-                                                                                           "alt":  "Ejercicio 2 de Patrón (Drive CNSI): barcos A, B, C, D y E",
-                                                                                           "caption":  "Ejercicio 2 · Material oficial de Patrón (CNSI)"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "AE: E (amurado a estribor) · BC: C (restringido por calado) · DE: D (por sotavento)",
-                                                                                             "AE: A (amurado a estribor) · BC: B (por babor) · DE: E (por barlovento)",
-                                                                                             "AE: A (por barlovento) · BC: C (sin gobierno) · DE: E (distinta amura)",
-                                                                                             "AE: E (por sotavento) · BC: B (por estribor) · DE: D (por motor)"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "En el Ejercicio 2: A recibe viento por babor y E por estribor → pasa E; C lleva cilindro negro (CBD) → tiene paso sobre B; D y E reciben ambos viento por estribor (misma amura) → pasa D por sotavento."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-pat-3",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "patron",
-                                                                            "pregunta":  "En el Ejercicio 3 de Patrón (donde B es un barco con remolque), ¿quién tiene paso en los pares AB, AD y DE?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/patron-ej3.png",
-                                                                                           "alt":  "Ejercicio 3 de Patrón (Drive CNSI): barcos A, B (remolque), C, D y E",
-                                                                                           "caption":  "Ejercicio 3 · Material oficial de Patrón (CNSI)"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "AB: B (remolque) · AD: D (amurado a estribor) · DE: D (por sotavento, ambos amurados a estribor)",
-                                                                                             "AB: A (velero) · AD: A (amurado a estribor) · DE: E (por barlovento)",
-                                                                                             "AB: B (remolque) · AD: A (por barlovento) · DE: E (amurado a estribor)",
-                                                                                             "AB: A (velero) · AD: D (por sotavento) · DE: E (por sotavento)"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "En el Ejercicio 3: B (con remolque) tiene paso sobre el velero A; entre A (amurado a babor) y D (amurado a estribor) pasa D; entre E y D (ambos amurados a estribor: reciben el viento por su banda derecha) pasa D por encontrarse a sotavento."
-                                                                        },
-                                                                        {
-                                                                            "id":  "nav-ripa-pat-4",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "nivel":  "patron",
-                                                                            "pregunta":  "En el TP N° 15 de Patrón, mirá los barcos A (motor azul), B (motor gris), C (cilindro negro), D (velero blanco) y E (velero amarillo). ¿Qué trío de respuestas es 100% correcto?",
-                                                                            "imagen":  {
-                                                                                           "src":  "assets/ripa/patron-tp15-1.png",
-                                                                                           "alt":  "TP 15 Ejercicio 1 de Patrón (Drive CNSI): barcos A, B, C, D y E",
-                                                                                           "caption":  "TP N° 15 · Ejercicio oficial de Patrón (CNSI)"
-                                                                                       },
-                                                                            "opciones":  [
-                                                                                             "AB: B (viene por estribor de A) · CD: C (restringido por calado) · AE: E (velero sobre motor)",
-                                                                                             "AB: A (viene por babor) · CD: D (velero sobre motor) · AE: A (por estribor)",
-                                                                                             "AB: B (vuelta encontrada) · CD: D (amurado a estribor) · AE: E (por sotavento)",
-                                                                                             "AB: A (más rápido) · CD: C (fondeado) · AE: A (motor sobre vela)"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "En TP N° 15: entre A y B (ambos a motor) B viene por el estribor de A → pasa B; C lleva cilindro negro (CBD) → tiene paso sobre D; entre motor A y velero E → tiene paso el velero E."
                                                                         }
                                                                     ]
                                                  },
@@ -837,7 +837,7 @@
                                                                         {
                                                                             "id":  "nav-acus-3",
                                                                             "tipo":  "vof",
-                                                                            "pregunta":  "Verdadero o Falso: Según la Regla 9 del RIPA, al navegar un canal angosto debés mantenerte lo más cerca posible del límite exterior del canal que quede por tu costado de estribor.",
+                                                                            "pregunta":  "Verdadero o Falso: Al navegar un canal angosto debés mantenerte lo más cerca posible del límite exterior del canal que quede por tu costado de estribor.",
                                                                             "correcta":  true,
                                                                             "explicacion":  "Verdadero. En canales angostos y pasos estrechos, las embarcaciones deben mantenerse lo más próximas posible al margen exterior de su banda de estribor.",
                                                                             "nivel":  "timonel"
