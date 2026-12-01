@@ -690,16 +690,20 @@
     piernaActivaIdx = -1, // -1 = vista general completa; >= 0 = zoom centrado en ese borde
     regataInfo = null,
     width = 760,
-    height = 350
+    height = 350,
+    scale = 2.5
   }) {
     if (!region || !waypoints || waypoints.length < 2) return "";
     construirGrillaBatimetrica(region);
 
     const E = window.HorizonteEstima;
+    const dpr = Math.max(1, Math.min(3, Number(scale) || 2.5));
     const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
     const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
 
     // 1. Determinar encuadre (bounding box)
     let latMin = Infinity, latMax = -Infinity, lonMin = Infinity, lonMax = -Infinity;
@@ -753,51 +757,47 @@
       ((latMax - lat) / (latMax - latMin)) * height
     ];
 
-    // 2. Renderizar batimetría SHN H-118 pixel a pixel (muestreado cada 2px para rapidez ~8ms)
-    const imgData = ctx.createImageData(width, height);
+    // 2. Renderizar batimetría SHN H-118 pixel a pixel (step=1 nítido, escalado suave a Retina)
+    const bathyCanvas = document.createElement("canvas");
+    bathyCanvas.width = width;
+    bathyCanvas.height = height;
+    const bctx = bathyCanvas.getContext("2d");
+    const imgData = bctx.createImageData(width, height);
     const data = imgData.data;
-    const step = 2;
-    const bw = Math.ceil(width / step);
-    const bh = Math.ceil(height / step);
-    const bandBuf = new Int8Array(bw * bh);
+    const bandBuf = new Int8Array(width * height);
 
-    for (let by = 0; by < bh; by++) {
-      const py = Math.min(height - 1, by * step);
-      const lat = latMax - (py / height) * (latMax - latMin);
-      for (let bx = 0; bx < bw; bx++) {
-        const px = Math.min(width - 1, bx * step);
-        const lon = lonMin + (px / width) * (lonMax - lonMin);
-        bandBuf[by * bw + bx] = bandaProfundidad(profundidadEn(lat, lon));
+    for (let y = 0; y < height; y++) {
+      const lat = latMax - (y / height) * (latMax - latMin);
+      const rowOff = y * width;
+      for (let x = 0; x < width; x++) {
+        const lon = lonMin + (x / width) * (lonMax - lonMin);
+        bandBuf[rowOff + x] = bandaProfundidad(profundidadEn(lat, lon));
       }
     }
 
-    for (let by = 0; by < bh; by++) {
-      for (let bx = 0; bx < bw; bx++) {
-        const idxB = by * bw + bx;
+    for (let y = 0; y < height; y++) {
+      const rowOff = y * width;
+      for (let x = 0; x < width; x++) {
+        const idxB = rowOff + x;
         const b = bandBuf[idxB];
         const esContorno =
-          (bx < bw - 1 && bandBuf[idxB + 1] !== b) ||
-          (by < bh - 1 && bandBuf[idxB + bw] !== b);
+          (x < width - 1 && bandBuf[idxB + 1] !== b) ||
+          (y < height - 1 && bandBuf[idxB + width] !== b);
         const col = esContorno
           ? (b === 0 ? PALETA_DIA.contornoVela : PALETA_DIA.contorno)
           : PALETA_DIA.bandas[b];
-
-        for (let dy = 0; dy < step; dy++) {
-          const y = by * step + dy;
-          if (y >= height) continue;
-          for (let dx = 0; dx < step; dx++) {
-            const x = bx * step + dx;
-            if (x >= width) continue;
-            const i = (y * width + x) * 4;
-            data[i] = col[0];
-            data[i + 1] = col[1];
-            data[i + 2] = col[2];
-            data[i + 3] = 255;
-          }
-        }
+        const i = idxB * 4;
+        data[i] = col[0];
+        data[i + 1] = col[1];
+        data[i + 2] = col[2];
+        data[i + 3] = 255;
       }
     }
-    ctx.putImageData(imgData, 0, 0);
+    bctx.putImageData(imgData, 0, 0);
+    ctx.drawImage(bathyCanvas, 0, 0, canvas.width, canvas.height);
+
+    // Escalar todo el trazado vectorial (costas, canales, boyas, derrota, textos y HUD) a 2.5x Retina
+    ctx.scale(dpr, dpr);
 
     // 3. Dibujar polígonos de tierra e islas (pergamino SHN + costa sepia)
     (region.tierras_exclusion || []).forEach((t) => {

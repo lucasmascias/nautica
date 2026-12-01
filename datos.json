@@ -457,7 +457,12 @@
                                                                                                          "Pesca de arrastre: Verde sobre Blanca; Pesca no arrastre: Roja sobre Blanca / Día: dos conos negros unidos por sus vértices (reloj de arena).",
                                                                                                          "Fondeado: 1 luz blanca todo horizonte (\u003c50 m) / 1 esfera negra en proa (día). Varado: 2 rojas verticales + luz de fondeo / 3 esferas negras (día).",
                                                                                                          "Práctico en servicio: Blanca sobre Roja (todo horizonte)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/luces-marcas-noche-dia.svg",
+                                                                                                         "alt":  "Grilla comparativa de luces nocturnas y marcas diurnas RIPA",
+                                                                                                         "pie":  "Equivalencia directa RIPA entre luces nocturnas y marcas diurnas negras para buques fondeados, sin gobierno, RAM, CBD, varados y vela a motor."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Remolques y embarcaciones menores",
@@ -1808,7 +1813,12 @@
                                                                                                          "Calado: profundidad máxima sumergida (desde la línea de flotación hasta la parte más baja de la quilla/timón). Francobordo: altura desde la línea de flotación hasta la borda.",
                                                                                                          "Obra viva (carena): parte sumergida del casco. Obra muerta: parte emergida sobre la línea de flotación.",
                                                                                                          "Sectores horizontales: Proa, Amuras (delanteros laterales), Través (90°), Aletas (traseros laterales) y Popa."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/nomenclatura-casco-direcciones.svg",
+                                                                                                         "alt":  "Perfil del casco y planta de sectores a bordo",
+                                                                                                         "pie":  "Partes principales del casco (eslora, calado, francobordo, obra viva y obra muerta) y sectores de banda (proa, amuras, través, aletas y popa)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Jarcia firme, jarcia de labor y velas",
@@ -2718,7 +2728,12 @@
                                                                                                          "La Dm depende del LUGAR geográfico y el AÑO (es igual para todos los barcos en esa zona).",
                                                                                                          "El Desvío depende del BARCO y del RUMBO al que apunta la proa; se consulta en la Tablilla de Desvíos del compás.",
                                                                                                          "Variación Total (Vt): suma algebraica de la declinación actualizada más el desvío correspondiente al rumbo."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/demora-marcacion-rumbos.svg",
+                                                                                                         "alt":  "Esquema comparativo entre Rumbo Verdadero, Demora Verdadera y Marcación",
+                                                                                                         "pie":  "Diferencia visual entre Rumbo (Rv), Demora (Dv, medida desde el Norte) y Marcación (M, medida desde la proa): Dv = Rv + M."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "formulas":  [
@@ -3100,7 +3115,12 @@
                                                                                                          "Pleamar (PM) y Bajamar (BM): máxima y mínima altura del agua en un ciclo. Amplitud = Altura PM − Altura BM.",
                                                                                                          "Profundidad Real (Pr): suma del Sondaje de la Carta (Sc) más la Altura de Marea (Hm) en ese instante (si el sondaje está subrayado, se RESTA a la altura de marea).",
                                                                                                          "Margen bajo la quilla (UKC): Profundidad Real menos el calado de la embarcación."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/mareas-curva-amplitud-estoa.svg",
+                                                                                                         "alt":  "Curva de marea mostrando pleamar, bajamar, amplitud, creciente, bajante, nivel medio y estoa",
+                                                                                                         "pie":  "Curva semidiurna de marea: Pleamar, Bajamar, Amplitud, Nivel Medio (NM), Plano de Reducción (PR), Creciente, Bajante y zonas de Estoa."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Cálculo de horas intermedias y marea meteorológica",
@@ -3711,7 +3731,12 @@
                                                                                                          "Bengala de mano roja: visibilidad nocturna de corto alcance (~3–5 MN, dura ~60 s); sostenerla SIEMPRE a sotavento (brazo extendido fuera de la borda) para que las chispas caigan al agua y no sobre el barco o la balsa.",
                                                                                                          "Cohete con paracaídas rojo: sube hasta ~300 m, dura ~40 s y es visible hasta ~20–25 MN (ideal para pedir auxilio a larga distancia).",
                                                                                                          "Señal fumígena naranja (bote de humo): uso DIURNO; emite humo naranja denso durante ~3 minutos visible desde el aire y el mar (se lanza al agua a sotavento)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/equipo-seguridad-pirotecnia.svg",
+                                                                                                         "alt":  "Equipo de seguridad, salvamento y pirotecnia reglamentaria",
+                                                                                                         "pie":  "Guía visual de pirotecnia (bengala de mano, cohete paracaídas, fumígena naranja) y salvamento (chaleco DAF, aro salvavidas y VHF/EPIRB)."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Protocolo de abandono del buque",
@@ -4713,7 +4738,12 @@
                                                                                                          "Isobaras: líneas que unen puntos de igual presión en una carta sinóptica. Cuanto más juntas estén las isobaras, mayor es el gradiente bárico y MÁS FUERTE es el viento.",
                                                                                                          "Centro de Alta Presión (Anticiclón — A/H): aire descendente, tiempo generalmente bueno y estable. En el Hemisferio Sur el viento gira en sentido ANTIHORARIO y hacia afuera.",
                                                                                                          "Centro de Baja Presión (Ciclón / Depresión — B/L): aire ascendente que forma nubes, lluvia y vientos intensos. En el Hemisferio Sur el viento gira en sentido HORARIO y hacia adentro."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/tendencia-barometrica-isobaras.svg",
+                                                                                                         "alt":  "Tendencia barométrica y lectura de gradiente bárico en isobaras",
+                                                                                                         "pie":  "Lectura práctica de la tendencia barométrica y gradiente bárico: isobaras juntas implican viento intenso; separadas, brisa suave."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Tendencia barométrica y Ley de Buys-Ballot",
@@ -4869,7 +4899,12 @@
                                                                                                          "Escala Beaufort: clasifica la fuerza del viento del 0 (Calma, \u003c1 kt) al 12 (Huracán, ≥64 kt) observando su efecto sobre la superficie del mar.",
                                                                                                          "Referencias útiles de Beaufort: F3 (7–10 kt, primeros borreguillos aislados), F4 (11–16 kt, brisa moderada ideal para navegar), F5 (17–21 kt, brisa fresca con muchos borreguillos), F6 (22–27 kt, viento fuerte, tomar rizos), F7 (28–33 kt, viento muy fuerte), F8 (34–40 kt, temporal).",
                                                                                                          "Escala Douglas: clasifica el estado del mar según la altura significativa de las olas, desde grado 0 (Calma / Llana, 0 m) y grado 3 (Marejadilla, 0,5–1,25 m) hasta grado 9 (Enorme, \u003e14 m)."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/escala-beaufort-douglas.svg",
+                                                                                                         "alt":  "Escala Beaufort de viento y Escala Douglas de estado del mar",
+                                                                                                         "pie":  "Escala Beaufort (viento en nudos) y Escala Douglas (aspecto de la ola) con criterio náutico y reducción de paño."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Ciclo de vida de una Baja y referencia de plano vélico (Patrón)",
@@ -4877,7 +4912,12 @@
                                                                                                          "Ciclo de vida de una Baja (depresión frontal): 1) Frente Estacionario → 2) Onda Frontal (ciclogénesis) → 3) Onda Madura → 4) Oclusión (el frente frío alcanza al cálido) → 5) Disipación (ciclolisis).",
                                                                                                          "Línea de Inestabilidad: línea de tormentas (Cb) que avanza DELANTE de un frente frío. Tras su paso el cielo puede abrir y el viento volver al Norte porque el frente frío real todavía no pasó.",
                                                                                                          "Referencia práctica de plano vélico según Beaufort (CNSI Patrón): Fuerza 6 → 1 rizo y foque 2 · Fuerza 7 → 2 rizos y foque 2 · Fuerza 8 a 10 → a la capa y tormentín."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/ciclo-baja-plano-velico.svg",
+                                                                                                         "alt":  "Ciclo de vida de una depresión frontal y referencia de plano vélico",
+                                                                                                         "pie":  "Evolución de una depresión frontal en el Hemisferio Sur (onda, madurez y oclusión) junto con la referencia de plano vélico."
+                                                                                                     }
                                                                                       }
                                                                                   ],
                                                                     "formulas":  [
@@ -5219,7 +5259,12 @@
                                                                                                          "Cumulonimbus (Cb) y frente de ráfaga (nube rolo / arcus): provocan microrráfagas violentas (downbursts), rotación súbita del viento, granizo, pérdida de visibilidad y rayos. Al avistar una nube rolo acercándose, arriar velas o rizar de inmediato y ponerse chalecos.",
                                                                                                          "Tormenta eléctrica a bordo: mantenerse lejos de mástil, obenques y partes metálicas; no usar VHF durante la descarga directa (desconectar electrónica no esencial si es posible) y buscar resguardo en puerto.",
                                                                                                          "Niebla: nube a ras del agua que reduce la visibilidad por debajo de 1 km. En el Río de la Plata predomina la niebla de ADVECCIÓN (aire cálido y húmedo desplazándose sobre agua fría). Exige velocidad de seguridad, señales acústicas de niebla (Regla 35) y vigilancia extrema."
-                                                                                                     ]
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/fenomenos-peligrosos-nubes.svg",
+                                                                                                         "alt":  "Cumulonimbus con turbonada, Nube Roll del Pampero y Niebla de advección",
+                                                                                                         "pie":  "Fenómenos críticos para el navegante: Cumulonimbus y ráfaga descendente, Nube Roll/Arcus del Pampero y formación de niebla."
+                                                                                                     }
                                                                                       },
                                                                                       {
                                                                                           "titulo":  "Nube Arcus, Niebla vs. Neblina y tipos de niebla (Patrón)",

@@ -150,7 +150,7 @@ ${rtePtsXml}
     const origenNombre = waypoints[0]?.nombre || "Origen";
     const etaFinal = piernas.length ? E.formatoFechaHoraCorta(piernas[piernas.length - 1].eta) : "—";
 
-    // Generar captura cartográfica general estilo SHN H-118 (PNG sin CORS)
+    // Generar captura cartográfica general estilo SHN H-118 en alta resolución (2.5x Retina PNG)
     const imgGeneralUrl = SHN
       ? SHN.renderSnapshotDataUrl({
           region,
@@ -160,7 +160,8 @@ ${rtePtsXml}
           piernaActivaIdx: -1,
           regataInfo,
           width: 820,
-          height: 380
+          height: 380,
+          scale: 2.5
         })
       : "";
 
@@ -187,7 +188,7 @@ ${rtePtsXml}
           ? `<div class="box-warn"><strong>¡Atención!</strong> ${p.alertas.map(escaparHtml).join(" ")}</div>`
           : "";
 
-        // Captura cartográfica individual del borde (estilo SHN H-118)
+        // Captura cartográfica individual del borde en alta resolución (2.5x Retina SHN H-118)
         const imgBordeUrl = SHN
           ? SHN.renderSnapshotDataUrl({
               region,
@@ -197,7 +198,8 @@ ${rtePtsXml}
               piernaActivaIdx: idx,
               regataInfo,
               width: 740,
-              height: 290
+              height: 295,
+              scale: 2.5
             })
           : "";
 
@@ -334,37 +336,37 @@ ${rtePtsXml}
   <meta charset="UTF-8">
   <title>Derrotero — ${escaparHtml(nombreRuta)}</title>
   <style>
-    @page { size: A4; margin: 14mm; }
-    * { box-sizing: border-box; }
-    body { font-family: "Segoe UI", system-ui, Arial, sans-serif; color: #1b2c47; line-height: 1.48; font-size: 11px; margin: 0; background: #fff; }
-    .print-bar { position: sticky; top: 0; background: #182a47; color: #fff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; z-index: 10; }
-    .print-bar button { background: #ea7019; color: #fff; border: 0; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    @page { size: A4; margin: 13mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-family: "Segoe UI", system-ui, Arial, sans-serif; color: #12283a; line-height: 1.48; font-size: 11px; margin: 0; background: #fff; }
+    .print-bar { position: sticky; top: 0; background: linear-gradient(90deg, #0a2030, #0f4c54); color: #fff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; z-index: 10; }
+    .print-bar button { background: #167a80; color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
     .page-wrap { max-width: 820px; margin: 0 auto; padding: 18px 22px 40px; }
-    header.pdf-head { border-bottom: 3px solid #ea7019; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-    header.pdf-head h1 { margin: 0; font-size: 21px; color: #182a47; }
-    header.pdf-head .sub { margin: 4px 0 0; color: #4b5d75; font-size: 12px; }
-    .brand { font-weight: 800; color: #ea7019; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
-    .abstract-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #f4f6fa; border: 1px solid #d5dfe8; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
-    .abstract-grid div strong { display: block; font-size: 9.5px; text-transform: uppercase; color: #4b5d75; }
-    .abstract-grid div span { font-size: 12px; font-weight: 700; color: #182a47; }
-    .pdf-sec { margin-bottom: 16px; page-break-inside: avoid; }
-    h3 { font-size: 13.5px; color: #182a47; border-left: 4px solid #ea7019; padding-left: 8px; margin: 14px 0 8px; }
-    h4 { font-size: 12px; color: #243d66; margin: 0 0 4px; }
+    header.pdf-head { border-bottom: 3px solid #116268; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    header.pdf-head h1 { margin: 0; font-size: 21px; color: #0a2030; }
+    header.pdf-head .sub { margin: 4px 0 0; color: #4b6273; font-size: 12px; }
+    .brand { font-weight: 800; color: #116268; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+    .abstract-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #f2f8f9; border: 1px solid #c5d6dc; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; break-inside: avoid; }
+    .abstract-grid div strong { display: block; font-size: 9.5px; text-transform: uppercase; color: #4b6273; }
+    .abstract-grid div span { font-size: 12px; font-weight: 700; color: #0a2030; }
+    .pdf-sec { margin-bottom: 16px; break-inside: avoid; page-break-inside: avoid; }
+    h3 { font-size: 13.5px; color: #0a2030; border-left: 4px solid #167a80; padding-left: 8px; margin: 14px 0 8px; break-after: avoid; }
+    h4 { font-size: 12px; color: #11354a; margin: 0 0 4px; break-after: avoid; }
     .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .box { border: 1px solid #d5dfe8; border-radius: 6px; padding: 9px 11px; background: #fafbfd; }
+    .box { border: 1px solid #c5d6dc; border-radius: 6px; padding: 9px 11px; background: #fafcfd; }
     .box-warn { background: #fff4ed; border-left: 4px solid #dc2626; padding: 7px 10px; margin-top: 6px; font-size: 10.5px; }
-    .box-info { background: #eff6ff; border-left: 4px solid #2563eb; padding: 8px 11px; margin: 8px 0; font-size: 10.8px; }
+    .box-info { background: #f0f9f9; border-left: 4px solid #116268; padding: 8px 11px; margin: 8px 0; font-size: 10.8px; }
     .pdf-list { margin: 4px 0 0; padding-left: 16px; }
     .pdf-list li { margin-bottom: 3px; }
     table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 10px; }
-    th, td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; vertical-align: top; }
-    th { background: #182a47; color: #fff; font-weight: 700; }
-    tr:nth-child(even) td { background: #f8fafc; }
+    th, td { border: 1px solid #cbd9e0; padding: 5px 6px; text-align: left; vertical-align: top; }
+    th { background: #11354a; color: #fff; font-weight: 700; }
+    tr:nth-child(even) td { background: #f6fafb; }
     .mono { font-family: ui-monospace, Consolas, monospace; }
-    .tramo-card { border: 1px solid #d5dfe8; border-radius: 6px; padding: 9px 11px; margin-bottom: 10px; page-break-inside: avoid; }
+    .tramo-card { border: 1px solid #c5d6dc; border-radius: 6px; padding: 9px 11px; margin-bottom: 10px; break-inside: avoid; page-break-inside: avoid; }
     .tramo-card p { margin: 3px 0; }
-    .borde-foto-wrap { margin: 6px 0 8px; padding: 0; }
-    .borde-foto-img { width: 100%; height: auto; display: block; border: 1px solid #182a47; border-radius: 5px; }
+    .borde-foto-wrap { margin: 6px 0 8px; padding: 0; break-inside: avoid; }
+    .borde-foto-img { width: 100%; height: auto; display: block; border: 1px solid #0a2030; border-radius: 5px; image-rendering: auto; }
     .borde-foto-wrap figcaption { font-size: 9.2px; color: #475569; text-align: center; margin-top: 3px; font-style: italic; }
     .carta-general-wrap { margin: 10px 0 14px; page-break-inside: avoid; }
     .tramo-meta { color: #334155; font-size: 10.2px; }
@@ -377,8 +379,8 @@ ${rtePtsXml}
 </head>
 <body>
   <div class="print-bar">
-    <span><strong>Horizonte Náutico</strong> · Vista previa de Derrotero imprimible / Guardar como PDF</span>
-    <button onclick="window.print()">Imprimir / Guardar PDF</button>
+    <span><strong>Horizonte Náutico</strong> · Derrotero Imprimible / PDF Alta Resolución (Cartas 2.5x HD)</span>
+    <button id="btn-print-derrotero" onclick="window.print()">Imprimir / Guardar PDF (HD)</button>
   </div>
   <div class="page-wrap">
     <header class="pdf-head">
@@ -591,9 +593,41 @@ ${rtePtsXml}
     win.document.close();
   }
 
+  // ---- 3. Descargar Carta General / Regata en imagen PNG Ultra-HD (2200×1150 px) ----
+  function descargarCartaPNG({ nombreRuta, region, senales, waypoints, piernas, regataInfo }) {
+    const SHN = window.HorizonteCartaSHN;
+    if (!SHN || !waypoints || waypoints.length < 2) return false;
+    const dataUrl = SHN.renderSnapshotDataUrl({
+      region,
+      senales,
+      waypoints,
+      piernas,
+      piernaActivaIdx: -1,
+      regataInfo,
+      width: 880,
+      height: 460,
+      scale: 2.5
+    });
+    if (!dataUrl) return false;
+    const slug = String(nombreRuta || "carta-derrota")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = `Horizonte-Nautico-${slug || "carta"}-HD.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return true;
+  }
+
   window.HorizonteExportador = {
     generarGPX,
     descargarGPX,
+    descargarCartaPNG,
     abrirDerroteroImprimible,
     obtenerEstacionesVhfDeRuta,
     obtenerPuertosAbrigoDeRuta

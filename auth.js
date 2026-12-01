@@ -4,6 +4,70 @@
   const LEGACY_STORAGE_KEY = "horizonte_nautico_v2_dominadas";
   const USER_CACHE_PREFIX = "horizonte_nautico_v3_dominadas_";
   const MIGRATED_PREFIX = "horizonte_nautico_v3_migrated_";
+  const NAV_ZONE_PREFIX = "horizonte_nautico_nav_zone_";
+
+  const NAV_ZONES = [
+    {
+      id: "rdp_interior",
+      nombre: "Río de la Plata Interior (San Isidro / Olivos)",
+      nombreCorto: "RdP Interior · San Isidro",
+      lat: -34.48,
+      lon: -58.44,
+      zoom: 10,
+      esRioPlata: true,
+      descripcion: "Playa Honda, Canal Costanero, San Isidro, Olivos y Buenos Aires."
+    },
+    {
+      id: "rdp_medio",
+      nombre: "Río de la Plata Medio (Colonia / La Plata)",
+      nombreCorto: "RdP Medio · Colonia",
+      lat: -34.55,
+      lon: -57.82,
+      zoom: 9,
+      esRioPlata: true,
+      descripcion: "Cruce a Colonia, Farallón, Canal Mitre, Ensenada y La Plata."
+    },
+    {
+      id: "rdp_exterior",
+      nombre: "Río de la Plata Exterior (Montevideo / P. del Este)",
+      nombreCorto: "RdP Exterior · Montevideo",
+      lat: -34.93,
+      lon: -56.20,
+      zoom: 8,
+      esRioPlata: true,
+      descripcion: "Aguas exteriores del estuario, Banco Inglés, Montevideo y Punta del Este."
+    },
+    {
+      id: "delta_parana",
+      nombre: "Delta del Paraná (Tigre / San Fernando)",
+      nombreCorto: "Delta · Tigre",
+      lat: -34.41,
+      lon: -58.57,
+      zoom: 11,
+      esRioPlata: true,
+      descripcion: "Ríos interiores del Delta, Vinculación, Luján, San Antonio y Paraná de las Palmas."
+    },
+    {
+      id: "costa_atlantica",
+      nombre: "Costa Atlántica (Mar del Plata)",
+      nombreCorto: "Mar del Plata · Atlántico",
+      lat: -38.04,
+      lon: -57.53,
+      zoom: 9,
+      esRioPlata: false,
+      descripcion: "Navegación oceánica costera, oleaje atlántico y frentes patagónicos."
+    },
+    {
+      id: "lagos_sur",
+      nombre: "Lagos Patagónicos (Nahuel Huapi / Bariloche)",
+      nombreCorto: "Lagos · Nahuel Huapi",
+      lat: -41.12,
+      lon: -71.30,
+      zoom: 10,
+      esRioPlata: false,
+      descripcion: "Aguas interiores de cordillera, vientos intensos del cuadrante W/NW y rachas orográficas."
+    }
+  ];
 
   const CURSOS = {
     timonel: {
@@ -27,11 +91,13 @@
     configured: false,
     user: null,
     profile: null,
+    navZoneId: "rdp_interior",
     reviewCounts: new Map(), // card_id -> times_reviewed
     modalObligatorio: false,
     guardandoCurso: false,
     listenersReady: new Set(),
     listenersCurso: new Set(),
+    listenersNavZone: new Set(),
     listenersSignOut: new Set(),
     sessionSequence: 0
   };
@@ -58,13 +124,11 @@
       dropdownUserName: document.getElementById("dropdown-user-name"),
       dropdownUserEmail: document.getElementById("dropdown-user-email"),
       dropdownCursoActual: document.getElementById("dropdown-curso-actual"),
+      dropdownCursoOpts: Array.from(document.querySelectorAll("[data-dropdown-course]")),
+      dropdownNavZone: document.getElementById("dropdown-nav-zone"),
       dropdownSyncStatus: document.getElementById("dropdown-sync-status"),
       btnCambiarCurso: document.getElementById("btn-cambiar-curso"),
       btnCerrarSesion: document.getElementById("btn-cerrar-sesion"),
-      // Hero curso activo
-      heroCursoBadge: document.getElementById("hero-curso-badge"),
-      heroCursoTexto: document.getElementById("hero-curso-texto"),
-      btnHeroCambiarCurso: document.getElementById("btn-hero-cambiar-curso"),
       // Modal de selección / cambio de curso
       courseModal: document.getElementById("course-modal"),
       courseModalTitle: document.getElementById("course-modal-title"),
@@ -73,6 +137,60 @@
       courseModalError: document.getElementById("course-modal-error"),
       courseOptionBtns: Array.from(document.querySelectorAll("[data-course-option]"))
     };
+  }
+
+  function obtenerClaveZona() {
+    return `${NAV_ZONE_PREFIX}${authState.user?.id || "anon"}`;
+  }
+
+  function cargarZonaGuardada() {
+    try {
+      const saved = window.localStorage.getItem(obtenerClaveZona());
+      if (saved && NAV_ZONES.some((z) => z.id === saved)) {
+        authState.navZoneId = saved;
+      } else {
+        authState.navZoneId = NAV_ZONES[0].id;
+      }
+    } catch {
+      authState.navZoneId = NAV_ZONES[0].id;
+    }
+    poblarSelectorZona();
+  }
+
+  function poblarSelectorZona() {
+    if (!dom.dropdownNavZone) return;
+    if (!dom.dropdownNavZone.options.length) {
+      NAV_ZONES.forEach((z) => {
+        const opt = document.createElement("option");
+        opt.value = z.id;
+        opt.textContent = z.nombre;
+        dom.dropdownNavZone.appendChild(opt);
+      });
+    }
+    dom.dropdownNavZone.value = authState.navZoneId;
+  }
+
+  function getNavZone() {
+    return NAV_ZONES.find((z) => z.id === authState.navZoneId) || NAV_ZONES[0];
+  }
+
+  function setNavZone(zoneId) {
+    const found = NAV_ZONES.find((z) => z.id === zoneId);
+    if (!found) return;
+    authState.navZoneId = found.id;
+    try {
+      window.localStorage.setItem(obtenerClaveZona(), found.id);
+    } catch {
+      // Ignorar errores de storage
+    }
+    poblarSelectorZona();
+    authState.listenersNavZone.forEach((cb) => {
+      try {
+        cb(found);
+      } catch (err) {
+        console.error("Error en listener onNavZoneChange:", err);
+      }
+    });
   }
 
   function esConfigValida(cfg) {
@@ -210,15 +328,15 @@
       dom.dropdownCursoActual.textContent = cursoInfo ? cursoInfo.nombreLargo : "Sin definir";
     }
 
-    if (dom.heroCursoBadge && dom.heroCursoTexto) {
-      if (cursoInfo) {
-        dom.heroCursoTexto.textContent = `Objetivo actual: ${cursoInfo.nombreLargo}`;
-        dom.heroCursoBadge.hidden = false;
-      } else {
-        dom.heroCursoBadge.hidden = true;
-      }
+    if (Array.isArray(dom.dropdownCursoOpts)) {
+      dom.dropdownCursoOpts.forEach((btn) => {
+        const activo = btn.dataset.dropdownCourse === cursoKey;
+        btn.classList.toggle("is-active", activo);
+        btn.setAttribute("aria-pressed", String(activo));
+      });
     }
 
+    poblarSelectorZona();
     actualizarTarjetasModalCurso();
   }
 
@@ -450,6 +568,7 @@
 
       authState.user = session.user;
       authState.profile = profile;
+      cargarZonaGuardada();
       renderPerfilUI();
       mostrarEstadoSync("Progreso sincronizado en la nube", "ok");
 
@@ -725,8 +844,21 @@
       dom.btnCambiarCurso.addEventListener("click", () => abrirModalCurso(false));
     }
 
-    if (dom.btnHeroCambiarCurso) {
-      dom.btnHeroCambiarCurso.addEventListener("click", () => abrirModalCurso(false));
+    if (Array.isArray(dom.dropdownCursoOpts)) {
+      dom.dropdownCursoOpts.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const curso = btn.dataset.dropdownCourse;
+          if (curso && curso !== authState.profile?.curso_objetivo) {
+            guardarCursoObjetivo(curso);
+          }
+        });
+      });
+    }
+
+    if (dom.dropdownNavZone) {
+      dom.dropdownNavZone.addEventListener("change", (event) => {
+        setNavZone(event.target.value);
+      });
     }
 
     if (dom.btnCerrarSesion) {
@@ -775,6 +907,7 @@
 
   async function inicializarAuth() {
     capturarDom();
+    cargarZonaGuardada();
     registrarEventosUI();
 
     const cfg = window.HORIZONTE_CONFIG;
@@ -837,12 +970,15 @@
   // API pública para app.js
   window.HorizonteAuth = {
     CURSOS,
+    NAV_ZONES,
     isAuthenticated: () => Boolean(authState.user),
     isModalOpen: () => Boolean(dom.courseModal && !dom.courseModal.hidden),
     getClient: () => authState.client,
     getUser: () => authState.user,
     getProfile: () => authState.profile,
     getCourse: () => authState.profile?.curso_objetivo || null,
+    getNavZone,
+    setNavZone,
     openCourseSelector: () => abrirModalCurso(false),
     loadProgress,
     setCardMastered,
@@ -856,6 +992,9 @@
     },
     onCourseChange: (cb) => {
       if (typeof cb === "function") authState.listenersCurso.add(cb);
+    },
+    onNavZoneChange: (cb) => {
+      if (typeof cb === "function") authState.listenersNavZone.add(cb);
     },
     onSignOut: (cb) => {
       if (typeof cb === "function") authState.listenersSignOut.add(cb);

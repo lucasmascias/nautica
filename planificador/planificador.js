@@ -227,6 +227,7 @@
           </div>
           <div class="plan-topbar-actions">
             <button id="plan-btn-guardar-viaje" type="button" class="plan-btn plan-btn-outline">Guardar viaje</button>
+            <button id="plan-btn-export-png" type="button" class="plan-btn plan-btn-outline">Carta PNG HD</button>
             <button id="plan-btn-export-gpx" type="button" class="plan-btn plan-btn-outline">Descargar .GPX</button>
             <button id="plan-btn-export-pdf" type="button" class="plan-btn plan-btn-navy">Imprimir Derrotero PDF</button>
           </div>
@@ -3764,6 +3765,27 @@
         fechaZarpada: state.fechaZarpada
       });
       mostrarToast("Archivo .GPX descargado (incluye waypoints y peligros cercanos).");
+    });
+
+    document.getElementById("plan-btn-export-png")?.addEventListener("click", () => {
+      if (!state.waypoints || state.waypoints.length < 2) {
+        mostrarToast("Armá o simulá primero una derrota o regata para descargar la carta en PNG HD.");
+        return;
+      }
+      const nombreRuta =
+        state.modo === "regata" && state.regata?.nombre
+          ? state.regata.nombre
+          : `${state.waypoints[0]?.nombre || "Origen"} a ${state.waypoints[state.waypoints.length - 1]?.nombre || "Destino"}`;
+      const regataInfo = state.modo === "regata" ? state.regata : null;
+      const ok = window.HorizonteExportador.descargarCartaPNG({
+        nombreRuta,
+        region: state.region,
+        senales: state.senales,
+        waypoints: state.waypoints,
+        piernas: state.piernas,
+        regataInfo
+      });
+      if (ok) mostrarToast("Carta náutica descargada en PNG Ultra-HD (2200×1150 px).");
     });
 
     document.getElementById("plan-btn-export-pdf").addEventListener("click", abrirModalPdf);

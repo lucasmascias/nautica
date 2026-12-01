@@ -2,6 +2,9 @@
   "use strict";
 
   const STORAGE_KEY = "horizonte_nautico_v2_dominadas";
+  const PREV_SCORES_PREFIX = "horizonte_nautico_prev_scores_";
+  const FALLADAS_PREFIX = "horizonte_nautico_falladas_";
+  const ULTIMO_TEMA_PREFIX = "horizonte_nautico_ultimo_tema_";
   const LETRAS_OPCIONES = ["A", "B", "C", "D"];
 
   const ICONOS = {
@@ -39,11 +42,12 @@
   // Estado global
   const state = {
     categorias: [],
-    vistaActual: "home", // "home" | "estudio"
-    filtroNivel: "todos", // "todos" | "timonel" | "patron"
+    vistaActual: "home", // "home" | "estudio" | "planificador" | "entrenamiento"
+    filtroNivel: "todos", // estrictamente derivado del perfil ("timonel" | "todos")
     categoriaActivaId: null,
     subcategoriaActivaPorCat: new Map(), // catId -> subId
     modoActivo: "apunte", // "apunte" | "practica"
+    soloFalladasSub: false,
     mazos: new Map(), // subId -> array de preguntas
     indiceTarjeta: new Map(), // subId -> índice actual
     cardMetaById: new Map(), // cardId -> { categoryId, subcategoryId }
@@ -52,6 +56,22 @@
     pistasAbiertas: new Set(), // cardId con banco de palabras visible
     ultimoInputEtiquetado: null,
     dominadas: new Set(),
+    falladas: new Set(),
+    prevScores: new Map(), // subId -> { pct, dominadas, total, fecha }
+    ultimoTema: null, // { catId, subId, titulo }
+    entrenamiento: {
+      tipo: null, // "simulacro" | "falladas"
+      fase: "setup", // "setup" | "activo" | "resultado"
+      cantidad: 30,
+      minutos: 45,
+      preguntas: [],
+      opcionesMap: new Map(),
+      respuestas: new Map(),
+      indice: 0,
+      inicioMs: 0,
+      restanteSeg: 0,
+      timerId: null
+    },
     eventosRegistrados: false,
     datosCargados: false
   };
@@ -62,20 +82,47 @@
     navCategoriasWrapper: document.getElementById("nav-categorias-wrapper"),
     navCategorias: document.getElementById("nav-categorias"),
     subnavBarWrapper: document.getElementById("subnav-bar-wrapper"),
+    progresoGlobalWrap: document.getElementById("progreso-global-wrap"),
+    progresoGlobalBtn: document.getElementById("progreso-global"),
     progresoGlobalTexto: document.getElementById("progreso-global-texto"),
+    progresoGlobalPct: document.getElementById("progreso-global-pct"),
+    progresoPopover: document.getElementById("progreso-popover"),
+    progresoPopoverCurso: document.getElementById("progreso-popover-curso"),
+    progresoPopoverLista: document.getElementById("progreso-popover-lista"),
+    btnPopoverFalladas: document.getElementById("btn-popover-falladas"),
+    btnPopoverSimulacro: document.getElementById("btn-popover-simulacro"),
+    btnHeroContinuar: document.getElementById("btn-hero-continuar"),
+    btnHeroSimulacro: document.getElementById("btn-hero-simulacro"),
+    btnHeroFalladas: document.getElementById("btn-hero-falladas"),
+    heroFalladasCount: document.getElementById("hero-falladas-count"),
     resumenCatalogo: document.getElementById("resumen-catalogo"),
     vistaHome: document.getElementById("vista-home"),
     estudioPanel: document.getElementById("estudio-panel"),
     planificadorPanel: document.getElementById("planificador-panel"),
+    entrenamientoPanel: document.getElementById("entrenamiento-panel"),
+    entrenamientoBody: document.getElementById("entrenamiento-body"),
+    entrenamientoBadgeMeta: document.getElementById("entrenamiento-badge-meta"),
+    btnEntrenamientoVolver: document.getElementById("btn-entrenamiento-volver"),
     btnVolverInicio: document.getElementById("btn-volver-inicio"),
+    exportPdfMenu: document.getElementById("export-pdf-menu"),
     btnExportarPdf: document.getElementById("btn-exportar-pdf"),
     btnExportarPdfTexto: document.getElementById("btn-exportar-pdf-texto"),
+    exportPdfDropdown: document.getElementById("export-pdf-dropdown"),
+    btnExportCatPerfil: document.getElementById("btn-export-cat-perfil"),
+    btnExportCatTodo: document.getElementById("btn-export-cat-todo"),
+    btnExportProgPerfil: document.getElementById("btn-export-programa-perfil"),
+    btnExportProgTodo: document.getElementById("btn-export-programa-todo"),
+    exportOptPerfilTitulo: document.getElementById("export-opt-perfil-titulo"),
+    exportOptPerfilDesc: document.getElementById("export-opt-perfil-desc"),
+    exportOptTodoTitulo: document.getElementById("export-opt-todo-titulo"),
+    exportOptProgPerfilTitulo: document.getElementById("export-opt-prog-perfil-titulo"),
     categoriasGrid: document.getElementById("categorias-grid"),
     avisoLocal: document.getElementById("aviso-local"),
     cerrarAviso: document.getElementById("cerrar-aviso"),
     estadoCargaWrapper: document.getElementById("estado-carga-wrapper"),
     estadoCarga: document.getElementById("estado-carga"),
     workspace: document.getElementById("workspace-estudio"),
+    modoTabs: document.querySelector(".modo-tabs"),
     categoriaActivaProgreso: document.getElementById("categoria-activa-progreso"),
     subcategoriasBar: document.getElementById("subcategorias-bar"),
     subcategoriaBreadcrumb: document.getElementById("subcategoria-breadcrumb"),
@@ -84,6 +131,7 @@
     tabApunte: document.getElementById("tab-apunte"),
     tabPractica: document.getElementById("tab-practica"),
     vistaApunte: document.getElementById("vista-apunte"),
+    vistaMeteoAsistente: document.getElementById("vista-meteo-asistente"),
     vistaPractica: document.getElementById("vista-practica"),
     apunteIntro: document.getElementById("apunte-intro"),
     apunteSecciones: document.getElementById("apunte-secciones"),
@@ -97,12 +145,16 @@
     // Modo Práctica (Quiz MC / VoF / Diagrama numerado)
     flashcardContador: document.getElementById("flashcard-contador"),
     flashcardDominadas: document.getElementById("flashcard-dominadas"),
+    flashcardAnterior: document.getElementById("flashcard-anterior"),
+    btnSoloFalladas: document.getElementById("btn-solo-falladas"),
+    subFalladasCount: document.getElementById("sub-falladas-count"),
+    btnAtajosInfo: document.getElementById("btn-atajos-info"),
+    atajosPopover: document.getElementById("atajos-popover"),
     progresoFill: document.getElementById("progreso-fill"),
     quizCard: document.getElementById("quiz-card"),
     quizTipoBadge: document.getElementById("quiz-tipo-badge"),
     quizNivelBadge: document.getElementById("quiz-nivel-badge"),
     quizEstadoBadge: document.getElementById("quiz-estado-badge"),
-    filtroNivelBtns: Array.from(document.querySelectorAll("[data-nivel-filtro]")),
     quizMedia: document.getElementById("quiz-media"),
     quizImagen: document.getElementById("quiz-imagen"),
     quizImagenCaption: document.getElementById("quiz-imagen-caption"),
@@ -123,6 +175,63 @@
     btnReiniciar: document.getElementById("btn-reiniciar"),
     indicadores: document.getElementById("flashcard-indicadores")
   };
+
+  function obtenerUserKey() {
+    return window.HorizonteAuth?.getUser?.()?.id || "anon";
+  }
+
+  function cargarDatosLocalesUsuario() {
+    const uid = obtenerUserKey();
+    state.prevScores.clear();
+    state.falladas.clear();
+    state.ultimoTema = null;
+    try {
+      const rawPrev = window.localStorage.getItem(`${PREV_SCORES_PREFIX}${uid}`);
+      if (rawPrev) {
+        const obj = JSON.parse(rawPrev);
+        if (obj && typeof obj === "object") {
+          Object.entries(obj).forEach(([k, v]) => state.prevScores.set(k, v));
+        }
+      }
+      const rawFall = window.localStorage.getItem(`${FALLADAS_PREFIX}${uid}`);
+      if (rawFall) {
+        const arr = JSON.parse(rawFall);
+        if (Array.isArray(arr)) arr.forEach((id) => state.falladas.add(id));
+      }
+      const rawUlt = window.localStorage.getItem(`${ULTIMO_TEMA_PREFIX}${uid}`);
+      if (rawUlt) {
+        const parsed = JSON.parse(rawUlt);
+        if (parsed && parsed.catId && parsed.subId) state.ultimoTema = parsed;
+      }
+    } catch {
+      // Ignorar si storage no está disponible
+    }
+  }
+
+  function guardarPrevScores() {
+    try {
+      const obj = {};
+      state.prevScores.forEach((v, k) => {
+        obj[k] = v;
+      });
+      window.localStorage.setItem(`${PREV_SCORES_PREFIX}${obtenerUserKey()}`, JSON.stringify(obj));
+    } catch {}
+  }
+
+  function guardarFalladas() {
+    try {
+      window.localStorage.setItem(`${FALLADAS_PREFIX}${obtenerUserKey()}`, JSON.stringify([...state.falladas]));
+    } catch {}
+  }
+
+  function guardarUltimoTema(cat, sub) {
+    if (!cat || !sub) return;
+    state.ultimoTema = { catId: cat.id, subId: sub.id, titulo: sub.titulo };
+    try {
+      window.localStorage.setItem(`${ULTIMO_TEMA_PREFIX}${obtenerUserKey()}`, JSON.stringify(state.ultimoTema));
+    } catch {}
+    actualizarBotonesHero();
+  }
 
   function cargarProgresoGuardado() {
     try {
@@ -146,7 +255,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=15", { cache: "no-store" });
+    const response = await fetch("datos.json?v=16", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }
@@ -163,7 +272,7 @@
         ? data.temas
         : [];
 
-    return origen
+    const normalizadas = origen
       .map((item, idx) => {
         if (Array.isArray(item.subcategorias) && item.subcategorias.length > 0) {
           return {
@@ -202,6 +311,22 @@
         };
       })
       .filter((cat) => cat.subcategorias.length > 0);
+
+    // Sumar subcategoría interactiva: Asistente Meteorológico a 15 Días en Meteorología
+    const catMeteo = normalizadas.find((c) => c.id === "meteorologia");
+    if (catMeteo && !catMeteo.subcategorias.some((s) => s.id === "asistente-meteo-15-dias")) {
+      catMeteo.subcategorias.push({
+        id: "asistente-meteo-15-dias",
+        titulo: "Asistente 15 Días (En Vivo)",
+        resumen:
+          "Mapa Windy con isobaras, tabla meteorológica estilo Windguru a 15 días y análisis didáctico de fenómenos para tu zona de navegación predeterminada.",
+        tipoEspecial: "meteo15",
+        teoria: { introduccion: "", secciones: [], mnemotecnias: [] },
+        flashcards: []
+      });
+    }
+
+    return normalizadas;
   }
 
   function obtenerCategoriaActiva() {
@@ -226,30 +351,45 @@
     return todas;
   }
 
+  function obtenerCursoPerfil() {
+    const curso = window.HorizonteAuth?.getCourse?.();
+    return curso === "timonel" ? "timonel" : "patron";
+  }
+
+  function obtenerFalladasFiltradasGlobal() {
+    const lista = [];
+    state.categorias.forEach((cat) => {
+      cat.subcategorias.forEach((sub) => {
+        obtenerFlashcardsFiltradas(sub).forEach((card) => {
+          if (state.falladas.has(card.id)) {
+            lista.push({ card, cat, sub });
+          }
+        });
+      });
+    });
+    return lista;
+  }
+
   function reconstruirMazosPorFiltro() {
     state.categorias.forEach((cat) => {
       cat.subcategorias.forEach((sub) => {
         const filtradas = obtenerFlashcardsFiltradas(sub);
-        state.mazos.set(sub.id, [...filtradas]);
+        const activas =
+          state.soloFalladasSub && sub.id === obtenerSubcategoriaActiva()?.id
+            ? filtradas.filter((c) => state.falladas.has(c.id))
+            : filtradas;
+        const mazoFinal = activas.length > 0 ? activas : filtradas;
+        state.mazos.set(sub.id, [...mazoFinal]);
         const idx = state.indiceTarjeta.get(sub.id) || 0;
-        state.indiceTarjeta.set(sub.id, filtradas.length > 0 ? Math.min(idx, filtradas.length - 1) : 0);
+        state.indiceTarjeta.set(sub.id, mazoFinal.length > 0 ? Math.min(idx, mazoFinal.length - 1) : 0);
       });
-    });
-  }
-
-  function actualizarBotonesFiltroNivel() {
-    if (!Array.isArray(dom.filtroNivelBtns)) return;
-    dom.filtroNivelBtns.forEach((btn) => {
-      const activo = btn.dataset.nivelFiltro === state.filtroNivel;
-      btn.classList.toggle("is-active", activo);
-      btn.setAttribute("aria-pressed", String(activo));
     });
   }
 
   function aplicarFiltroNivel(nuevoNivel, reRender = true) {
     if (!["todos", "timonel", "patron"].includes(nuevoNivel)) return;
     state.filtroNivel = nuevoNivel;
-    actualizarBotonesFiltroNivel();
+    state.soloFalladasSub = false;
     if (!state.datosCargados) return;
     reconstruirMazosPorFiltro();
     if (reRender) {
@@ -260,6 +400,8 @@
       if (state.vistaActual === "estudio" && cat && sub) {
         renderBarraSubcategorias(cat, sub);
         renderPractica(sub);
+      } else if (state.vistaActual === "entrenamiento" && state.entrenamiento.fase === "setup") {
+        renderEntrenamiento();
       }
     }
   }
@@ -300,10 +442,63 @@
     };
   }
 
+  function actualizarBotonesHero() {
+    const falladasGlobal = obtenerFalladasFiltradasGlobal();
+    const cantFalladas = falladasGlobal.length;
+    if (dom.btnHeroFalladas && dom.heroFalladasCount) {
+      dom.heroFalladasCount.textContent = String(cantFalladas);
+      dom.btnHeroFalladas.hidden = cantFalladas === 0;
+    }
+    if (dom.btnPopoverFalladas) {
+      dom.btnPopoverFalladas.textContent = `Repasar falladas (${cantFalladas})`;
+      dom.btnPopoverFalladas.hidden = cantFalladas === 0;
+    }
+    if (dom.btnHeroContinuar) {
+      if (state.ultimoTema && state.categorias.some((c) => c.id === state.ultimoTema.catId)) {
+        const corto =
+          state.ultimoTema.titulo.length > 30
+            ? `${state.ultimoTema.titulo.slice(0, 29)}…`
+            : state.ultimoTema.titulo;
+        dom.btnHeroContinuar.textContent = `Continuar: ${corto} →`;
+        dom.btnHeroContinuar.hidden = false;
+      } else {
+        dom.btnHeroContinuar.hidden = true;
+      }
+    }
+  }
+
   function actualizarResumenGlobal() {
     const g = contarEstadisticasGlobales();
+    const pctGlobal = g.totalCards > 0 ? Math.round((g.dominadas / g.totalCards) * 100) : 0;
     dom.progresoGlobalTexto.textContent = `${g.dominadas} / ${g.totalCards} sabidas`;
-    dom.resumenCatalogo.textContent = `${g.categorias} categorías · ${g.subcategorias} temas · ${g.totalCards} preguntas`;
+    if (dom.progresoGlobalPct) {
+      dom.progresoGlobalPct.textContent = `${pctGlobal}%`;
+    }
+    dom.resumenCatalogo.textContent = `${g.categorias} áreas · ${g.subcategorias} temas · ${g.totalCards} preguntas`;
+
+    if (dom.progresoPopoverCurso) {
+      dom.progresoPopoverCurso.textContent = obtenerCursoPerfil() === "timonel" ? "Timonel" : "Patrón";
+    }
+    if (dom.progresoPopoverLista) {
+      dom.progresoPopoverLista.innerHTML = "";
+      state.categorias.forEach((cat) => {
+        const st = contarEstadisticasCategoria(cat);
+        const pct = st.total > 0 ? Math.round((st.dominadas / st.total) * 100) : 0;
+        const row = document.createElement("div");
+        row.className = "progreso-area-row";
+        row.innerHTML = `
+          <div class="progreso-area-meta">
+            <span></span>
+            <span>${st.dominadas}/${st.total} (${pct}%)</span>
+          </div>
+          <div class="progreso-area-track"><div class="progreso-area-fill" style="width:${pct}%"></div></div>
+        `;
+        row.querySelector(".progreso-area-meta span").textContent = cat.titulo;
+        dom.progresoPopoverLista.appendChild(row);
+      });
+    }
+
+    actualizarBotonesHero();
   }
 
   function renderNavegacion() {
@@ -402,42 +597,46 @@
     dom.categoriasGrid.appendChild(planCard);
   }
 
-  function obtenerMetaPdfPorFiltro(filtro) {
-    if (filtro === "timonel") {
-      return {
-        sufijo: "timonel",
-        archivo: "Timonel",
-        etiqueta: "Timonel",
-        aria: "apuntes de Solo Timonel"
-      };
-    }
-    if (filtro === "patron") {
-      return {
-        sufijo: "patron",
-        archivo: "Patron",
-        etiqueta: "Patrón",
-        aria: "apuntes de Solo Patrón"
-      };
-    }
-    return {
-      sufijo: "todos",
-      archivo: "Completo",
-      etiqueta: "Todo",
-      aria: "apuntes completos (Timonel y Patrón)"
-    };
-  }
-
   function actualizarBotonExportarPdf(cat) {
     if (!cat) return;
-    const meta = obtenerMetaPdfPorFiltro(state.filtroNivel);
-    if (dom.btnExportarPdf) {
-      dom.btnExportarPdf.href = `assets/apuntes/apuntes-${cat.id}-${meta.sufijo}.pdf?v=4`;
-      dom.btnExportarPdf.download = `Horizonte-Nautico-Apuntes-${cat.id}-${meta.archivo}.pdf`;
-      dom.btnExportarPdf.setAttribute("aria-label", `Exportar ${meta.aria} de ${cat.titulo} en PDF`);
-      dom.btnExportarPdf.title = `Descargar PDF de ${cat.titulo} (${meta.etiqueta})`;
-    }
+    const curso = obtenerCursoPerfil();
+    const esTimonel = curso === "timonel";
+
     if (dom.btnExportarPdfTexto) {
-      dom.btnExportarPdfTexto.textContent = `Exportar PDF · ${cat.titulo} (${meta.etiqueta})`;
+      dom.btnExportarPdfTexto.textContent = `Exportar Teoría (${cat.titulo})`;
+    }
+    if (dom.exportOptPerfilTitulo) {
+      dom.exportOptPerfilTitulo.textContent = esTimonel
+        ? `Solo Timonel · ${cat.titulo}`
+        : `Solo Patrón (exclusivos) · ${cat.titulo}`;
+    }
+    if (dom.exportOptPerfilDesc) {
+      dom.exportOptPerfilDesc.textContent = esTimonel
+        ? "Teoría de Timonel de esta área (sin bloques exclusivos de Patrón)"
+        : "Únicamente los bloques y temas exclusivos de Patrón de esta área";
+    }
+    if (dom.exportOptTodoTitulo) {
+      dom.exportOptTodoTitulo.textContent = `Todo (Timonel + Patrón) · ${cat.titulo}`;
+    }
+    if (dom.exportOptProgPerfilTitulo) {
+      dom.exportOptProgPerfilTitulo.textContent = esTimonel
+        ? "Programa completo · Solo Timonel (5 áreas)"
+        : "Programa completo · Solo Patrón (5 áreas)";
+    }
+  }
+
+  function cerrarMenusFlotantes() {
+    if (dom.exportPdfDropdown && !dom.exportPdfDropdown.hidden) {
+      dom.exportPdfDropdown.hidden = true;
+      dom.btnExportarPdf?.setAttribute("aria-expanded", "false");
+    }
+    if (dom.progresoPopover && !dom.progresoPopover.hidden) {
+      dom.progresoPopover.hidden = true;
+      dom.progresoGlobalBtn?.setAttribute("aria-expanded", "false");
+    }
+    if (dom.atajosPopover && !dom.atajosPopover.hidden) {
+      dom.atajosPopover.hidden = true;
+      dom.btnAtajosInfo?.setAttribute("aria-expanded", "false");
     }
   }
 
@@ -450,9 +649,10 @@
 
     dom.subcategoriasBar.innerHTML = "";
     cat.subcategorias.forEach((sub) => {
-      const subDom = contarDominadasSubcategoria(sub);
-      const subTot = obtenerFlashcardsFiltradas(sub).length;
-      const completa = subTot > 0 && subDom === subTot;
+      const esMeteo15 = sub.tipoEspecial === "meteo15";
+      const subDom = esMeteo15 ? 0 : contarDominadasSubcategoria(sub);
+      const subTot = esMeteo15 ? 0 : obtenerFlashcardsFiltradas(sub).length;
+      const completa = !esMeteo15 && subTot > 0 && subDom === subTot;
       const esActiva = sub.id === subActiva.id;
 
       const chip = document.createElement("button");
@@ -466,7 +666,7 @@
 
       const badge = document.createElement("span");
       badge.className = "subcat-chip-badge";
-      badge.textContent = completa ? "✓" : `${subDom}/${subTot}`;
+      badge.textContent = esMeteo15 ? "EN VIVO" : completa ? "✓" : `${subDom}/${subTot}`;
 
       chip.appendChild(labelSpan);
       chip.appendChild(badge);
@@ -503,7 +703,7 @@
 
     const img = document.createElement("img");
     img.className = "apunte-figura-img";
-    img.src = `${figura.src}?v=2`;
+    img.src = `${figura.src}?v=3`;
     img.alt = figura.alt || figura.pie || "Diagrama explicativo";
     img.loading = "lazy";
     frame.appendChild(img);
@@ -514,6 +714,35 @@
       caption.className = "apunte-figura-pie";
       caption.textContent = figura.pie;
       figure.appendChild(caption);
+    }
+
+    if (window.HorizonteExportApuntes) {
+      const bar = document.createElement("div");
+      bar.className = "apunte-figura-toolbar";
+
+      const btnPng = document.createElement("button");
+      btnPng.type = "button";
+      btnPng.className = "btn-descargar-fig";
+      btnPng.textContent = "Descargar PNG HD";
+      btnPng.title = "Descargar diagrama en alta resolución (PNG 3x)";
+      btnPng.addEventListener("click", () => {
+        window.HorizonteExportApuntes.descargarFiguraHD(figura.src, figura.alt || figura.pie || "diagrama", "png");
+      });
+      bar.appendChild(btnPng);
+
+      if (/\.svg(\?|$)/i.test(figura.src)) {
+        const btnSvg = document.createElement("button");
+        btnSvg.type = "button";
+        btnSvg.className = "btn-descargar-fig";
+        btnSvg.textContent = "SVG";
+        btnSvg.title = "Descargar gráfico vectorial original (SVG)";
+        btnSvg.addEventListener("click", () => {
+          window.HorizonteExportApuntes.descargarFiguraHD(figura.src, figura.alt || figura.pie || "diagrama", "svg");
+        });
+        bar.appendChild(btnSvg);
+      }
+
+      figure.appendChild(bar);
     }
 
     return figure;
@@ -620,6 +849,32 @@
     dom.subcategoriaBreadcrumb.textContent = `${cat.titulo} · Tema ${idxActual + 1} de ${cat.subcategorias.length}`;
     dom.subcategoriaTitulo.textContent = sub.titulo;
     dom.subcategoriaResumen.textContent = sub.resumen || "";
+
+    const esMeteo15 = sub.tipoEspecial === "meteo15";
+    if (dom.modoTabs) dom.modoTabs.hidden = esMeteo15;
+
+    if (esMeteo15) {
+      dom.vistaApunte.hidden = true;
+      dom.vistaPractica.hidden = true;
+      if (dom.vistaMeteoAsistente) {
+        dom.vistaMeteoAsistente.hidden = false;
+        if (window.HorizonteMeteoAsistente) {
+          window.HorizonteMeteoAsistente.montar(dom.vistaMeteoAsistente, {
+            onAbrirTeoria: (subId) => {
+              seleccionarSubcategoria("meteorologia", subId);
+              cambiarModo("apunte");
+            }
+          });
+        }
+      }
+      return;
+    }
+
+    if (dom.vistaMeteoAsistente) {
+      dom.vistaMeteoAsistente.hidden = true;
+    }
+    dom.vistaApunte.hidden = state.modoActivo !== "apunte";
+    dom.vistaPractica.hidden = state.modoActivo !== "practica";
 
     dom.apunteIntro.hidden = !sub.teoria.introduccion;
     dom.apunteIntro.textContent = sub.teoria.introduccion || "";
@@ -928,9 +1183,12 @@
 
     if (esCorrecta) {
       state.dominadas.add(pregunta.id);
+      state.falladas.delete(pregunta.id);
     } else {
       state.dominadas.delete(pregunta.id);
+      state.falladas.add(pregunta.id);
     }
+    guardarFalladas();
 
     if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
       window.HorizonteAuth.setCardMastered({
@@ -950,14 +1208,48 @@
     actualizarResumenGlobal();
   }
 
+  function actualizarBadgeAnteriorYFalladas(sub) {
+    const filtradas = obtenerFlashcardsFiltradas(sub);
+    const totalBase = filtradas.length;
+    const domBase = contarDominadasSubcategoria(sub);
+    const pctActual = totalBase > 0 ? Math.round((domBase / totalBase) * 100) : 0;
+
+    if (dom.flashcardAnterior) {
+      const prev = state.prevScores.get(sub.id);
+      if (prev && typeof prev.pct === "number") {
+        let deltaHtml = "";
+        if (domBase > 0) {
+          const diff = pctActual - prev.pct;
+          if (diff > 0) deltaHtml = ` <span class="delta-up">↑ +${diff}%</span>`;
+          else if (diff < 0) deltaHtml = ` <span class="delta-down">↓ ${diff}%</span>`;
+        }
+        dom.flashcardAnterior.innerHTML = `Anterior: ${prev.pct}% (${prev.dominadas}/${prev.total})${deltaHtml}`;
+        dom.flashcardAnterior.hidden = false;
+      } else {
+        dom.flashcardAnterior.hidden = true;
+      }
+    }
+
+    const cantFalladasSub = filtradas.filter((c) => state.falladas.has(c.id)).length;
+    if (dom.btnSoloFalladas && dom.subFalladasCount) {
+      dom.subFalladasCount.textContent = String(cantFalladasSub);
+      dom.btnSoloFalladas.hidden = cantFalladasSub === 0 && !state.soloFalladasSub;
+      dom.btnSoloFalladas.classList.toggle("is-active", state.soloFalladasSub);
+      dom.btnSoloFalladas.setAttribute("aria-pressed", String(state.soloFalladasSub));
+    }
+  }
+
   function renderPractica(sub) {
+    if (!sub || sub.tipoEspecial === "meteo15") return;
+    actualizarBadgeAnteriorYFalladas(sub);
+
     const mazo = state.mazos.get(sub.id) || [];
     const total = mazo.length;
     if (total === 0) {
-      dom.flashcardContador.textContent = "Sin preguntas en este filtro";
+      dom.flashcardContador.textContent = "Sin preguntas en este tema";
       dom.flashcardDominadas.textContent = "Dominadas: 0 / 0";
       dom.progresoFill.style.width = "0%";
-      dom.quizTipoBadge.textContent = "Filtro activo";
+      dom.quizTipoBadge.textContent = state.soloFalladasSub ? "Solo falladas" : "Curso activo";
       if (dom.quizNivelBadge) dom.quizNivelBadge.hidden = true;
       dom.quizEstadoBadge.textContent = "—";
       dom.quizEstadoBadge.classList.remove("is-mastered");
@@ -965,19 +1257,27 @@
       dom.quizEtiquetado.hidden = true;
       dom.quizFeedback.hidden = true;
       dom.btnReintentar.hidden = true;
-      dom.quizPregunta.textContent = "Este tema no tiene preguntas exclusivas de Patrón (todo su contenido es base de Timonel y también entra en Patrón).";
+      dom.quizPregunta.textContent = state.soloFalladasSub
+        ? "¡Excelente! Ya no tenés preguntas falladas pendientes en este tema."
+        : "Este tema no tiene preguntas asignadas a tu curso actual (podés cambiar de Timonel a Patrón desde tu perfil arriba a la derecha).";
       dom.quizOpciones.hidden = false;
       dom.quizOpciones.classList.remove("is-vof");
       dom.quizOpciones.innerHTML = "";
-      const wrap = document.createElement("div");
-      wrap.className = "quiz-vacio-filtro";
-      const btnVerTodas = document.createElement("button");
-      btnVerTodas.type = "button";
-      btnVerTodas.className = "btn btn-primary";
-      btnVerTodas.textContent = "Ver todas las preguntas (Timonel + Patrón)";
-      btnVerTodas.addEventListener("click", () => aplicarFiltroNivel("todos", true));
-      wrap.appendChild(btnVerTodas);
-      dom.quizOpciones.appendChild(wrap);
+      if (state.soloFalladasSub) {
+        const wrap = document.createElement("div");
+        wrap.className = "quiz-vacio-filtro";
+        const btnVolver = document.createElement("button");
+        btnVolver.type = "button";
+        btnVolver.className = "btn btn-primary";
+        btnVolver.textContent = "Volver a todas las preguntas del tema";
+        btnVolver.addEventListener("click", () => {
+          state.soloFalladasSub = false;
+          reconstruirMazosPorFiltro();
+          renderPractica(sub);
+        });
+        wrap.appendChild(btnVolver);
+        dom.quizOpciones.appendChild(wrap);
+      }
       dom.btnAnterior.disabled = true;
       dom.btnSiguiente.disabled = true;
       dom.indicadores.innerHTML = "";
@@ -1066,8 +1366,14 @@
         textSpan.className = "quiz-opcion-text";
         textSpan.textContent = op.texto;
 
+        const shortcutSpan = document.createElement("span");
+        shortcutSpan.className = "quiz-opcion-shortcut";
+        shortcutSpan.setAttribute("aria-hidden", "true");
+        shortcutSpan.textContent = esVoF ? op.clave : String(idx + 1);
+
         btn.appendChild(keySpan);
         btn.appendChild(textSpan);
+        btn.appendChild(shortcutSpan);
 
         if (respuestaSesion) {
           btn.disabled = true;
@@ -1157,9 +1463,12 @@
 
     if (esCorrecta) {
       state.dominadas.add(pregunta.id);
+      state.falladas.delete(pregunta.id);
     } else {
       state.dominadas.delete(pregunta.id);
+      state.falladas.add(pregunta.id);
     }
+    guardarFalladas();
 
     if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
       window.HorizonteAuth.setCardMastered({
@@ -1196,6 +1505,11 @@
     if (nuevoModo !== "apunte" && nuevoModo !== "practica") return;
     state.modoActivo = nuevoModo;
 
+    const sub = obtenerSubcategoriaActiva();
+    if (sub && sub.tipoEspecial === "meteo15") {
+      return;
+    }
+
     const esApunte = nuevoModo === "apunte";
     dom.tabApunte.classList.toggle("is-active", esApunte);
     dom.tabApunte.setAttribute("aria-selected", String(esApunte));
@@ -1205,18 +1519,29 @@
     dom.vistaApunte.hidden = !esApunte;
     dom.vistaPractica.hidden = esApunte;
 
-    const sub = obtenerSubcategoriaActiva();
     if (!esApunte && sub) {
       renderPractica(sub);
     }
   }
 
+  function detenerTimerSimulacro() {
+    if (state.entrenamiento.timerId) {
+      window.clearInterval(state.entrenamiento.timerId);
+      state.entrenamiento.timerId = null;
+    }
+  }
+
   function mostrarHome(actualizarHash = true) {
+    detenerTimerSimulacro();
+    cerrarMenusFlotantes();
     state.vistaActual = "home";
     dom.vistaHome.hidden = false;
     dom.estudioPanel.hidden = true;
     if (dom.planificadorPanel) {
       dom.planificadorPanel.hidden = true;
+    }
+    if (dom.entrenamientoPanel) {
+      dom.entrenamientoPanel.hidden = true;
     }
     if (dom.navCategoriasWrapper) {
       dom.navCategoriasWrapper.hidden = true;
@@ -1235,9 +1560,14 @@
   }
 
   function mostrarPlanificador(actualizarHash = true) {
+    detenerTimerSimulacro();
+    cerrarMenusFlotantes();
     state.vistaActual = "planificador";
     dom.vistaHome.hidden = true;
     dom.estudioPanel.hidden = true;
+    if (dom.entrenamientoPanel) {
+      dom.entrenamientoPanel.hidden = true;
+    }
     if (dom.planificadorPanel) {
       dom.planificadorPanel.hidden = false;
     }
@@ -1264,8 +1594,11 @@
     const cat = state.categorias.find((c) => c.id === catId);
     if (!cat || !cat.subcategorias.length) return;
 
+    detenerTimerSimulacro();
+    cerrarMenusFlotantes();
     state.vistaActual = "estudio";
     state.categoriaActivaId = cat.id;
+    state.soloFalladasSub = false;
     const subIdGuardada = state.subcategoriaActivaPorCat.get(cat.id);
     const subObjetivo = cat.subcategorias.find((s) => s.id === subIdGuardada) || cat.subcategorias[0];
     state.subcategoriaActivaPorCat.set(cat.id, subObjetivo.id);
@@ -1275,6 +1608,9 @@
     if (dom.planificadorPanel) {
       dom.planificadorPanel.hidden = true;
     }
+    if (dom.entrenamientoPanel) {
+      dom.entrenamientoPanel.hidden = true;
+    }
     if (dom.navCategoriasWrapper) {
       dom.navCategoriasWrapper.hidden = false;
     }
@@ -1282,6 +1618,8 @@
       dom.subnavBarWrapper.hidden = false;
     }
 
+    reconstruirMazosPorFiltro();
+    guardarUltimoTema(cat, subObjetivo);
     renderNavegacion();
     renderBarraSubcategorias(cat, subObjetivo);
     renderApunte(cat, subObjetivo);
@@ -1299,6 +1637,14 @@
     const hash = window.location.hash || "";
     if (hash === "#planificador") {
       mostrarPlanificador(false);
+      return;
+    }
+    if (hash === "#simulacro") {
+      abrirEntrenamiento("simulacro", false);
+      return;
+    }
+    if (hash === "#falladas") {
+      abrirEntrenamiento("falladas", false);
       return;
     }
     const match = hash.match(/^#categoria\/([^/]+)$/);
@@ -1321,6 +1667,9 @@
 
     state.categoriaActivaId = cat.id;
     state.subcategoriaActivaPorCat.set(cat.id, sub.id);
+    state.soloFalladasSub = false;
+    reconstruirMazosPorFiltro();
+    guardarUltimoTema(cat, sub);
 
     renderBarraSubcategorias(cat, sub);
     renderApunte(cat, sub);
@@ -1361,16 +1710,51 @@
     renderPractica(sub);
   }
 
+  function alternarSoloFalladasSub() {
+    const sub = obtenerSubcategoriaActiva();
+    if (!sub) return;
+    state.soloFalladasSub = !state.soloFalladasSub;
+    reconstruirMazosPorFiltro();
+    state.indiceTarjeta.set(sub.id, 0);
+    renderPractica(sub);
+  }
+
   function reiniciarSubcategoriaActiva() {
     const cat = obtenerCategoriaActiva();
     const sub = obtenerSubcategoriaActiva();
     if (!cat || !sub) return;
 
+    const filtradas = obtenerFlashcardsFiltradas(sub);
+    const totAntes = filtradas.length;
+    const domAntes = contarDominadasSubcategoria(sub);
+    const huboRespondidas = filtradas.some((c) => state.respuestasSesion.has(c.id));
+    const pctAntes = totAntes > 0 ? Math.round((domAntes / totAntes) * 100) : 0;
+
+    const msg =
+      domAntes > 0 || huboRespondidas
+        ? `¿Reiniciar "${sub.titulo}" para volver a probar tus conocimientos?\n\nTu puntaje anterior (${pctAntes}% · ${domAntes}/${totAntes}) quedará guardado como referencia.`
+        : `¿Reiniciar el progreso de "${sub.titulo}"?`;
+    if (!window.confirm(msg)) return;
+
+    // Guardar % anterior SOLO si hubo avance real (evitar pisar con 0% en doble reinicio)
+    if (totAntes > 0 && (domAntes > 0 || huboRespondidas)) {
+      state.prevScores.set(sub.id, {
+        pct: pctAntes,
+        dominadas: domAntes,
+        total: totAntes,
+        fecha: new Date().toISOString()
+      });
+      guardarPrevScores();
+    }
+
     sub.flashcards.forEach((c) => {
       state.dominadas.delete(c.id);
+      state.falladas.delete(c.id);
       state.respuestasSesion.delete(c.id);
       state.opcionesOrdenadas.delete(c.id);
     });
+    guardarFalladas();
+    state.soloFalladasSub = false;
 
     if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
       const cardsMeta = sub.flashcards.map((c) => ({
@@ -1392,6 +1776,548 @@
     renderPractica(sub);
   }
 
+  // ============================================================================
+  // Vista 4: Simulacro de Examen y Repaso Global de Falladas
+  // ============================================================================
+  function escHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function prepararOpcionesSimulacro(pregunta) {
+    if (pregunta.tipo === "vof") {
+      return [
+        { clave: "V", texto: "Verdadero", esCorrecta: pregunta.correcta === true },
+        { clave: "F", texto: "Falso", esCorrecta: pregunta.correcta === false }
+      ];
+    }
+    const crudas = Array.isArray(pregunta.opciones) ? pregunta.opciones : [];
+    const mezcladas = mezclarArray(crudas.map((texto, idx) => ({ texto, esCorrecta: idx === pregunta.correcta })));
+    return mezcladas.map((it, idx) => ({
+      clave: LETRAS_OPCIONES[idx] || String(idx + 1),
+      texto: it.texto,
+      esCorrecta: it.esCorrecta
+    }));
+  }
+
+  function seleccionarPreguntasBalanceadas(cantidad) {
+    const porCat = state.categorias
+      .map((cat) => {
+        const pool = [];
+        cat.subcategorias.forEach((sub) => {
+          obtenerFlashcardsFiltradas(sub).forEach((card) => {
+            if (card.tipo !== "etiquetado") {
+              pool.push({ card, cat, sub });
+            }
+          });
+        });
+        return { cat, pool: mezclarArray(pool) };
+      })
+      .filter((x) => x.pool.length > 0);
+
+    const seleccion = [];
+    const usadas = new Set();
+    let ronda = 0;
+    while (seleccion.length < cantidad) {
+      let agregoEnRonda = false;
+      for (let i = 0; i < porCat.length && seleccion.length < cantidad; i++) {
+        const item = porCat[i].pool[ronda];
+        if (item && !usadas.has(item.card.id)) {
+          usadas.add(item.card.id);
+          seleccion.push(item);
+          agregoEnRonda = true;
+        }
+      }
+      if (!agregoEnRonda) break;
+      ronda += 1;
+    }
+    return mezclarArray(seleccion);
+  }
+
+  function formatoTimerSeg(seg) {
+    const s = Math.max(0, Math.floor(seg));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  function abrirEntrenamiento(tipo, actualizarHash = true) {
+    detenerTimerSimulacro();
+    cerrarMenusFlotantes();
+    state.vistaActual = "entrenamiento";
+    state.entrenamiento.tipo = tipo;
+    state.entrenamiento.opcionesMap.clear();
+    state.entrenamiento.respuestas.clear();
+    state.entrenamiento.indice = 0;
+
+    dom.vistaHome.hidden = true;
+    dom.estudioPanel.hidden = true;
+    if (dom.planificadorPanel) dom.planificadorPanel.hidden = true;
+    if (dom.entrenamientoPanel) dom.entrenamientoPanel.hidden = false;
+    if (dom.navCategoriasWrapper) dom.navCategoriasWrapper.hidden = false;
+    if (dom.subnavBarWrapper) dom.subnavBarWrapper.hidden = true;
+
+    renderNavegacion();
+
+    if (tipo === "falladas") {
+      const lista = mezclarArray(
+        obtenerFalladasFiltradasGlobal().filter((x) => x.card.tipo !== "etiquetado")
+      );
+      state.entrenamiento.preguntas = lista;
+      lista.forEach((it) => {
+        state.entrenamiento.opcionesMap.set(it.card.id, prepararOpcionesSimulacro(it.card));
+      });
+      state.entrenamiento.fase = "activo";
+    } else {
+      state.entrenamiento.fase = "setup";
+    }
+
+    if (actualizarHash) {
+      const target = tipo === "falladas" ? "#falladas" : "#simulacro";
+      if (window.location.hash !== target) window.location.hash = target;
+    }
+    renderEntrenamiento();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function iniciarSimulacro() {
+    const e = state.entrenamiento;
+    detenerTimerSimulacro();
+    const lista = seleccionarPreguntasBalanceadas(e.cantidad);
+    e.preguntas = lista;
+    e.opcionesMap.clear();
+    e.respuestas.clear();
+    lista.forEach((it) => {
+      e.opcionesMap.set(it.card.id, prepararOpcionesSimulacro(it.card));
+    });
+    e.indice = 0;
+    e.fase = "activo";
+    e.inicioMs = Date.now();
+    e.restanteSeg = e.minutos > 0 ? e.minutos * 60 : 0;
+
+    if (e.minutos > 0) {
+      e.timerId = window.setInterval(() => {
+        e.restanteSeg -= 1;
+        const el = document.getElementById("sim-timer-display");
+        if (el) {
+          el.textContent = `⏱ ${formatoTimerSeg(e.restanteSeg)}`;
+          el.classList.toggle("is-urgent", e.restanteSeg <= 180);
+        }
+        if (e.restanteSeg <= 0) {
+          entregarSimulacro();
+        }
+      }, 1000);
+    }
+    renderEntrenamiento();
+  }
+
+  function responderEntrenamiento(opcionIdx) {
+    const e = state.entrenamiento;
+    const item = e.preguntas[e.indice];
+    if (!item) return;
+    const ops = e.opcionesMap.get(item.card.id) || [];
+    const elegida = ops[opcionIdx];
+    if (!elegida) return;
+
+    if (e.tipo === "falladas") {
+      if (e.respuestas.has(item.card.id)) return;
+      const esCorrecta = Boolean(elegida.esCorrecta);
+      e.respuestas.set(item.card.id, { opcionIdx, esCorrecta });
+      if (esCorrecta) {
+        state.dominadas.add(item.card.id);
+        state.falladas.delete(item.card.id);
+      } else {
+        state.falladas.add(item.card.id);
+      }
+      guardarFalladas();
+      if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
+        window.HorizonteAuth.setCardMastered({
+          cardId: item.card.id,
+          categoryId: item.cat.id,
+          subcategoryId: item.sub.id,
+          mastered: esCorrecta,
+          allMasteredSet: state.dominadas
+        });
+      } else {
+        guardarProgreso();
+      }
+      actualizarResumenGlobal();
+      renderEntrenamiento();
+      return;
+    }
+
+    // Modo Simulacro: guarda selección sin revelar respuesta hasta entregar
+    e.respuestas.set(item.card.id, { opcionIdx, esCorrecta: Boolean(elegida.esCorrecta) });
+    renderEntrenamiento();
+  }
+
+  function entregarSimulacro() {
+    const e = state.entrenamiento;
+    detenerTimerSimulacro();
+    e.fase = "resultado";
+
+    // Registrar errores del simulacro en el conjunto de falladas para poder repasarlos luego
+    e.preguntas.forEach((it) => {
+      const resp = e.respuestas.get(it.card.id);
+      if (!resp || !resp.esCorrecta) {
+        state.falladas.add(it.card.id);
+      } else {
+        state.dominadas.add(it.card.id);
+        state.falladas.delete(it.card.id);
+      }
+    });
+    guardarFalladas();
+    guardarProgreso();
+    actualizarResumenGlobal();
+    renderEntrenamiento();
+  }
+
+  function renderEntrenamiento() {
+    if (!dom.entrenamientoBody) return;
+    const e = state.entrenamiento;
+    const cursoNombre = obtenerCursoPerfil() === "timonel" ? "Timonel de Yate" : "Patrón de Yate";
+
+    if (e.tipo === "falladas") {
+      if (dom.entrenamientoBadgeMeta) {
+        dom.entrenamientoBadgeMeta.textContent = `Repaso de falladas · ${cursoNombre}`;
+      }
+      if (!e.preguntas.length) {
+        dom.entrenamientoBody.innerHTML = `
+          <div class="sim-setup-head">
+            <h2>¡Sin preguntas falladas pendientes!</h2>
+            <p>A medida que respondas preguntas en Modo Práctica o en un Simulacro, cualquier error quedará guardado acá para repasarlo enfocado.</p>
+          </div>
+          <button type="button" id="ent-ir-sim" class="btn btn-primary">Hacer un Simulacro de Examen</button>
+        `;
+        dom.entrenamientoBody.querySelector("#ent-ir-sim")?.addEventListener("click", () => abrirEntrenamiento("simulacro", true));
+        return;
+      }
+
+      const item = e.preguntas[e.indice];
+      const ops = e.opcionesMap.get(item.card.id) || [];
+      const resp = e.respuestas.get(item.card.id) || null;
+      const esVoF = item.card.tipo === "vof";
+      const resueltas = Array.from(e.respuestas.values()).filter((r) => r.esCorrecta).length;
+
+      dom.entrenamientoBody.innerHTML = `
+        <div class="sim-exam-bar">
+          <div class="practica-metricas">
+            <span class="metrica-pill">Fallada ${e.indice + 1} de ${e.preguntas.length}</span>
+            <span class="metrica-pill metrica-exito">Corregidas ahora: ${resueltas} / ${e.preguntas.length}</span>
+          </div>
+          <span class="metrica-pill">${escHtml(item.cat.titulo)} · ${escHtml(item.sub.titulo)}</span>
+        </div>
+        <article class="quiz-card">
+          <div class="quiz-card-meta">
+            <span class="quiz-tipo-badge ${esVoF ? "is-vof" : ""}">${esVoF ? "Verdadero / Falso" : "Multiple Choice"}</span>
+            <span class="quiz-estado-badge ${resp?.esCorrecta ? "is-mastered" : ""}">${resp ? (resp.esCorrecta ? "✓ Corregida" : "✕ Sigue en falladas") : "Pendiente"}</span>
+          </div>
+          ${
+            item.card.imagen?.src
+              ? `<figure class="quiz-media ${item.card.imagen.src.includes("assets/luces/") ? "is-dark" : ""}"><img class="quiz-imagen" src="${escHtml(item.card.imagen.src)}" alt="${escHtml(item.card.imagen.alt || "")}"></figure>`
+              : ""
+          }
+          <p class="quiz-pregunta">${escHtml(item.card.pregunta)}</p>
+          <div class="quiz-opciones ${esVoF ? "is-vof" : ""}">
+            ${ops
+              .map((op, idx) => {
+                let cls = "quiz-opcion-btn";
+                if (resp) {
+                  if (op.esCorrecta) cls += " is-correct";
+                  else if (idx === resp.opcionIdx) cls += " is-wrong";
+                  else cls += " is-dimmed";
+                }
+                return `<button type="button" class="${cls}" data-ent-op="${idx}" ${resp ? "disabled" : ""}>
+                  <span class="quiz-opcion-key">${escHtml(op.clave)}</span>
+                  <span class="quiz-opcion-text">${escHtml(op.texto)}</span>
+                  <span class="quiz-opcion-shortcut" aria-hidden="true">${esVoF ? escHtml(op.clave) : idx + 1}</span>
+                </button>`;
+              })
+              .join("")}
+          </div>
+          ${
+            resp
+              ? `<div class="quiz-feedback ${resp.esCorrecta ? "is-correct" : "is-wrong"}">
+                   <p class="quiz-feedback-titulo">${resp.esCorrecta ? "✓ ¡Excelente! Salió de tu lista de falladas" : "✕ Incorrecta — repasá la explicación"}</p>
+                   <p class="quiz-feedback-texto">${escHtml(item.card.explicacion || "")}</p>
+                 </div>`
+              : ""
+          }
+        </article>
+        <div class="quiz-controles">
+          <button type="button" id="ent-prev" class="btn btn-outline" ${e.preguntas.length <= 1 ? "disabled" : ""}>&larr; Anterior</button>
+          <button type="button" id="ent-next" class="btn btn-primary" ${e.preguntas.length <= 1 ? "disabled" : ""}>Siguiente &rarr;</button>
+        </div>
+        <p class="atajos-ayuda">Atajos: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> responder &middot; <kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar</p>
+      `;
+
+      dom.entrenamientoBody.querySelectorAll("[data-ent-op]").forEach((btn) => {
+        btn.addEventListener("click", () => responderEntrenamiento(Number(btn.dataset.entOp)));
+      });
+      dom.entrenamientoBody.querySelector("#ent-prev")?.addEventListener("click", () => {
+        e.indice = (e.indice - 1 + e.preguntas.length) % e.preguntas.length;
+        renderEntrenamiento();
+      });
+      dom.entrenamientoBody.querySelector("#ent-next")?.addEventListener("click", () => {
+        e.indice = (e.indice + 1) % e.preguntas.length;
+        renderEntrenamiento();
+      });
+      return;
+    }
+
+    // ---- MODO SIMULACRO DE EXAMEN ----
+    if (dom.entrenamientoBadgeMeta) {
+      dom.entrenamientoBadgeMeta.textContent = `Simulacro · ${cursoNombre}`;
+    }
+
+    if (e.fase === "setup") {
+      const disponibles = seleccionarPreguntasBalanceadas(999).length;
+      dom.entrenamientoBody.innerHTML = `
+        <div class="sim-setup-head">
+          <h2>Simulacro de Examen · ${escHtml(cursoNombre)}</h2>
+          <p>Mezcla balanceada de las 5 áreas oficiales según tu perfil actual. Sin pistas ni corrección inmediata hasta entregar, con nota final (aprobación ≥ 70%) y desglose por área.</p>
+        </div>
+        <div class="sim-setup-grid">
+          <div class="sim-config-box">
+            <label>Cantidad de preguntas (disponibles: ${disponibles})</label>
+            <div class="sim-pill-group">
+              ${[20, 30, 40]
+                .map(
+                  (n) =>
+                    `<button type="button" class="sim-pill-btn ${e.cantidad === n ? "is-active" : ""}" data-sim-cant="${n}">${n} preguntas</button>`
+                )
+                .join("")}
+            </div>
+          </div>
+          <div class="sim-config-box">
+            <label>Temporizador opcional</label>
+            <div class="sim-pill-group">
+              ${[
+                { m: 0, lbl: "Sin límite" },
+                { m: 30, lbl: "30 min" },
+                { m: 45, lbl: "45 min" },
+                { m: 60, lbl: "60 min" }
+              ]
+                .map(
+                  (t) =>
+                    `<button type="button" class="sim-pill-btn ${e.minutos === t.m ? "is-active" : ""}" data-sim-min="${t.m}">${t.lbl}</button>`
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="btn-sim-comenzar" class="btn btn-primary">Comenzar Simulacro &rarr;</button>
+          <span style="font-size:0.84rem;color:var(--text-muted);">Las preguntas que erres se guardan automáticamente en <strong>Falladas</strong> para repasarlas después.</span>
+        </div>
+      `;
+
+      dom.entrenamientoBody.querySelectorAll("[data-sim-cant]").forEach((b) => {
+        b.addEventListener("click", () => {
+          e.cantidad = Number(b.dataset.simCant);
+          renderEntrenamiento();
+        });
+      });
+      dom.entrenamientoBody.querySelectorAll("[data-sim-min]").forEach((b) => {
+        b.addEventListener("click", () => {
+          e.minutos = Number(b.dataset.simMin);
+          renderEntrenamiento();
+        });
+      });
+      dom.entrenamientoBody.querySelector("#btn-sim-comenzar")?.addEventListener("click", iniciarSimulacro);
+      return;
+    }
+
+    if (e.fase === "activo") {
+      const item = e.preguntas[e.indice];
+      const ops = e.opcionesMap.get(item.card.id) || [];
+      const resp = e.respuestas.get(item.card.id) || null;
+      const esVoF = item.card.tipo === "vof";
+      const respondidasCount = e.respuestas.size;
+      const pctBar = Math.round((respondidasCount / e.preguntas.length) * 100);
+
+      dom.entrenamientoBody.innerHTML = `
+        <div class="sim-exam-bar">
+          <div class="practica-metricas">
+            <span class="metrica-pill">Pregunta ${e.indice + 1} de ${e.preguntas.length}</span>
+            <span class="metrica-pill metrica-exito">Respondidas: ${respondidasCount} / ${e.preguntas.length}</span>
+            ${e.minutos > 0 ? `<span id="sim-timer-display" class="sim-timer ${e.restanteSeg <= 180 ? "is-urgent" : ""}">⏱ ${formatoTimerSeg(e.restanteSeg)}</span>` : ""}
+          </div>
+          <button type="button" id="btn-sim-entregar" class="btn btn-primary">Entregar examen (${respondidasCount}/${e.preguntas.length})</button>
+        </div>
+        <div class="progreso-track" aria-hidden="true"><div class="progreso-fill" style="width:${pctBar}%"></div></div>
+        <article class="quiz-card">
+          <div class="quiz-card-meta">
+            <div class="quiz-badges-left">
+              <span class="quiz-tipo-badge ${esVoF ? "is-vof" : ""}">${esVoF ? "Verdadero / Falso" : "Multiple Choice"}</span>
+              <span class="quiz-nivel-badge">${escHtml(item.cat.titulo)}</span>
+            </div>
+            <span class="quiz-estado-badge">${resp ? "Marcada" : "Sin responder"}</span>
+          </div>
+          ${
+            item.card.imagen?.src
+              ? `<figure class="quiz-media ${item.card.imagen.src.includes("assets/luces/") ? "is-dark" : ""}"><img class="quiz-imagen" src="${escHtml(item.card.imagen.src)}" alt="${escHtml(item.card.imagen.alt || "")}"></figure>`
+              : ""
+          }
+          <p class="quiz-pregunta">${escHtml(item.card.pregunta)}</p>
+          <div class="quiz-opciones ${esVoF ? "is-vof" : ""}">
+            ${ops
+              .map((op, idx) => {
+                const picked = resp && resp.opcionIdx === idx;
+                return `<button type="button" class="quiz-opcion-btn sim-opcion-btn ${picked ? "is-picked" : ""}" data-ent-op="${idx}">
+                  <span class="quiz-opcion-key">${escHtml(op.clave)}</span>
+                  <span class="quiz-opcion-text">${escHtml(op.texto)}</span>
+                  <span class="quiz-opcion-shortcut" aria-hidden="true">${esVoF ? escHtml(op.clave) : idx + 1}</span>
+                </button>`;
+              })
+              .join("")}
+          </div>
+        </article>
+        <div class="quiz-controles">
+          <button type="button" id="ent-prev" class="btn btn-outline">&larr; Anterior</button>
+          <button type="button" id="ent-next" class="btn btn-primary">${e.indice === e.preguntas.length - 1 ? "Revisar / Entregar" : "Siguiente →"}</button>
+        </div>
+        <div class="indicadores">
+          ${e.preguntas
+            .map((it, idx) => {
+              const cls = `indicador-btn${idx === e.indice ? " is-current" : ""}${e.respuestas.has(it.card.id) ? " is-mastered" : ""}`;
+              return `<button type="button" class="${cls}" data-sim-jump="${idx}">${idx + 1}</button>`;
+            })
+            .join("")}
+        </div>
+        <p class="atajos-ayuda">Atajos: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> marcar &middot; <kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar</p>
+      `;
+
+      dom.entrenamientoBody.querySelectorAll("[data-ent-op]").forEach((btn) => {
+        btn.addEventListener("click", () => responderEntrenamiento(Number(btn.dataset.entOp)));
+      });
+      dom.entrenamientoBody.querySelector("#ent-prev")?.addEventListener("click", () => {
+        e.indice = (e.indice - 1 + e.preguntas.length) % e.preguntas.length;
+        renderEntrenamiento();
+      });
+      dom.entrenamientoBody.querySelector("#ent-next")?.addEventListener("click", () => {
+        if (e.indice < e.preguntas.length - 1) {
+          e.indice += 1;
+          renderEntrenamiento();
+        } else {
+          const sinResp = e.preguntas.length - e.respuestas.size;
+          const ok =
+            sinResp === 0 ||
+            window.confirm(`Te quedan ${sinResp} preguntas sin responder. ¿Querés entregar el examen igual?`);
+          if (ok) entregarSimulacro();
+        }
+      });
+      dom.entrenamientoBody.querySelector("#btn-sim-entregar")?.addEventListener("click", () => {
+        const sinResp = e.preguntas.length - e.respuestas.size;
+        const ok =
+          sinResp === 0 ||
+          window.confirm(`Te quedan ${sinResp} preguntas sin responder. ¿Querés entregar el simulacro ahora?`);
+        if (ok) entregarSimulacro();
+      });
+      dom.entrenamientoBody.querySelectorAll("[data-sim-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          e.indice = Number(btn.dataset.simJump);
+          renderEntrenamiento();
+        });
+      });
+      return;
+    }
+
+    // ---- RESULTADO DEL SIMULACRO ----
+    const total = e.preguntas.length;
+    let aciertos = 0;
+    const porArea = new Map();
+    const errores = [];
+
+    e.preguntas.forEach((it) => {
+      if (!porArea.has(it.cat.id)) {
+        porArea.set(it.cat.id, { titulo: it.cat.titulo, ok: 0, tot: 0 });
+      }
+      const stat = porArea.get(it.cat.id);
+      stat.tot += 1;
+      const resp = e.respuestas.get(it.card.id);
+      const ops = e.opcionesMap.get(it.card.id) || [];
+      const corrOp = ops.find((o) => o.esCorrecta);
+      if (resp && resp.esCorrecta) {
+        aciertos += 1;
+        stat.ok += 1;
+      } else {
+        errores.push({
+          item: it,
+          elegidaTxt: resp ? ops[resp.opcionIdx]?.texto || "—" : "Sin responder",
+          correctaTxt: corrOp?.texto || "—"
+        });
+      }
+    });
+
+    const pct = total > 0 ? Math.round((aciertos / total) * 100) : 0;
+    const aprobado = pct >= 70;
+    const durSeg = Math.max(1, Math.round((Date.now() - e.inicioMs) / 1000));
+
+    dom.entrenamientoBody.innerHTML = `
+      <div class="sim-report-banner ${aprobado ? "is-pass" : "is-fail"}">
+        <div>
+          <p style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;opacity:0.88;">
+            Resultado del Simulacro · ${escHtml(cursoNombre)}
+          </p>
+          <h2 style="font-size:1.6rem;margin:0.2rem 0;">${aprobado ? "✓ ¡Aprobado!" : "A reforzar antes del examen"}</h2>
+          <p style="font-size:0.9rem;opacity:0.92;">${aciertos} correctas de ${total} · Tiempo: ${formatoTimerSeg(durSeg)} · Umbral: 70%</p>
+        </div>
+        <div class="sim-report-score">${pct}%</div>
+      </div>
+
+      <h3 style="font-size:1.05rem;color:var(--deep-lake);margin-bottom:0.65rem;">Desglose por área</h3>
+      <div class="sim-areas-grid">
+        ${Array.from(porArea.values())
+          .map((a) => {
+            const apct = a.tot > 0 ? Math.round((a.ok / a.tot) * 100) : 0;
+            return `<div class="sim-area-card">
+              <div class="sim-area-card-head">
+                <span>${escHtml(a.titulo)}</span>
+                <span>${a.ok}/${a.tot} (${apct}%)</span>
+              </div>
+              <div class="mini-track"><div class="mini-fill" style="width:${apct}%"></div></div>
+            </div>`;
+          })
+          .join("")}
+      </div>
+
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.3rem;">
+        <button type="button" id="btn-sim-nuevo" class="btn btn-primary">Nuevo Simulacro</button>
+        ${errores.length ? `<button type="button" id="btn-sim-repasar-err" class="btn btn-outline">Repasar mis falladas (${obtenerFalladasFiltradasGlobal().length})</button>` : ""}
+        <button type="button" id="btn-sim-home" class="btn btn-ghost">Volver al inicio</button>
+      </div>
+
+      ${
+        errores.length
+          ? `<h3 style="font-size:1.05rem;color:var(--deep-lake);">Revisión de errores (${errores.length})</h3>
+             <div class="sim-review-list">
+               ${errores
+                 .map(
+                   (err) => `
+                   <div class="sim-review-item">
+                     <p class="sim-review-q">[${escHtml(err.item.cat.titulo)}] ${escHtml(err.item.card.pregunta)}</p>
+                     <p class="sim-review-ans"><strong>Tu respuesta:</strong> ${escHtml(err.elegidaTxt)} &middot; <strong style="color:var(--green-600);">Correcta:</strong> ${escHtml(err.correctaTxt)}</p>
+                     <p class="sim-review-exp">${escHtml(err.item.card.explicacion || "")}</p>
+                   </div>`
+                 )
+                 .join("")}
+             </div>`
+          : `<div class="quiz-feedback is-correct"><p class="quiz-feedback-titulo">✓ ¡Puntaje perfecto sin errores!</p></div>`
+      }
+    `;
+
+    dom.entrenamientoBody.querySelector("#btn-sim-nuevo")?.addEventListener("click", () => {
+      e.fase = "setup";
+      renderEntrenamiento();
+    });
+    dom.entrenamientoBody.querySelector("#btn-sim-repasar-err")?.addEventListener("click", () => abrirEntrenamiento("falladas", true));
+    dom.entrenamientoBody.querySelector("#btn-sim-home")?.addEventListener("click", () => mostrarHome(true));
+  }
+
   function registrarEventos() {
     if (dom.logoInicio) {
       dom.logoInicio.addEventListener("click", (event) => {
@@ -1401,18 +2327,101 @@
     }
 
     if (dom.btnVolverInicio) {
-      dom.btnVolverInicio.addEventListener("click", () => {
-        mostrarHome(true);
+      dom.btnVolverInicio.addEventListener("click", () => mostrarHome(true));
+    }
+
+    if (dom.btnEntrenamientoVolver) {
+      dom.btnEntrenamientoVolver.addEventListener("click", () => mostrarHome(true));
+    }
+
+    // Popover de progreso en navbar
+    if (dom.progresoGlobalBtn && dom.progresoPopover) {
+      dom.progresoGlobalBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const abrir = dom.progresoPopover.hidden;
+        cerrarMenusFlotantes();
+        dom.progresoPopover.hidden = !abrir;
+        dom.progresoGlobalBtn.setAttribute("aria-expanded", String(abrir));
       });
     }
 
-    if (Array.isArray(dom.filtroNivelBtns)) {
-      dom.filtroNivelBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          aplicarFiltroNivel(btn.dataset.nivelFiltro || "todos", true);
-        });
+    if (dom.btnPopoverSimulacro) {
+      dom.btnPopoverSimulacro.addEventListener("click", () => abrirEntrenamiento("simulacro", true));
+    }
+    if (dom.btnPopoverFalladas) {
+      dom.btnPopoverFalladas.addEventListener("click", () => abrirEntrenamiento("falladas", true));
+    }
+
+    // Acciones rápidas del Hero
+    if (dom.btnHeroSimulacro) {
+      dom.btnHeroSimulacro.addEventListener("click", () => abrirEntrenamiento("simulacro", true));
+    }
+    if (dom.btnHeroFalladas) {
+      dom.btnHeroFalladas.addEventListener("click", () => abrirEntrenamiento("falladas", true));
+    }
+    if (dom.btnHeroContinuar) {
+      dom.btnHeroContinuar.addEventListener("click", () => {
+        if (state.ultimoTema) {
+          state.subcategoriaActivaPorCat.set(state.ultimoTema.catId, state.ultimoTema.subId);
+          seleccionarCategoria(state.ultimoTema.catId, true);
+        }
       });
     }
+
+    // Menú Exportar Teoría (PDF vectorial HD dependiente del perfil)
+    if (dom.btnExportarPdf && dom.exportPdfDropdown) {
+      dom.btnExportarPdf.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const abrir = dom.exportPdfDropdown.hidden;
+        cerrarMenusFlotantes();
+        dom.exportPdfDropdown.hidden = !abrir;
+        dom.btnExportarPdf.setAttribute("aria-expanded", String(abrir));
+      });
+    }
+
+    const lanzarExport = (soloCatActiva, modoAlcance) => {
+      cerrarMenusFlotantes();
+      if (!window.HorizonteExportApuntes) return;
+      const cat = obtenerCategoriaActiva();
+      const categorias = soloCatActiva && cat ? [cat] : state.categorias;
+      const tituloDocumento = soloCatActiva && cat ? `Apuntes de ${cat.titulo}` : "Programa Completo de Apuntes Náuticos";
+      window.HorizonteExportApuntes.exportarTeoriaPDF({
+        categorias,
+        alcance: modoAlcance,
+        tituloDocumento
+      });
+    };
+
+    dom.btnExportCatPerfil?.addEventListener("click", () => lanzarExport(true, obtenerCursoPerfil()));
+    dom.btnExportCatTodo?.addEventListener("click", () => lanzarExport(true, "todos"));
+    dom.btnExportProgPerfil?.addEventListener("click", () => lanzarExport(false, obtenerCursoPerfil()));
+    dom.btnExportProgTodo?.addEventListener("click", () => lanzarExport(false, "todos"));
+
+    // Popover de Atajos de teclado
+    if (dom.btnAtajosInfo && dom.atajosPopover) {
+      dom.btnAtajosInfo.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const abrir = dom.atajosPopover.hidden;
+        cerrarMenusFlotantes();
+        dom.atajosPopover.hidden = !abrir;
+        dom.btnAtajosInfo.setAttribute("aria-expanded", String(abrir));
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      if (dom.exportPdfMenu && !dom.exportPdfMenu.contains(event.target) && dom.exportPdfDropdown && !dom.exportPdfDropdown.hidden) {
+        dom.exportPdfDropdown.hidden = true;
+        dom.btnExportarPdf?.setAttribute("aria-expanded", "false");
+      }
+      if (dom.progresoGlobalWrap && !dom.progresoGlobalWrap.contains(event.target) && dom.progresoPopover && !dom.progresoPopover.hidden) {
+        dom.progresoPopover.hidden = true;
+        dom.progresoGlobalBtn?.setAttribute("aria-expanded", "false");
+      }
+      if (dom.atajosPopover && !dom.atajosPopover.hidden && !event.target.closest(".atajos-popover-wrap")) {
+        dom.atajosPopover.hidden = true;
+        dom.btnAtajosInfo?.setAttribute("aria-expanded", "false");
+      }
+    });
 
     window.addEventListener("hashchange", () => {
       if (window.HorizonteAuth && !window.HorizonteAuth.isAuthenticated()) return;
@@ -1435,6 +2444,7 @@
     dom.btnReintentar.addEventListener("click", reintentarPreguntaActiva);
     dom.btnMezclar.addEventListener("click", mezclarMazoActivo);
     dom.btnReiniciar.addEventListener("click", reiniciarSubcategoriaActiva);
+    dom.btnSoloFalladas?.addEventListener("click", alternarSoloFalladasSub);
 
     if (dom.btnComprobarEtiquetado) {
       dom.btnComprobarEtiquetado.addEventListener("click", comprobarEtiquetado);
@@ -1467,15 +2477,65 @@
     }
 
     document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        cerrarMenusFlotantes();
+        return;
+      }
       if (
         window.HorizonteAuth &&
         (!window.HorizonteAuth.isAuthenticated() || window.HorizonteAuth.isModalOpen())
       ) {
         return;
       }
-      if (state.vistaActual !== "estudio" || state.modoActivo !== "practica") return;
       const tag = event.target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      // Atajos en Simulacro / Repaso global de falladas
+      if (state.vistaActual === "entrenamiento" && state.entrenamiento.fase === "activo") {
+        const e = state.entrenamiento;
+        const item = e.preguntas[e.indice];
+        if (!item) return;
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          e.indice = (e.indice + 1) % e.preguntas.length;
+          renderEntrenamiento();
+          return;
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          e.indice = (e.indice - 1 + e.preguntas.length) % e.preguntas.length;
+          renderEntrenamiento();
+          return;
+        }
+        if (event.key === "Enter" && e.respuestas.has(item.card.id)) {
+          event.preventDefault();
+          if (e.indice < e.preguntas.length - 1) {
+            e.indice += 1;
+            renderEntrenamiento();
+          }
+          return;
+        }
+        const tecla = event.key.toLowerCase();
+        if (item.card.tipo === "vof") {
+          if (tecla === "v" || tecla === "1") {
+            event.preventDefault();
+            responderEntrenamiento(0);
+          } else if (tecla === "f" || tecla === "2") {
+            event.preventDefault();
+            responderEntrenamiento(1);
+          }
+        } else {
+          const mapaMc = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+          if (Object.prototype.hasOwnProperty.call(mapaMc, tecla)) {
+            event.preventDefault();
+            responderEntrenamiento(mapaMc[tecla]);
+          }
+        }
+        return;
+      }
+
+      // Atajos en Modo Práctica
+      if (state.vistaActual !== "estudio" || state.modoActivo !== "practica") return;
 
       if (event.key === "ArrowRight") {
         event.preventDefault();
@@ -1489,10 +2549,23 @@
       }
 
       const sub = obtenerSubcategoriaActiva();
-      if (!sub) return;
+      if (!sub || sub.tipoEspecial === "meteo15") return;
       const mazo = state.mazos.get(sub.id) || [];
       const pregunta = mazo[state.indiceTarjeta.get(sub.id) || 0];
-      if (!pregunta || pregunta.tipo === "etiquetado" || state.respuestasSesion.has(pregunta.id)) return;
+      if (!pregunta) return;
+
+      const yaRespondida = state.respuestasSesion.has(pregunta.id);
+      if (event.key === "Enter" && yaRespondida) {
+        event.preventDefault();
+        cambiarTarjeta(1);
+        return;
+      }
+      if (event.key.toLowerCase() === "r" && yaRespondida) {
+        event.preventDefault();
+        reintentarPreguntaActiva();
+        return;
+      }
+      if (pregunta.tipo === "etiquetado" || yaRespondida) return;
 
       const tecla = event.key.toLowerCase();
       if (pregunta.tipo === "vof") {
@@ -1550,6 +2623,7 @@
 
       state.respuestasSesion.clear();
       state.opcionesOrdenadas.clear();
+      cargarDatosLocalesUsuario();
 
       if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
         state.dominadas = await window.HorizonteAuth.loadProgress(state.cardMetaById);
@@ -1586,8 +2660,18 @@
         aplicarFiltroNivel(curso === "timonel" ? "timonel" : "todos", true);
       });
     }
+    if (typeof window.HorizonteAuth.onNavZoneChange === "function") {
+      window.HorizonteAuth.onNavZoneChange((zona) => {
+        if (window.HorizonteMeteoAsistente) {
+          window.HorizonteMeteoAsistente.sincronizarZonaDesdePerfil(zona);
+        }
+      });
+    }
     window.HorizonteAuth.onSignOut(() => {
+      detenerTimerSimulacro();
       state.dominadas.clear();
+      state.falladas.clear();
+      state.prevScores.clear();
       state.respuestasSesion.clear();
       state.opcionesOrdenadas.clear();
       state.vistaActual = "home";

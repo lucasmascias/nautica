@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 285" width="820" height="285" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#116268"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="285" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Cumulonimbus y Turbonada -->
+  <rect x="14" y="14" width="256" height="257" rx="8" fill="#f7fbfc" stroke="#c5d6dc" stroke-width="1.2"/>
+  <text x="142" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">1. Cumulonimbus y Turbonada</text>
+  <!-- Anvil cloud -->
+  <path d="M 62 132 C 48 118 56 96 76 90 C 78 62 124 52 178 56 C 216 58 232 68 220 84 C 200 92 178 92 172 112 C 178 124 166 134 148 134 L 74 134 Z" fill="#475569" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="136" y="79" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Yunque (Cb)</text>
+  <!-- Lightning + Rain + Downburst -->
+  <polyline points="116,134 108,154 118,154 108,176" fill="none" stroke="#facc15" stroke-width="2.4"/>
+  <path d="M 146 136 L 146 184 Q 146 196 184 196" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-d)"/>
+  <path d="M 136 136 L 136 184 Q 136 196 94 196" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-d)"/>
+  <line x1="30" y1="204" x2="254" y2="204" stroke="#116268" stroke-width="2"/>
+  <text x="142" y="192" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">Ráfaga descendente</text>
+  <text x="142" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#0a2030">Ráfagas súbitas &gt; 35 kt · Rayos</text>
+  <text x="142" y="240" text-anchor="middle" font-size="9.2" fill="#4b6273">Rizar ANTES de que llegue la base oscura</text>
+  <text x="142" y="255" text-anchor="middle" font-size="9.2" fill="#4b6273">Apagar electrónica expuesta si hay rayos</text>
+
+  <!-- Panel 2: Nube Roll / Arcus (Pampero) -->
+  <rect x="282" y="14" width="256" height="257" rx="8" fill="#f7fbfc" stroke="#c5d6dc" stroke-width="1.2"/>
+  <text x="410" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#d96b1f">2. Nube Roll / Arcus (Pampero)</text>
+  <!-- Dark roll tube cloud -->
+  <path d="M 304 94 Q 410 74 516 94 Q 524 114 512 126 Q 410 112 308 126 Q 296 114 304 94 Z" fill="#334155" stroke="#0f172a" stroke-width="1.4"/>
+  <path d="M 326 106 Q 410 94 494 106" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="410" y="109" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Cigarro / Rodillo oscuro bajo</text>
+  <!-- Sudden gust front arrow -->
+  <path d="M 332 162 L 486 162" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-d)"/>
+  <text x="410" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">Rotación violenta al SW (5–15 min)</text>
+  <line x1="298" y1="204" x2="522" y2="204" stroke="#116268" stroke-width="2"/>
+  <text x="410" y="191" text-anchor="middle" font-size="9.5" fill="#11354a" font-weight="700">Línea de espuma avanzando sobre el río</text>
+  <text x="410" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#0a2030">Señal visual clásica del Pampero</text>
+  <text x="410" y="240" text-anchor="middle" font-size="9.2" fill="#4b6273">Bajar velas / preparar motor de inmediato</text>
+  <text x="410" y="255" text-anchor="middle" font-size="9.2" fill="#4b6273">Luego refresca y cae el nivel del río</text>
+
+  <!-- Panel 3: Niebla (Advección vs Radiación) -->
+  <rect x="550" y="14" width="256" height="257" rx="8" fill="#f7fbfc" stroke="#c5d6dc" stroke-width="1.2"/>
+  <text x="678" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#116268">3. Niebla (&lt; 1 km visibilidad)</text>
+  <!-- Fog layers over cold water -->
+  <rect x="568" y="160" width="220" height="44" fill="#bce6f5" stroke="#167a80" stroke-width="1.2"/>
+  <text x="678" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#0c444a">Agua fría (Río / Mar)</text>
+  <g stroke="#94a3b8" stroke-width="6" stroke-linecap="round" opacity="0.65">
+    <line x1="580" y1="126" x2="774" y2="126"/>
+    <line x1="592" y1="140" x2="762" y2="140"/>
+    <line x1="576" y1="152" x2="778" y2="152"/>
+  </g>
+  <line x1="584" y1="92" x2="758" y2="92" stroke="#116268" stroke-width="2.4" marker-end="url(#arr-w)"/>
+  <text x="678" y="82" text-anchor="middle" font-size="9.8" font-weight="700" fill="#116268">Aire cálido y húmedo (Advección)</text>
+  <text x="678" y="112" text-anchor="middle" font-size="9" fill="#334155">Se enfría al tocar el agua y condensa</text>
+  <text x="678" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#0a2030">Advección (en río) · Radiación (costa)</text>
+  <text x="678" y="240" text-anchor="middle" font-size="9.2" fill="#4b6273">Velocidad de seguridad · Señales acústicas</text>
+  <text x="678" y="255" text-anchor="middle" font-size="9.2" fill="#4b6273">Vigía permanente · Luces encendidas</text>
+</svg>

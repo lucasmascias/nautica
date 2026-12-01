@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=13">
-  <link rel="stylesheet" href="planificador/planificador.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="planificador/planificador.css?v=7">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -86,8 +86,30 @@
       </nav>
 
       <div class="nav-actions">
-        <div id="progreso-global" class="nav-progreso" aria-label="Progreso total de estudio">
-          <span id="progreso-global-texto">0 / 0 sabidas</span>
+        <div id="progreso-global-wrap" class="nav-progreso-wrap">
+          <button
+            id="progreso-global"
+            type="button"
+            class="nav-progreso"
+            aria-label="Progreso total de estudio, ver desglose por área"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="progreso-popover"
+          >
+            <span id="progreso-global-texto">0 / 0 sabidas</span>
+            <span id="progreso-global-pct" class="nav-progreso-pct">0%</span>
+          </button>
+          <div id="progreso-popover" class="progreso-popover" role="region" aria-label="Desglose de progreso por área" hidden>
+            <div class="progreso-popover-head">
+              <strong>Avance por área</strong>
+              <span id="progreso-popover-curso" class="progreso-popover-curso"></span>
+            </div>
+            <div id="progreso-popover-lista" class="progreso-popover-lista"></div>
+            <div class="progreso-popover-actions">
+              <button id="btn-popover-falladas" type="button" class="btn-mini-action" hidden>Repasar falladas</button>
+              <button id="btn-popover-simulacro" type="button" class="btn-mini-action btn-mini-primary">Simulacro de examen</button>
+            </div>
+          </div>
         </div>
 
         <div id="user-menu" class="user-menu">
@@ -112,15 +134,30 @@
             <div class="user-dropdown-header">
               <p id="dropdown-user-name" class="dropdown-user-name"></p>
               <p id="dropdown-user-email" class="dropdown-user-email"></p>
-              <div class="dropdown-meta-row">
-                <span class="dropdown-meta-label">Curso:</span>
-                <strong id="dropdown-curso-actual">Sin definir</strong>
-              </div>
               <p id="dropdown-sync-status" class="dropdown-sync-status" data-state="ok">Progreso sincronizado en la nube</p>
             </div>
+
+            <div class="dropdown-section">
+              <div class="dropdown-section-label">
+                <span>Foco de estudio</span>
+                <strong id="dropdown-curso-actual">Sin definir</strong>
+              </div>
+              <div class="dropdown-curso-switch" role="group" aria-label="Seleccionar foco de estudio">
+                <button type="button" class="dropdown-curso-opt" data-dropdown-course="timonel" aria-pressed="false">Timonel</button>
+                <button type="button" class="dropdown-curso-opt" data-dropdown-course="patron" aria-pressed="false">Patrón</button>
+              </div>
+            </div>
+
+            <div class="dropdown-section">
+              <label for="dropdown-nav-zone" class="dropdown-section-label">
+                <span>Zona de navegación</span>
+              </label>
+              <select id="dropdown-nav-zone" class="dropdown-zone-select" aria-label="Zona de navegación predeterminada"></select>
+            </div>
+
             <div class="user-dropdown-actions">
               <button id="btn-cambiar-curso" type="button" class="dropdown-item" role="menuitem">
-                Cambiar curso (Timonel / Patrón)
+                Ver detalle de cursos (Timonel / Patrón)
               </button>
               <button id="btn-cerrar-sesion" type="button" class="dropdown-item dropdown-item-danger" role="menuitem">
                 Cerrar sesión
@@ -149,15 +186,22 @@
       <section class="hero">
         <div class="container hero-content">
           <p class="hero-eyebrow">Programa oficial · Timonel y Patrón de Yate</p>
-          <div id="hero-curso-badge" class="hero-curso-pill" hidden>
-            <span id="hero-curso-texto">Objetivo actual: Timonel de Yate</span>
-            <button id="btn-hero-cambiar-curso" type="button" class="hero-curso-cambiar">Cambiar</button>
-          </div>
           <h1>Estudiá náutica con estructura clara y práctica activa</h1>
           <p class="hero-description">
-            Recorré las 5 áreas oficiales y sus 30 temas en <strong>Modo Apunte</strong> con fórmulas y reglas
-            mnemotécnicas, o entrená para el examen con preguntas <strong>Multiple Choice</strong> y <strong>Verdadero / Falso</strong> en <strong>Modo Práctica</strong>.
+            Recorré las 5 áreas oficiales y sus 30 temas en <strong>Modo Apunte</strong> con diagramas, fórmulas y reglas
+            mnemotécnicas, o entrená para el examen en <strong>Modo Práctica</strong> y <strong>Simulacro</strong>.
           </p>
+          <div class="hero-quick-actions">
+            <button id="btn-hero-continuar" type="button" class="hero-action-btn hero-action-ghost" hidden>
+              Continuar donde dejaste &rarr;
+            </button>
+            <button id="btn-hero-simulacro" type="button" class="hero-action-btn hero-action-primary">
+              Simulacro de examen
+            </button>
+            <button id="btn-hero-falladas" type="button" class="hero-action-btn hero-action-warn" hidden>
+              Repasar falladas (<span id="hero-falladas-count">0</span>)
+            </button>
+          </div>
         </div>
       </section>
 
@@ -192,26 +236,46 @@
             &larr; Volver al inicio
           </button>
           <div class="estudio-topbar-right">
-            <a
-              id="btn-exportar-pdf"
-              class="btn-export-pdf"
-              href="assets/apuntes/apuntes-navegacion-todos.pdf"
-              download="Horizonte-Nautico-Apuntes-navegacion-Completo.pdf"
-              target="_blank"
-              rel="noopener"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="12" y1="18" x2="12" y2="12"></line>
-                <polyline points="9 15 12 18 15 15"></polyline>
-              </svg>
-              <span id="btn-exportar-pdf-texto">Exportar PDF</span>
-            </a>
-            <div id="filtro-nivel-group" class="nivel-filtro-group" role="group" aria-label="Filtrar preguntas por nivel de curso">
-              <button type="button" class="nivel-filtro-btn is-active" data-nivel-filtro="todos">Todo (Patrón)</button>
-              <button type="button" class="nivel-filtro-btn" data-nivel-filtro="timonel">Solo Timonel</button>
-              <button type="button" class="nivel-filtro-btn" data-nivel-filtro="patron">Solo Patrón</button>
+            <div id="export-pdf-menu" class="export-pdf-menu">
+              <button
+                id="btn-exportar-pdf"
+                type="button"
+                class="btn-export-pdf"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="export-pdf-dropdown"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span id="btn-exportar-pdf-texto">Exportar Teoría (PDF)</span>
+                <svg class="export-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="export-pdf-dropdown" class="export-pdf-dropdown" role="menu" hidden>
+                <p id="export-pdf-scope-hint" class="export-dropdown-hint">Exportación vectorial HD · sin cortes de página</p>
+                <button id="btn-export-cat-perfil" type="button" class="export-dropdown-item" role="menuitem">
+                  <strong id="export-opt-perfil-titulo">Solo Patrón (exclusivos)</strong>
+                  <small id="export-opt-perfil-desc">Solo los bloques y temas exclusivos de tu curso</small>
+                </button>
+                <button id="btn-export-cat-todo" type="button" class="export-dropdown-item" role="menuitem">
+                  <strong id="export-opt-todo-titulo">Todo (Timonel + Patrón)</strong>
+                  <small id="export-opt-todo-desc">Apunte completo de esta área con todos los diagramas</small>
+                </button>
+                <div class="export-dropdown-divider" aria-hidden="true"></div>
+                <button id="btn-export-programa-perfil" type="button" class="export-dropdown-item export-dropdown-item-subtle" role="menuitem">
+                  <strong id="export-opt-prog-perfil-titulo">Programa completo · Solo Patrón</strong>
+                  <small>Las 5 áreas juntas en un solo documento PDF HD</small>
+                </button>
+                <button id="btn-export-programa-todo" type="button" class="export-dropdown-item export-dropdown-item-subtle" role="menuitem">
+                  <strong>Programa completo · Todo (5 áreas)</strong>
+                  <small>Manual completo de Timonel y Patrón listo para imprimir</small>
+                </button>
+              </div>
             </div>
             <span id="categoria-activa-progreso" class="metrica-pill metrica-exito"></span>
           </div>
@@ -303,16 +367,38 @@
             </div>
           </div>
 
+          <!-- Vista especial: Asistente Meteorológico 15 Días (subcategoría en Meteorología) -->
+          <div id="vista-meteo-asistente" class="vista-contenido" hidden></div>
+
           <!-- Vista 2: Modo Práctica (Multiple Choice y Verdadero / Falso) -->
           <div id="vista-practica" class="vista-contenido" role="tabpanel" aria-labelledby="tab-practica" hidden>
             <div class="practica-barra">
               <div class="practica-metricas">
                 <span id="flashcard-contador" class="metrica-pill">Pregunta 1 de 4</span>
                 <span id="flashcard-dominadas" class="metrica-pill metrica-exito">Dominadas: 0 / 4</span>
+                <span id="flashcard-anterior" class="metrica-pill metrica-anterior" hidden>Anterior: 0%</span>
               </div>
               <div class="practica-utilidades">
+                <button id="btn-solo-falladas" type="button" class="btn btn-ghost btn-falladas-toggle" hidden>
+                  Solo falladas (<span id="sub-falladas-count">0</span>)
+                </button>
                 <button id="btn-mezclar" type="button" class="btn btn-ghost">Mezclar</button>
-                <button id="btn-reiniciar" type="button" class="btn btn-ghost">Reiniciar tema</button>
+                <button id="btn-reiniciar" type="button" class="btn btn-ghost btn-reiniciar-sub">Reiniciar tema</button>
+                <div class="atajos-popover-wrap">
+                  <button id="btn-atajos-info" type="button" class="btn btn-ghost btn-atajos-info" aria-expanded="false" aria-controls="atajos-popover" title="Ver atajos de teclado">
+                    ? Atajos
+                  </button>
+                  <div id="atajos-popover" class="atajos-popover" role="region" aria-label="Atajos de teclado" hidden>
+                    <p class="atajos-popover-titulo">Atajos en Modo Práctica</p>
+                    <ul>
+                      <li><span><kbd>1</kbd>–<kbd>4</kbd> o <kbd>A</kbd>–<kbd>D</kbd></span><span>Elegir opción Multiple Choice</span></li>
+                      <li><span><kbd>V</kbd> / <kbd>F</kbd></span><span>Responder Verdadero / Falso</span></li>
+                      <li><span><kbd>Enter</kbd></span><span>Siguiente pregunta (tras responder)</span></li>
+                      <li><span><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></span><span>Ir a pregunta anterior / siguiente</span></li>
+                      <li><span><kbd>R</kbd></span><span>Reintentar pregunta respondida</span></li>
+                    </ul>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -368,7 +454,7 @@
             </div>
 
             <div id="flashcard-indicadores" class="indicadores" aria-label="Selección directa de preguntas"></div>
-            <p class="atajos-ayuda">Atajos de teclado: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> responder &middot; <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> cambiar pregunta</p>
+            <p class="atajos-ayuda">Atajos de teclado: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> responder &middot; <kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar &middot; <kbd>R</kbd> reintentar</p>
           </div>
         </div>
       </div>
@@ -376,6 +462,21 @@
 
     <!-- Vista 3: 6ta Solapa — Planificá tu Viaje (Carta GPS, Estima, Mareas y Derrotero) -->
     <section id="planificador-panel" class="plan-section" aria-live="polite" hidden></section>
+
+    <!-- Vista 4: Simulacro de Examen y Repaso Global de Falladas -->
+    <section id="entrenamiento-panel" class="estudio-section" aria-live="polite" hidden>
+      <div class="container">
+        <div class="estudio-topbar">
+          <button id="btn-entrenamiento-volver" type="button" class="btn-volver-inicio">
+            &larr; Volver al inicio
+          </button>
+          <div class="estudio-topbar-right">
+            <span id="entrenamiento-badge-meta" class="metrica-pill"></span>
+          </div>
+        </div>
+        <div id="entrenamiento-body" class="workspace-card entrenamiento-card"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -437,14 +538,16 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <script src="supabase-config.js?v=10" defer></script>
-  <script src="auth.js?v=11" defer></script>
+  <script src="auth.js?v=12" defer></script>
+  <script src="exportador-apuntes.js?v=1" defer></script>
+  <script src="meteo-asistente.js?v=1" defer></script>
   <script src="planificador/estima.js?v=2" defer></script>
   <script src="planificador/ruteo.js?v=2" defer></script>
-  <script src="planificador/carta-shn.js?v=4" defer></script>
+  <script src="planificador/carta-shn.js?v=5" defer></script>
   <script src="planificador/meteo.js?v=2" defer></script>
   <script src="planificador/storage.js?v=1" defer></script>
-  <script src="planificador/exportador.js?v=4" defer></script>
-  <script src="planificador/planificador.js?v=8" defer></script>
-  <script src="app.js?v=17" defer></script>
+  <script src="planificador/exportador.js?v=5" defer></script>
+  <script src="planificador/planificador.js?v=9" defer></script>
+  <script src="app.js?v=18" defer></script>
 </body>
 </html>

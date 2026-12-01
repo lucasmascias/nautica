@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 285" width="820" height="285" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="820" height="285" rx="10" fill="#ffffff"/>
+
+  <!-- Left Panel: Ciclo de vida de una Baja Frontal (HS) -->
+  <rect x="14" y="14" width="430" height="257" rx="8" fill="#f7fbfc" stroke="#c5d6dc" stroke-width="1.2"/>
+  <text x="229" y="37" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0a2030">Ciclo de Vida de una Depresión Frontal (Hemisferio Sur)</text>
+
+  <!-- 4 stages -->
+  <g>
+    <!-- Stage 1 -->
+    <rect x="28" y="50" width="192" height="98" rx="6" fill="#ffffff" stroke="#c5d6dc"/>
+    <text x="124" y="66" text-anchor="middle" font-size="10.2" font-weight="800" fill="#11354a">1. Frente Estacionario</text>
+    <line x1="42" y1="100" x2="206" y2="100" stroke="#11354a" stroke-width="2"/>
+    <polygon points="84,100 92,90 100,100" fill="#0284c7"/>
+    <path d="M 140 100 A 7 7 0 0 0 154 100 Z" fill="#dc2626"/>
+    <text x="124" y="84" text-anchor="middle" font-size="9.2" fill="#dc2626" font-weight="700">Aire Cálido (Norte)</text>
+    <text x="124" y="122" text-anchor="middle" font-size="9.2" fill="#0284c7" font-weight="700">Aire Frío (Sur)</text>
+    <text x="124" y="139" text-anchor="middle" font-size="8.6" fill="#4b6273">Contraste térmico listo</text>
+
+    <!-- Stage 2 -->
+    <rect x="234" y="50" width="196" height="98" rx="6" fill="#ffffff" stroke="#c5d6dc"/>
+    <text x="332" y="66" text-anchor="middle" font-size="10.2" font-weight="800" fill="#11354a">2. Formación de Onda (B)</text>
+    <path d="M 248 112 Q 300 108 332 88 Q 364 108 416 112" fill="none" stroke="#116268" stroke-width="2"/>
+    <circle cx="332" cy="88" r="10" fill="#dc2626"/>
+    <text x="332" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">B</text>
+    <text x="332" y="126" text-anchor="middle" font-size="8.8" fill="#4b6273">Cae la presión en el vértice</text>
+    <text x="332" y="139" text-anchor="middle" font-size="8.8" fill="#4b6273">Giro horario en HS</text>
+
+    <!-- Stage 3 -->
+    <rect x="28" y="158" width="192" height="100" rx="6" fill="#ffffff" stroke="#c5d6dc"/>
+    <text x="124" y="174" text-anchor="middle" font-size="10.2" font-weight="800" fill="#11354a">3. Baja Madura (Frentes)</text>
+    <circle cx="124" cy="202" r="10" fill="#dc2626"/>
+    <text x="124" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">B</text>
+    <path d="M 116 208 Q 86 220 56 236" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+    <path d="M 132 208 Q 162 216 196 226" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+    <text x="72" y="248" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0284c7">F. Frío (rápido)</text>
+    <text x="174" y="248" text-anchor="middle" font-size="8.6" font-weight="700" fill="#dc2626">F. Cálido</text>
+
+    <!-- Stage 4 -->
+    <rect x="234" y="158" width="196" height="100" rx="6" fill="#ffffff" stroke="#c5d6dc"/>
+    <text x="332" y="174" text-anchor="middle" font-size="10.2" font-weight="800" fill="#6d28d9">4. Oclusión y Disipación</text>
+    <circle cx="332" cy="198" r="10" fill="#6d28d9"/>
+    <text x="332" y="202" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">B</text>
+    <path d="M 332 208 Q 340 220 356 228" fill="none" stroke="#6d28d9" stroke-width="2.8"/>
+    <path d="M 356 228 L 320 242" fill="none" stroke="#0284c7" stroke-width="2"/>
+    <path d="M 356 228 L 396 238" fill="none" stroke="#dc2626" stroke-width="2"/>
+    <text x="332" y="250" text-anchor="middle" font-size="8.6" fill="#4b6273">El frente frío alcanza al cálido</text>
+  </g>
+
+  <!-- Right Panel: Referencia de Plano Vélico según viento -->
+  <rect x="456" y="14" width="350" height="257" rx="8" fill="#f7fbfc" stroke="#c5d6dc" stroke-width="1.2"/>
+  <text x="631" y="37" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0a2030">Reducción de Plano Vélico (Referencia)</text>
+
+  <!-- 3 Sailboat trim icons -->
+  <g transform="translate(476, 56)">
+    <!-- 10-16 kt -->
+    <rect x="0" y="0" width="98" height="174" rx="6" fill="#ffffff" stroke="#b8dce0"/>
+    <text x="49" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#137356">≤ 15 kt</text>
+    <line x1="48" y1="30" x2="48" y2="112" stroke="#11354a" stroke-width="2"/>
+    <polygon points="49,32 82,106 49,106" fill="#167a80" opacity="0.85"/>
+    <polygon points="46,38 16,106 46,106" fill="#8adadd" opacity="0.9"/>
+    <path d="M 18 112 L 80 112 L 72 122 L 24 122 Z" fill="#11354a"/>
+    <text x="49" y="140" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0a2030">Todo paño</text>
+    <text x="49" y="154" text-anchor="middle" font-size="8.5" fill="#4b6273">Mayor entera</text>
+    <text x="49" y="165" text-anchor="middle" font-size="8.5" fill="#4b6273">+ Genoa</text>
+
+    <!-- 16-23 kt -->
+    <rect x="106" y="0" width="98" height="174" rx="6" fill="#ffffff" stroke="#ef9a56"/>
+    <text x="155" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#d96b1f">16–23 kt</text>
+    <line x1="154" y1="30" x2="154" y2="112" stroke="#11354a" stroke-width="2"/>
+    <polygon points="155,48 184,106 155,106" fill="#d96b1f" opacity="0.85"/>
+    <polygon points="152,54 128,106 152,106" fill="#fde4cf"/>
+    <path d="M 124 112 L 186 112 L 178 122 L 130 122 Z" fill="#11354a"/>
+    <text x="155" y="140" text-anchor="middle" font-size="9.2" font-weight="700" fill="#9a3412">1º / 2º Rizo</text>
+    <text x="155" y="154" text-anchor="middle" font-size="8.5" fill="#4b6273">Mayor rizada</text>
+    <text x="155" y="165" text-anchor="middle" font-size="8.5" fill="#4b6273">+ Foque chico</text>
+
+    <!-- >24 kt -->
+    <rect x="212" y="0" width="98" height="174" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="261" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#b91c1c">≥ 25 kt</text>
+    <line x1="260" y1="30" x2="260" y2="112" stroke="#11354a" stroke-width="2"/>
+    <polygon points="261,68 282,106 261,106" fill="#dc2626" opacity="0.82"/>
+    <polygon points="258,72 242,106 258,106" fill="#fecaca"/>
+    <path d="M 230 112 L 292 112 L 284 122 L 236 122 Z" fill="#11354a"/>
+    <text x="261" y="140" text-anchor="middle" font-size="9.2" font-weight="700" fill="#991b1b">Mal tiempo</text>
+    <text x="261" y="154" text-anchor="middle" font-size="8.5" fill="#4b6273">2º/3º Rizo</text>
+    <text x="261" y="165" text-anchor="middle" font-size="8.5" fill="#4b6273">+ Tormentín</text>
+  </g>
+  <text x="631" y="254" text-anchor="middle" font-size="9.8" font-weight="700" fill="#116268">Regla de oro: si pensás "¿tendría que tomar un rizo?", ya es hora de tomarlo.</text>
+</svg>

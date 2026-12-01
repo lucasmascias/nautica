@@ -12,26 +12,27 @@
 
 /* Botón destacado de 6ta solapa en navbar y Home */
 .nav-cat-btn-plan {
-  border: 1px solid rgba(255, 151, 70, 0.45);
-  color: #fff2e6;
+  border: 1px solid rgba(138, 218, 221, 0.4);
+  color: #d8f4f5;
 }
 
 .nav-cat-btn-plan:hover {
-  background-color: rgba(234, 112, 25, 0.28);
+  background-color: rgba(34, 153, 159, 0.28);
 }
 
 .categoria-card-plan {
-  border: 2px solid rgba(234, 112, 25, 0.45);
-  background: linear-gradient(155deg, #ffffff 0%, #fff8f2 100%);
+  border: 1.5px solid rgba(22, 122, 128, 0.45);
+  border-top: 4px solid var(--teal-600);
+  background: linear-gradient(155deg, #ffffff 0%, #eff8f8 100%);
 }
 
 .categoria-card-plan .categoria-icono {
-  background: var(--navy-900);
-  color: var(--kayak-paddle);
+  background: var(--teal-900);
+  color: #8ce0e2;
 }
 
 .categoria-card-plan .categoria-badge-count {
-  background: var(--safety-buoy);
+  background: var(--teal-700);
   color: #fff;
 }
 
@@ -208,12 +209,12 @@
 }
 
 .plan-btn-primary {
-  background: var(--safety-buoy);
+  background: var(--teal-700);
   color: #fff;
 }
 
 .plan-btn-primary:hover {
-  background: #d36110;
+  background: var(--teal-900);
 }
 
 .plan-btn-navy {

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 295" width="820" height="295" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="820" height="295" rx="10" fill="#ffffff"/>
+  <rect x="12" y="12" width="796" height="271" rx="8" fill="#f7fbfc" stroke="#c5d6dc" stroke-width="1.2"/>
+
+  <text x="410" y="36" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0a2030">Equipo de Seguridad, Salvamento y Pirotecnia Reglamentaria</text>
+  <text x="410" y="53" text-anchor="middle" font-size="10.4" fill="#4b6273">Uso correcto, alcance visual y reglas clave de disparo (siempre por SOTAVENTO y controlando fecha de vencimiento)</text>
+
+  <!-- Row 1: 3 Pyrotechnics -->
+  <g transform="translate(26, 66)">
+    <!-- Bengala de mano -->
+    <rect x="0" y="0" width="246" height="96" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.3"/>
+    <rect x="14" y="22" width="20" height="52" rx="3" fill="#dc2626"/>
+    <circle cx="24" cy="18" r="10" fill="#ef4444" opacity="0.35"/>
+    <circle cx="24" cy="18" r="5" fill="#fef08a"/>
+    <text x="48" y="25" font-size="11.2" font-weight="800" fill="#991b1b">Bengala de Mano Roja</text>
+    <text x="48" y="42" font-size="9.4" fill="#12283a">• Uso: día y noche (cercana)</text>
+    <text x="48" y="57" font-size="9.4" fill="#12283a">• Alcance: ~3–5 MN · Dura ~60 s</text>
+    <text x="48" y="72" font-size="9.2" font-weight="700" fill="#4b6273">Sostener brazo extendido a sotavento</text>
+    <text x="48" y="85" font-size="9.2" fill="#4b6273">fuera de la borda (evita chispas)</text>
+
+    <!-- Cohete paracaídas -->
+    <rect x="261" y="0" width="246" height="96" rx="7" fill="#ffffff" stroke="#ef9a56" stroke-width="1.3"/>
+    <path d="M 276 26 Q 288 12 300 26 Z" fill="#d96b1f"/>
+    <line x1="278" y1="26" x2="288" y2="42" stroke="#475569" stroke-width="1"/>
+    <line x1="298" y1="26" x2="288" y2="42" stroke="#475569" stroke-width="1"/>
+    <circle cx="288" cy="46" r="6" fill="#ef4444"/>
+    <text x="312" y="25" font-size="11.2" font-weight="800" fill="#9a3412">Cohete con Paracaídas</text>
+    <text x="312" y="42" font-size="9.4" fill="#12283a">• Uso: larga distancia (noche/día)</text>
+    <text x="312" y="57" font-size="9.4" fill="#12283a">• Altura ~300 m · Alcance 20–25 MN</text>
+    <text x="312" y="72" font-size="9.2" font-weight="700" fill="#4b6273">Disparar vertical o levemente a</text>
+    <text x="312" y="85" font-size="9.2" fill="#4b6273">sotavento · Dura ~40 s descendiendo</text>
+
+    <!-- Señal fumígena naranja -->
+    <rect x="522" y="0" width="246" height="96" rx="7" fill="#ffffff" stroke="#f6ad55" stroke-width="1.3"/>
+    <rect x="536" y="48" width="24" height="32" rx="3" fill="#ea580c"/>
+    <path d="M 548 44 Q 542 28 556 22 Q 568 18 564 10" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+    <text x="574" y="25" font-size="11.2" font-weight="800" fill="#c2410c">Señal Fumígena Naranja</text>
+    <text x="574" y="42" font-size="9.4" fill="#12283a">• Uso: EXCLUSIVO DE DÍA</text>
+    <text x="574" y="57" font-size="9.4" fill="#12283a">• Flota en el agua · Dura ~3 min</text>
+    <text x="574" y="72" font-size="9.2" font-weight="700" fill="#4b6273">Arrojar al agua por sotavento;</text>
+    <text x="574" y="85" font-size="9.2" fill="#4b6273">indica posición y dirección de viento</text>
+  </g>
+
+  <!-- Row 2: 3 Life-saving & Comms -->
+  <g transform="translate(26, 174)">
+    <!-- Chaleco DAF -->
+    <rect x="0" y="0" width="246" height="94" rx="7" fill="#ffffff" stroke="#8adadd" stroke-width="1.3"/>
+    <path d="M 16 26 L 26 20 L 34 28 L 42 20 L 52 26 L 50 70 L 18 70 Z" fill="#f97316" stroke="#11354a" stroke-width="1.4"/>
+    <rect x="28" y="34" width="12" height="10" fill="#ffffff" opacity="0.8"/>
+    <text x="64" y="25" font-size="11.2" font-weight="800" fill="#0c444a">Chaleco Salvavidas (DAF)</text>
+    <text x="64" y="42" font-size="9.4" fill="#12283a">• 1 por persona a bordo + silbato</text>
+    <text x="64" y="57" font-size="9.4" fill="#12283a">• Cintas reflectivas y luz de posición</text>
+    <text x="64" y="72" font-size="9.2" fill="#4b6273">Debe dar vuelta boca arriba a una</text>
+    <text x="64" y="85" font-size="9.2" fill="#4b6273">persona inconsciente (cuello flotante)</text>
+
+    <!-- Aro salvavidas -->
+    <rect x="261" y="0" width="246" height="94" rx="7" fill="#ffffff" stroke="#8adadd" stroke-width="1.3"/>
+    <circle cx="290" cy="48" r="19" fill="none" stroke="#ea580c" stroke-width="8"/>
+    <circle cx="290" cy="48" r="19" fill="none" stroke="#ffffff" stroke-width="8" stroke-dasharray="6 24"/>
+    <text x="322" y="25" font-size="11.2" font-weight="800" fill="#0c444a">Aro Salvavidas + Rabiza</text>
+    <text x="322" y="42" font-size="9.4" fill="#12283a">• Al alcance inmediato en popa/banda</text>
+    <text x="322" y="57" font-size="9.4" fill="#12283a">• Rabiza flotante de 27,5 m + luz</text>
+    <text x="322" y="72" font-size="9.2" fill="#4b6273">Primer elemento a lanzar ante MOB</text>
+    <text x="322" y="85" font-size="9.2" fill="#4b6273">(marca visual + flotabilidad)</text>
+
+    <!-- VHF 16 + EPIRB -->
+    <rect x="522" y="0" width="246" height="94" rx="7" fill="#ffffff" stroke="#8adadd" stroke-width="1.3"/>
+    <rect x="538" y="34" width="22" height="40" rx="4" fill="#11354a"/>
+    <line x1="549" y1="14" x2="549" y2="34" stroke="#11354a" stroke-width="2.6"/>
+    <rect x="542" y="40" width="14" height="10" rx="1" fill="#8adadd"/>
+    <text x="574" y="25" font-size="11.2" font-weight="800" fill="#0c444a">VHF Ch 16 · DSC · EPIRB</text>
+    <text x="574" y="42" font-size="9.4" fill="#12283a">• Escucha permanente en Canal 16</text>
+    <text x="574" y="57" font-size="9.4" fill="#12283a">• MAYDAY (peligro grave e inminente)</text>
+    <text x="574" y="72" font-size="9.2" fill="#4b6273">• PAN-PAN (urgencia) · SECURITÉ</text>
+    <text x="574" y="85" font-size="9.2" fill="#4b6273">• EPIRB 406 MHz: alerta satelital</text>
+  </g>
+</svg>
