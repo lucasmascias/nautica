@@ -10,30 +10,38 @@
   max-width: 1380px;
 }
 
-/* Botón destacado de 6ta solapa en navbar y Home */
+/* Botón destacado de 6ta solapa en navbar y Home (acento bronce cálido) */
 .nav-cat-btn-plan {
-  border: 1px solid rgba(138, 218, 221, 0.4);
-  color: #d8f4f5;
+  border: 1px solid rgba(228, 155, 79, 0.55);
+  color: #fce7ca;
+  background-color: rgba(201, 111, 40, 0.14);
 }
 
 .nav-cat-btn-plan:hover {
-  background-color: rgba(34, 153, 159, 0.28);
+  background-color: rgba(201, 111, 40, 0.3);
+  color: #ffffff;
+}
+
+.nav-cat-btn-plan.is-active {
+  background-color: var(--safety-buoy);
+  border-color: var(--kayak-paddle);
+  color: #ffffff;
 }
 
 .categoria-card-plan {
-  border: 1.5px solid rgba(22, 122, 128, 0.45);
-  border-top: 4px solid var(--teal-600);
-  background: linear-gradient(155deg, #ffffff 0%, #eff8f8 100%);
+  border: 1.5px solid rgba(201, 111, 40, 0.4);
+  border-top: 4px solid var(--safety-buoy);
+  background: linear-gradient(155deg, #ffffff 0%, #fbf5ec 100%);
 }
 
 .categoria-card-plan .categoria-icono {
-  background: var(--teal-900);
-  color: #8ce0e2;
+  background: var(--deep-lake);
+  color: var(--kayak-paddle);
 }
 
 .categoria-card-plan .categoria-badge-count {
-  background: var(--teal-700);
-  color: #fff;
+  background: var(--bronze-soft);
+  color: var(--bronze-dark);
 }
 
 /* Cabecera y barra de controles */

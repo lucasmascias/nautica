@@ -1,44 +1,46 @@
 :root {
-  /* Paleta Unificada Horizonte Náutico: Mar Profundo + Verde Petróleo/Turquesa + Naranja Señal (<=5%) */
-  --kayak-paddle: #ef9a56;
-  --safety-buoy: #d96b1f;
-  --deep-lake: #11354a;
-  --deep-lake-dark: #0a2030;
-  --deep-lake-mid: #144d5f;
-  --teal-900: #0c444a;
-  --teal-700: #116268;
-  --teal-600: #167a80;
-  --teal-500: #22999f;
-  --teal-100: #dff2f2;
-  --teal-50: #f0f9f9;
-  --river-pebble: #c3d5db;
-  --lake-fog: #e4eef1;
-  --lake-fog-soft: #f3f8f9;
+  /* Paleta Equilibrada "Carta, Mar y Bronce": Arena cálida + Verde Océano + Azul Marino + Bronce Náutico */
+  --kayak-paddle: #e49b4f;
+  --safety-buoy: #c96f28;
+  --bronze-dark: #a85618;
+  --bronze-soft: #faf1e4;
+  --deep-lake: #163750;
+  --deep-lake-dark: #0f2537;
+  --deep-lake-mid: #1d4963;
+  --teal-900: #0b4a4b;
+  --teal-700: #0f6e6d;
+  --teal-600: #168682;
+  --teal-500: #26a69e;
+  --teal-100: #dff3f0;
+  --teal-50: #f0faf8;
+  --river-pebble: #d4d0c5;
+  --lake-fog: #eae6dc;
+  --lake-fog-soft: #f7f5ef;
 
   /* Tokens semánticos */
-  --navy-950: #0a2030;
-  --navy-900: #11354a;
-  --navy-800: #144d5f;
-  --ocean-600: #116268;
-  --ocean-500: #1b878d;
-  --ocean-100: #dff2f2;
-  --ocean-50: #f0f9f9;
-  --gold-500: #d96b1f;
-  --gold-400: #ef9a56;
-  --gold-100: #fdf3e7;
-  --green-600: #137356;
-  --green-100: #e2f5ee;
+  --navy-950: #0f2537;
+  --navy-900: #163750;
+  --navy-800: #1d4963;
+  --ocean-600: #0f6e6d;
+  --ocean-500: #168682;
+  --ocean-100: #dff3f0;
+  --ocean-50: #f0faf8;
+  --gold-500: #c96f28;
+  --gold-400: #e49b4f;
+  --gold-100: #faf1e4;
+  --green-600: #147555;
+  --green-100: #e1f4ec;
 
-  --bg-page: #edf3f5;
+  --bg-page: #f4f2ec;
   --bg-card: #ffffff;
-  --bg-subtle: #f4f8f9;
-  --border: #c5d6dc;
-  --text-main: #12283a;
-  --text-muted: #4b6273;
-  --text-on-dark: #dce8ec;
+  --bg-subtle: #f8f7f3;
+  --border: #dad5c9;
+  --text-main: #182c3a;
+  --text-muted: #566875;
+  --text-on-dark: #ddeae8;
   --white: #ffffff;
-  --shadow-sm: 0 2px 8px rgba(10, 32, 48, 0.07);
-  --shadow-md: 0 12px 28px rgba(10, 32, 48, 0.12);
+  --shadow-sm: 0 2px 8px rgba(15, 37, 55, 0.06);
+  --shadow-md: 0 12px 28px rgba(15, 37, 55, 0.11);
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -90,47 +92,47 @@ body.modal-open {
 
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
 
-/* Barra superior de navegación */
+/* Barra superior de navegación: Verde Océano Profundo con hilo bronce náutico */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: linear-gradient(90deg, rgba(10, 32, 48, 0.98) 0%, rgba(16, 56, 72, 0.98) 100%);
+  background: linear-gradient(90deg, #0d2b3e 0%, #0b4a4b 65%, #0e5957 100%);
   backdrop-filter: blur(8px);
-  border-bottom: 2px solid rgba(34, 153, 159, 0.45);
+  border-bottom: 2px solid rgba(228, 155, 79, 0.52);
 }
 
 .nav-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 58px;
-  gap: 0.65rem;
-  padding-top: 0.35rem;
-  padding-bottom: 0.35rem;
+  min-height: 56px;
+  gap: 0.5rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   color: var(--white);
   text-decoration: none;
   font-family: var(--font-heading);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
   white-space: nowrap;
 }
 
 .logo-svg {
-  width: 24px;
-  height: 24px;
+  width: 23px;
+  height: 23px;
   color: var(--kayak-paddle);
   flex-shrink: 0;
 }
@@ -138,21 +140,22 @@ body.modal-open {
 .nav-links {
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.22rem;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.16rem;
 }
 
 .nav-cat-btn {
   background: transparent;
   border: 1px solid transparent;
-  color: var(--lake-fog);
-  padding: 0.36rem 0.66rem;
+  color: #e3f0ee;
+  padding: 0.34rem 0.56rem;
   border-radius: 6px;
   font-family: var(--font-subhead);
-  font-size: 0.84rem;
+  font-size: 0.81rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-cat-btn:hover,
@@ -163,7 +166,8 @@ body.modal-open {
 }
 
 .nav-cat-btn.is-active {
-  background-color: var(--teal-700);
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(228, 155, 79, 0.55);
   color: var(--white);
   font-weight: 700;
 }
@@ -305,55 +309,57 @@ body.modal-open {
   border-color: var(--teal-900);
 }
 
-/* Segundo renglón del encabezado: barra de subcategorías */
+/* Segundo renglón del encabezado: barra de subcategorías CLARA (rompe la pared oscura) */
 .subnav-bar-wrapper {
-  background-color: var(--deep-lake-dark);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #fbfaf6;
+  border-top: none;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 10px rgba(15, 37, 55, 0.05);
 }
 
 .subnav-content {
-  padding-top: 0.6rem;
-  padding-bottom: 0.65rem;
+  padding-top: 0.55rem;
+  padding-bottom: 0.6rem;
 }
 
 .subcategorias-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.42rem;
 }
 
 .subcat-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(196, 207, 211, 0.24);
-  color: var(--lake-fog);
-  padding: 0.36rem 0.76rem;
+  gap: 0.42rem;
+  background-color: var(--white);
+  border: 1px solid #d5d0c3;
+  color: var(--deep-lake);
+  padding: 0.34rem 0.74rem;
   border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 500;
+  font-size: 0.81rem;
+  font-weight: 600;
   text-align: left;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .subcat-chip:hover {
-  background-color: rgba(255, 255, 255, 0.16);
-  border-color: rgba(126, 214, 216, 0.65);
-  color: var(--white);
+  background-color: var(--teal-50);
+  border-color: var(--teal-600);
+  color: var(--teal-900);
 }
 
 .subcat-chip:focus-visible {
-  outline: 2px solid var(--teal-500);
+  outline: 2px solid var(--teal-600);
   outline-offset: 2px;
 }
 
 .subcat-chip.is-active {
-  background-color: var(--white);
-  border-color: var(--white);
-  color: var(--deep-lake-dark);
+  background-color: var(--teal-700);
+  border-color: var(--teal-700);
+  color: var(--white);
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 8px rgba(15, 110, 109, 0.24);
 }
 
 .subcat-chip-badge {
@@ -361,14 +367,14 @@ body.modal-open {
   font-weight: 700;
   padding: 0.06rem 0.42rem;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #9be2e4;
+  background-color: var(--lake-fog);
+  color: var(--deep-lake);
   white-space: nowrap;
 }
 
 .subcat-chip.is-active .subcat-chip-badge {
-  background-color: var(--teal-100);
-  color: var(--teal-900);
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 }
 
 .subcat-chip.is-complete .subcat-chip-badge {
@@ -376,28 +382,28 @@ body.modal-open {
   color: var(--white);
 }
 
-/* Encabezado Hero — Opción A: Mar Profundo (compacto, sobrio y náutico) */
+/* Encabezado Hero — Mar Profundo + Verde Océano + acento cálido bronce/dorado */
 main {
   flex: 1;
 }
 
 .hero {
   background:
-    radial-gradient(circle at 16% 18%, rgba(34, 153, 159, 0.28), transparent 46%),
-    radial-gradient(circle at 86% 85%, rgba(217, 107, 31, 0.12), transparent 40%),
-    linear-gradient(135deg, #0a2030 0%, #103a4f 52%, #0e565c 100%);
+    radial-gradient(circle at 14% 20%, rgba(38, 166, 158, 0.28), transparent 45%),
+    radial-gradient(circle at 86% 82%, rgba(228, 155, 79, 0.22), transparent 44%),
+    linear-gradient(135deg, #0f273c 0%, #0d464c 54%, #116665 100%);
   color: var(--white);
   padding: 1.45rem 1.25rem 1.7rem;
-  border-bottom: 3px solid var(--teal-600);
+  border-bottom: 3px solid var(--kayak-paddle);
 }
 
 .hero-content {
   max-width: 860px;
   text-align: center;
-  border: 1px solid rgba(186, 232, 234, 0.22);
+  border: 1px solid rgba(244, 242, 236, 0.22);
   border-radius: 12px;
   padding: 1.35rem 1.65rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(10, 32, 46, 0.22);
   backdrop-filter: blur(4px);
 }
 
@@ -407,7 +413,7 @@ main {
   letter-spacing: 2px;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #8adadd;
+  color: #f2c382;
   margin-bottom: 0.45rem;
 }
 
@@ -422,7 +428,7 @@ main {
 
 .hero-description {
   font-size: 0.96rem;
-  color: #d6e7ec;
+  color: #e2efed;
   max-width: 66ch;
   margin: 0 auto;
 }
@@ -430,7 +436,7 @@ main {
 .hero-description strong {
   color: var(--white);
   text-decoration: underline;
-  text-decoration-color: rgba(138, 218, 221, 0.55);
+  text-decoration-color: rgba(242, 195, 130, 0.7);
   text-underline-offset: 3px;
 }
 
@@ -447,7 +453,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.48rem 1rem;
+  padding: 0.5rem 1.05rem;
   border-radius: 999px;
   font-family: var(--font-subhead);
   font-size: 0.84rem;
@@ -461,33 +467,33 @@ main {
 }
 
 .hero-action-primary {
-  background-color: var(--teal-600);
-  border-color: rgba(186, 232, 234, 0.35);
-  color: var(--white);
+  background-color: var(--kayak-paddle);
+  border-color: #f3ba78;
+  color: #0f2537;
 }
 
 .hero-action-primary:hover {
-  background-color: var(--teal-500);
+  background-color: #efad65;
 }
 
 .hero-action-ghost {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(186, 232, 234, 0.3);
+  background-color: rgba(255, 255, 255, 0.11);
+  border-color: rgba(226, 239, 237, 0.34);
   color: var(--white);
 }
 
 .hero-action-ghost:hover {
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .hero-action-warn {
-  background-color: rgba(217, 107, 31, 0.22);
-  border-color: rgba(239, 154, 86, 0.55);
-  color: #ffdfc4;
+  background-color: rgba(201, 111, 40, 0.26);
+  border-color: rgba(242, 195, 130, 0.65);
+  color: #ffebd2;
 }
 
 .hero-action-warn:hover {
-  background-color: rgba(217, 107, 31, 0.36);
+  background-color: rgba(201, 111, 40, 0.42);
 }
 
 /* Aviso modo archivo local */
@@ -581,8 +587,8 @@ main {
   flex-direction: column;
   text-align: left;
   background-color: var(--bg-card);
-  border: 1.5px solid var(--river-pebble);
-  border-top: 4px solid var(--deep-lake);
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--teal-700);
   border-radius: var(--radius-md);
   padding: 1.2rem;
   box-shadow: var(--shadow-sm);
@@ -592,7 +598,7 @@ main {
 .categoria-card:hover {
   transform: translateY(-4px);
   border-color: var(--teal-600);
-  border-top-color: var(--teal-500);
+  border-top-color: var(--safety-buoy);
   box-shadow: var(--shadow-md);
 }
 
@@ -602,10 +608,10 @@ main {
 }
 
 .categoria-card.is-active {
-  border-color: var(--deep-lake);
-  border-top-color: var(--teal-600);
+  border-color: var(--teal-700);
+  border-top-color: var(--safety-buoy);
   background: linear-gradient(180deg, #ffffff 0%, var(--teal-50) 100%);
-  box-shadow: 0 8px 22px rgba(17, 53, 74, 0.15);
+  box-shadow: 0 8px 22px rgba(15, 110, 109, 0.14);
 }
 
 .categoria-card-top {
@@ -619,8 +625,8 @@ main {
   width: 42px;
   height: 42px;
   border-radius: 8px;
-  background-color: var(--deep-lake);
-  color: #8ce0e2;
+  background-color: var(--teal-900);
+  color: #f0be7a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -628,13 +634,13 @@ main {
 }
 
 .categoria-card:hover .categoria-icono {
-  background-color: var(--teal-700);
+  background-color: var(--safety-buoy);
   color: var(--white);
 }
 
 .categoria-card.is-active .categoria-icono {
-  background-color: var(--deep-lake);
-  color: #8ce0e2;
+  background-color: var(--teal-700);
+  color: var(--white);
 }
 
 .categoria-icono svg {
@@ -779,7 +785,7 @@ main {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.7px;
-  color: var(--teal-700);
+  color: var(--bronze-dark);
   margin-bottom: 0.3rem;
 }
 
@@ -832,21 +838,21 @@ main {
 }
 
 .tab-btn.is-active {
-  background-color: var(--deep-lake);
+  background-color: var(--teal-700);
   color: var(--white);
-  box-shadow: 0 3px 10px rgba(36, 61, 102, 0.24);
+  box-shadow: 0 3px 10px rgba(15, 110, 109, 0.24);
 }
 
 .vista-contenido {
   padding: 1.85rem;
 }
 
-/* Vista 1: Modo Apunte */
+/* Vista 1: Modo Apunte (intro cálida en crema/bronce rompiendo el frío) */
 .apunte-intro {
   font-size: 1.02rem;
   color: var(--text-main);
-  background-color: var(--ocean-50);
-  border-left: 4px solid var(--ocean-600);
+  background-color: var(--bronze-soft);
+  border-left: 4px solid var(--safety-buoy);
   padding: 1rem 1.25rem;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   margin-bottom: 1.5rem;
@@ -884,7 +890,7 @@ main {
   height: 28px;
   border-radius: 6px;
   background-color: var(--deep-lake);
-  color: #8ce0e2;
+  color: var(--kayak-paddle);
   font-family: var(--font-subhead);
   font-size: 0.78rem;
   font-weight: 800;
@@ -1123,7 +1129,7 @@ main {
   align-items: center;
   gap: 0.55rem;
   margin-bottom: 0.95rem;
-  color: var(--teal-700);
+  color: var(--safety-buoy);
 }
 
 .formulas-header svg {
@@ -1158,7 +1164,7 @@ main {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--teal-700);
+  color: var(--bronze-dark);
   margin-bottom: 0.4rem;
 }
 
@@ -1181,7 +1187,7 @@ main {
 
 /* Cuadro resaltado de Reglas Mnemotécnicas */
 .mnemo-box {
-  background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-800) 100%);
+  background: linear-gradient(145deg, #0f2537 0%, #0b4a4b 100%);
   color: var(--white);
   border-radius: var(--radius-md);
   padding: 1.4rem 1.5rem;
@@ -2049,12 +2055,21 @@ main {
   border-radius: 5px;
 }
 
+.apunte-footer-cta .btn-primary {
+  background-color: var(--safety-buoy);
+  color: var(--white);
+}
+
+.apunte-footer-cta .btn-primary:hover:not(:disabled) {
+  background-color: var(--bronze-dark);
+}
+
 /* Pie de página */
 .footer {
-  background-color: var(--deep-lake-dark);
+  background: linear-gradient(90deg, #0f2537 0%, #0b4a4b 100%);
   color: var(--lake-fog);
   padding: 1.45rem 0;
-  border-top: 2px solid var(--teal-600);
+  border-top: 2px solid rgba(228, 155, 79, 0.55);
 }
 
 .footer-content {
@@ -2074,18 +2089,22 @@ main {
 }
 
 /* Adaptación tablet y móvil */
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .nav-content {
     flex-wrap: wrap;
-    padding-top: 0.65rem;
-    padding-bottom: 0.65rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
   }
 
   #nav-categorias-wrapper {
     order: 3;
     width: 100%;
     padding-top: 0.4rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 }
 
