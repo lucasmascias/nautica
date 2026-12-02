@@ -104,7 +104,9 @@
       largada: null,
       llegada: null,
       marcas: [],
-      tactica: null
+      tactica: null,
+      borneoActivoDeg: 0,
+      comparativaBorneo: null
     }
   };
 
@@ -798,11 +800,45 @@
       const tact = state.regata.tactica;
       const tactBanner = tact
         ? `<div class="regata-tactic-banner">
-            <span class="regata-tactic-badge">&#127942; Táctica de Regata</span>
+            <span class="regata-tactic-badge">&#127942; Táctica de Regata${state.regata.borneoActivoDeg ? ` (Borneo ${state.regata.borneoActivoDeg > 0 ? "+" : ""}${state.regata.borneoActivoDeg}°)` : ""}</span>
             <span><strong>Largada:</strong> ${esc(tact.extremoFavorecido)} (${tact.ventajaDeg}° · ~${tact.ventajaM} m ventaja)</span>
             <span><strong>Viradas/Trasl.:</strong> ${tact.viradas}</span>
             <span><strong>VMG media:</strong> ${tact.vmgMedia} kt</span>
             ${tact.notas ? `<span style="color:#475569;">${esc(tact.notas)}</span>` : ""}
+          </div>`
+        : "";
+
+      const cmpBorneo = state.regata.comparativaBorneo;
+      const borneoPanel = Array.isArray(cmpBorneo) && cmpBorneo.length
+        ? `<div class="regata-borneo-panel">
+            <div class="regata-borneo-head">
+              <strong>&#129517; Escenarios de Borneo en Regata (−15° Izq. · Base · +15° Der.)</strong>
+              <button id="plan-btn-reg-borneo-close" type="button" class="btn-icon-close" aria-label="Cerrar comparativa de borneo">&times;</button>
+            </div>
+            <div class="regata-borneo-grid">
+              ${cmpBorneo
+                .map((sc, idx) => {
+                  const activo = state.regata.borneoActivoDeg === sc.deltaDeg;
+                  return `
+                  <div class="regata-borneo-card ${sc.esMejor ? "is-best" : ""} ${activo ? "is-selected" : ""}">
+                    <div class="regata-borneo-top">
+                      <strong>${esc(sc.etiqueta)}</strong>
+                      <span class="regata-borneo-wind">${esc(sc.vientoTxt)}</span>
+                    </div>
+                    <div class="regata-borneo-metrics">
+                      <span><strong>Tiempo:</strong> ${esc(sc.durTxt)} (${sc.distTotal} MN)</span>
+                      <span><strong>Largada:</strong> ${esc(sc.extremoFavorecido)} (~${sc.ventajaM} m)</span>
+                      <span><strong>1ª amura:</strong> ${esc(sc.primeraAmura)} · ${sc.viradas} vir. · VMG ${sc.vmgMedia} kt</span>
+                    </div>
+                    <div class="regata-borneo-actions">
+                      <button type="button" class="plan-btn ${activo ? "plan-btn-navy" : "plan-btn-outline"} plan-btn-sm" data-reg-apply-borneo="${idx}">
+                        ${activo ? "Activo en carta ✓" : "Ver derrota y laylines"}
+                      </button>
+                    </div>
+                  </div>`;
+                })
+                .join("")}
+            </div>
           </div>`
         : "";
 
@@ -833,6 +869,7 @@
               <button id="plan-btn-reg-cargar" type="button" class="plan-btn plan-btn-outline">Cargar regata</button>
               <button id="plan-btn-reg-libre" type="button" class="plan-btn plan-btn-outline">Nueva libre</button>
               <button id="plan-btn-reg-simular" type="button" class="plan-btn plan-btn-primary">&#127942; Simular regata</button>
+              <button id="plan-btn-reg-borneo" type="button" class="plan-btn plan-btn-outline" title="Comparar táctica de largada y laylines ante un borneo de -15° o +15°">&#129517; Borneo &plusmn;15&deg;</button>
               <button id="plan-btn-reg-comparar" type="button" class="plan-btn plan-btn-navy">&#9201; Comparar largadas</button>
             </div>
           </div>
@@ -846,6 +883,7 @@
             </span>
           </div>
           ${tactBanner}
+          ${borneoPanel}
         </div>
       `;
 
@@ -885,6 +923,8 @@
         state.regata.llegada = null;
         state.regata.marcas = [];
         state.regata.tactica = null;
+    state.regata.borneoActivoDeg = 0;
+    state.regata.comparativaBorneo = null;
         state.regata.modoClick = "largada";
         state.waypoints = [];
         state.piernas = [];
@@ -894,8 +934,22 @@
         recalcularDerrota();
         mostrarToast("Regata libre iniciada: hacé clic en la carta para fijar Largada, luego Boyas y Llegada.");
       });
-      document.getElementById("plan-btn-reg-simular").addEventListener("click", simularRegata);
+      document.getElementById("plan-btn-reg-simular").addEventListener("click", () => simularRegata(0));
+      document.getElementById("plan-btn-reg-borneo")?.addEventListener("click", compararBorneosRegata);
       document.getElementById("plan-btn-reg-comparar").addEventListener("click", abrirModalComparativa);
+      document.getElementById("plan-btn-reg-borneo-close")?.addEventListener("click", () => {
+        state.regata.comparativaBorneo = null;
+        state.regata.borneoActivoDeg = 0;
+        renderControlesModo();
+        dibujarCanchaRegata();
+      });
+      strip.querySelectorAll("[data-reg-apply-borneo]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.regApplyBorneo);
+          const sc = state.regata.comparativaBorneo?.[idx];
+          if (sc) aplicarEscenarioBorneoRegata(sc);
+        });
+      });
 
       strip.querySelectorAll("[data-reg-toggle-side]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -943,6 +997,8 @@
     state.regata.nombre = reg.nombre;
     state.regata.notas = reg.notas_tacticas || "";
     state.regata.tactica = null;
+    state.regata.borneoActivoDeg = 0;
+    state.regata.comparativaBorneo = null;
 
     if (reg.tipo === "barlo_sota" || reg.tipo === "triangulo") {
       // Auto-orientar cancha contra el viento real/ficticio vigente
@@ -1019,21 +1075,15 @@
     return { extremoFavorecido: `Favorecido: ${extremo}`, ventajaDeg: absDeg, ventajaM };
   }
 
-  function simularRegata() {
-    if (!state.regata.largada || !state.regata.llegada) {
-      mostrarToast("Cargá una regata conocida o marcá al menos Largada y Llegada en la carta.");
-      return;
-    }
+  function simularEscenarioRegataConBorneo(deltaDeg = 0) {
     const E = window.HorizonteEstima;
-    if (
-      state.regata.marcas.length === 0 &&
-      E.distanciaMN(state.regata.largada.lat, state.regata.largada.lon, state.regata.llegada.lat, state.regata.llegada.lon) < 0.1
-    ) {
-      mostrarToast("La Largada y la Llegada coinciden: agregá al menos una Boya de recorrido antes de simular.");
-      return;
-    }
     const R = window.HorizonteRuteo;
-    const dmOverride = NaN;
+    const vientoShift = (lat, lon, fecha) => {
+      const w = consultarVientoEnHora(lat, lon, fecha);
+      if (!deltaDeg) return w;
+      const nuevaDir = E.normalizarAngulo(w.dir + deltaDeg);
+      return { ...w, dir: nuevaDir, cardinal: E.direccionCardinal(nuevaDir) };
+    };
 
     const secuencia = [
       { nombre: state.regata.largada.nombre || "Largada", lat: state.regata.largada.lat, lon: state.regata.largada.lon },
@@ -1053,7 +1103,7 @@
         destino: pB,
         horaZarpada: reloj,
         velero: state.veleroActivo,
-        obtenerViento: consultarVientoEnHora,
+        obtenerViento: vientoShift,
         obtenerMarea: consultarMareaEnHora,
         obtenerCorriente: consultarCorrienteEnHora,
         region: state.region,
@@ -1069,7 +1119,6 @@
           todosWps.push(wp);
         }
         if (res.isocronas?.length) todasIso = todasIso.concat(res.isocronas);
-        // Avanzar reloj estimado
         const distTr = E.distanciaMN(pA.lat, pA.lon, pB.lat, pB.lon);
         reloj = new Date(reloj.getTime() + (distTr / 5.0) * 3600000);
       } else {
@@ -1077,37 +1126,136 @@
       }
     }
 
-    state.waypoints = todosWps;
-    state.isocronas = todasIso;
-    recalcularDerrota();
-
-    // Calcular resumen táctico de la regata
-    const wLarg = consultarVientoEnHora(state.regata.largada.lat, state.regata.largada.lon, state.fechaZarpada);
-    const fav = calcularExtremoFavorecido(state.regata.largada, wLarg.dir);
-    let viradas = 0;
-    for (let i = 1; i < state.piernas.length; i++) {
-      if (state.piernas[i].amura.banda !== state.piernas[i - 1].amura.banda) viradas++;
+    // Evaluar piernas con el viento desplazado
+    const piernas = [];
+    let horaAct = new Date(state.fechaZarpada.getTime());
+    for (let i = 0; i < todosWps.length - 1; i++) {
+      const p = E.resolverPierna({
+        indice: i,
+        p1: todosWps[i],
+        p2: todosWps[i + 1],
+        horaSalida: horaAct,
+        velero: state.veleroActivo,
+        obtenerViento: vientoShift,
+        obtenerMarea: consultarMareaEnHora,
+        obtenerCorriente: consultarCorrienteEnHora,
+        region: state.region,
+        senales: state.senales,
+        reportesEvitar: state.reportes
+      });
+      piernas.push(p);
+      horaAct = p.eta;
     }
-    const resDer = calcularResumenDerrota();
+
+    const distTotal = Number(piernas.reduce((a, p) => a + p.distancia_mn, 0).toFixed(1));
+    const durTotalH = Number(piernas.reduce((a, p) => a + p.duracion_h, 0).toFixed(2));
+    let viradas = 0;
+    for (let i = 1; i < piernas.length; i++) {
+      if (piernas[i].amura.banda !== piernas[i - 1].amura.banda) viradas++;
+    }
     let distDirectaCancha = 0;
     for (let i = 0; i < secuencia.length - 1; i++) {
       distDirectaCancha += E.distanciaMN(secuencia[i].lat, secuencia[i].lon, secuencia[i + 1].lat, secuencia[i + 1].lon);
     }
-    const vmgMedia = resDer.duracion_total_h > 0 ? (distDirectaCancha / resDer.duracion_total_h).toFixed(2) : "—";
+    const vmgMedia = durTotalH > 0 ? (distDirectaCancha / durTotalH).toFixed(2) : "—";
+    const wLarg = vientoShift(state.regata.largada.lat, state.regata.largada.lon, state.fechaZarpada);
+    const fav = calcularExtremoFavorecido(state.regata.largada, wLarg.dir);
+    const primeraAmura = piernas[0]?.amura?.banda ? `Amura ${piernas[0].amura.banda}` : "—";
 
-    state.regata.tactica = {
-      ...fav,
+    return {
+      deltaDeg,
+      etiqueta: deltaDeg < 0 ? `Borneo ${deltaDeg}° (Izquierda)` : deltaDeg > 0 ? `Borneo +${deltaDeg}° (Derecha)` : "Viento base (0°)",
+      vientoTxt: `${E.formatoGrados(wLarg.dir)} ${wLarg.cardinal} · ${wLarg.kt} kt`,
+      distTotal,
+      durTotalH,
+      durTxt: E.formatoDuracion(durTotalH),
       viradas,
       vmgMedia,
+      primeraAmura,
+      ...fav,
+      waypoints: todosWps,
+      isocronas: todasIso,
+      piernas
+    };
+  }
+
+  function aplicarEscenarioBorneoRegata(sc) {
+    if (!sc) return;
+    const E = window.HorizonteEstima;
+    state.regata.borneoActivoDeg = sc.deltaDeg;
+    state.waypoints = sc.waypoints.map((w) => ({ ...w }));
+    state.isocronas = sc.isocronas || [];
+    state.piernas = sc.piernas || [];
+    state.piernaSeleccionadaIdx = 0;
+    state.regata.tactica = {
+      extremoFavorecido: sc.extremoFavorecido,
+      ventajaDeg: sc.ventajaDeg,
+      ventajaM: sc.ventajaM,
+      viradas: sc.viradas,
+      vmgMedia: sc.vmgMedia,
       notas: state.regata.notas
     };
-
+    dibujarDerrotaEnMapa();
+    dibujarBarcoLucesEnMapa();
+    renderResumenYTabla();
     renderControlesModo();
     dibujarCanchaRegata();
-    if (state.waypoints.length >= 2) {
+    if (state.waypoints.length >= 2 && state.map) {
       state.map.fitBounds(window.L.latLngBounds(state.waypoints.map((w) => [w.lat, w.lon])).pad(0.18));
     }
-    mostrarToast(`Regata simulada: ${resDer.distancia_total_mn} MN en ${E.formatoDuracion(resDer.duracion_total_h)} · ${fav.extremoFavorecido}`);
+    mostrarToast(`${sc.etiqueta}: ${sc.distTotal} MN en ${E.formatoDuracion(sc.durTotalH)} · ${sc.extremoFavorecido}`);
+  }
+
+  async function compararBorneosRegata() {
+    if (!state.regata.largada || !state.regata.llegada) {
+      mostrarToast("Cargá una regata conocida o marcá al menos Largada y Llegada en la carta.");
+      return;
+    }
+    const E = window.HorizonteEstima;
+    if (
+      state.regata.marcas.length === 0 &&
+      E.distanciaMN(state.regata.largada.lat, state.regata.largada.lon, state.regata.llegada.lat, state.regata.llegada.lon) < 0.1
+    ) {
+      mostrarToast("La Largada y la Llegada coinciden: agregá al menos una Boya de recorrido antes de comparar.");
+      return;
+    }
+    const btn = document.getElementById("plan-btn-reg-borneo");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Calculando ±15°...";
+    }
+    await new Promise((r) => window.setTimeout(r, 0));
+    const escenarios = [];
+    for (const d of [-15, 0, 15]) {
+      escenarios.push(simularEscenarioRegataConBorneo(d));
+      await new Promise((r) => window.setTimeout(r, 0));
+    }
+    let bestIdx = 0;
+    for (let i = 1; i < escenarios.length; i++) {
+      if (escenarios[i].durTotalH < escenarios[bestIdx].durTotalH) bestIdx = i;
+    }
+    escenarios.forEach((sc, i) => {
+      sc.esMejor = i === bestIdx;
+    });
+    state.regata.comparativaBorneo = escenarios;
+    aplicarEscenarioBorneoRegata(escenarios[1]); // Mostrar base por defecto con los 3 escenarios visibles
+  }
+
+  function simularRegata(deltaDeg = 0) {
+    if (!state.regata.largada || !state.regata.llegada) {
+      mostrarToast("Cargá una regata conocida o marcá al menos Largada y Llegada en la carta.");
+      return;
+    }
+    const E = window.HorizonteEstima;
+    if (
+      state.regata.marcas.length === 0 &&
+      E.distanciaMN(state.regata.largada.lat, state.regata.largada.lon, state.regata.llegada.lat, state.regata.llegada.lon) < 0.1
+    ) {
+      mostrarToast("La Largada y la Llegada coinciden: agregá al menos una Boya de recorrido antes de simular.");
+      return;
+    }
+    const sc = simularEscenarioRegataConBorneo(typeof deltaDeg === "number" ? deltaDeg : 0);
+    aplicarEscenarioBorneoRegata(sc);
   }
 
   function dibujarCanchaRegata() {
@@ -1215,11 +1363,12 @@
       });
       mkr.addTo(state.regataLayer);
 
-      // Laylines de ceñida (babor y estribor) entrando a la marca
+      // Laylines de ceñida (babor y estribor) entrando a la marca (reflejan el borneo activo)
       const w = consultarVientoEnHora(m.lat, m.lon, state.fechaZarpada);
+      const wDir = E.normalizarAngulo(w.dir + (reg.borneoActivoDeg || 0));
       const layLenMN = Math.min(2.2, Math.max(0.6, 1.2));
-      const lay1 = E.puntoDestino(m.lat, m.lon, E.normalizarAngulo(w.dir + 180 - angCenida), layLenMN);
-      const lay2 = E.puntoDestino(m.lat, m.lon, E.normalizarAngulo(w.dir + 180 + angCenida), layLenMN);
+      const lay1 = E.puntoDestino(m.lat, m.lon, E.normalizarAngulo(wDir + 180 - angCenida), layLenMN);
+      const lay2 = E.puntoDestino(m.lat, m.lon, E.normalizarAngulo(wDir + 180 + angCenida), layLenMN);
       L.polyline([[m.lat, m.lon], [lay1.lat, lay1.lon]], {
         color: "#0284c7", weight: 1.4, dashArray: "4 5", opacity: 0.72, interactive: false
       }).addTo(state.laylinesLayer);
@@ -1281,12 +1430,19 @@
     } else if (tipo === "sat") {
       state.baseLayerActiva = window.L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        { attribution: "Imagen Satelital Esri · Capas náuticas Horizonte Náutico", maxZoom: 17 }
+        {
+          attribution: "Imagen Satelital Esri · Capas náuticas Horizonte Náutico",
+          maxZoom: 17,
+          keepBuffer: 4,
+          updateWhenZooming: false
+        }
       );
     } else {
       state.baseLayerActiva = window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "&copy; OpenStreetMap · Capas náuticas Horizonte Náutico",
-        maxZoom: 18
+        maxZoom: 18,
+        keepBuffer: 4,
+        updateWhenZooming: false
       });
     }
     state.baseLayerActiva.addTo(state.map);
@@ -1297,7 +1453,12 @@
     });
   }
 
-  function actualizarClaseZoomMapa() {
+  let lastZoomVisualKey = "";
+  let isDraggingMap = false;
+  let coordsRafId = null;
+  let lastCursorLatLng = null;
+
+  function actualizarClaseZoomMapa(forzar = false) {
     if (!state.map) return;
     const z = state.map.getZoom();
     const shell = document.getElementById("plan-map-shell");
@@ -1306,7 +1467,14 @@
       shell.classList.toggle("zoom-mid", z >= 10.2 && z < 12.2);
       shell.classList.toggle("zoom-high", z >= 12.2);
     }
+    const tierSondas = z >= 11.4 ? 3 : z >= 9.7 ? 2 : 1;
+    const tierBoyas = z >= 11.4 ? 3 : z >= 10.2 ? 2 : 1;
+    const tierEtiq = Math.floor(z * 2) / 2;
+    const key = `${tierSondas}_${tierBoyas}_${tierEtiq}`;
+    if (!forzar && key === lastZoomVisualKey) return;
+    lastZoomVisualKey = key;
     renderSondasFondosYEtiquetasPorZoom();
+    actualizarBoyasLateralesPorZoom();
   }
 
   // ---- Inicialización del Mapa Leaflet GPS ----
@@ -1324,10 +1492,21 @@
       zoom: zoomInit,
       minZoom: 7.5,
       maxZoom: 16.5,
-      zoomSnap: 0.1,
+      preferCanvas: true,
+      zoomSnap: 0.25,
       zoomDelta: 0.5,
-      wheelPxPerZoomLevel: 90
+      wheelPxPerZoomLevel: 55,
+      wheelDebounceTime: 16,
+      inertia: true,
+      inertiaDeceleration: 2100,
+      inertiaMaxSpeed: 1800,
+      easeLinearity: 0.2,
+      zoomAnimation: true,
+      fadeAnimation: true,
+      markerZoomAnimation: true,
+      bounceAtZoomLimits: false
     });
+    state.svgRenderer = window.L.svg({ padding: 0.5 });
 
     // Carta base estilo SHN H-118 por defecto (batimetría calibrada + costas pixel-perfect)
     cambiarBaseCarta("shn");
@@ -1352,20 +1531,42 @@
     state.rulerLayer = window.L.layerGroup().addTo(state.map);
     state.reportesLayer = window.L.layerGroup().addTo(state.map);
 
-    // Eventos del mapa: cursor Lat/Lon, escala cartográfica en vivo y clics
-    state.map.on("mousemove", (ev) => {
-      const E = window.HorizonteEstima;
-      const el = document.getElementById("plan-coords-pill");
-      if (el) {
-        const prof = window.HorizonteCartaSHN ? window.HorizonteCartaSHN.profundidadEn(ev.latlng.lat, ev.latlng.lng) : null;
-        const profTxt = Number.isFinite(prof) ? ` · ~${prof.toFixed(1)}m` : "";
-        el.textContent = `${E.formatoCoordNautica(ev.latlng.lat, true)} · ${E.formatoCoordNautica(ev.latlng.lng, false)}${profTxt}`;
-      }
+    // Eventos del mapa: cursor Lat/Lon con throttle rAF (sin trabajo durante arrastre)
+    state.map.on("dragstart zoomstart", () => {
+      isDraggingMap = true;
+    });
+    state.map.on("dragend", () => {
+      isDraggingMap = false;
     });
 
-    state.map.on("zoomend moveend", () => {
+    state.map.on("mousemove", (ev) => {
+      if (isDraggingMap) return;
+      lastCursorLatLng = ev.latlng;
+      if (coordsRafId) return;
+      coordsRafId = window.requestAnimationFrame(() => {
+        coordsRafId = null;
+        if (!lastCursorLatLng || isDraggingMap) return;
+        const E = window.HorizonteEstima;
+        const el = document.getElementById("plan-coords-pill");
+        if (el) {
+          const prof = window.HorizonteCartaSHN ? window.HorizonteCartaSHN.profundidadEn(lastCursorLatLng.lat, lastCursorLatLng.lng) : null;
+          const profTxt = Number.isFinite(prof) ? ` · ~${prof.toFixed(1)}m` : "";
+          el.textContent = `${E.formatoCoordNautica(lastCursorLatLng.lat, true)} · ${E.formatoCoordNautica(lastCursorLatLng.lng, false)}${profTxt}`;
+        }
+      });
+    });
+
+    // Separar moveend de zoomend: el paneo jamás reconstruye marcadores ni capas DOM
+    state.map.on("moveend", () => {
+      isDraggingMap = false;
       actualizarIndicadorEscala();
-      actualizarClaseZoomMapa();
+      if (state.capasVisibles.grilla) dibujarGrillaLatLon();
+    });
+
+    state.map.on("zoomend", () => {
+      isDraggingMap = false;
+      actualizarIndicadorEscala();
+      actualizarClaseZoomMapa(false);
       if (state.capasVisibles.grilla) dibujarGrillaLatLon();
     });
 
@@ -1412,7 +1613,7 @@
     });
 
     poblarCapasMapa();
-    actualizarClaseZoomMapa();
+    actualizarClaseZoomMapa(true);
     actualizarIndicadorEscala();
     renderListaCartasEscala("");
   }
@@ -1801,6 +2002,32 @@
     }
   }
 
+  function actualizarBoyasLateralesPorZoom() {
+    if (!state.map || !state.gruposMapa.boyas_laterales) return;
+    const grupo = state.gruposMapa.boyas_laterales;
+    const z = state.map.getZoom();
+    (state.boyasLateralesPool || []).forEach((item) => {
+      const debeVer = z >= item.minZoom;
+      if (debeVer && !item.added) {
+        grupo.addLayer(item.marker);
+        item.added = true;
+      } else if (!debeVer && item.added) {
+        grupo.removeLayer(item.marker);
+        item.added = false;
+      }
+    });
+    const mostrarClusters = z < 10.2;
+    (state.boyasClustersLow || []).forEach((cl) => {
+      if (mostrarClusters && !cl.added) {
+        grupo.addLayer(cl.marker);
+        cl.added = true;
+      } else if (!mostrarClusters && cl.added) {
+        grupo.removeLayer(cl.marker);
+        cl.added = false;
+      }
+    });
+  }
+
   function poblarCapasMapa() {
     if (!state.map || !state.region) return;
     const L = window.L;
@@ -1847,6 +2074,7 @@
       gRef.clearLayers();
       (state.region.refulados || []).forEach((r) => {
         const poly = L.polygon(r.poligono, {
+          renderer: state.svgRenderer,
           color: "#9d174d",
           weight: 1.7,
           dashArray: "5 3",
@@ -2025,8 +2253,15 @@
     // 4 y 5. Sondas SHN, calidad de fondo y etiquetas (progresivas por zoom)
     renderSondasFondosYEtiquetasPorZoom();
 
-    // 6. Señales vectoriales interactivas con simbología INT-1 / IALA-B compacta
+    // 6. Señales vectoriales interactivas con simbología INT-1 / IALA-B y LOD progresivo por zoom
     ["boyas_laterales", "boyas_especiales", "faros", "pecios"].forEach((k) => state.gruposMapa[k].clearLayers());
+    state.boyasLateralesPool = [];
+    state.boyasClustersLow = [];
+
+    const visiblesLowCoords = [];
+    const visiblesMidCoords = [];
+    const ocultasLow = [];
+
     (state.senales || []).forEach((sn) => {
       const grupo = state.gruposMapa[sn.capa];
       if (!grupo) return;
@@ -2050,8 +2285,61 @@
         preview: () => datosPreviewSenal(sn),
         onClick: () => abrirFichaSenal(sn)
       });
-      marker.addTo(grupo);
+
+      if (sn.capa === "boyas_laterales") {
+        // Asignar nivel de zoom progresivo según cercanía a otras boyas ya visibles
+        const cercaLow = visiblesLowCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 2.3);
+        let minZoom = 8.0;
+        if (!cercaLow) {
+          visiblesLowCoords.push({ lat: sn.lat, lon: sn.lon });
+          visiblesMidCoords.push({ lat: sn.lat, lon: sn.lon });
+          minZoom = 8.0;
+        } else {
+          const cercaMid = visiblesMidCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 0.85);
+          if (!cercaMid) {
+            visiblesMidCoords.push({ lat: sn.lat, lon: sn.lon });
+            minZoom = 10.2;
+          } else {
+            minZoom = 11.4;
+          }
+          ocultasLow.push(sn);
+        }
+        state.boyasLateralesPool.push({ marker, minZoom, added: false });
+      } else {
+        marker.addTo(grupo);
+      }
     });
+
+    // Agrupar boyas laterales ocultas en zoom bajo en chips interactivos de clúster
+    const clusters = [];
+    ocultasLow.forEach((sn) => {
+      let cl = clusters.find((c) => E.distanciaMN(sn.lat, sn.lon, c.lat, c.lon) < 3.6);
+      if (!cl) {
+        cl = { lat: sn.lat, lon: sn.lon, items: [] };
+        clusters.push(cl);
+      }
+      cl.items.push(sn);
+      cl.lat = cl.items.reduce((a, x) => a + x.lat, 0) / cl.items.length;
+      cl.lon = cl.items.reduce((a, x) => a + x.lon, 0) / cl.items.length;
+    });
+    clusters
+      .filter((c) => c.items.length >= 3)
+      .forEach((c) => {
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="shn-buoy-cluster" title="Hacé clic para acercar y ver las ${c.items.length} boyas de este sector"><span class="shn-buoy-cluster-dots"><i style="background:#16a34a"></i><i style="background:#dc2626"></i></span>+${c.items.length}</div>`,
+          iconSize: [44, 20],
+          iconAnchor: [22, 10]
+        });
+        const cm = L.marker([c.lat, c.lon], { icon });
+        cm.on("click", (ev) => {
+          L.DomEvent.stopPropagation(ev);
+          state.map.flyTo([c.lat, c.lon], 11.6, { duration: 0.65 });
+        });
+        state.boyasClustersLow.push({ marker: cm, added: false });
+      });
+
+    actualizarBoyasLateralesPorZoom();
 
     // 7. Encuadre de cartas SHN / SOHMA
     const gCartas = state.gruposMapa.encuadre_cartas;
@@ -2395,21 +2683,27 @@
       velero: state.veleroActivo,
       motorPrevio: false
     });
-    const envPt = E.evaluarSondaYEntorno(state.region, latPt, lonPt);
+    const envPt = E.evaluarSondaYEntorno(state.region, latPt, lonPt, true);
     const profPt = envPt ? (envPt.sonda_prs_m + mPt.altura_m).toFixed(2) : p.calado_determinante_m.toFixed(2);
 
-    // Marcador deslizante sobre la línea de derrota
+    // Reutilizar un único marcador deslizante (sin clearLayers ni recrear DOM en cada pixel)
     if (state.hoverTrackLayer) {
-      state.hoverTrackLayer.clearLayers();
-      L.marker([latPt, lonPt], {
-        interactive: false,
-        icon: L.divIcon({
-          className: "",
-          html: `<div class="track-hover-dot"></div>`,
-          iconSize: [14, 14],
-          iconAnchor: [7, 7]
-        })
-      }).addTo(state.hoverTrackLayer);
+      if (!state.hoverDotMarker) {
+        state.hoverDotMarker = L.marker([latPt, lonPt], {
+          interactive: false,
+          icon: L.divIcon({
+            className: "",
+            html: `<div class="track-hover-dot"></div>`,
+            iconSize: [14, 14],
+            iconAnchor: [7, 7]
+          })
+        });
+      } else {
+        state.hoverDotMarker.setLatLng([latPt, lonPt]);
+      }
+      if (!state.hoverTrackLayer.hasLayer(state.hoverDotMarker)) {
+        state.hoverTrackLayer.addLayer(state.hoverDotMarker);
+      }
     }
 
     // Actualizar HUD superior derecho con el viento y corriente exactos de ese instante
@@ -2529,12 +2823,25 @@
         }
       });
 
-      // Lectura dinámica punto a punto al recorrer la derrota con el mouse
+      // Lectura dinámica punto a punto con throttle rAF (fluida a 60 fps)
+      let hoverRaf = null;
+      let pendingLatLng = null;
       hitLine.on("mousemove", (ev) => {
-        mostrarEstadoEnPuntoDerrota(p, ev.latlng);
+        if (isDraggingMap) return;
+        pendingLatLng = ev.latlng;
+        if (hoverRaf) return;
+        hoverRaf = window.requestAnimationFrame(() => {
+          hoverRaf = null;
+          if (pendingLatLng && !isDraggingMap) {
+            mostrarEstadoEnPuntoDerrota(p, pendingLatLng);
+          }
+        });
       });
       hitLine.on("mouseout", () => {
-        if (state.hoverTrackLayer) state.hoverTrackLayer.clearLayers();
+        pendingLatLng = null;
+        if (state.hoverTrackLayer && state.hoverDotMarker) {
+          state.hoverTrackLayer.removeLayer(state.hoverDotMarker);
+        }
       });
 
       // Doble clic sobre un borde inserta una nueva virada arrastrable en ese punto

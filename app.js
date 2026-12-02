@@ -5,6 +5,9 @@
   const PREV_SCORES_PREFIX = "horizonte_nautico_prev_scores_";
   const FALLADAS_PREFIX = "horizonte_nautico_falladas_";
   const ULTIMO_TEMA_PREFIX = "horizonte_nautico_ultimo_tema_";
+  const REVIEW_DATES_PREFIX = "horizonte_nautico_review_dates_";
+  const STUDY_DAYS_PREFIX = "horizonte_nautico_study_days_";
+  const REPASO_DIAS_UMBRAL = 14;
   const LETRAS_OPCIONES = ["A", "B", "C", "D"];
 
   const ICONOS = {
@@ -63,8 +66,11 @@
       escala: 1
     },
     buscadorAbierto: false,
+    buscadorIdx: -1,
     dominadas: new Set(),
     falladas: new Set(),
+    fechasRepaso: new Map(), // cardId -> timestampMs del último acierto
+    diasEstudio: new Set(), // "YYYY-MM-DD" días con actividad de estudio
     prevScores: new Map(), // subId -> { pct, dominadas, total, fecha }
     ultimoTema: null, // { catId, subId, titulo }
     entrenamiento: {
@@ -96,13 +102,17 @@
     progresoGlobalPct: document.getElementById("progreso-global-pct"),
     progresoPopover: document.getElementById("progreso-popover"),
     progresoPopoverCurso: document.getElementById("progreso-popover-curso"),
+    progresoPopoverRacha: document.getElementById("progreso-popover-racha"),
     progresoPopoverLista: document.getElementById("progreso-popover-lista"),
     btnPopoverFalladas: document.getElementById("btn-popover-falladas"),
+    btnPopoverRepaso: document.getElementById("btn-popover-repaso"),
     btnPopoverSimulacro: document.getElementById("btn-popover-simulacro"),
     btnHeroContinuar: document.getElementById("btn-hero-continuar"),
     btnHeroSimulacro: document.getElementById("btn-hero-simulacro"),
     btnHeroFalladas: document.getElementById("btn-hero-falladas"),
     heroFalladasCount: document.getElementById("hero-falladas-count"),
+    btnHeroRepaso: document.getElementById("btn-hero-repaso"),
+    heroRepasoCount: document.getElementById("hero-repaso-count"),
     resumenCatalogo: document.getElementById("resumen-catalogo"),
     vistaHome: document.getElementById("vista-home"),
     estudioPanel: document.getElementById("estudio-panel"),
@@ -205,10 +215,19 @@
     return window.HorizonteAuth?.getUser?.()?.id || "anon";
   }
 
+  function claveDiaLocal(fecha = new Date()) {
+    const y = fecha.getFullYear();
+    const m = String(fecha.getMonth() + 1).padStart(2, "0");
+    const d = String(fecha.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
   function cargarDatosLocalesUsuario() {
     const uid = obtenerUserKey();
     state.prevScores.clear();
     state.falladas.clear();
+    state.fechasRepaso.clear();
+    state.diasEstudio.clear();
     state.ultimoTema = null;
     try {
       const rawPrev = window.localStorage.getItem(`${PREV_SCORES_PREFIX}${uid}`);
@@ -228,9 +247,119 @@
         const parsed = JSON.parse(rawUlt);
         if (parsed && parsed.catId && parsed.subId) state.ultimoTema = parsed;
       }
+      const rawRev = window.localStorage.getItem(`${REVIEW_DATES_PREFIX}${uid}`);
+      if (rawRev) {
+        const obj = JSON.parse(rawRev);
+        if (obj && typeof obj === "object") {
+          Object.entries(obj).forEach(([k, v]) => {
+            if (Number.isFinite(Number(v))) state.fechasRepaso.set(k, Number(v));
+          });
+        }
+      }
+      const rawDias = window.localStorage.getItem(`${STUDY_DAYS_PREFIX}${uid}`);
+      if (rawDias) {
+        const arr = JSON.parse(rawDias);
+        if (Array.isArray(arr)) arr.forEach((d) => state.diasEstudio.add(String(d)));
+      }
     } catch {
       // Ignorar si storage no está disponible
     }
+  }
+
+  function guardarFechasRepaso() {
+    try {
+      const obj = {};
+      state.fechasRepaso.forEach((ts, id) => {
+        obj[id] = ts;
+      });
+      window.localStorage.setItem(`${REVIEW_DATES_PREFIX}${obtenerUserKey()}`, JSON.stringify(obj));
+    } catch {}
+  }
+
+  function guardarDiasEstudio() {
+    try {
+      const recientes = [...state.diasEstudio].sort().slice(-90);
+      window.localStorage.setItem(`${STUDY_DAYS_PREFIX}${obtenerUserKey()}`, JSON.stringify(recientes));
+    } catch {}
+  }
+
+  function registrarActividadEstudio(cardId, esCorrecta) {
+    state.diasEstudio.add(claveDiaLocal(new Date()));
+    guardarDiasEstudio();
+    if (cardId && esCorrecta) {
+      state.fechasRepaso.set(cardId, Date.now());
+      guardarFechasRepaso();
+    }
+  }
+
+  function sembrarFechasRepasoIniciales() {
+    let cambio = false;
+    const ahora = Date.now();
+    state.dominadas.forEach((id) => {
+      if (!state.fechasRepaso.has(id)) {
+        state.fechasRepaso.set(id, ahora);
+        cambio = true;
+      }
+    });
+    if (cambio) guardarFechasRepaso();
+  }
+
+  function calcularRachaSemanal() {
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const letras = ["D", "L", "M", "X", "J", "V", "S"];
+    const ultimos7 = [];
+    let activosSemana = 0;
+    for (let i = 6; i >= 0; i--) {
+      const f = new Date(hoy.getTime() - i * 86400000);
+      const key = claveDiaLocal(f);
+      const done = state.diasEstudio.has(key);
+      if (done) activosSemana += 1;
+      ultimos7.push({ letra: letras[f.getDay()], done, esHoy: i === 0 });
+    }
+    // Racha consecutiva terminando hoy o ayer
+    let racha = 0;
+    const hoyKey = claveDiaLocal(hoy);
+    let offset = state.diasEstudio.has(hoyKey) ? 0 : 1;
+    while (offset < 90) {
+      const f = new Date(hoy.getTime() - offset * 86400000);
+      if (state.diasEstudio.has(claveDiaLocal(f))) {
+        racha += 1;
+        offset += 1;
+      } else {
+        break;
+      }
+    }
+    return { racha, activosSemana, ultimos7 };
+  }
+
+  function obtenerRepasoEspaciadoGlobal() {
+    const ahora = Date.now();
+    const umbralMs = REPASO_DIAS_UMBRAL * 86400000;
+    const todas = [];
+    const vencidas = [];
+    state.categorias.forEach((cat) => {
+      cat.subcategorias.forEach((sub) => {
+        obtenerFlashcardsFiltradas(sub).forEach((card) => {
+          if (card.tipo === "etiquetado") return;
+          if (!state.dominadas.has(card.id)) return;
+          const ts = state.fechasRepaso.get(card.id) || ahora;
+          const dias = Math.floor((ahora - ts) / 86400000);
+          const item = { card, cat, sub, ts, dias };
+          todas.push(item);
+          if (ahora - ts >= umbralMs) {
+            vencidas.push(item);
+          }
+        });
+      });
+    });
+    todas.sort((a, b) => a.ts - b.ts);
+    vencidas.sort((a, b) => a.ts - b.ts);
+    return {
+      vencidas,
+      seleccion: vencidas.length ? vencidas.slice(0, 20) : todas.slice(0, 12),
+      totalDominadas: todas.length
+    };
   }
 
   function guardarPrevScores() {
@@ -479,6 +608,29 @@
       dom.btnPopoverFalladas.textContent = `Repasar falladas (${cantFalladas})`;
       dom.btnPopoverFalladas.hidden = cantFalladas === 0;
     }
+
+    const rep = obtenerRepasoEspaciadoGlobal();
+    const cantVencidas = rep.vencidas.length;
+    if (dom.btnHeroRepaso && dom.heroRepasoCount) {
+      if (cantVencidas > 0) {
+        dom.heroRepasoCount.textContent = String(cantVencidas);
+        dom.btnHeroRepaso.hidden = false;
+      } else {
+        dom.btnHeroRepaso.hidden = true;
+      }
+    }
+    if (dom.btnPopoverRepaso) {
+      if (cantVencidas > 0) {
+        dom.btnPopoverRepaso.textContent = `Repaso espaciado (${cantVencidas})`;
+        dom.btnPopoverRepaso.hidden = false;
+      } else if (rep.totalDominadas >= 5) {
+        dom.btnPopoverRepaso.textContent = `Repaso memoria (${rep.seleccion.length})`;
+        dom.btnPopoverRepaso.hidden = false;
+      } else {
+        dom.btnPopoverRepaso.hidden = true;
+      }
+    }
+
     if (dom.btnHeroContinuar) {
       if (state.ultimoTema && state.categorias.some((c) => c.id === state.ultimoTema.catId)) {
         const corto =
@@ -504,6 +656,24 @@
 
     if (dom.progresoPopoverCurso) {
       dom.progresoPopoverCurso.textContent = obtenerCursoPerfil() === "timonel" ? "Timonel" : "Patrón";
+    }
+    if (dom.progresoPopoverRacha) {
+      const { racha, activosSemana, ultimos7 } = calcularRachaSemanal();
+      const rachaTxt = racha > 0 ? `🔥 Racha: ${racha} día${racha === 1 ? "" : "s"}` : "🔥 Empezá tu racha hoy";
+      dom.progresoPopoverRacha.innerHTML = `
+        <div class="progreso-racha-top">
+          <span>${rachaTxt}</span>
+          <span>${activosSemana}/7 esta semana</span>
+        </div>
+        <div class="progreso-racha-days" aria-label="Días estudiados en los últimos 7 días">
+          ${ultimos7
+            .map(
+              (d) =>
+                `<span class="racha-day-dot${d.done ? " is-done" : ""}${d.esHoy ? " is-today" : ""}">${d.letra}</span>`
+            )
+            .join("")}
+        </div>
+      `;
     }
     if (dom.progresoPopoverLista) {
       dom.progresoPopoverLista.innerHTML = "";
@@ -1314,6 +1484,7 @@
       state.dominadas.delete(pregunta.id);
       state.falladas.add(pregunta.id);
     }
+    registrarActividadEstudio(pregunta.id, esCorrecta);
     guardarFalladas();
 
     if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
@@ -1599,6 +1770,7 @@
       state.dominadas.delete(pregunta.id);
       state.falladas.add(pregunta.id);
     }
+    registrarActividadEstudio(pregunta.id, esCorrecta);
     guardarFalladas();
 
     if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
@@ -1801,6 +1973,10 @@
     }
     if (hash === "#falladas") {
       abrirEntrenamiento("falladas", false);
+      return;
+    }
+    if (hash === "#repaso") {
+      abrirEntrenamiento("repaso", false);
       return;
     }
     const match = hash.match(/^#categoria\/([^/]+)(?:\/([^/]+))?(?:\/(apunte|practica))?$/);
@@ -2035,12 +2211,20 @@
         state.entrenamiento.opcionesMap.set(it.card.id, prepararOpcionesSimulacro(it.card));
       });
       state.entrenamiento.fase = "activo";
+    } else if (tipo === "repaso") {
+      const rep = obtenerRepasoEspaciadoGlobal();
+      const lista = rep.seleccion;
+      state.entrenamiento.preguntas = lista;
+      lista.forEach((it) => {
+        state.entrenamiento.opcionesMap.set(it.card.id, prepararOpcionesSimulacro(it.card));
+      });
+      state.entrenamiento.fase = "activo";
     } else {
       state.entrenamiento.fase = "setup";
     }
 
     if (actualizarHash) {
-      const target = tipo === "falladas" ? "#falladas" : "#simulacro";
+      const target = tipo === "falladas" ? "#falladas" : tipo === "repaso" ? "#repaso" : "#simulacro";
       if (window.location.hash !== target) window.location.hash = target;
     }
     renderEntrenamiento();
@@ -2086,7 +2270,7 @@
     const elegida = ops[opcionIdx];
     if (!elegida) return;
 
-    if (e.tipo === "falladas") {
+    if (e.tipo === "falladas" || e.tipo === "repaso") {
       if (e.respuestas.has(item.card.id)) return;
       const esCorrecta = Boolean(elegida.esCorrecta);
       e.respuestas.set(item.card.id, { opcionIdx, esCorrecta });
@@ -2094,8 +2278,10 @@
         state.dominadas.add(item.card.id);
         state.falladas.delete(item.card.id);
       } else {
+        if (e.tipo === "repaso") state.dominadas.delete(item.card.id);
         state.falladas.add(item.card.id);
       }
+      registrarActividadEstudio(item.card.id, esCorrecta);
       guardarFalladas();
       if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
         window.HorizonteAuth.setCardMastered({
@@ -2128,9 +2314,11 @@
       const resp = e.respuestas.get(it.card.id);
       if (!resp || !resp.esCorrecta) {
         state.falladas.add(it.card.id);
+        registrarActividadEstudio(it.card.id, false);
       } else {
         state.dominadas.add(it.card.id);
         state.falladas.delete(it.card.id);
+        registrarActividadEstudio(it.card.id, true);
       }
     });
     guardarFalladas();
@@ -2144,12 +2332,23 @@
     const e = state.entrenamiento;
     const cursoNombre = obtenerCursoPerfil() === "timonel" ? "Timonel de Yate" : "Patrón de Yate";
 
-    if (e.tipo === "falladas") {
+    if (e.tipo === "falladas" || e.tipo === "repaso") {
+      const esRepaso = e.tipo === "repaso";
       if (dom.entrenamientoBadgeMeta) {
-        dom.entrenamientoBadgeMeta.textContent = `Repaso de falladas · ${cursoNombre}`;
+        dom.entrenamientoBadgeMeta.textContent = esRepaso
+          ? `Repaso espaciado · ${cursoNombre}`
+          : `Repaso de falladas · ${cursoNombre}`;
       }
       if (!e.preguntas.length) {
-        dom.entrenamientoBody.innerHTML = `
+        dom.entrenamientoBody.innerHTML = esRepaso
+          ? `
+          <div class="sim-setup-head">
+            <h2>Todavía no hay tarjetas listas para repaso espaciado</h2>
+            <p>A medida que domines preguntas en Modo Práctica o Simulacro, el sistema las agendará automáticamente para repasarlas a los ${REPASO_DIAS_UMBRAL} días y fijarlas a largo plazo.</p>
+          </div>
+          <button type="button" id="ent-ir-sim" class="btn btn-primary">Hacer un Simulacro de Examen</button>
+        `
+          : `
           <div class="sim-setup-head">
             <h2>¡Sin preguntas falladas pendientes!</h2>
             <p>A medida que respondas preguntas en Modo Práctica o en un Simulacro, cualquier error quedará guardado acá para repasarlo enfocado.</p>
@@ -2165,19 +2364,24 @@
       const resp = e.respuestas.get(item.card.id) || null;
       const esVoF = item.card.tipo === "vof";
       const resueltas = Array.from(e.respuestas.values()).filter((r) => r.esCorrecta).length;
+      const etiquetaContador = esRepaso ? "Repaso" : "Fallada";
+      const etiquetaOk = esRepaso ? "Reforzadas hoy" : "Corregidas ahora";
+      const diasInfo = esRepaso && Number.isFinite(item.dias)
+        ? (item.dias >= REPASO_DIAS_UMBRAL ? ` · Hace ${item.dias} d` : item.dias > 0 ? ` · Hace ${item.dias} d` : " · Reciente")
+        : "";
 
       dom.entrenamientoBody.innerHTML = `
         <div class="sim-exam-bar">
           <div class="practica-metricas">
-            <span class="metrica-pill">Fallada ${e.indice + 1} de ${e.preguntas.length}</span>
-            <span class="metrica-pill metrica-exito">Corregidas ahora: ${resueltas} / ${e.preguntas.length}</span>
+            <span class="metrica-pill">${etiquetaContador} ${e.indice + 1} de ${e.preguntas.length}${diasInfo}</span>
+            <span class="metrica-pill metrica-exito">${etiquetaOk}: ${resueltas} / ${e.preguntas.length}</span>
           </div>
           <span class="metrica-pill">${escHtml(item.cat.titulo)} · ${escHtml(item.sub.titulo)}</span>
         </div>
         <article class="quiz-card">
           <div class="quiz-card-meta">
             <span class="quiz-tipo-badge ${esVoF ? "is-vof" : ""}">${esVoF ? "Verdadero / Falso" : "Multiple Choice"}</span>
-            <span class="quiz-estado-badge ${resp?.esCorrecta ? "is-mastered" : ""}">${resp ? (resp.esCorrecta ? "✓ Corregida" : "✕ Sigue en falladas") : "Pendiente"}</span>
+            <span class="quiz-estado-badge ${resp?.esCorrecta ? "is-mastered" : ""}">${resp ? (resp.esCorrecta ? (esRepaso ? "✓ Reforzada (+14 d)" : "✓ Corregida") : (esRepaso ? "✕ Pasó a falladas" : "✕ Sigue en falladas")) : "Pendiente"}</span>
           </div>
           ${
             item.card.imagen?.src
@@ -2205,7 +2409,7 @@
           ${
             resp
               ? `<div class="quiz-feedback ${resp.esCorrecta ? "is-correct" : "is-wrong"}">
-                   <p class="quiz-feedback-titulo">${resp.esCorrecta ? "✓ ¡Excelente! Salió de tu lista de falladas" : "✕ Incorrecta — repasá la explicación"}</p>
+                   <p class="quiz-feedback-titulo">${resp.esCorrecta ? (esRepaso ? "✓ ¡Bien! Memoria reforzada por 14 días más" : "✓ ¡Excelente! Salió de tu lista de falladas") : "✕ Incorrecta — quedó guardada en Falladas para repasar"}</p>
                    <p class="quiz-feedback-texto">${escHtml(item.card.explicacion || "")}</p>
                  </div>`
               : ""
@@ -2691,12 +2895,30 @@
     }
   }
 
+  function actualizarSeleccionBuscador(nuevoIdx) {
+    if (!dom.searchResults) return;
+    const items = Array.from(dom.searchResults.querySelectorAll(".search-result-item"));
+    if (!items.length) {
+      state.buscadorIdx = -1;
+      return;
+    }
+    const idx = ((nuevoIdx % items.length) + items.length) % items.length;
+    state.buscadorIdx = idx;
+    items.forEach((el, i) => {
+      const sel = i === idx;
+      el.classList.toggle("is-selected", sel);
+      el.setAttribute("aria-selected", String(sel));
+    });
+    items[idx].scrollIntoView({ block: "nearest" });
+  }
+
   function renderResultadosBusqueda(queryRaw) {
     if (!dom.searchResults || !dom.searchMeta) return;
+    state.buscadorIdx = -1;
     const q = String(queryRaw || "").trim();
     if (q.length < 2) {
       dom.searchMeta.textContent =
-        "Escribí al menos 2 letras para buscar en las 5 áreas, apuntes, fórmulas, mnemotecnias y flashcards.";
+        "Escribí al menos 2 letras para buscar en las 5 áreas, apuntes, fórmulas, mnemotecnias y flashcards (usá ↑/↓ y Enter).";
       dom.searchResults.innerHTML =
         `<div class="search-empty">Probá con <strong>boya cardinal</strong>, <strong>pampero</strong>, <strong>declinación</strong>, <strong>remolque</strong> o <strong>fondeo</strong>.</div>`;
       return;
@@ -2704,7 +2926,7 @@
 
     const resultados = buscarEnPrograma(q);
     dom.searchMeta.textContent = resultados.length
-      ? `${resultados.length} resultado${resultados.length === 1 ? "" : "s"} para «${q}»`
+      ? `${resultados.length} resultado${resultados.length === 1 ? "" : "s"} para «${q}» · ↑/↓ para navegar · Enter para abrir`
       : `Sin resultados para «${q}»`;
 
     dom.searchResults.innerHTML = "";
@@ -2713,11 +2935,12 @@
       return;
     }
 
-    resultados.forEach((hit) => {
+    resultados.forEach((hit, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "search-result-item";
+      btn.className = `search-result-item${idx === 0 ? " is-selected" : ""}`;
       btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", String(idx === 0));
 
       const top = document.createElement("div");
       top.className = "search-result-top";
@@ -2739,9 +2962,11 @@
 
       btn.appendChild(top);
       btn.appendChild(snip);
+      btn.addEventListener("mouseenter", () => actualizarSeleccionBuscador(idx));
       btn.addEventListener("click", () => abrirResultadoBusqueda(hit));
       dom.searchResults.appendChild(btn);
     });
+    state.buscadorIdx = 0;
   }
 
   function registrarEventos() {
@@ -2902,7 +3127,9 @@
       });
     }
 
-    // Buscador global (botón navbar + modal)
+    // Buscador global (botón navbar + modal + navegación completa con teclado ↑/↓/Enter)
+    dom.btnHeroRepaso?.addEventListener("click", () => abrirEntrenamiento("repaso", true));
+    dom.btnPopoverRepaso?.addEventListener("click", () => abrirEntrenamiento("repaso", true));
     dom.btnGlobalSearch?.addEventListener("click", abrirBuscadorGlobal);
     dom.searchClose?.addEventListener("click", cerrarBuscadorGlobal);
     dom.searchModal?.addEventListener("click", (event) => {
@@ -2912,11 +3139,22 @@
       renderResultadosBusqueda(dom.searchInput.value);
     });
     dom.searchInput?.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        actualizarSeleccionBuscador(state.buscadorIdx + 1);
+        return;
+      }
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+        actualizarSeleccionBuscador(state.buscadorIdx - 1);
+        return;
+      }
       if (event.key === "Enter") {
-        const primero = dom.searchResults?.querySelector(".search-result-item");
-        if (primero) {
+        const items = Array.from(dom.searchResults?.querySelectorAll(".search-result-item") || []);
+        const elegido = items[state.buscadorIdx] || items[0];
+        if (elegido) {
           event.preventDefault();
-          primero.click();
+          elegido.click();
         }
       }
     });
@@ -2996,6 +3234,12 @@
       }
       const tag = event.target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        abrirBuscadorGlobal();
+        return;
+      }
 
       // Atajos en Simulacro / Repaso global de falladas
       if (state.vistaActual === "entrenamiento" && state.entrenamiento.fase === "activo") {
@@ -3134,11 +3378,13 @@
 
       if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
         state.dominadas = await window.HorizonteAuth.loadProgress(state.cardMetaById);
+        sembrarFechasRepasoIniciales();
         const curso = window.HorizonteAuth.getCourse();
         aplicarFiltroNivel(curso === "timonel" ? "timonel" : "todos", false);
       } else {
         state.dominadas.clear();
         cargarProgresoGuardado();
+        sembrarFechasRepasoIniciales();
         aplicarFiltroNivel("todos", false);
       }
 
@@ -3178,6 +3424,8 @@
       detenerTimerSimulacro();
       state.dominadas.clear();
       state.falladas.clear();
+      state.fechasRepaso.clear();
+      state.diasEstudio.clear();
       state.prevScores.clear();
       state.respuestasSesion.clear();
       state.opcionesOrdenadas.clear();

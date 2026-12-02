@@ -3920,10 +3920,55 @@ main {
 }
 
 .search-result-item:hover,
-.search-result-item:focus-visible {
+.search-result-item:focus-visible,
+.search-result-item.is-selected {
   background: var(--teal-50);
   border-color: var(--teal-600);
   outline: none;
+}
+
+.progreso-racha-box {
+  background: #f5f9f9;
+  border: 1px solid #d5e6e6;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  margin-bottom: 0.68rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.progreso-racha-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--deep-lake);
+}
+
+.progreso-racha-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.racha-day-dot {
+  text-align: center;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 0;
+  border-radius: 5px;
+  background: #e5ecef;
+  color: #64748b;
+}
+
+.racha-day-dot.is-done {
+  background: var(--teal-700);
+  color: #ffffff;
+}
+
+.racha-day-dot.is-today {
+  box-shadow: 0 0 0 1.5px var(--safety-buoy);
 }
 
 .search-result-top {

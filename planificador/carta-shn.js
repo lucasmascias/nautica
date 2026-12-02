@@ -234,7 +234,22 @@
     return { lat, lon };
   }
 
-  // ---- Tile Layer Canvas SHN H-118 ----
+  // ---- Tile Layer Canvas SHN H-118 (con caché LRU en memoria para paneo/zoom a 60 fps) ----
+  const SHN_TILE_CACHE = new Map();
+  const SHN_TILE_CACHE_MAX = 180;
+
+  function guardarTileEnCache(key, srcCanvas) {
+    if (SHN_TILE_CACHE.size >= SHN_TILE_CACHE_MAX) {
+      const oldestKey = SHN_TILE_CACHE.keys().next().value;
+      if (oldestKey !== undefined) SHN_TILE_CACHE.delete(oldestKey);
+    }
+    const copy = document.createElement("canvas");
+    copy.width = srcCanvas.width;
+    copy.height = srcCanvas.height;
+    copy.getContext("2d").drawImage(srcCanvas, 0, 0);
+    SHN_TILE_CACHE.set(key, copy);
+  }
+
   function crearCapaCartaSHN(region, getEstadoFn) {
     construirGrillaBatimetrica(region);
 
@@ -247,6 +262,17 @@
         const ctx = tile.getContext("2d", { willReadFrequently: true });
 
         const st = typeof getEstadoFn === "function" ? getEstadoFn() : { modoNoche: false, batimetria: true };
+        const cacheKey = `${coords.z}_${coords.x}_${coords.y}_${st.modoNoche ? 1 : 0}_${st.batimetria ? 1 : 0}`;
+        const cached = SHN_TILE_CACHE.get(cacheKey);
+        if (cached) {
+          // Refrescar LRU y pintar instantáneamente (<0.2 ms)
+          SHN_TILE_CACHE.delete(cacheKey);
+          SHN_TILE_CACHE.set(cacheKey, cached);
+          ctx.drawImage(cached, 0, 0);
+          window.setTimeout(() => done(null, tile), 0);
+          return tile;
+        }
+
         const pal = st.modoNoche ? PALETA_NOCHE : PALETA_DIA;
 
         // Cargar Esri World_Light_Gray_Base (CORS *, z <= 15) para máscara pixel-perfect de costas/islas/escolleras
@@ -265,6 +291,7 @@
           try {
             ctx.drawImage(img, subX, subY, subW, subH, 0, 0, size.x, size.y);
             estilizarTileSHN(ctx, size.x, size.y, coords, pal, st, true);
+            guardarTileEnCache(cacheKey, tile);
           } catch (_err) {
             estilizarTileSHN(ctx, size.x, size.y, coords, pal, st, false);
           }
@@ -283,6 +310,9 @@
     return new SHNGridLayer({
       maxZoom: 17,
       minZoom: 7,
+      keepBuffer: 5,
+      updateWhenZooming: false,
+      updateWhenIdle: false,
       attribution: "Carta estilo SHN H-118 · Batimetría Horizonte Náutico · Costas Esri"
     });
   }
@@ -319,19 +349,32 @@
       waterMask.fill(1);
     }
 
-    // 2. Calcular banda batimétrica para cada pixel de agua (con submuestreo rápido cada 2px en zooms altos)
+    // 2. Calcular banda batimétrica con submuestreo 2×2 (4× más rápido; costa sigue pixel-perfect 1×1)
     const bandas = new Int8Array(w * h);
     if (st.batimetria) {
-      for (let y = 0; y < h; y++) {
+      bandas.fill(-1);
+      for (let y = 0; y < h; y += 2) {
         const lat = lats[y];
         const rowOff = y * w;
-        for (let x = 0; x < w; x++) {
-          const p = rowOff + x;
-          if (!waterMask[p]) {
-            bandas[p] = -1;
+        const nextRowOff = y + 1 < h ? (y + 1) * w : -1;
+        for (let x = 0; x < w; x += 2) {
+          const p00 = rowOff + x;
+          const p10 = x + 1 < w ? p00 + 1 : -1;
+          const p01 = nextRowOff >= 0 ? nextRowOff + x : -1;
+          const p11 = nextRowOff >= 0 && x + 1 < w ? nextRowOff + x + 1 : -1;
+          if (
+            !waterMask[p00] &&
+            (p10 < 0 || !waterMask[p10]) &&
+            (p01 < 0 || !waterMask[p01]) &&
+            (p11 < 0 || !waterMask[p11])
+          ) {
             continue;
           }
-          bandas[p] = bandaProfundidad(profundidadEn(lat, lons[x]));
+          const bVal = bandaProfundidad(profundidadEn(lat, lons[x]));
+          if (waterMask[p00]) bandas[p00] = bVal;
+          if (p10 >= 0 && waterMask[p10]) bandas[p10] = bVal;
+          if (p01 >= 0 && waterMask[p01]) bandas[p01] = bVal;
+          if (p11 >= 0 && waterMask[p11]) bandas[p11] = bVal;
         }
       }
     }

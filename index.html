@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=17">
-  <link rel="stylesheet" href="planificador/planificador.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="planificador/planificador.css?v=11">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -90,15 +90,15 @@
           id="btn-global-search"
           type="button"
           class="nav-search-btn"
-          aria-label="Buscar temas, fórmulas y preguntas (Ctrl+K)"
-          title="Buscar en todo el programa (Ctrl+K)"
+          aria-label="Buscar temas, fórmulas y preguntas (Ctrl+K o /)"
+          title="Buscar en todo el programa (Ctrl+K o /)"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <span class="nav-search-label">Buscar</span>
-          <kbd class="nav-search-kbd">Ctrl+K</kbd>
+          <kbd class="nav-search-kbd">/</kbd>
         </button>
 
         <div id="progreso-global-wrap" class="nav-progreso-wrap">
@@ -119,9 +119,11 @@
               <strong>Avance por área</strong>
               <span id="progreso-popover-curso" class="progreso-popover-curso"></span>
             </div>
+            <div id="progreso-popover-racha" class="progreso-racha-box"></div>
             <div id="progreso-popover-lista" class="progreso-popover-lista"></div>
             <div class="progreso-popover-actions">
               <button id="btn-popover-falladas" type="button" class="btn-mini-action" hidden>Repasar falladas</button>
+              <button id="btn-popover-repaso" type="button" class="btn-mini-action" hidden>Repaso espaciado</button>
               <button id="btn-popover-simulacro" type="button" class="btn-mini-action btn-mini-primary">Simulacro de examen</button>
             </div>
           </div>
@@ -215,6 +217,9 @@
             </button>
             <button id="btn-hero-falladas" type="button" class="hero-action-btn hero-action-warn" hidden>
               Repasar falladas (<span id="hero-falladas-count">0</span>)
+            </button>
+            <button id="btn-hero-repaso" type="button" class="hero-action-btn hero-action-ghost" hidden>
+              Repaso espaciado (<span id="hero-repaso-count">0</span>)
             </button>
           </div>
         </div>
@@ -613,11 +618,11 @@
   <script src="meteo-asistente.js?v=1" defer></script>
   <script src="planificador/estima.js?v=4" defer></script>
   <script src="planificador/ruteo.js?v=4" defer></script>
-  <script src="planificador/carta-shn.js?v=5" defer></script>
+  <script src="planificador/carta-shn.js?v=6" defer></script>
   <script src="planificador/meteo.js?v=2" defer></script>
   <script src="planificador/storage.js?v=1" defer></script>
   <script src="planificador/exportador.js?v=5" defer></script>
-  <script src="planificador/planificador.js?v=11" defer></script>
-  <script src="app.js?v=20" defer></script>
+  <script src="planificador/planificador.js?v=12" defer></script>
+  <script src="app.js?v=21" defer></script>
 </body>
 </html>
