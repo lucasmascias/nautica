@@ -47,11 +47,16 @@
   };
 
   function esc(str) {
-    return String(str || "")
+    return String(str ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeSlug(str, fallback = "") {
+    return String(str || fallback).replace(/[^a-z0-9_-]/gi, "");
   }
 
   function normAng(a) {
@@ -654,7 +659,7 @@
 <body>
   <div class="print-bar">
     <span><strong>Horizonte Náutico</strong> · Briefing Meteorológico 15 Días · ${esc(zona.nombre)}</span>
-    <button onclick="window.print()">Guardar PDF / Imprimir</button>
+    <button id="btn-print-briefing" type="button">Guardar PDF / Imprimir</button>
   </div>
   <div class="wrap">
     <header>
@@ -691,17 +696,37 @@
       ${tramos.map((t) => `<div class="box"><strong>${esc(t.titulo)}</strong> <small>(${esc(t.fechas)})</small><p style="margin:4px 0 0;">${esc(t.texto)}</p></div>`).join("")}
     </div>
     <h3>Fenómenos Detectados</h3>
-    ${fenomenos.map((f) => `<div class="ph p-${f.nivel}"><strong>${esc(f.titulo)}</strong><p style="margin:3px 0 0;">${esc(f.explicacion)}</p></div>`).join("")}
+    ${fenomenos.map((f) => `<div class="ph p-${safeSlug(f.nivel, "info")}"><strong>${esc(f.titulo)}</strong><p style="margin:3px 0 0;">${esc(f.explicacion)}</p></div>`).join("")}
     <p style="margin-top:12px;font-size:9px;color:#4b6273;">Aviso náutico: Briefing educativo. Antes de zarpar confirmar siempre los avisos oficiales del SMN, Prefectura Naval Argentina y Tabla de Mareas SHN.</p>
   </div>
 </body>
 </html>`;
 
     const win = window.open("", "_blank");
-    if (!win) return;
+    if (!win) {
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Horizonte-Nautico-Briefing-Meteo.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      return;
+    }
     win.document.open();
     win.document.write(html);
     win.document.close();
+    const btnPrint = win.document.getElementById("btn-print-briefing");
+    if (btnPrint) {
+      btnPrint.addEventListener("click", () => win.print());
+    }
+    try {
+      win.opener = null;
+    } catch {
+      // Ignorar si el navegador restringe opener
+    }
   }
 
   function render() {
@@ -730,47 +755,52 @@
       const thDias = diasHeader
         .map(
           (dh) =>
-            `<th colspan="${dh.colspan}" class="wg-day-head conf-${dh.confianza}-col">${esc(dh.etiqueta)}</th>`
+            `<th colspan="${Math.max(1, Math.round(Number(dh.colspan) || 1))}" class="wg-day-head conf-${safeSlug(dh.confianza, "media")}-col">${esc(dh.etiqueta)}</th>`
         )
         .join("");
       const thHoras = cols.map((c) => `<th class="wg-hour-head">${esc(c.horaLbl)}</th>`).join("");
       const tdKt = cols
-        .map((c) => `<td style="background:${colorVientoKt(c.kt)};font-weight:800;color:#0a2030;">${Math.round(c.kt)}</td>`)
+        .map((c) => `<td style="background:${colorVientoKt(c.kt)};font-weight:800;color:#0a2030;">${Math.round(Number(c.kt) || 0)}</td>`)
         .join("");
       const tdGust = cols
-        .map((c) => `<td style="background:${colorVientoKt(c.gusts)};color:#12283a;">${Math.round(c.gusts)}</td>`)
+        .map((c) => `<td style="background:${colorVientoKt(c.gusts)};color:#12283a;">${Math.round(Number(c.gusts) || 0)}</td>`)
         .join("");
       const tdDir = cols
         .map((c) => {
           // Flecha estilo Windguru apunta HACIA DONDE va el viento (dir + 180 desde el Norte = dir rotando flecha hacia abajo)
           const rot = Math.round(normAng(c.dir));
-          return `<td title="Viento del ${c.cardinal} (${c.dir}°)"><div style="display:flex;flex-direction:column;align-items:center;gap:1px;"><svg width="13" height="13" viewBox="0 0 24 24" style="transform:rotate(${rot}deg)"><line x1="12" y1="3" x2="12" y2="20" stroke="#0a2030" stroke-width="2.6" stroke-linecap="round"/><polyline points="7 15 12 20 17 15" fill="none" stroke="#0a2030" stroke-width="2.6"/></svg><span style="font-size:0.66rem;font-weight:700;color:#4b6273;">${c.cardinal}</span></div></td>`;
+          const card = esc(c.cardinal);
+          return `<td title="Viento del ${card} (${rot}°)"><div style="display:flex;flex-direction:column;align-items:center;gap:1px;"><svg width="13" height="13" viewBox="0 0 24 24" style="transform:rotate(${rot}deg)"><line x1="12" y1="3" x2="12" y2="20" stroke="#0a2030" stroke-width="2.6" stroke-linecap="round"/><polyline points="7 15 12 20 17 15" fill="none" stroke="#0a2030" stroke-width="2.6"/></svg><span style="font-size:0.66rem;font-weight:700;color:#4b6273;">${card}</span></div></td>`;
         })
         .join("");
       const tdOlas = cols
-        .map(
-          (c) =>
-            `<td title="${c.olaEsModelo ? "Modelo Marine API" : "Estimación por viento/fetch"}">${c.olaM.toFixed(1)}${c.olaPer ? `<br><small style="color:#4b6273;">${c.olaPer}s</small>` : ""}</td>`
-        )
+        .map((c) => {
+          const olaM = Number(c.olaM) || 0;
+          const olaPer = Number(c.olaPer);
+          const perHtml = Number.isFinite(olaPer) && olaPer > 0 ? `<br><small style="color:#4b6273;">${Math.round(olaPer)}s</small>` : "";
+          return `<td title="${c.olaEsModelo ? "Modelo Marine API" : "Estimación por viento/fetch"}">${olaM.toFixed(1)}${perHtml}</td>`;
+        })
         .join("");
-      const tdCloudH = cols.map((c) => `<td style="background:${colorNubePct(c.cloudH)};">${c.cloudH}</td>`).join("");
-      const tdCloudM = cols.map((c) => `<td style="background:${colorNubePct(c.cloudM)};">${c.cloudM}</td>`).join("");
-      const tdCloudL = cols.map((c) => `<td style="background:${colorNubePct(c.cloudL)};">${c.cloudL}</td>`).join("");
+      const tdCloudH = cols.map((c) => { const v = Math.round(Number(c.cloudH) || 0); return `<td style="background:${colorNubePct(v)};">${v}</td>`; }).join("");
+      const tdCloudM = cols.map((c) => { const v = Math.round(Number(c.cloudM) || 0); return `<td style="background:${colorNubePct(v)};">${v}</td>`; }).join("");
+      const tdCloudL = cols.map((c) => { const v = Math.round(Number(c.cloudL) || 0); return `<td style="background:${colorNubePct(v)};">${v}</td>`; }).join("");
       const tdLluvia = cols
         .map((c) => {
           const w = wmoInfo(c.wmo);
-          const bg = c.precip >= 4 ? "#bfdbfe" : c.precip >= 0.4 ? "#e0f2fe" : "transparent";
-          return `<td style="background:${bg};" title="${w.txt} (${c.precip} mm)">${c.precip >= 0.2 ? `<strong>${c.precip}</strong>` : w.ic}</td>`;
+          const prec = Number(c.precip) || 0;
+          const precStr = Number(prec.toFixed(1));
+          const bg = prec >= 4 ? "#bfdbfe" : prec >= 0.4 ? "#e0f2fe" : "transparent";
+          return `<td style="background:${bg};" title="${esc(w.txt)} (${precStr} mm)">${prec >= 0.2 ? `<strong>${precStr}</strong>` : w.ic}</td>`;
         })
         .join("");
       const tdPres = cols
         .map((c) => {
           const fl = c.tendPres === "baja" ? "↘" : c.tendPres === "sube" ? "↗" : "→";
           const col = c.tendPres === "baja" ? "#b91c1c" : c.tendPres === "sube" ? "#137356" : "#4b6273";
-          return `<td style="color:${col};font-weight:700;">${Math.round(c.pressure)}<small>${fl}</small></td>`;
+          return `<td style="color:${col};font-weight:700;">${Math.round(Number(c.pressure) || 1013)}<small>${fl}</small></td>`;
         })
         .join("");
-      const tdTemp = cols.map((c) => `<td>${Math.round(c.temp)}°</td>`).join("");
+      const tdTemp = cols.map((c) => `<td>${Math.round(Number(c.temp) || 0)}°</td>`).join("");
 
       contenidoDatosHtml = `
         <!-- Bloque 2: Tabla Fría estilo Windguru (15 días) -->
@@ -856,12 +886,12 @@
             ${fenomenos
               .map(
                 (f) => `
-                <div class="meteo15-phenom-card lvl-${f.nivel}">
+                <div class="meteo15-phenom-card lvl-${safeSlug(f.nivel, "info")}">
                   <div class="meteo15-phenom-top">
                     <strong>${esc(f.titulo)}</strong>
                     ${
                       f.teoriaSubId
-                        ? `<button type="button" class="meteo15-teoria-link" data-m15-teoria="${f.teoriaSubId}">${esc(f.teoriaLabel)} &rarr;</button>`
+                        ? `<button type="button" class="meteo15-teoria-link" data-m15-teoria="${esc(f.teoriaSubId)}">${esc(f.teoriaLabel)} &rarr;</button>`
                         : ""
                     }
                   </div>
@@ -876,14 +906,14 @@
             ${dias
               .map(
                 (d) => `
-                <div class="meteo15-ventana-dia sem-${d.semaforo}">
+                <div class="meteo15-ventana-dia sem-${safeSlug(d.semaforo, "amarillo")}">
                   <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--deep-lake);">
                     <span>${esc(d.etiquetaCorta)}</span>
                     <span>${wmoInfo(d.maxWmo).ic}</span>
                   </div>
-                  <div style="font-weight:700;color:#0c444a;">${d.maxKt} kt · ${d.cardinalDom}</div>
-                  <div style="color:var(--text-muted);">Rachas ${d.maxGust} kt · F${d.bf.f}</div>
-                  <div style="color:var(--text-muted);">${d.minPres}–${d.maxPres} hPa</div>
+                  <div style="font-weight:700;color:#0c444a;">${Number(d.maxKt) || 0} kt · ${esc(d.cardinalDom)}</div>
+                  <div style="color:var(--text-muted);">Rachas ${Number(d.maxGust) || 0} kt · F${Number(d.bf?.f) || 0}</div>
+                  <div style="color:var(--text-muted);">${Number(d.minPres) || 0}–${Number(d.maxPres) || 0} hPa</div>
                 </div>`
               )
               .join("")}
@@ -902,7 +932,7 @@
           <div class="meteo15-zone-controls">
             <label for="m15-zone-select" style="font-size:0.82rem;font-weight:800;color:var(--deep-lake);">Zona:</label>
             <select id="m15-zone-select" class="meteo15-zone-select">
-              ${zonas.map((z) => `<option value="${z.id}" ${z.id === zona.id ? "selected" : ""}>${esc(z.nombre)}</option>`).join("")}
+              ${zonas.map((z) => `<option value="${esc(z.id)}" ${z.id === zona.id ? "selected" : ""}>${esc(z.nombre)}</option>`).join("")}
             </select>
             ${
               !esPredeterminada
@@ -926,14 +956,14 @@
             <div class="meteo15-overlay-bar" role="group" aria-label="Capas del mapa Windy">
               ${OVERLAYS_WINDY.map(
                 (ov) =>
-                  `<button type="button" class="meteo15-pill ${state.overlay === ov.id ? "is-active" : ""}" data-m15-overlay="${ov.id}">${esc(ov.label)}</button>`
+                  `<button type="button" class="meteo15-pill ${state.overlay === ov.id ? "is-active" : ""}" data-m15-overlay="${esc(ov.id)}">${esc(ov.label)}</button>`
               ).join("")}
             </div>
           </div>
           <div class="meteo15-windy-frame-wrap">
             <iframe
               class="meteo15-windy-iframe"
-              src="${windyUrl}"
+              src="${esc(windyUrl)}"
               title="Mapa meteorológico Windy para ${esc(zona.nombre)}"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"

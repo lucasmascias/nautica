@@ -99,7 +99,8 @@
     listenersCurso: new Set(),
     listenersNavZone: new Set(),
     listenersSignOut: new Set(),
-    sessionSequence: 0
+    sessionSequence: 0,
+    inicializandoUserId: null
   };
 
   let dom = {};
@@ -213,13 +214,57 @@
     dom.authError.textContent = mensaje;
   }
 
-  function mostrarAvisoConfig(mensajeHtml) {
+  function esUrlAvatarSegura(url) {
+    if (!url || typeof url !== "string") return false;
+    try {
+      const parsed = new URL(url.trim());
+      return parsed.protocol === "https:";
+    } catch {
+      return false;
+    }
+  }
+
+  function limpiarStorageLocalUsuario(userId) {
+    try {
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+      // Limpiar claves legadas sin prefijo de usuario del planificador
+      ["hn_plan_veleros_v1", "hn_plan_viajes_v1", "hn_plan_aportes_v1", "hn_plan_reportes_v1"].forEach((k) => {
+        window.localStorage.removeItem(k);
+      });
+      if (userId) {
+        window.localStorage.removeItem(`${USER_CACHE_PREFIX}${userId}`);
+        window.localStorage.removeItem(`${NAV_ZONE_PREFIX}${userId}`);
+        [
+          "hn_plan_veleros_v2_",
+          "hn_plan_viajes_v2_",
+          "hn_plan_aportes_v2_",
+          "hn_plan_reportes_v2_"
+        ].forEach((pref) => {
+          window.localStorage.removeItem(`${pref}${userId}`);
+        });
+      }
+    } catch {
+      // Ignorar si storage no está disponible
+    }
+  }
+
+  function mostrarAvisoConfig(titulo, detalle) {
     if (!dom.authConfigNotice || !dom.authConfigNoticeText) return;
-    if (!mensajeHtml) {
+    if (!titulo && !detalle) {
       dom.authConfigNotice.hidden = true;
+      dom.authConfigNoticeText.textContent = "";
       return;
     }
-    dom.authConfigNoticeText.innerHTML = mensajeHtml;
+    dom.authConfigNoticeText.textContent = "";
+    if (titulo) {
+      const strong = document.createElement("strong");
+      strong.textContent = titulo;
+      dom.authConfigNoticeText.appendChild(strong);
+      dom.authConfigNoticeText.appendChild(document.createTextNode(" "));
+    }
+    if (detalle) {
+      dom.authConfigNoticeText.appendChild(document.createTextNode(detalle));
+    }
     dom.authConfigNotice.hidden = false;
   }
 
@@ -297,7 +342,7 @@
     }
 
     if (dom.userAvatar && dom.userAvatarFallback) {
-      if (avatarUrl) {
+      if (esUrlAvatarSegura(avatarUrl)) {
         dom.userAvatar.src = avatarUrl;
         dom.userAvatar.alt = fullName ? `Foto de ${fullName}` : "Avatar de usuario";
         dom.userAvatar.hidden = false;
@@ -308,6 +353,7 @@
           dom.userAvatarFallback.textContent = obtenerIniciales(fullName, email);
         };
       } else {
+        dom.userAvatar.removeAttribute("src");
         dom.userAvatar.hidden = true;
         dom.userAvatarFallback.hidden = false;
         dom.userAvatarFallback.textContent = obtenerIniciales(fullName, email);
@@ -415,29 +461,45 @@
 
     try {
       const ahora = new Date().toISOString();
-      const { data, error } = await authState.client
-        .from("profiles")
-        .upsert(
-          {
-            id: authState.user.id,
-            email: authState.user.email || null,
-            full_name:
-              authState.profile?.full_name ||
-              authState.user.user_metadata?.full_name ||
-              authState.user.user_metadata?.name ||
-              null,
-            avatar_url:
-              authState.profile?.avatar_url ||
-              authState.user.user_metadata?.avatar_url ||
-              authState.user.user_metadata?.picture ||
-              null,
+      const fullName =
+        authState.profile?.full_name ||
+        authState.user.user_metadata?.full_name ||
+        authState.user.user_metadata?.name ||
+        null;
+      const avatarUrl =
+        authState.profile?.avatar_url ||
+        authState.user.user_metadata?.avatar_url ||
+        authState.user.user_metadata?.picture ||
+        null;
+
+      let data = null;
+      let error = null;
+
+      if (authState.profile?.id) {
+        ({ data, error } = await authState.client
+          .from("profiles")
+          .update({
+            full_name: fullName,
+            avatar_url: avatarUrl,
             curso_objetivo: cursoId,
             curso_actualizado_at: ahora
-          },
-          { onConflict: "id" }
-        )
-        .select("*")
-        .single();
+          })
+          .eq("id", authState.user.id)
+          .select("id, full_name, avatar_url, curso_objetivo, curso_actualizado_at")
+          .single());
+      } else {
+        ({ data, error } = await authState.client
+          .from("profiles")
+          .insert({
+            id: authState.user.id,
+            full_name: fullName,
+            avatar_url: avatarUrl,
+            curso_objetivo: cursoId,
+            curso_actualizado_at: ahora
+          })
+          .select("id, full_name, avatar_url, curso_objetivo, curso_actualizado_at")
+          .single());
+      }
 
       if (error) throw error;
 
@@ -468,7 +530,7 @@
   async function cargarOCrearPerfil(user) {
     const { data, error } = await authState.client
       .from("profiles")
-      .select("*")
+      .select("id, full_name, avatar_url, curso_objetivo, curso_actualizado_at")
       .eq("id", user.id)
       .maybeSingle();
 
@@ -477,7 +539,6 @@
 
     const nuevoPerfil = {
       id: user.id,
-      email: user.email || null,
       full_name: user.user_metadata?.full_name || user.user_metadata?.name || null,
       avatar_url: user.user_metadata?.avatar_url || user.user_metadata?.picture || null,
       curso_objetivo: null
@@ -485,8 +546,8 @@
 
     const { data: creado, error: insertError } = await authState.client
       .from("profiles")
-      .upsert(nuevoPerfil, { onConflict: "id" })
-      .select("*")
+      .insert(nuevoPerfil)
+      .select("id, full_name, avatar_url, curso_objetivo, curso_actualizado_at")
       .single();
 
     if (insertError) throw insertError;
@@ -518,10 +579,10 @@
     });
   }
 
-  function notificarSignOut() {
+  function notificarSignOut(prevUserId) {
     authState.listenersSignOut.forEach((cb) => {
       try {
-        cb();
+        cb(prevUserId);
       } catch (err) {
         console.error("Error en listener onSignOut:", err);
       }
@@ -529,36 +590,50 @@
   }
 
   async function manejarSesion(session) {
-    const seq = ++authState.sessionSequence;
-
     if (!session || !session.user) {
+      const seq = ++authState.sessionSequence;
+      const prevUserId = authState.user?.id || null;
       const habiaUsuario = Boolean(authState.user);
+      authState.inicializandoUserId = null;
       authState.user = null;
       authState.profile = null;
+      authState.navZoneId = NAV_ZONES[0].id;
       authState.reviewCounts.clear();
       authState.modalObligatorio = false;
       if (dom.courseModal) {
         dom.courseModal.hidden = true;
         document.body.classList.remove("modal-open");
       }
+      if (dom.userAvatar) {
+        dom.userAvatar.removeAttribute("src");
+        dom.userAvatar.hidden = true;
+      }
+      if (dom.dropdownUserName) dom.dropdownUserName.textContent = "";
+      if (dom.dropdownUserEmail) dom.dropdownUserEmail.textContent = "";
       cerrarDropdown();
       if (dom.btnGoogleLogin && authState.configured) {
         dom.btnGoogleLogin.disabled = false;
         dom.btnGoogleLogin.classList.remove("is-loading");
       }
       mostrarVista("gate");
-      if (habiaUsuario) {
-        notificarSignOut();
+      if (habiaUsuario && seq === authState.sessionSequence) {
+        limpiarStorageLocalUsuario(prevUserId);
+        notificarSignOut(prevUserId);
       }
       return;
     }
 
-    // Evitar recargas innecesarias ante TOKEN_REFRESHED del mismo usuario
-    if (authState.user && authState.user.id === session.user.id && authState.profile) {
+    // Evitar recargas innecesarias ante TOKEN_REFRESHED o INITIAL_SESSION duplicado del mismo usuario
+    if (
+      (authState.user && authState.user.id === session.user.id && authState.profile) ||
+      authState.inicializandoUserId === session.user.id
+    ) {
       authState.user = session.user;
       return;
     }
 
+    const seq = ++authState.sessionSequence;
+    authState.inicializandoUserId = session.user.id;
     mostrarVista("loading");
     mostrarErrorGate("");
 
@@ -568,6 +643,7 @@
 
       authState.user = session.user;
       authState.profile = profile;
+      authState.inicializandoUserId = null;
       cargarZonaGuardada();
       renderPerfilUI();
       mostrarEstadoSync("Progreso sincronizado en la nube", "ok");
@@ -587,10 +663,11 @@
       }
     } catch (error) {
       if (seq !== authState.sessionSequence) return;
+      authState.inicializandoUserId = null;
       console.error("Error al inicializar sesión:", error);
       mostrarVista("gate");
       mostrarErrorGate(
-        `No pudimos cargar tu perfil desde Supabase (${error.message}). Verificá haber ejecutado supabase/schema.sql.`
+        "No pudimos cargar tu perfil desde el servidor. Verificá tu conexión e intentá nuevamente."
       );
     }
   }
@@ -743,6 +820,7 @@
 
         try {
           window.localStorage.setItem(`${MIGRATED_PREFIX}${userId}`, "1");
+          window.localStorage.removeItem(LEGACY_STORAGE_KEY);
         } catch {
           // Ignorar
         }
@@ -789,6 +867,45 @@
       mostrarEstadoSync("Progreso sincronizado en la nube", "ok");
     } catch (error) {
       console.error("Error al guardar tarjeta en Supabase:", error);
+      mostrarEstadoSync("Error al sincronizar (respaldado localmente)", "error");
+    }
+  }
+
+  async function syncMasteredCards(cards, allMasteredSet) {
+    if (!authState.client || !authState.user || !Array.isArray(cards) || cards.length === 0) return;
+
+    const userId = authState.user.id;
+    if (allMasteredSet) {
+      guardarCacheLocalUsuario(userId, allMasteredSet);
+    }
+
+    const ahora = new Date().toISOString();
+    const filas = cards
+      .filter((item) => item && item.cardId)
+      .map((item) => {
+        const nextCount = (authState.reviewCounts.get(item.cardId) || 0) + 1;
+        authState.reviewCounts.set(item.cardId, nextCount);
+        return {
+          user_id: userId,
+          card_id: item.cardId,
+          category_id: item.categoryId || null,
+          subcategory_id: item.subcategoryId || null,
+          mastered: Boolean(item.mastered),
+          times_reviewed: nextCount,
+          last_reviewed_at: ahora
+        };
+      });
+
+    if (!filas.length) return;
+    mostrarEstadoSync("Guardando avance...", "syncing");
+    try {
+      const { error } = await authState.client
+        .from("card_progress")
+        .upsert(filas, { onConflict: "user_id,card_id" });
+      if (error) throw error;
+      mostrarEstadoSync("Progreso sincronizado en la nube", "ok");
+    } catch (error) {
+      console.error("Error al sincronizar lote en Supabase:", error);
       mostrarEstadoSync("Error al sincronizar (respaldado localmente)", "error");
     }
   }
@@ -945,7 +1062,8 @@
       mostrarVista("gate");
       if (dom.btnGoogleLogin) dom.btnGoogleLogin.disabled = true;
       mostrarAvisoConfig(
-        "<strong>Abrí la app desde un servidor local:</strong> el inicio de sesión con Google no funciona con <code>file://</code>. Ejecutá <code>python -m http.server 8000</code> (o <code>npx serve -l 8000 .</code>) y abrí <code>http://localhost:8000</code>."
+        "Abrí la app desde un servidor local:",
+        "el inicio de sesión con Google no funciona con file://. Ejecutá un servidor HTTP local y abrí http://localhost:8000."
       );
       return;
     }
@@ -954,7 +1072,8 @@
       mostrarVista("gate");
       if (dom.btnGoogleLogin) dom.btnGoogleLogin.disabled = true;
       mostrarAvisoConfig(
-        "<strong>Falta conectar Supabase:</strong> pegá tu <code>supabaseUrl</code> y <code>supabaseAnonKey</code> en <code>supabase-config.js</code> siguiendo los pasos de <code>supabase/SETUP.md</code>."
+        "Falta conectar Supabase:",
+        "configurá supabaseUrl y supabaseAnonKey en supabase-config.js."
       );
       return;
     }
@@ -1010,6 +1129,7 @@
     openCourseSelector: () => abrirModalCurso(false),
     loadProgress,
     setCardMastered,
+    syncMasteredCards,
     resetSubcategoryProgress,
     resetAllProgress,
     onAuthReady: (cb) => {

@@ -3,10 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0f2942">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://server.arcgisonline.com https://lh3.googleusercontent.com https://*.googleusercontent.com; connect-src 'self' https://ggsaxjizbwfftkygwcpz.supabase.co wss://ggsaxjizbwfftkygwcpz.supabase.co https://api.open-meteo.com https://marine-api.open-meteo.com https://api.met.no; frame-src 'self' https://embed.windy.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;"
+  >
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css?v=20">
-  <link rel="stylesheet" href="planificador/planificador.css?v=12">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -615,19 +621,16 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"
+    integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5"
+    crossorigin="anonymous"
+    defer
+  ></script>
   <script src="supabase-config.js?v=10" defer></script>
-  <script src="auth.js?v=13" defer></script>
-  <script src="exportador-apuntes.js?v=2" defer></script>
-  <script src="meteo-asistente.js?v=1" defer></script>
-  <script src="planificador/estima.js?v=4" defer></script>
-  <script src="planificador/ruteo.js?v=4" defer></script>
-  <script src="planificador/carta-shn.js?v=6" defer></script>
-  <script src="planificador/meteo.js?v=2" defer></script>
-  <script src="planificador/storage.js?v=1" defer></script>
-  <script src="planificador/exportador.js?v=5" defer></script>
-  <script src="planificador/planificador.js?v=14" defer></script>
-  <script src="app.js?v=24" defer></script>
+  <script src="auth.js?v=14" defer></script>
+  <script src="exportador-apuntes.js?v=3" defer></script>
+  <script src="meteo-asistente.js?v=2" defer></script>
+  <script src="app.js?v=25" defer></script>
 </body>
 </html>

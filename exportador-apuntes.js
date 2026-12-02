@@ -10,11 +10,12 @@
   // ============================================================================
 
   function esc(str) {
-    return String(str || "")
+    return String(str ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function resolverUrlAbsoluta(relPath) {
@@ -440,7 +441,7 @@
       <strong>Horizonte Náutico</strong> · ${esc(tituloFinal)} · <em>${esc(metaAlcance.etiqueta)}</em>
     </div>
     <div class="print-bar-btns">
-      <button id="btn-print-now" type="button" onclick="window.print()">Guardar PDF / Imprimir (HD Vectorial)</button>
+      <button id="btn-print-now" type="button">Guardar PDF / Imprimir (HD Vectorial)</button>
     </div>
   </div>
   <div class="sheet">
@@ -459,18 +460,6 @@
       <span>Documento vectorial HD · ${esc(fechaStr)}</span>
     </footer>
   </div>
-  <script>
-    (function() {
-      var imgs = Array.prototype.slice.call(document.images || []);
-      Promise.all(imgs.map(function(img) {
-        if (img.complete) return Promise.resolve();
-        return new Promise(function(res) { img.onload = res; img.onerror = res; });
-      })).then(function() {
-        var btn = document.getElementById('btn-print-now');
-        if (btn) btn.textContent = 'Guardar PDF / Imprimir (HD Vectorial · Listo)';
-      });
-    })();
-  </script>
 </body>
 </html>`;
 
@@ -490,6 +479,28 @@
     win.document.open();
     win.document.write(html);
     win.document.close();
+
+    const btnPrint = win.document.getElementById("btn-print-now");
+    if (btnPrint) {
+      btnPrint.addEventListener("click", () => win.print());
+    }
+    const imgs = Array.from(win.document.images || []);
+    Promise.all(
+      imgs.map((img) => {
+        if (img.complete) return Promise.resolve();
+        return new Promise((res) => {
+          img.addEventListener("load", res, { once: true });
+          img.addEventListener("error", res, { once: true });
+        });
+      })
+    ).then(() => {
+      if (btnPrint) btnPrint.textContent = "Guardar PDF / Imprimir (HD Vectorial · Listo)";
+    });
+    try {
+      win.opener = null;
+    } catch {
+      // Ignorar si el navegador restringe opener
+    }
   }
 
   // Descarga individual de un diagrama SVG en PNG 3x HD o SVG vectorial limpio

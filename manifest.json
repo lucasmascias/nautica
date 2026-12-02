@@ -1,0 +1,19 @@
+{
+  "name": "Horizonte Náutico",
+  "short_name": "Horizonte Náutico",
+  "description": "Guía interactiva de estudio para Timonel y Patrón de Yate con apuntes, práctica, simulacro y planificador náutico.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0f2942",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

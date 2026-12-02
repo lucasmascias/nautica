@@ -598,6 +598,15 @@
     return alertas;
   }
 
+  function escHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   // Meteograma SVG (Viento sostenido + Rachas + Presión atmosférica)
   function renderMeteogramaSVG(serie) {
     if (!serie || serie.length < 2) return "";
@@ -638,7 +647,7 @@
     const xTicks = serie
       .map((s, i) =>
         i % pasoLbl === 0
-          ? `<line x1="${xOf(i).toFixed(1)}" y1="${padT}" x2="${xOf(i).toFixed(1)}" y2="${H - padB}" stroke="#e2e8f0"/><text x="${xOf(i).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9" fill="#64748b">${s.hora}</text>`
+          ? `<line x1="${xOf(i).toFixed(1)}" y1="${padT}" x2="${xOf(i).toFixed(1)}" y2="${H - padB}" stroke="#e2e8f0"/><text x="${xOf(i).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9" fill="#64748b">${escHtml(s.hora)}</text>`
           : ""
       )
       .join("");
@@ -663,24 +672,27 @@
   function renderTablaWindguruHTML(serie) {
     if (!serie || !serie.length) return "";
     const cols = serie.slice(0, 20);
-    const thHoras = cols.map((c) => `<th class="${c.enViaje ? "is-trip" : ""}">${c.hora}<br><small>${c.diaCorto}</small></th>`).join("");
-    const tdKt = cols.map((c) => `<td style="background:${colorVientoKt(c.kt)};font-weight:800;">${Math.round(c.kt)}</td>`).join("");
-    const tdGust = cols.map((c) => `<td style="background:${colorVientoKt(c.gusts)};">${Math.round(c.gusts)}</td>`).join("");
+    const thHoras = cols.map((c) => `<th class="${c.enViaje ? "is-trip" : ""}">${escHtml(c.hora)}<br><small>${escHtml(c.diaCorto)}</small></th>`).join("");
+    const tdKt = cols.map((c) => `<td style="background:${colorVientoKt(c.kt)};font-weight:800;">${Math.round(Number(c.kt) || 0)}</td>`).join("");
+    const tdGust = cols.map((c) => `<td style="background:${colorVientoKt(c.gusts)};">${Math.round(Number(c.gusts) || 0)}</td>`).join("");
     const tdDir = cols
       .map(
-        (c) => `<td><div class="wg-dir"><svg width="14" height="14" viewBox="0 0 24 24" style="transform:rotate(${c.dir}deg)"><line x1="12" y1="3" x2="12" y2="21" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/><polyline points="7 16 12 21 17 16" fill="none" stroke="#0f172a" stroke-width="2.6"/></svg><span>${c.cardinal}</span></div></td>`
+        (c) => `<td><div class="wg-dir"><svg width="14" height="14" viewBox="0 0 24 24" style="transform:rotate(${Math.round(Number(c.dir) || 0)}deg)"><line x1="12" y1="3" x2="12" y2="21" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/><polyline points="7 16 12 21 17 16" fill="none" stroke="#0f172a" stroke-width="2.6"/></svg><span>${escHtml(c.cardinal)}</span></div></td>`
       )
       .join("");
     const tdPres = cols
       .map((c) => {
         const fl = c.tendenciaPresion === "baja" ? "↘" : c.tendenciaPresion === "sube" ? "↗" : "→";
         const col = c.tendenciaPresion === "baja" ? "#b91c1c" : c.tendenciaPresion === "sube" ? "#15803d" : "#475569";
-        return `<td style="color:${col};font-weight:600;">${Math.round(c.pressure)}<small>${fl}</small></td>`;
+        return `<td style="color:${col};font-weight:600;">${Math.round(Number(c.pressure) || 1013)}<small>${fl}</small></td>`;
       })
       .join("");
-    const tdClima = cols.map((c) => `<td title="${c.climaTexto} (${c.precip} mm)">${c.climaIcono}${c.precip >= 0.3 ? `<br><small>${c.precip}mm</small>` : ""}</td>`).join("");
-    const tdOla = cols.map((c) => `<td>${c.ola_m.toFixed(1)}</td>`).join("");
-    const tdTemp = cols.map((c) => `<td>${Math.round(c.temp)}°</td>`).join("");
+    const tdClima = cols.map((c) => {
+      const prec = Number(c.precip) || 0;
+      return `<td title="${escHtml(c.climaTexto)} (${prec} mm)">${escHtml(c.climaIcono)}${prec >= 0.3 ? `<br><small>${prec}mm</small>` : ""}</td>`;
+    }).join("");
+    const tdOla = cols.map((c) => `<td>${(Number(c.ola_m) || 0).toFixed(1)}</td>`).join("");
+    const tdTemp = cols.map((c) => `<td>${Math.round(Number(c.temp) || 0)}°</td>`).join("");
 
     return `
       <div class="wg-scroll">

@@ -485,8 +485,14 @@
     for (let a = 0; a < 360; a += 30) {
       ticksMag.push(`<line x1="60" y1="22" x2="60" y2="27" stroke="#9b2c7c" stroke-width="0.7" transform="rotate(${a} 60 60)"/>`);
     }
+    const etiquetaSegura = String(etiqueta || "Rosa de los Vientos SHN")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
     return `
-      <div class="shn-compass-rose" title="${etiqueta || "Rosa de los Vientos SHN"}">
+      <div class="shn-compass-rose" title="${etiquetaSegura}">
         <svg viewBox="0 0 120 120" width="114" height="114">
           <circle cx="60" cy="60" r="54" fill="none" stroke="#9b2c7c" stroke-width="1" opacity="0.78"/>
           <circle cx="60" cy="60" r="38" fill="none" stroke="#9b2c7c" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.72"/>

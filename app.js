@@ -238,7 +238,20 @@
       if (rawPrev) {
         const obj = JSON.parse(rawPrev);
         if (obj && typeof obj === "object") {
-          Object.entries(obj).forEach(([k, v]) => state.prevScores.set(k, v));
+          Object.entries(obj).forEach(([k, v]) => {
+            if (v && typeof v === "object") {
+              const pct = Number(v.pct);
+              const dominadas = Number(v.dominadas);
+              const total = Number(v.total);
+              if (Number.isFinite(pct) && Number.isFinite(dominadas) && Number.isFinite(total)) {
+                state.prevScores.set(k, {
+                  pct: Math.round(pct),
+                  dominadas: Math.max(0, Math.round(dominadas)),
+                  total: Math.max(0, Math.round(total))
+                });
+              }
+            }
+          });
         }
       }
       const rawFall = window.localStorage.getItem(`${FALLADAS_PREFIX}${uid}`);
@@ -264,6 +277,21 @@
       if (rawDias) {
         const arr = JSON.parse(rawDias);
         if (Array.isArray(arr)) arr.forEach((d) => state.diasEstudio.add(String(d)));
+      }
+    } catch {
+      // Ignorar si storage no está disponible
+    }
+  }
+
+  function limpiarDatosLocalesUsuario(userId) {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      if (userId) {
+        window.localStorage.removeItem(`${PREV_SCORES_PREFIX}${userId}`);
+        window.localStorage.removeItem(`${FALLADAS_PREFIX}${userId}`);
+        window.localStorage.removeItem(`${ULTIMO_TEMA_PREFIX}${userId}`);
+        window.localStorage.removeItem(`${REVIEW_DATES_PREFIX}${userId}`);
+        window.localStorage.removeItem(`${STUDY_DAYS_PREFIX}${userId}`);
       }
     } catch {
       // Ignorar si storage no está disponible
@@ -413,7 +441,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=18", { cache: "no-store" });
+    const response = await fetch("datos.json?v=19");
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }
@@ -746,7 +774,9 @@
       card.setAttribute("role", "listitem");
       card.setAttribute("aria-pressed", String(esActiva));
 
-      const iconoHtml = ICONOS[cat.icono] || ICONOS.compass;
+      const iconoHtml = Object.prototype.hasOwnProperty.call(ICONOS, cat.icono)
+        ? ICONOS[cat.icono]
+        : ICONOS.compass;
       card.innerHTML = `
         <div class="categoria-card-top">
           <span class="categoria-icono">${iconoHtml}</span>
@@ -1517,14 +1547,17 @@
 
     if (dom.flashcardAnterior) {
       const prev = state.prevScores.get(sub.id);
-      if (prev && typeof prev.pct === "number") {
+      if (prev && Number.isFinite(Number(prev.pct))) {
+        const prevPct = Math.round(Number(prev.pct));
+        const prevDom = Math.max(0, Math.round(Number(prev.dominadas) || 0));
+        const prevTot = Math.max(0, Math.round(Number(prev.total) || 0));
         let deltaHtml = "";
         if (domBase > 0) {
-          const diff = pctActual - prev.pct;
+          const diff = pctActual - prevPct;
           if (diff > 0) deltaHtml = ` <span class="delta-up">↑ +${diff}%</span>`;
           else if (diff < 0) deltaHtml = ` <span class="delta-down">↓ ${diff}%</span>`;
         }
-        dom.flashcardAnterior.innerHTML = `Anterior: ${prev.pct}% (${prev.dominadas}/${prev.total})${deltaHtml}`;
+        dom.flashcardAnterior.innerHTML = `Anterior: ${prevPct}% (${prevDom}/${prevTot})${deltaHtml}`;
         dom.flashcardAnterior.hidden = false;
       } else {
         dom.flashcardAnterior.hidden = true;
@@ -2058,7 +2091,100 @@
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-  function mostrarPlanificador(actualizarHash = true) {
+  let planificadorLoaderPromise = null;
+
+  function cargarCssDinamico(href, integrity) {
+    return new Promise((resolve, reject) => {
+      const existente = document.querySelector(`link[rel="stylesheet"][data-lazy-href="${href}"]`);
+      if (existente) {
+        resolve();
+        return;
+      }
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      link.dataset.lazyHref = href;
+      if (integrity) {
+        link.integrity = integrity;
+        link.crossOrigin = "anonymous";
+      }
+      link.onload = () => resolve();
+      link.onerror = () => {
+        link.remove();
+        reject(new Error(`No se pudo cargar hoja de estilo: ${href}`));
+      };
+      document.head.appendChild(link);
+    });
+  }
+
+  function cargarScriptDinamico(src, integrity) {
+    return new Promise((resolve, reject) => {
+      const existente = document.querySelector(`script[data-lazy-src="${src}"]`);
+      if (existente && existente.dataset.loaded === "1") {
+        resolve();
+        return;
+      }
+      if (existente) existente.remove();
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = false;
+      script.dataset.lazySrc = src;
+      if (integrity) {
+        script.integrity = integrity;
+        script.crossOrigin = "anonymous";
+      }
+      script.onload = () => {
+        script.dataset.loaded = "1";
+        resolve();
+      };
+      script.onerror = () => {
+        script.remove();
+        reject(new Error(`No se pudo cargar script: ${src}`));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function cargarModuloPlanificador() {
+    if (window.HorizontePlanificador && typeof window.HorizontePlanificador.abrir === "function") {
+      return Promise.resolve();
+    }
+    if (planificadorLoaderPromise) return planificadorLoaderPromise;
+
+    const LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    const LEAFLET_CSS_SRI = "sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H";
+    const LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    const LEAFLET_JS_SRI = "sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH";
+
+    const cssPromise = Promise.all([
+      cargarCssDinamico(LEAFLET_CSS, LEAFLET_CSS_SRI),
+      cargarCssDinamico("planificador/planificador.css?v=13")
+    ]);
+
+    const scripts = [
+      { src: LEAFLET_JS, sri: LEAFLET_JS_SRI },
+      { src: "planificador/estima.js?v=4" },
+      { src: "planificador/ruteo.js?v=4" },
+      { src: "planificador/carta-shn.js?v=7" },
+      { src: "planificador/meteo.js?v=3" },
+      { src: "planificador/storage.js?v=2" },
+      { src: "planificador/exportador.js?v=6" },
+      { src: "planificador/planificador.js?v=15" }
+    ];
+
+    const jsPromise = scripts.reduce(
+      (chain, item) => chain.then(() => cargarScriptDinamico(item.src, item.sri)),
+      Promise.resolve()
+    );
+
+    planificadorLoaderPromise = Promise.all([cssPromise, jsPromise]).catch((err) => {
+      planificadorLoaderPromise = null;
+      throw err;
+    });
+    return planificadorLoaderPromise;
+  }
+
+  async function mostrarPlanificador(actualizarHash = true) {
     detenerTimerSimulacro();
     cerrarMenusFlotantes();
     state.vistaActual = "planificador";
@@ -2084,8 +2210,34 @@
     }
     window.scrollTo({ top: 0, behavior: "auto" });
 
-    if (window.HorizontePlanificador && typeof window.HorizontePlanificador.abrir === "function") {
-      window.HorizontePlanificador.abrir();
+    if (!window.HorizontePlanificador && dom.planificadorPanel && !dom.planificadorPanel.hasChildNodes()) {
+      const loader = document.createElement("div");
+      loader.className = "container estado-carga-wrapper";
+      const msg = document.createElement("div");
+      msg.className = "estado-mensaje";
+      msg.textContent = "Cargando carta náutica y módulo Planificá tu Viaje...";
+      loader.appendChild(msg);
+      dom.planificadorPanel.appendChild(loader);
+    }
+
+    try {
+      await cargarModuloPlanificador();
+      if (state.vistaActual !== "planificador") return;
+      if (window.HorizontePlanificador && typeof window.HorizontePlanificador.abrir === "function") {
+        await window.HorizontePlanificador.abrir();
+      }
+    } catch (err) {
+      console.error("Error cargando el módulo Planificador:", err);
+      if (dom.planificadorPanel) {
+        dom.planificadorPanel.textContent = "";
+        const wrap = document.createElement("div");
+        wrap.className = "container estado-carga-wrapper";
+        const msg = document.createElement("div");
+        msg.className = "estado-mensaje es-error";
+        msg.textContent = "No se pudo cargar el Planificador Náutico. Verificá tu conexión e intentá nuevamente.";
+        wrap.appendChild(msg);
+        dom.planificadorPanel.appendChild(wrap);
+      }
     }
   }
 
@@ -2389,11 +2541,12 @@
   // Vista 4: Simulacro de Examen y Repaso Global de Falladas
   // ============================================================================
   function escHtml(str) {
-    return String(str || "")
+    return String(str ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function prepararOpcionesSimulacro(pregunta) {
@@ -2578,20 +2731,36 @@
     detenerTimerSimulacro();
     e.fase = "resultado";
 
-    // Registrar errores del simulacro en el conjunto de falladas para poder repasarlos luego
+    // Registrar resultados del simulacro en lote (evitando escrituras repetidas a localStorage)
+    const ahora = Date.now();
+    const loteSync = [];
+    state.diasEstudio.add(claveDiaLocal(new Date()));
     e.preguntas.forEach((it) => {
       const resp = e.respuestas.get(it.card.id);
       if (!resp || !resp.esCorrecta) {
         state.falladas.add(it.card.id);
-        registrarActividadEstudio(it.card.id, false);
       } else {
         state.dominadas.add(it.card.id);
         state.falladas.delete(it.card.id);
-        registrarActividadEstudio(it.card.id, true);
+        state.fechasRepaso.set(it.card.id, ahora);
+        loteSync.push({
+          cardId: it.card.id,
+          categoryId: it.cat?.id || null,
+          subcategoryId: it.sub?.id || null,
+          mastered: true
+        });
       }
     });
+    guardarDiasEstudio();
+    guardarFechasRepaso();
     guardarFalladas();
-    guardarProgreso();
+    if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
+      if (loteSync.length && typeof window.HorizonteAuth.syncMasteredCards === "function") {
+        window.HorizonteAuth.syncMasteredCards(loteSync, state.dominadas);
+      }
+    } else {
+      guardarProgreso();
+    }
     actualizarResumenGlobal();
     renderEntrenamiento();
   }
@@ -3533,7 +3702,14 @@
       if (window.HorizonteExportApuntes && typeof window.HorizonteExportApuntes.descargarFiguraHD === "function") {
         window.HorizonteExportApuntes.descargarFiguraHD(state.lightbox.src, state.lightbox.caption, "png");
       } else {
-        window.open(state.lightbox.src, "_blank", "noopener");
+        try {
+          const parsed = new URL(state.lightbox.src, window.location.href);
+          if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+            window.open(parsed.href, "_blank", "noopener,noreferrer");
+          }
+        } catch {
+          // Ignorar URL inválida
+        }
       }
     });
 
@@ -3767,8 +3943,9 @@
         }
       });
     }
-    window.HorizonteAuth.onSignOut(() => {
+    window.HorizonteAuth.onSignOut((prevUserId) => {
       detenerTimerSimulacro();
+      limpiarDatosLocalesUsuario(prevUserId);
       state.dominadas.clear();
       state.falladas.clear();
       state.fechasRepaso.clear();
@@ -3777,6 +3954,13 @@
       state.respuestasSesion.clear();
       state.resumenSubcategoria.clear();
       state.opcionesOrdenadas.clear();
+      state.bancosOrdenados.clear();
+      state.pistasAbiertas.clear();
+      state.soloFalladasSub = false;
+      state.ultimoTema = null;
+      state.entrenamiento.preguntas = [];
+      state.entrenamiento.opcionesMap.clear();
+      state.entrenamiento.respuestas.clear();
       state.vistaActual = "home";
       state.categoriaActivaId = null;
       if (state.datosCargados) {
