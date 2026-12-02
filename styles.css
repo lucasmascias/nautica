@@ -2583,6 +2583,23 @@ main {
   margin-bottom: 1.1rem;
 }
 
+.google-gsi-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.google-gsi-wrap[hidden] {
+  display: none;
+}
+
+.google-gsi-btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .btn-google {
   width: 100%;
   display: inline-flex;

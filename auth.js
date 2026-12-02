@@ -101,7 +101,10 @@
     listenersNavZone: new Set(),
     listenersSignOut: new Set(),
     sessionSequence: 0,
-    inicializandoUserId: null
+    inicializandoUserId: null,
+    gisReady: false,
+    gisRawNonce: null,
+    gisClientId: null
   };
 
   let dom = {};
@@ -110,6 +113,8 @@
     dom = {
       authLoading: document.getElementById("auth-loading"),
       authGate: document.getElementById("auth-gate"),
+      googleGsiWrap: document.getElementById("google-gsi-wrap"),
+      googleGsiBtn: document.getElementById("google-gsi-btn"),
       btnGoogleLogin: document.getElementById("btn-google-login"),
       btnGuestLogin: document.getElementById("btn-guest-login"),
       guestBanner: document.getElementById("guest-banner"),
@@ -714,8 +719,156 @@
     }
   }
 
+  async function generarNonceGoogle() {
+    if (!window.crypto || !window.crypto.subtle || typeof window.crypto.getRandomValues !== "function") {
+      return { rawNonce: null, hashedNonce: null };
+    }
+    const bytes = new Uint8Array(32);
+    window.crypto.getRandomValues(bytes);
+    const rawNonce = btoa(String.fromCharCode(...bytes))
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+    const encoded = new TextEncoder().encode(rawNonce);
+    const hashBuf = await window.crypto.subtle.digest("SHA-256", encoded);
+    const hashedNonce = Array.from(new Uint8Array(hashBuf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    return { rawNonce, hashedNonce };
+  }
+
+  async function manejarRespuestaGoogleGsi(response) {
+    if (!authState.client || !response || !response.credential) {
+      mostrarErrorGate("No se recibió credencial válida de Google. Intentá nuevamente.");
+      return;
+    }
+
+    const nonceActual = authState.gisRawNonce;
+    mostrarErrorGate("");
+    mostrarVista("loading");
+
+    try {
+      const payload = {
+        provider: "google",
+        token: response.credential
+      };
+      if (nonceActual) {
+        payload.nonce = nonceActual;
+      }
+
+      const { data, error } = await authState.client.auth.signInWithIdToken(payload);
+      if (error) throw error;
+
+      // Regenerar nonce de un solo uso para futuros inicios de sesión
+      prepararGoogleIdentity(authState.gisClientId);
+
+      if (data?.session) {
+        await manejarSesion(data.session);
+      }
+    } catch (error) {
+      console.error("Error en signInWithIdToken de Google:", error);
+      mostrarVista("gate");
+      mostrarErrorGate(`No se pudo iniciar sesión con Google: ${error.message}`);
+      prepararGoogleIdentity(authState.gisClientId);
+    }
+  }
+
+  async function prepararGoogleIdentity(clientId) {
+    const cleanId = String(clientId || "").trim();
+    if (!cleanId || !dom.googleGsiWrap || !dom.googleGsiBtn) return false;
+    if (!window.google || !window.google.accounts || !window.google.accounts.id) return false;
+
+    try {
+      authState.gisClientId = cleanId;
+      const { rawNonce, hashedNonce } = await generarNonceGoogle();
+      authState.gisRawNonce = rawNonce;
+
+      const initOpts = {
+        client_id: cleanId,
+        callback: manejarRespuestaGoogleGsi,
+        auto_select: false,
+        cancel_on_tap_outside: true,
+        itp_support: true,
+        use_fedcm_for_prompt: true
+      };
+      if (hashedNonce) {
+        initOpts.nonce = hashedNonce;
+      }
+
+      window.google.accounts.id.initialize(initOpts);
+
+      dom.googleGsiBtn.textContent = "";
+      const cardAncho = dom.googleGsiWrap.parentElement?.clientWidth || 0;
+      const ancho = cardAncho > 240
+        ? Math.min(380, Math.floor(cardAncho - 4))
+        : Math.min(360, Math.max(240, window.innerWidth - 72));
+
+      window.google.accounts.id.renderButton(dom.googleGsiBtn, {
+        type: "standard",
+        theme: "outline",
+        size: "large",
+        shape: "rectangular",
+        text: "continue_with",
+        locale: "es",
+        width: ancho
+      });
+
+      authState.gisReady = true;
+      dom.googleGsiWrap.hidden = false;
+      if (dom.btnGoogleLogin) dom.btnGoogleLogin.hidden = true;
+      return true;
+    } catch (err) {
+      console.warn("Google Identity Services no disponible, usando flujo OAuth estándar:", err);
+      authState.gisReady = false;
+      dom.googleGsiWrap.hidden = true;
+      if (dom.btnGoogleLogin) dom.btnGoogleLogin.hidden = false;
+      return false;
+    }
+  }
+
+  function inicializarGoogleIdentityCuandoCargue(clientId) {
+    const cleanId = String(clientId || "").trim();
+    if (!cleanId) return;
+    authState.gisClientId = cleanId;
+
+    if (window.google?.accounts?.id) {
+      prepararGoogleIdentity(cleanId);
+      return;
+    }
+
+    const scriptEl = document.getElementById("google-gsi-script");
+    if (scriptEl) {
+      scriptEl.addEventListener(
+        "load",
+        () => {
+          prepararGoogleIdentity(cleanId);
+        },
+        { once: true }
+      );
+    }
+
+    // Respaldo breve por si el script terminó de cargar antes de registrar el listener
+    let intentos = 0;
+    const timer = window.setInterval(() => {
+      intentos += 1;
+      if (window.google?.accounts?.id) {
+        window.clearInterval(timer);
+        if (!authState.gisReady) prepararGoogleIdentity(cleanId);
+      } else if (intentos >= 20) {
+        window.clearInterval(timer);
+      }
+    }, 200);
+  }
+
   async function iniciarLoginGoogle() {
     if (!authState.client || !authState.configured) return;
+
+    // Si estamos en modo invitado y Google Identity está activo, volver a la pantalla
+    // con el botón oficial de Google para evitar el redirect por supabase.co
+    if (authState.isGuest && authState.gisReady) {
+      await cerrarSesion();
+      return;
+    }
 
     mostrarErrorGate("");
     if (dom.btnGoogleLogin) {
@@ -791,8 +944,16 @@
     }
     if (!authState.client) return;
     try {
+      window.google?.accounts?.id?.disableAutoSelect?.();
+    } catch {
+      // Ignorar si GIS no está cargado
+    }
+    try {
       const { error } = await authState.client.auth.signOut();
       if (error) throw error;
+      if (authState.gisClientId) {
+        prepararGoogleIdentity(authState.gisClientId);
+      }
     } catch (error) {
       console.error("Error al cerrar sesión:", error);
     }
@@ -1191,6 +1352,10 @@
         detectSessionInUrl: true
       }
     });
+
+    if (cfg.googleClientId) {
+      inicializarGoogleIdentityCuandoCargue(cfg.googleClientId);
+    }
 
     // Suscribirse a cambios de sesión (diferido para evitar deadlocks en SDK v2)
     authState.client.auth.onAuthStateChange((_event, session) => {

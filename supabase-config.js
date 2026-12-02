@@ -11,5 +11,6 @@
  */
 window.HORIZONTE_CONFIG = {
   supabaseUrl: "https://ggsaxjizbwfftkygwcpz.supabase.co",
-  supabaseAnonKey: "sb_publishable_JEFiWMWMRs0XqgQaW9mfOQ_9tZBWGgd"
+  supabaseAnonKey: "sb_publishable_JEFiWMWMRs0XqgQaW9mfOQ_9tZBWGgd",
+  googleClientId: "605272472623-n874k00aki4ju5rh3aujbms3s4ohnor2.apps.googleusercontent.com"
 };
