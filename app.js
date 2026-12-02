@@ -57,6 +57,7 @@
     opcionesOrdenadas: new Map(), // cardId -> [{ clave, texto, esCorrecta }]
     bancosOrdenados: new Map(), // cardId -> array estable de palabras para etiquetado
     respuestasSesion: new Map(), // cardId -> resultado de la sesión
+    resumenSubcategoria: new Set(), // subId mostrando resumen de fin de intento
     pistasAbiertas: new Set(), // cardId con banco de palabras visible
     ultimoInputEtiquetado: null,
     lightbox: {
@@ -188,8 +189,10 @@
     quizFeedback: document.getElementById("quiz-feedback"),
     quizFeedbackTitulo: document.getElementById("quiz-feedback-titulo"),
     quizFeedbackTexto: document.getElementById("quiz-feedback-texto"),
+    quizResumen: document.getElementById("quiz-resumen"),
     btnAnterior: document.getElementById("btn-anterior"),
     btnSiguiente: document.getElementById("btn-siguiente"),
+    btnFinalizarIntento: document.getElementById("btn-finalizar-intento"),
     btnMezclar: document.getElementById("btn-mezclar"),
     btnReiniciar: document.getElementById("btn-reiniciar"),
     quizControles: document.querySelector("#vista-practica .quiz-controles"),
@@ -1544,6 +1547,9 @@
     const mazo = state.mazos.get(sub.id) || [];
     const total = mazo.length;
     if (total === 0) {
+      state.resumenSubcategoria.delete(sub.id);
+      if (dom.quizResumen) dom.quizResumen.hidden = true;
+      if (dom.quizCard) dom.quizCard.hidden = false;
       dom.flashcardContador.textContent = "Sin preguntas en este tema";
       dom.flashcardDominadas.textContent = "Dominadas: 0 / 0";
       dom.progresoFill.style.width = "0%";
@@ -1576,12 +1582,20 @@
         dom.quizOpciones.appendChild(wrap);
       }
       if (dom.quizControles) dom.quizControles.hidden = true;
-      dom.btnAnterior.disabled = true;
-      dom.btnSiguiente.disabled = true;
+      dom.btnAnterior.hidden = true;
+      dom.btnSiguiente.hidden = true;
+      if (dom.btnFinalizarIntento) dom.btnFinalizarIntento.hidden = true;
       dom.indicadores.innerHTML = "";
       return;
     }
 
+    if (state.resumenSubcategoria.has(sub.id)) {
+      renderResumenIntentoPractica(sub, mazo);
+      return;
+    }
+
+    if (dom.quizResumen) dom.quizResumen.hidden = true;
+    if (dom.quizCard) dom.quizCard.hidden = false;
     if (dom.quizControles) dom.quizControles.hidden = false;
 
     const indice = state.indiceTarjeta.get(sub.id) || 0;
@@ -1715,10 +1729,186 @@
       dom.quizFeedback.classList.remove("is-correct", "is-wrong");
     }
 
-    dom.btnAnterior.disabled = total <= 1;
-    dom.btnSiguiente.disabled = total <= 1;
+    const esPrimera = indice === 0;
+    const esUltima = indice >= total - 1;
+    dom.btnAnterior.hidden = esPrimera;
+    dom.btnAnterior.disabled = esPrimera;
+    dom.btnSiguiente.hidden = esUltima;
+    dom.btnSiguiente.disabled = esUltima;
+    if (dom.btnFinalizarIntento) {
+      dom.btnFinalizarIntento.hidden = !esUltima;
+    }
 
     renderIndicadores(sub, mazo, indice);
+  }
+
+  function calcularResultadosMazo(mazo) {
+    let correctas = 0;
+    let erroneas = 0;
+    let sinResponder = 0;
+    const detalles = [];
+
+    mazo.forEach((card, idx) => {
+      const resp = state.respuestasSesion.get(card.id);
+      if (resp) {
+        if (resp.esCorrecta) {
+          correctas += 1;
+        } else {
+          erroneas += 1;
+          detalles.push({ card, idx, estado: "erronea" });
+        }
+      } else if (state.dominadas.has(card.id)) {
+        correctas += 1;
+      } else if (state.falladas.has(card.id)) {
+        erroneas += 1;
+        detalles.push({ card, idx, estado: "erronea" });
+      } else {
+        sinResponder += 1;
+        detalles.push({ card, idx, estado: "sin_responder" });
+      }
+    });
+
+    const total = mazo.length;
+    const pct = total > 0 ? Math.round((correctas / total) * 100) : 0;
+    return { total, correctas, erroneas, sinResponder, pct, detalles };
+  }
+
+  function obtenerRespuestaCorrectaTexto(card) {
+    if (card.tipo === "vof") {
+      return card.correcta === true ? "Verdadero" : "Falso";
+    }
+    if (card.tipo === "etiquetado") {
+      return (card.partes || []).map((p) => `${p.numero}. ${p.nombre}`).join(" · ") || "—";
+    }
+    return card.opciones?.[card.correcta] || "—";
+  }
+
+  function renderResumenIntentoPractica(sub, mazo) {
+    const cat = obtenerCategoriaActiva();
+    const { total, correctas, erroneas, sinResponder, pct, detalles } = calcularResultadosMazo(mazo);
+    const aprobado = pct >= 70;
+    const subIdx = cat ? cat.subcategorias.findIndex((s) => s.id === sub.id) : -1;
+    const tieneSiguienteTema = Boolean(cat && subIdx >= 0 && subIdx < cat.subcategorias.length - 1);
+
+    dom.flashcardContador.textContent = `Intento finalizado (${total} preguntas)`;
+    dom.flashcardDominadas.textContent = `Dominadas: ${contarDominadasSubcategoria(sub)} / ${total}`;
+    dom.progresoFill.style.width = `${pct}%`;
+
+    if (dom.quizCard) dom.quizCard.hidden = true;
+    if (dom.quizControles) dom.quizControles.hidden = true;
+    if (!dom.quizResumen) return;
+
+    dom.quizResumen.hidden = false;
+    dom.quizResumen.innerHTML = `
+      <div class="sim-report-banner ${aprobado ? "is-pass" : "is-fail"}">
+        <div>
+          <p style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;opacity:0.88;margin:0;">
+            Devolución del intento · ${escHtml(sub.titulo)}
+          </p>
+          <h3 style="font-size:1.5rem;margin:0.25rem 0 0.2rem;">
+            ${aprobado ? (pct === 100 ? "✓ ¡Puntaje perfecto!" : "✓ ¡Muy buen resultado!") : "Conviene repasar este tema"}
+          </h3>
+          <p style="font-size:0.9rem;opacity:0.92;margin:0;">
+            ${correctas} correcta${correctas === 1 ? "" : "s"} · ${erroneas} errónea${erroneas === 1 ? "" : "s"}${sinResponder > 0 ? ` · ${sinResponder} sin responder` : ""} (de ${total})
+          </p>
+        </div>
+        <div class="sim-report-score">${pct}%</div>
+      </div>
+
+      <div class="quiz-resumen-stats">
+        <div class="quiz-resumen-stat is-ok">
+          <span class="quiz-resumen-stat-num">${correctas}</span>
+          <span class="quiz-resumen-stat-lbl">Correctas</span>
+        </div>
+        <div class="quiz-resumen-stat is-err">
+          <span class="quiz-resumen-stat-num">${erroneas}</span>
+          <span class="quiz-resumen-stat-lbl">Erróneas</span>
+        </div>
+        ${
+          sinResponder > 0
+            ? `<div class="quiz-resumen-stat is-pending">
+                 <span class="quiz-resumen-stat-num">${sinResponder}</span>
+                 <span class="quiz-resumen-stat-lbl">Sin responder</span>
+               </div>`
+            : `<div class="quiz-resumen-stat">
+                 <span class="quiz-resumen-stat-num">${total}</span>
+                 <span class="quiz-resumen-stat-lbl">Total preguntas</span>
+               </div>`
+        }
+      </div>
+
+      <div class="quiz-resumen-actions">
+        <button type="button" id="btn-resumen-volver" class="btn btn-outline">Revisar preguntas</button>
+        ${
+          erroneas > 0 && !state.soloFalladasSub
+            ? `<button type="button" id="btn-resumen-falladas" class="btn btn-outline">Repasar erróneas (${erroneas})</button>`
+            : ""
+        }
+        <button type="button" id="btn-resumen-reiniciar" class="btn btn-primary">Reiniciar tema</button>
+        ${
+          tieneSiguienteTema
+            ? `<button type="button" id="btn-resumen-sig-tema" class="btn btn-outline">Siguiente tema &rarr;</button>`
+            : ""
+        }
+      </div>
+
+      ${
+        detalles.length > 0
+          ? `<div class="quiz-resumen-errores">
+               <h4>${erroneas > 0 ? "Preguntas a reforzar" : "Preguntas sin responder"} (${detalles.length})</h4>
+               ${detalles
+                 .map(
+                   ({ card, idx, estado }) => `
+                 <div class="quiz-resumen-err-item ${estado === "sin_responder" ? "is-unanswered" : ""}">
+                   <p class="quiz-resumen-err-q">${idx + 1}. ${escHtml(card.pregunta)}</p>
+                   <p class="quiz-resumen-err-meta">
+                     ${estado === "sin_responder" ? "Sin responder · " : ""}Respuesta correcta: <strong>${escHtml(obtenerRespuestaCorrectaTexto(card))}</strong>
+                   </p>
+                   ${card.explicacion ? `<p class="quiz-resumen-err-exp">${escHtml(card.explicacion)}</p>` : ""}
+                 </div>`
+                 )
+                 .join("")}
+             </div>`
+          : ""
+      }
+    `;
+
+    dom.quizResumen.querySelector("#btn-resumen-volver")?.addEventListener("click", () => {
+      state.resumenSubcategoria.delete(sub.id);
+      renderPractica(sub);
+    });
+    dom.quizResumen.querySelector("#btn-resumen-falladas")?.addEventListener("click", () => {
+      state.resumenSubcategoria.delete(sub.id);
+      if (!state.soloFalladasSub) alternarSoloFalladasSub();
+    });
+    dom.quizResumen.querySelector("#btn-resumen-reiniciar")?.addEventListener("click", () => {
+      reiniciarSubcategoriaActiva();
+    });
+    dom.quizResumen.querySelector("#btn-resumen-sig-tema")?.addEventListener("click", () => {
+      state.resumenSubcategoria.delete(sub.id);
+      navegarSubcategoriaVecina(1);
+    });
+
+    renderIndicadores(sub, mazo, -1);
+  }
+
+  function finalizarIntentoPractica() {
+    const sub = obtenerSubcategoriaActiva();
+    if (!sub) return;
+    const mazo = state.mazos.get(sub.id) || [];
+    if (mazo.length === 0) return;
+
+    const { sinResponder } = calcularResultadosMazo(mazo);
+    if (sinResponder > 0) {
+      const ok = window.confirm(
+        `Te quedan ${sinResponder} pregunta${sinResponder === 1 ? "" : "s"} sin responder en este tema. ¿Querés finalizar el intento y ver tu resultado igual?`
+      );
+      if (!ok) return;
+    }
+
+    state.resumenSubcategoria.add(sub.id);
+    renderPractica(sub);
+    dom.workspace?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function renderIndicadores(sub, mazo, indiceActivo) {
@@ -1737,6 +1927,7 @@
       dot.setAttribute("aria-label", `Ir a la pregunta ${idx + 1}`);
       dot.textContent = String(idx + 1);
       dot.addEventListener("click", () => {
+        state.resumenSubcategoria.delete(sub.id);
         state.indiceTarjeta.set(sub.id, idx);
         renderPractica(sub);
       });
@@ -2015,7 +2206,9 @@
     if (mazo.length <= 1) return;
 
     const actual = state.indiceTarjeta.get(sub.id) || 0;
-    const siguiente = (actual + delta + mazo.length) % mazo.length;
+    const siguiente = Math.max(0, Math.min(mazo.length - 1, actual + delta));
+    if (siguiente === actual) return;
+    state.resumenSubcategoria.delete(sub.id);
     state.indiceTarjeta.set(sub.id, siguiente);
     renderPractica(sub);
   }
@@ -2023,6 +2216,7 @@
   function mezclarMazoActivo() {
     const sub = obtenerSubcategoriaActiva();
     if (!sub) return;
+    state.resumenSubcategoria.delete(sub.id);
     const copia = mezclarArray(state.mazos.get(sub.id) || obtenerFlashcardsFiltradas(sub));
     copia.forEach((c) => {
       if (!state.respuestasSesion.has(c.id)) {
@@ -2037,6 +2231,7 @@
   function alternarSoloFalladasSub() {
     const sub = obtenerSubcategoriaActiva();
     if (!sub) return;
+    state.resumenSubcategoria.delete(sub.id);
     state.soloFalladasSub = !state.soloFalladasSub;
     reconstruirMazosPorFiltro();
     state.indiceTarjeta.set(sub.id, 0);
@@ -2080,6 +2275,7 @@
     });
     guardarFalladas();
     state.soloFalladasSub = false;
+    state.resumenSubcategoria.delete(sub.id);
 
     if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
       const cardsMeta = filtradas.map((c) => ({
@@ -2147,6 +2343,7 @@
     state.opcionesOrdenadas.clear();
     state.bancosOrdenados.clear();
     state.pistasAbiertas.clear();
+    state.resumenSubcategoria.clear();
     state.soloFalladasSub = false;
 
     guardarFalladas();
@@ -2431,6 +2628,48 @@
         return;
       }
 
+      if (e.fase === "resultado") {
+        const total = e.preguntas.length;
+        let correctas = 0;
+        let erroneas = 0;
+        let sinResp = 0;
+        e.preguntas.forEach((it) => {
+          const r = e.respuestas.get(it.card.id);
+          if (!r) sinResp += 1;
+          else if (r.esCorrecta) correctas += 1;
+          else erroneas += 1;
+        });
+        const pct = total > 0 ? Math.round((correctas / total) * 100) : 0;
+        const aprobado = pct >= 70;
+        dom.entrenamientoBody.innerHTML = `
+          <div class="sim-report-banner ${aprobado ? "is-pass" : "is-fail"}">
+            <div>
+              <p style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;opacity:0.88;margin:0;">
+                Resultado · ${esRepaso ? "Repaso espaciado" : "Repaso de falladas"}
+              </p>
+              <h2 style="font-size:1.55rem;margin:0.25rem 0 0.2rem;">${aprobado ? "✓ ¡Excelente repaso!" : "Seguí practicando"}</h2>
+              <p style="font-size:0.9rem;opacity:0.92;margin:0;">${correctas} correctas · ${erroneas} erróneas${sinResp > 0 ? ` · ${sinResp} sin responder` : ""} (de ${total})</p>
+            </div>
+            <div class="sim-report-score">${pct}%</div>
+          </div>
+          <div class="quiz-resumen-stats">
+            <div class="quiz-resumen-stat is-ok"><span class="quiz-resumen-stat-num">${correctas}</span><span class="quiz-resumen-stat-lbl">Correctas</span></div>
+            <div class="quiz-resumen-stat is-err"><span class="quiz-resumen-stat-num">${erroneas}</span><span class="quiz-resumen-stat-lbl">Erróneas</span></div>
+            ${sinResp > 0 ? `<div class="quiz-resumen-stat is-pending"><span class="quiz-resumen-stat-num">${sinResp}</span><span class="quiz-resumen-stat-lbl">Sin responder</span></div>` : `<div class="quiz-resumen-stat"><span class="quiz-resumen-stat-num">${total}</span><span class="quiz-resumen-stat-lbl">Total</span></div>`}
+          </div>
+          <div class="quiz-resumen-actions">
+            <button type="button" id="ent-res-volver" class="btn btn-outline">Revisar preguntas</button>
+            <button type="button" id="ent-res-inicio" class="btn btn-primary">Volver al inicio</button>
+          </div>
+        `;
+        dom.entrenamientoBody.querySelector("#ent-res-volver")?.addEventListener("click", () => {
+          e.fase = "activo";
+          renderEntrenamiento();
+        });
+        dom.entrenamientoBody.querySelector("#ent-res-inicio")?.addEventListener("click", () => mostrarHome(true));
+        return;
+      }
+
       const item = e.preguntas[e.indice];
       const ops = e.opcionesMap.get(item.card.id) || [];
       const resp = e.respuestas.get(item.card.id) || null;
@@ -2488,8 +2727,12 @@
           }
         </article>
         <div class="quiz-controles">
-          <button type="button" id="ent-prev" class="btn btn-outline" ${e.preguntas.length <= 1 ? "disabled" : ""}>&larr; Anterior</button>
-          <button type="button" id="ent-next" class="btn btn-primary" ${e.preguntas.length <= 1 ? "disabled" : ""}>Siguiente &rarr;</button>
+          ${e.indice > 0 ? `<button type="button" id="ent-prev" class="btn btn-outline">&larr; Anterior</button>` : ""}
+          ${
+            e.indice < e.preguntas.length - 1
+              ? `<button type="button" id="ent-next" class="btn btn-primary">Siguiente &rarr;</button>`
+              : `<button type="button" id="ent-finish" class="btn btn-primary btn-finalizar">Finalizar intento &#10003;</button>`
+          }
         </div>
         <p class="atajos-ayuda">Atajos: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> responder &middot; <kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar</p>
       `;
@@ -2498,11 +2741,19 @@
         btn.addEventListener("click", () => responderEntrenamiento(Number(btn.dataset.entOp)));
       });
       dom.entrenamientoBody.querySelector("#ent-prev")?.addEventListener("click", () => {
-        e.indice = (e.indice - 1 + e.preguntas.length) % e.preguntas.length;
-        renderEntrenamiento();
+        if (e.indice > 0) {
+          e.indice -= 1;
+          renderEntrenamiento();
+        }
       });
       dom.entrenamientoBody.querySelector("#ent-next")?.addEventListener("click", () => {
-        e.indice = (e.indice + 1) % e.preguntas.length;
+        if (e.indice < e.preguntas.length - 1) {
+          e.indice += 1;
+          renderEntrenamiento();
+        }
+      });
+      dom.entrenamientoBody.querySelector("#ent-finish")?.addEventListener("click", () => {
+        e.fase = "resultado";
         renderEntrenamiento();
       });
       return;
@@ -2617,8 +2868,8 @@
           </div>
         </article>
         <div class="quiz-controles">
-          <button type="button" id="ent-prev" class="btn btn-outline">&larr; Anterior</button>
-          <button type="button" id="ent-next" class="btn btn-primary">${e.indice === e.preguntas.length - 1 ? "Revisar / Entregar" : "Siguiente →"}</button>
+          ${e.indice > 0 ? `<button type="button" id="ent-prev" class="btn btn-outline">&larr; Anterior</button>` : ""}
+          <button type="button" id="ent-next" class="btn btn-primary ${e.indice === e.preguntas.length - 1 ? "btn-finalizar" : ""}">${e.indice === e.preguntas.length - 1 ? "Finalizar intento &#10003;" : "Siguiente &rarr;"}</button>
         </div>
         <div class="indicadores">
           ${e.preguntas
@@ -2635,8 +2886,10 @@
         btn.addEventListener("click", () => responderEntrenamiento(Number(btn.dataset.entOp)));
       });
       dom.entrenamientoBody.querySelector("#ent-prev")?.addEventListener("click", () => {
-        e.indice = (e.indice - 1 + e.preguntas.length) % e.preguntas.length;
-        renderEntrenamiento();
+        if (e.indice > 0) {
+          e.indice -= 1;
+          renderEntrenamiento();
+        }
       });
       dom.entrenamientoBody.querySelector("#ent-next")?.addEventListener("click", () => {
         if (e.indice < e.preguntas.length - 1) {
@@ -3170,6 +3423,7 @@
 
     dom.btnAnterior.addEventListener("click", () => cambiarTarjeta(-1));
     dom.btnSiguiente.addEventListener("click", () => cambiarTarjeta(1));
+    dom.btnFinalizarIntento?.addEventListener("click", finalizarIntentoPractica);
     dom.btnMezclar.addEventListener("click", mezclarMazoActivo);
     dom.btnReiniciar.addEventListener("click", reiniciarSubcategoriaActiva);
     dom.btnSoloFalladas?.addEventListener("click", alternarSoloFalladasSub);
@@ -3325,20 +3579,33 @@
         if (!item) return;
         if (event.key === "ArrowRight") {
           event.preventDefault();
-          e.indice = (e.indice + 1) % e.preguntas.length;
-          renderEntrenamiento();
+          if (e.indice < e.preguntas.length - 1) {
+            e.indice += 1;
+            renderEntrenamiento();
+          }
           return;
         }
         if (event.key === "ArrowLeft") {
           event.preventDefault();
-          e.indice = (e.indice - 1 + e.preguntas.length) % e.preguntas.length;
-          renderEntrenamiento();
+          if (e.indice > 0) {
+            e.indice -= 1;
+            renderEntrenamiento();
+          }
           return;
         }
         if (event.key === "Enter" && e.respuestas.has(item.card.id)) {
           event.preventDefault();
           if (e.indice < e.preguntas.length - 1) {
             e.indice += 1;
+            renderEntrenamiento();
+          } else if (e.tipo === "simulacro") {
+            const sinResp = e.preguntas.length - e.respuestas.size;
+            const ok =
+              sinResp === 0 ||
+              window.confirm(`Te quedan ${sinResp} preguntas sin responder. ¿Querés entregar el examen igual?`);
+            if (ok) entregarSimulacro();
+          } else {
+            e.fase = "resultado";
             renderEntrenamiento();
           }
           return;
@@ -3365,6 +3632,10 @@
       // Atajos en Modo Práctica
       if (state.vistaActual !== "estudio" || state.modoActivo !== "practica") return;
 
+      const sub = obtenerSubcategoriaActiva();
+      if (!sub || sub.tipoEspecial === "meteo15") return;
+      if (state.resumenSubcategoria.has(sub.id)) return;
+
       if (event.key === "ArrowRight") {
         event.preventDefault();
         cambiarTarjeta(1);
@@ -3376,16 +3647,19 @@
         return;
       }
 
-      const sub = obtenerSubcategoriaActiva();
-      if (!sub || sub.tipoEspecial === "meteo15") return;
       const mazo = state.mazos.get(sub.id) || [];
-      const pregunta = mazo[state.indiceTarjeta.get(sub.id) || 0];
+      const indiceActual = state.indiceTarjeta.get(sub.id) || 0;
+      const pregunta = mazo[indiceActual];
       if (!pregunta) return;
 
       const yaRespondida = state.respuestasSesion.has(pregunta.id);
       if (event.key === "Enter" && yaRespondida) {
         event.preventDefault();
-        cambiarTarjeta(1);
+        if (indiceActual >= mazo.length - 1) {
+          finalizarIntentoPractica();
+        } else {
+          cambiarTarjeta(1);
+        }
         return;
       }
       if (pregunta.tipo === "etiquetado" || yaRespondida) return;
@@ -3445,6 +3719,7 @@
       }
 
       state.respuestasSesion.clear();
+      state.resumenSubcategoria.clear();
       state.opcionesOrdenadas.clear();
       cargarDatosLocalesUsuario();
 
@@ -3500,6 +3775,7 @@
       state.diasEstudio.clear();
       state.prevScores.clear();
       state.respuestasSesion.clear();
+      state.resumenSubcategoria.clear();
       state.opcionesOrdenadas.clear();
       state.vistaActual = "home";
       state.categoriaActivaId = null;
