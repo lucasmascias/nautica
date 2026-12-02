@@ -2016,16 +2016,6 @@
         item.added = false;
       }
     });
-    const mostrarClusters = z < 10.2;
-    (state.boyasClustersLow || []).forEach((cl) => {
-      if (mostrarClusters && !cl.added) {
-        grupo.addLayer(cl.marker);
-        cl.added = true;
-      } else if (!mostrarClusters && cl.added) {
-        grupo.removeLayer(cl.marker);
-        cl.added = false;
-      }
-    });
   }
 
   function poblarCapasMapa() {
@@ -2253,14 +2243,12 @@
     // 4 y 5. Sondas SHN, calidad de fondo y etiquetas (progresivas por zoom)
     renderSondasFondosYEtiquetasPorZoom();
 
-    // 6. Señales vectoriales interactivas con simbología INT-1 / IALA-B y LOD progresivo por zoom
+    // 6. Señales vectoriales interactivas con simbología INT-1 / IALA-B y densidad progresiva limpia por zoom (sin burbujas)
     ["boyas_laterales", "boyas_especiales", "faros", "pecios"].forEach((k) => state.gruposMapa[k].clearLayers());
     state.boyasLateralesPool = [];
-    state.boyasClustersLow = [];
 
     const visiblesLowCoords = [];
     const visiblesMidCoords = [];
-    const ocultasLow = [];
 
     (state.senales || []).forEach((sn) => {
       const grupo = state.gruposMapa[sn.capa];
@@ -2287,57 +2275,27 @@
       });
 
       if (sn.capa === "boyas_laterales") {
-        // Asignar nivel de zoom progresivo según cercanía a otras boyas ya visibles (reduce >70% DOM en zoom bajo)
-        const cercaLow = visiblesLowCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 4.5);
+        // Densidad progresiva estilo ECDIS/Navionics: en zoom amplio muestra boyas espaciadas; al acercar aparecen todas
+        const cercaLow = visiblesLowCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 2.2);
         let minZoom = 8.0;
         if (!cercaLow) {
           visiblesLowCoords.push({ lat: sn.lat, lon: sn.lon });
           visiblesMidCoords.push({ lat: sn.lat, lon: sn.lon });
           minZoom = 8.0;
         } else {
-          const cercaMid = visiblesMidCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 1.35);
+          const cercaMid = visiblesMidCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 0.85);
           if (!cercaMid) {
             visiblesMidCoords.push({ lat: sn.lat, lon: sn.lon });
             minZoom = 10.2;
           } else {
-            minZoom = 11.4;
+            minZoom = 11.2;
           }
-          ocultasLow.push(sn);
         }
         state.boyasLateralesPool.push({ marker, minZoom, added: false });
       } else {
         marker.addTo(grupo);
       }
     });
-
-    // Agrupar boyas laterales ocultas en zoom bajo en chips interactivos de clúster (siempre encima por zIndexOffset)
-    const clusters = [];
-    ocultasLow.forEach((sn) => {
-      let cl = clusters.find((c) => E.distanciaMN(sn.lat, sn.lon, c.lat, c.lon) < 5.5);
-      if (!cl) {
-        cl = { lat: sn.lat, lon: sn.lon, items: [] };
-        clusters.push(cl);
-      }
-      cl.items.push(sn);
-      cl.lat = cl.items.reduce((a, x) => a + x.lat, 0) / cl.items.length;
-      cl.lon = cl.items.reduce((a, x) => a + x.lon, 0) / cl.items.length;
-    });
-    clusters
-      .filter((c) => c.items.length >= 3)
-      .forEach((c) => {
-        const icon = L.divIcon({
-          className: "",
-          html: `<div class="shn-buoy-cluster" title="Hacé clic para acercar y ver las ${c.items.length} boyas de este sector"><span class="shn-buoy-cluster-dots"><i style="background:#16a34a"></i><i style="background:#dc2626"></i></span>+${c.items.length}</div>`,
-          iconSize: [44, 20],
-          iconAnchor: [22, 10]
-        });
-        const cm = L.marker([c.lat, c.lon], { icon, zIndexOffset: 650 });
-        cm.on("click", (ev) => {
-          L.DomEvent.stopPropagation(ev);
-          state.map.flyTo([c.lat, c.lon], 11.6, { duration: 0.65 });
-        });
-        state.boyasClustersLow.push({ marker: cm, added: false });
-      });
 
     actualizarBoyasLateralesPorZoom();
 
