@@ -117,7 +117,19 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function nombrePublicoSeguro(nombre, fallback = "Navegante") {
+    const limpio = String(nombre || "").trim();
+    if (!limpio || limpio.includes("@")) return fallback;
+    return limpio;
+  }
+
+  function numAttr(val, def = 0) {
+    const n = Number(val);
+    return Number.isFinite(n) ? String(n) : String(def);
   }
 
   function mostrarToast(msg) {
@@ -625,7 +637,7 @@
     const strip = document.getElementById("plan-controls-strip");
     if (!strip || !state.region) return;
     const puertosOpts = (state.region.puertos || [])
-      .map((p) => `<option value="${p.id}">${p.nombre} (${p.pais})</option>`)
+      .map((p) => `<option value="${esc(p.id)}">${esc(p.nombre)} (${esc(p.pais)})</option>`)
       .join("");
     const fechaVal = fechaLocalParaInput(state.fechaZarpada);
 
@@ -780,7 +792,7 @@
       });
       const optsReg = filtradas
         .map(
-          (r) => `<option value="${r.id}" ${r.id === state.regata.idSeleccionada ? "selected" : ""}>${esc(r.nombre)} · ${esc(r.club)} (~${r.distancia_aprox_mn} MN)</option>`
+          (r) => `<option value="${esc(r.id)}" ${r.id === state.regata.idSeleccionada ? "selected" : ""}>${esc(r.nombre)} · ${esc(r.club)} (~${esc(r.distancia_aprox_mn)} MN)</option>`
         )
         .join("");
 
@@ -1668,9 +1680,9 @@
     html += cartas
       .map(
         (c) => `
-      <button type="button" class="plan-chart-item" data-chart-code="${c.codigo}">
-        <span><strong>${c.organismo} ${c.codigo}</strong> · ${c.titulo}</span>
-        <span class="plan-chart-scale-tag">1 : ${c.escala.toLocaleString("es-AR")}</span>
+      <button type="button" class="plan-chart-item" data-chart-code="${esc(c.codigo)}">
+        <span><strong>${esc(c.organismo)} ${esc(c.codigo)}</strong> · ${esc(c.titulo)}</span>
+        <span class="plan-chart-scale-tag">1 : ${Number(c.escala || 0).toLocaleString("es-AR")}</span>
       </button>`
       )
       .join("");
@@ -1991,9 +2003,10 @@
       gEt.clearLayers();
       (state.region.etiquetas_carta || []).forEach((et) => {
         if (z < (et.z_min || 8.0)) return;
+        const tipoLimpio = String(et.tipo || "ciudad").replace(/[^a-z0-9_-]/gi, "");
         const icon = L.divIcon({
           className: "",
-          html: `<div class="shn-chart-label t-${et.tipo || "ciudad"}">${esc(et.texto)}</div>`,
+          html: `<div class="shn-chart-label t-${tipoLimpio}">${esc(et.texto)}</div>`,
           iconSize: [140, 16],
           iconAnchor: [70, 8]
         });
@@ -2834,8 +2847,8 @@
       const E = window.HorizonteEstima;
       marker.bindPopup(`
         <div style="font-size:12px;min-width:170px;">
-          <strong>${wp.nombre || `WP ${idx + 1}`}</strong><br>
-          <span style="font-family:monospace;font-size:11px;">${E.formatoCoordNautica(wp.lat, true)}<br>${E.formatoCoordNautica(wp.lon, false)}</span>
+          <strong>${esc(wp.nombre || `WP ${idx + 1}`)}</strong><br>
+          <span style="font-family:monospace;font-size:11px;">${esc(E.formatoCoordNautica(wp.lat, true))}<br>${esc(E.formatoCoordNautica(wp.lon, false))}</span>
           <div style="margin-top:6px;display:flex;gap:6px;">
             <button type="button" class="plan-btn plan-btn-danger plan-btn-sm" data-del-wp="${idx}">Eliminar punto</button>
           </div>
@@ -2996,11 +3009,18 @@
       if (alertas.length) {
         alEl.innerHTML = alertas
           .map(
-            (a) => `
-            <div class="plan-meteo-alert is-${a.nivel}">
+            (a) => {
+              const niv = String(a.nivel || "info").replace(/[^a-z0-9_-]/gi, "");
+              const sug = Number(a.sugerirMareaMeteo);
+              const sugBtn = Number.isFinite(sug) && sug > 0
+                ? `<button type="button" class="plan-btn plan-btn-primary plan-btn-sm" data-apply-sudestada="${sug}">Aplicar +${sug} m marea</button>`
+                : "";
+              return `
+            <div class="plan-meteo-alert is-${niv}">
               <div><strong>${esc(a.titulo)}:</strong> ${esc(a.texto)}</div>
-              ${a.sugerirMareaMeteo ? `<button type="button" class="plan-btn plan-btn-primary plan-btn-sm" data-apply-sudestada="${a.sugerirMareaMeteo}">Aplicar +${a.sugerirMareaMeteo} m marea</button>` : ""}
-            </div>`
+              ${sugBtn}
+            </div>`;
+            }
           )
           .join("");
         alEl.querySelectorAll("[data-apply-sudestada]").forEach((btn) => {
@@ -3120,7 +3140,7 @@
 
     if (extWrap) {
       extWrap.innerHTML = (curva.extremos || [])
-        .map((ex) => `<span class="plan-tide-chip">${ex.tipo}: ${ex.hora} hs (${ex.altura_m >= 0 ? "+" : ""}${ex.altura_m.toFixed(2)} m)</span>`)
+        .map((ex) => `<span class="plan-tide-chip">${esc(ex.tipo)}: ${esc(ex.hora)} hs (${ex.altura_m >= 0 ? "+" : ""}${Number(ex.altura_m).toFixed(2)} m)</span>`)
         .join("");
     }
   }
@@ -3825,7 +3845,7 @@
       </div>
       <div class="plan-kpi">
         <div class="plan-kpi-label">Cartas oficiales</div>
-        <div class="plan-kpi-value" style="font-size:0.86rem;">${res.cartas.length ? res.cartas.join(", ") : "SHN H-118 / H-116"}</div>
+        <div class="plan-kpi-value" style="font-size:0.86rem;">${res.cartas.length ? esc(res.cartas.join(", ")) : "SHN H-118 / H-116"}</div>
         <div class="plan-kpi-sub">${res.alertas_totales ? `${res.alertas_totales} alerta(s) en bordes` : "Sin alertas críticas"}</div>
       </div>
     `;
@@ -3867,17 +3887,17 @@
             return `
               <tr class="${sel} ${rowSt}" data-leg-idx="${idx}">
                 <td>
-                  <strong>#${idx + 1}</strong> ${p.desde.nombre || `WP${idx + 1}`} &rarr; ${p.hasta.nombre || `WP${idx + 2}`}<br>
+                  <strong>#${idx + 1}</strong> ${esc(p.desde.nombre || `WP${idx + 1}`)} &rarr; ${esc(p.hasta.nombre || `WP${idx + 2}`)}<br>
                   ${badges}
                 </td>
-                <td><strong>${p.distancia_mn} MN</strong><br><small>${E.formatoDuracion(p.duracion_h)} · ETA ${E.formatoHoraLocal(p.eta)}</small></td>
+                <td><strong>${p.distancia_mn} MN</strong><br><small>${esc(E.formatoDuracion(p.duracion_h))} · ETA ${esc(E.formatoHoraLocal(p.eta))}</small></td>
                 ${c.rumbos ? `<td>COG ${E.formatoGrados(p.cog)}<br><strong>Rv ${E.formatoGrados(p.rv)}</strong> · Rm ${E.formatoGrados(p.rm)}${p.desvio ? `<br><small>Rc ${E.formatoGrados(p.rc)}</small>` : ""}</td>` : ""}
                 ${c.velocidades ? `<td>Vp ${p.vp} kt<br><strong>SOG ${p.sog} kt</strong></td>` : ""}
-                ${c.viento ? `<td>${p.viento.kt} kt (${E.direccionCardinal(p.viento.dir)})<br><small>${p.amura.texto}</small></td>` : ""}
-                ${c.corriente ? `<td>${E.formatoGrados(p.corriente.dir)} · ${p.corriente.kt} kt<br><small>Abat. ${p.abatimiento_deg}° (${p.corriente.estado})</small></td>` : ""}
-                ${c.profundidad ? `<td><strong>${p.calado_determinante_m.toFixed(2)} m</strong> <small>(PRS ${p.sonda_min_prs_m.toFixed(1)}m)</small><br><small>${p.calidad_fondo}</small></td>` : ""}
-                ${c.peligros ? `<td style="max-width:210px;"><small>${p.peligros.length ? p.peligros.slice(0, 2).join(" · ") : "Libre en margen"}</small></td>` : ""}
-                ${c.cartas ? `<td><small>${p.cartas.join(", ")}</small></td>` : ""}
+                ${c.viento ? `<td>${p.viento.kt} kt (${esc(E.direccionCardinal(p.viento.dir))})<br><small>${esc(p.amura.texto)}</small></td>` : ""}
+                ${c.corriente ? `<td>${E.formatoGrados(p.corriente.dir)} · ${p.corriente.kt} kt<br><small>Abat. ${p.abatimiento_deg}° (${esc(p.corriente.estado)})</small></td>` : ""}
+                ${c.profundidad ? `<td><strong>${p.calado_determinante_m.toFixed(2)} m</strong> <small>(PRS ${p.sonda_min_prs_m.toFixed(1)}m)</small><br><small>${esc(p.calidad_fondo)}</small></td>` : ""}
+                ${c.peligros ? `<td style="max-width:210px;"><small>${p.peligros.length ? p.peligros.slice(0, 2).map(esc).join(" · ") : "Libre en margen"}</small></td>` : ""}
+                ${c.cartas ? `<td><small>${esc(p.cartas.join(", "))}</small></td>` : ""}
               </tr>`;
           })
           .join("")}
@@ -3906,7 +3926,7 @@
               <strong>Derrota deseada sobre el fondo (Verde):</strong> COG = ${E.formatoGrados(pSel.cog)} · SOG = ${pSel.sog} kt · Dist = ${pSel.distancia_mn} MN
             </div>
             <div class="plan-formula-row c-orange">
-              <strong>Vector Corriente (Naranja):</strong> hacia ${E.formatoGrados(pSel.corriente.dir)} (${E.direccionCardinal(pSel.corriente.dir)}) · Ic = ${pSel.corriente.kt} kt (${pSel.corriente.estado})
+              <strong>Vector Corriente (Naranja):</strong> hacia ${E.formatoGrados(pSel.corriente.dir)} (${esc(E.direccionCardinal(pSel.corriente.dir))}) · Ic = ${pSel.corriente.kt} kt (${esc(pSel.corriente.estado)})
             </div>
             <div class="plan-formula-row c-blue">
               <strong>Vector Superficie / Proa (Azul):</strong> Vp = ${pSel.vp} kt · Rs = ${E.formatoGrados(pSel.rs)} · Abatimiento = ${pSel.abatimiento_deg}° &rarr; <strong>Rv = ${E.formatoGrados(pSel.rv)}</strong>
@@ -3915,7 +3935,7 @@
               <strong>Conversión Magnética (Patrón):</strong> Rm = Rv − Dm = ${E.formatoGrados(pSel.rv)} − (${dmSigno}) = <strong>${E.formatoGrados(pSel.rm)}</strong>
               ${pSel.desvio ? ` &nbsp;|&nbsp; Rc = Rm − Δ (${pSel.desvio}°) = <strong>${E.formatoGrados(pSel.rc)}</strong>` : ""}
             </div>
-            ${pSel.alertas.length ? `<div class="box-warn" style="margin:0;"><strong>Alertas del borde:</strong> ${pSel.alertas.join(" ")}</div>` : ""}
+            ${pSel.alertas.length ? `<div class="box-warn" style="margin:0;"><strong>Alertas del borde:</strong> ${pSel.alertas.map(esc).join(" ")}</div>` : ""}
           </div>
         </div>
       `;
@@ -3940,7 +3960,7 @@
             ${estaciones
               .map(
                 (e) =>
-                  `<li><strong>${e.nombre} (${e.pais}):</strong> ${e.indicativo} · VHF <strong>${e.canales}</strong></li>`
+                  `<li><strong>${esc(e.nombre)} (${esc(e.pais)}):</strong> ${esc(e.indicativo)} · VHF <strong>${esc(e.canales)}</strong></li>`
               )
               .join("")}
           </ul>
@@ -3951,7 +3971,7 @@
             ${puertos
               .map(
                 (p) =>
-                  `<li><strong>${p.nombre} (${p.pais})</strong> ${p.dist_min_mn !== undefined ? `— a ${p.dist_min_mn} MN` : ""} · Calado acceso ${p.calado_acceso_m} m · VHF ${p.vhf}</li>`
+                  `<li><strong>${esc(p.nombre)} (${esc(p.pais)})</strong> ${p.dist_min_mn !== undefined ? `— a ${esc(p.dist_min_mn)} MN` : ""} · Calado acceso ${esc(p.calado_acceso_m)} m · VHF ${esc(p.vhf)}</li>`
               )
               .join("")}
           </ul>
@@ -3984,8 +4004,8 @@
               <strong>${esc(v.nombre)}</strong>
               <div style="font-size:0.78rem;color:#4b5d75;">
                 ${esc(v.origen_nombre || "Origen")} &rarr; ${esc(v.destino_nombre || "Destino")} ·
-                Modo ${esc(v.modo)} · ${esc(v.resumen_json?.distancia_total_mn || "—")} MN ·
-                ${v.fecha_zarpada ? E.formatoFechaHoraCorta(new Date(v.fecha_zarpada)) : ""}
+                Modo ${esc(v.modo)}${v.resumen_json?.distancia_total_mn ? ` · ${esc(v.resumen_json.distancia_total_mn)} MN` : ""} ·
+                ${v.fecha_zarpada ? esc(E.formatoFechaHoraCorta(new Date(v.fecha_zarpada))) : ""}
               </div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -4002,7 +4022,7 @@
           .slice(0, 12)
           .map(
             (a) =>
-              `<li><strong>[${esc(a.zona_tramo)} · ${esc(a.categoria)}]</strong> ${esc(a.comentario)} <span style="color:#64748b;">(${esc(a.autor_nombre || "Patrón")} · ${esc(a.estado)})</span></li>`
+              `<li><strong>[${esc(a.zona_tramo)} · ${esc(a.categoria)}]</strong> ${esc(a.comentario)} <span style="color:#64748b;">(${esc(nombrePublicoSeguro(a.autor_nombre, "Patrón"))} · ${esc(a.estado)})</span></li>`
           )
           .join("")
       : `<li style="color:#64748b;">Aún no hay recomendaciones cargadas. Podés sumar una antes de exportar el PDF de Derrotero.</li>`;
@@ -4033,9 +4053,29 @@
     `;
 
     wrap.querySelectorAll("[data-load-trip]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const v = state.viajesGuardados.find((x) => String(x.id) === String(btn.dataset.loadTrip));
+      btn.addEventListener("click", async () => {
+        const tripId = String(btn.dataset.loadTrip);
+        let v = state.viajesGuardados.find((x) => String(x.id) === tripId);
         if (!v) return;
+
+        // Cargar detalle pesado (waypoints, velero_snapshot, escenario_json) bajo demanda al abrir el viaje
+        if (!Array.isArray(v.waypoints_json) && typeof window.HorizontePlanStorage?.cargarViajeDetalle === "function") {
+          btn.disabled = true;
+          const prevTxt = btn.textContent;
+          btn.textContent = "Cargando...";
+          try {
+            const { item } = await window.HorizontePlanStorage.cargarViajeDetalle(v.id);
+            if (item) {
+              v = item;
+              const idx = state.viajesGuardados.findIndex((x) => String(x.id) === tripId);
+              if (idx >= 0) state.viajesGuardados[idx] = item;
+            }
+          } finally {
+            btn.disabled = false;
+            btn.textContent = prevTxt;
+          }
+        }
+
         state.modo = v.modo || "manual";
         if (v.fecha_zarpada) state.fechaZarpada = new Date(v.fecha_zarpada);
         if (v.velero_snapshot && v.velero_snapshot.eslora_ft) {
@@ -4077,14 +4117,14 @@
 
     let html = `<optgroup label="Presets Río de la Plata">`;
     presets.forEach((p) => {
-      html += `<option value="preset:${p.id}">${p.nombre} (${p.eslora_ft} ft)</option>`;
+      html += `<option value="preset:${esc(p.id)}">${esc(p.nombre)} (${numAttr(p.eslora_ft, 28)} ft)</option>`;
     });
     html += `</optgroup>`;
 
     if (state.velerosUsuario.length) {
       html += `<optgroup label="Mis veleros guardados">`;
       state.velerosUsuario.forEach((v) => {
-        html += `<option value="user:${v.id}">${v.nombre} (${v.eslora_ft} ft)</option>`;
+        html += `<option value="user:${esc(v.id)}">${esc(v.nombre)} (${numAttr(v.eslora_ft, 28)} ft)</option>`;
       });
       html += `</optgroup>`;
     }
@@ -4112,26 +4152,26 @@
     const filasPolar = (polar.tws || [6, 10, 15, 20, 25])
       .map((tws, r) => {
         const celdas = (polar.twa || [45, 60, 90, 135, 180])
-          .map((_, c) => `<td><input type="number" step="0.1" min="0.5" max="20" data-polar-r="${r}" data-polar-c="${c}" value="${polar.vel[r][c]}" /></td>`)
+          .map((_, c) => `<td><input type="number" step="0.1" min="0.5" max="20" data-polar-r="${r}" data-polar-c="${c}" value="${numAttr(polar.vel?.[r]?.[c], 4)}" /></td>`)
           .join("");
-        return `<tr><th>${tws} kt</th>${celdas}</tr>`;
+        return `<tr><th>${numAttr(tws, 10)} kt</th>${celdas}</tr>`;
       })
       .join("");
 
     const celdasAb = [45, 60, 90, 135, 180]
-      .map((ang) => `<td><input type="number" step="0.5" min="0" max="20" data-ab-ang="${ang}" value="${ab[String(ang)] ?? 0}" /></td>`)
+      .map((ang) => `<td><input type="number" step="0.5" min="0" max="20" data-ab-ang="${ang}" value="${numAttr(ab[String(ang)] ?? 0, 0)}" /></td>`)
       .join("");
 
     body.innerHTML = `
       <div class="plan-form-grid">
-        <div class="plan-field"><label>Nombre del velero</label><input id="vb-nombre" type="text" value="${v.nombre}" /></div>
-        <div class="plan-field"><label>Matrícula / REY (opcional)</label><input id="vb-mat" type="text" value="${v.matricula || ""}" placeholder="Ej. REY 025438" /></div>
-        <div class="plan-field"><label>Eslora (pies · ft)</label><input id="vb-eslora" type="number" step="0.5" min="14" max="120" value="${v.eslora_ft}" /></div>
-        <div class="plan-field"><label>Calado (metros · m)</label><input id="vb-calado" type="number" step="0.05" min="0.3" max="6" value="${v.calado_m}" /></div>
-        <div class="plan-field"><label>Resguardo quilla (m)</label><input id="vb-resg" type="number" step="0.05" min="0" max="2" value="${v.resguardo_quilla_m ?? 0.4}" /></div>
-        <div class="plan-field"><label>Ángulo mín. ceñida (°)</label><input id="vb-cenida" type="number" min="25" max="65" value="${v.angulo_cenida_deg}" /></div>
-        <div class="plan-field"><label>Margen respeto peligros (MN)</label><input id="vb-margen" type="number" step="0.05" min="0.05" max="2" value="${v.margen_respeto_mn ?? 0.15}" /></div>
-        <div class="plan-field"><label>Desvío compás Δ (°)</label><input id="vb-desvio" type="number" step="0.5" min="-15" max="15" value="${v.desvio_compas_deg ?? 0}" /></div>
+        <div class="plan-field"><label>Nombre del velero</label><input id="vb-nombre" type="text" maxlength="80" value="${esc(v.nombre)}" /></div>
+        <div class="plan-field"><label>Matrícula / REY (opcional)</label><input id="vb-mat" type="text" maxlength="40" value="${esc(v.matricula || "")}" placeholder="Ej. REY 025438" /></div>
+        <div class="plan-field"><label>Eslora (pies · ft)</label><input id="vb-eslora" type="number" step="0.5" min="14" max="120" value="${numAttr(v.eslora_ft, 28)}" /></div>
+        <div class="plan-field"><label>Calado (metros · m)</label><input id="vb-calado" type="number" step="0.05" min="0.3" max="6" value="${numAttr(v.calado_m, 1.3)}" /></div>
+        <div class="plan-field"><label>Resguardo quilla (m)</label><input id="vb-resg" type="number" step="0.05" min="0" max="2" value="${numAttr(v.resguardo_quilla_m ?? 0.4, 0.4)}" /></div>
+        <div class="plan-field"><label>Ángulo mín. ceñida (°)</label><input id="vb-cenida" type="number" min="25" max="65" value="${numAttr(v.angulo_cenida_deg, 42)}" /></div>
+        <div class="plan-field"><label>Margen respeto peligros (MN)</label><input id="vb-margen" type="number" step="0.05" min="0.05" max="2" value="${numAttr(v.margen_respeto_mn ?? 0.15, 0.15)}" /></div>
+        <div class="plan-field"><label>Desvío compás Δ (°)</label><input id="vb-desvio" type="number" step="0.5" min="-15" max="15" value="${numAttr(v.desvio_compas_deg ?? 0, 0)}" /></div>
       </div>
 
       <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:0.65rem 0.85rem;margin-bottom:0.85rem;">
@@ -4140,8 +4180,8 @@
           <span>Prender motor auxiliar si el viento cae por debajo del umbral (apunta directo corrigiendo corriente)</span>
         </label>
         <div class="plan-form-grid" style="margin-bottom:0;">
-          <div class="plan-field"><label>Umbral de viento para motor (kt)</label><input id="vb-motor-umbral" type="number" step="0.5" min="0" max="15" value="${v.umbral_motor_kt ?? 5}" /></div>
-          <div class="plan-field"><label>Velocidad promedio a motor (kt)</label><input id="vb-motor-vel" type="number" step="0.5" min="1" max="20" value="${v.velocidad_motor_kt ?? 5.5}" /></div>
+          <div class="plan-field"><label>Umbral de viento para motor (kt)</label><input id="vb-motor-umbral" type="number" step="0.5" min="0" max="15" value="${numAttr(v.umbral_motor_kt ?? 5, 5)}" /></div>
+          <div class="plan-field"><label>Velocidad promedio a motor (kt)</label><input id="vb-motor-vel" type="number" step="0.5" min="1" max="20" value="${numAttr(v.velocidad_motor_kt ?? 5.5, 5.5)}" /></div>
         </div>
       </div>
 
@@ -4291,7 +4331,7 @@
     const modal = document.getElementById("plan-modal-report");
     const selTramo = document.getElementById("plan-rep-tramo");
     selTramo.innerHTML = state.piernas
-      .map((p, i) => `<option value="${i}">Borde #${i + 1}: ${p.desde.nombre || `WP${i + 1}`} → ${p.hasta.nombre || `WP${i + 2}`}</option>`)
+      .map((p, i) => `<option value="${i}">Borde #${i + 1}: ${esc(p.desde.nombre || `WP${i + 1}`)} → ${esc(p.hasta.nombre || `WP${i + 2}`)}</option>`)
       .join("");
     selTramo.value = String(state.piernaSeleccionadaIdx);
     document.getElementById("plan-rep-desc").value = "";
@@ -4749,6 +4789,52 @@
     });
   }
 
+  let ultimoUsuarioCargado = null;
+
+  async function recargarDatosUsuario() {
+    if (!state.region) return;
+    const uidActual = window.HorizonteAuth?.getUser?.()?.id || "anon";
+    const [velRes, viajesRes, apRes, repRes] = await Promise.all([
+      window.HorizontePlanStorage.cargarVeleros(),
+      window.HorizontePlanStorage.cargarViajes(state.region.id),
+      window.HorizontePlanStorage.cargarAportes(state.region.id),
+      window.HorizontePlanStorage.cargarReportes(state.region.id)
+    ]);
+    state.velerosUsuario = velRes.items || [];
+    state.viajesGuardados = viajesRes.items || [];
+    state.aportes = apRes.items || [];
+    state.reportes = repRes.items || [];
+    ultimoUsuarioCargado = uidActual;
+  }
+
+  function limpiarEstadoUsuario(prevUserId) {
+    if (window.HorizontePlanStorage && typeof window.HorizontePlanStorage.limpiarCacheLocal === "function") {
+      window.HorizontePlanStorage.limpiarCacheLocal(prevUserId);
+    }
+    ultimoUsuarioCargado = null;
+    state.velerosUsuario = [];
+    state.viajesGuardados = [];
+    state.aportes = [];
+    state.reportes = [];
+    state.waypoints = [];
+    state.piernas = [];
+    if (window.HorizonteEstima?.VELERO_PRESETS?.rio_de_la_plata) {
+      state.veleroActivo = window.HorizonteEstima.clonarVelero(window.HorizonteEstima.VELERO_PRESETS.rio_de_la_plata);
+    }
+    if (state.inicializado) {
+      actualizarSelectorVeleros();
+      renderViajesYAportes();
+      dibujarCapasEstaticasDinamicas();
+      recalcularDerrota();
+    }
+  }
+
+  if (window.HorizonteAuth && typeof window.HorizonteAuth.onSignOut === "function") {
+    window.HorizonteAuth.onSignOut((prevUserId) => {
+      limpiarEstadoUsuario(prevUserId);
+    });
+  }
+
   // ---- Punto de entrada público ----
   async function abrir() {
     rootEl = document.getElementById("planificador-panel");
@@ -4765,9 +4851,9 @@
 
       try {
         const [regResp, senResp, marResp] = await Promise.all([
-          fetch(`${REGION_BASE_PATH}/region.json?v=4`),
-          fetch(`${REGION_BASE_PATH}/senales.json?v=1`),
-          fetch(`${REGION_BASE_PATH}/mareas-2026.json?v=1`)
+          fetch(`${REGION_BASE_PATH}/region.json?v=5`),
+          fetch(`${REGION_BASE_PATH}/senales.json?v=2`),
+          fetch(`${REGION_BASE_PATH}/mareas-2026.json?v=2`)
         ]);
         state.region = await regResp.json();
         const senJson = await senResp.json();
@@ -4775,16 +4861,7 @@
         state.mareasData = await marResp.json();
 
         // Cargar datos persistidos del usuario (Supabase o respaldo local)
-        const [velRes, viajesRes, apRes, repRes] = await Promise.all([
-          window.HorizontePlanStorage.cargarVeleros(),
-          window.HorizontePlanStorage.cargarViajes(state.region.id),
-          window.HorizontePlanStorage.cargarAportes(state.region.id),
-          window.HorizontePlanStorage.cargarReportes(state.region.id)
-        ]);
-        state.velerosUsuario = velRes.items || [];
-        state.viajesGuardados = viajesRes.items || [];
-        state.aportes = apRes.items || [];
-        state.reportes = repRes.items || [];
+        await recargarDatosUsuario();
 
         actualizarSelectorVeleros();
         renderControlesModo();
@@ -4809,6 +4886,19 @@
       } finally {
         state.cargandoRegion = false;
       }
+    } else {
+      const uidActual = window.HorizonteAuth?.getUser?.()?.id || "anon";
+      if (ultimoUsuarioCargado !== uidActual) {
+        try {
+          await recargarDatosUsuario();
+          actualizarSelectorVeleros();
+          renderViajesYAportes();
+          dibujarCapasEstaticasDinamicas();
+          recalcularDerrota();
+        } catch (err) {
+          console.warn("Error recargando datos de usuario en Planificador:", err);
+        }
+      }
     }
 
     if (state.map) {
@@ -4819,6 +4909,7 @@
   }
 
   window.HorizontePlanificador = {
-    abrir
+    abrir,
+    limpiarEstadoUsuario
   };
 })();

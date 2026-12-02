@@ -11,11 +11,18 @@
   }
 
   function escaparHtml(str) {
-    return String(str || "")
+    return String(str ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function nombrePublicoSeguro(nombre, fallback = "Navegante") {
+    const limpio = String(nombre || "").trim();
+    if (!limpio || limpio.includes("@")) return fallback;
+    return limpio;
   }
 
   // ---- 1. Exportar archivo .GPX (Ruta + Waypoints de seguridad cercanos) ----
@@ -177,12 +184,12 @@ ${rtePtsXml}
         const w1 = p.desde.nombre || `WP ${idx + 1}`;
         const w2 = p.hasta.nombre || `WP ${idx + 2}`;
         const propTexto = p.usa_motor
-          ? `Con viento débil (${p.viento.kt} kt del ${E.direccionCardinal(p.viento.dir)}), se prevé navegar a <strong>motor auxiliar</strong> a ${p.vp} kt apuntando directo y corrigiendo únicamente deriva por corriente.`
-          : `Se navega <strong>a vela</strong> (${p.amura.texto}) con viento real de ${p.viento.kt} kt del ${E.direccionCardinal(p.viento.dir)} (${E.formatoGrados(p.viento.dir)}), velocidad propulsora estimada de ${p.vp} kt y abatimiento de ${p.abatimiento_deg}°.`;
+          ? `Con viento débil (${p.viento.kt} kt del ${escaparHtml(E.direccionCardinal(p.viento.dir))}), se prevé navegar a <strong>motor auxiliar</strong> a ${p.vp} kt apuntando directo y corrigiendo únicamente deriva por corriente.`
+          : `Se navega <strong>a vela</strong> (${escaparHtml(p.amura.texto)}) con viento real de ${p.viento.kt} kt del ${escaparHtml(E.direccionCardinal(p.viento.dir))} (${E.formatoGrados(p.viento.dir)}), velocidad propulsora estimada de ${p.vp} kt y abatimiento de ${p.abatimiento_deg}°.`;
 
         const pelHtml = p.peligros.length
           ? `<p class="tramo-alerta"><strong>Peligros y atención en el borde:</strong> ${p.peligros.map(escaparHtml).join(" · ")}</p>`
-          : `<p class="tramo-ok">Sin peligros inmediatos dentro del margen de respeto (${velero.margen_respeto_mn} MN).</p>`;
+          : `<p class="tramo-ok">Sin peligros inmediatos dentro del margen de respeto (${escaparHtml(velero.margen_respeto_mn)} MN).</p>`;
 
         const alertaHtml = p.alertas.length
           ? `<div class="box-warn"><strong>¡Atención!</strong> ${p.alertas.map(escaparHtml).join(" ")}</div>`
@@ -222,7 +229,7 @@ ${rtePtsXml}
             </p>
             <p>
               ${propTexto}
-              Corriente esperada hacia el ${E.formatoGrados(p.corriente.dir)} (${E.direccionCardinal(p.corriente.dir)}) a ${p.corriente.kt} kt (${p.corriente.estado}),
+              Corriente esperada hacia el ${E.formatoGrados(p.corriente.dir)} (${escaparHtml(E.direccionCardinal(p.corriente.dir))}) a ${p.corriente.kt} kt (${escaparHtml(p.corriente.estado)}),
               resultando en una velocidad efectiva sobre el fondo (<strong>SOG</strong>) de <strong>${p.sog} kt</strong>.
             </p>
             <p class="tramo-meta">
@@ -277,7 +284,7 @@ ${rtePtsXml}
             ${notasCombinadas
               .map(
                 (a) =>
-                  `<li><strong>[${escaparHtml(a.zona_tramo || "General")} · ${escaparHtml(a.categoria || "Nota")}]</strong> ${escaparHtml(a.comentario)} <span class="muted">(${escaparHtml(a.autor_nombre || "Navegante")})</span></li>`
+                  `<li><strong>[${escaparHtml(a.zona_tramo || "General")} · ${escaparHtml(a.categoria || "Nota")}]</strong> ${escaparHtml(a.comentario)} <span class="muted">(${escaparHtml(nombrePublicoSeguro(a.autor_nombre, "Navegante"))})</span></li>`
               )
               .join("")}
           </ul>
@@ -289,7 +296,7 @@ ${rtePtsXml}
       : `"${estacionesVhf[0]?.nombre || "Prefectura Naval Radio"} para ${velero.nombre}${velero.matricula ? `, matrícula ${velero.matricula}` : ""}, informando navegación de ${origenNombre} a ${destinoNombre}, ${tripulantes || "___"} tripulantes a bordo, ETA ${etaFinal}, cambio."`;
 
     const extremosMareaHtml = (curvaMarea?.extremos || [])
-      .map((ex) => `<li><strong>${ex.tipo}:</strong> ${ex.hora} hs · <strong>${ex.altura_m >= 0 ? "+" : ""}${ex.altura_m.toFixed(2)} m</strong></li>`)
+      .map((ex) => `<li><strong>${escaparHtml(ex.tipo)}:</strong> ${escaparHtml(ex.hora)} hs · <strong>${ex.altura_m >= 0 ? "+" : ""}${Number(ex.altura_m).toFixed(2)} m</strong></li>`)
       .join("");
 
     const meteoViaje = (serieMeteo || []).filter((x) => x.enViaje).slice(0, 14);
@@ -380,22 +387,22 @@ ${rtePtsXml}
 <body>
   <div class="print-bar">
     <span><strong>Horizonte Náutico</strong> · Derrotero Imprimible / PDF Alta Resolución (Cartas 2.5x HD)</span>
-    <button id="btn-print-derrotero" onclick="window.print()">Imprimir / Guardar PDF (HD)</button>
+    <button id="btn-print-derrotero" type="button">Imprimir / Guardar PDF (HD)</button>
   </div>
   <div class="page-wrap">
     <header class="pdf-head">
       <div>
         <div class="brand">Horizonte Náutico · Hoja de Derrota y Seguridad</div>
         <h1>Derrotero: ${escaparHtml(nombreRuta)}</h1>
-        <p class="sub">${escaparHtml(region?.nombre || "Río de la Plata")} · Modo: ${escaparHtml(modo)} · Generado el ${E.formatoFechaHoraCorta(new Date())}</p>
+        <p class="sub">${escaparHtml(region?.nombre || "Río de la Plata")} · Modo: ${escaparHtml(modo)} · Generado el ${escaparHtml(E.formatoFechaHoraCorta(new Date()))}</p>
       </div>
     </header>
 
     <div class="abstract-grid">
       <div><strong>De / A</strong><span>${escaparHtml(origenNombre)} &rarr; ${escaparHtml(destinoNombre)}</span></div>
-      <div><strong>Zarpada / ETA final</strong><span>${E.formatoFechaHoraCorta(fechaZarpada)} &rarr; ${etaFinal}</span></div>
-      <div><strong>Distancia / Tiempo</strong><span>${resumen.distancia_total_mn} MN · ${E.formatoDuracion(resumen.duracion_total_h)}</span></div>
-      <div><strong>Velero</strong><span>${escaparHtml(velero.nombre)} (${velero.eslora_ft} ft · Calado ${Number(velero.calado_m).toFixed(2)} m)</span></div>
+      <div><strong>Zarpada / ETA final</strong><span>${escaparHtml(E.formatoFechaHoraCorta(fechaZarpada))} &rarr; ${escaparHtml(etaFinal)}</span></div>
+      <div><strong>Distancia / Tiempo</strong><span>${resumen.distancia_total_mn} MN · ${escaparHtml(E.formatoDuracion(resumen.duracion_total_h))}</span></div>
+      <div><strong>Velero</strong><span>${escaparHtml(velero.nombre)} (${escaparHtml(velero.eslora_ft)} ft · Calado ${Number(velero.calado_m).toFixed(2)} m)</span></div>
       <div><strong>Calado determinante mín.</strong><span>${resumen.calado_min_m.toFixed(2)} m (vel. media ${resumen.sog_media} kt)</span></div>
       <div><strong>Cartas oficiales</strong><span>${escaparHtml((resumen.cartas || []).join(", ") || "SHN H-118 / H-116")}</span></div>
     </div>
@@ -468,7 +475,7 @@ ${rtePtsXml}
             ${estacionesVhf
               .map(
                 (e) =>
-                  `<li><strong>${escaparHtml(e.nombre)} (${e.pais}):</strong> ${escaparHtml(e.indicativo)} — VHF <strong>${escaparHtml(e.canales)}</strong></li>`
+                  `<li><strong>${escaparHtml(e.nombre)} (${escaparHtml(e.pais)}):</strong> ${escaparHtml(e.indicativo)} — VHF <strong>${escaparHtml(e.canales)}</strong></li>`
               )
               .join("")}
           </ul>
@@ -530,7 +537,7 @@ ${rtePtsXml}
             .map(
               (p) => `<tr>
                 <td><strong>${escaparHtml(p.nombre)}</strong></td>
-                <td>${p.pais}</td>
+                <td>${escaparHtml(p.pais)}</td>
                 <td class="mono">${p.dist_min_mn} MN</td>
                 <td class="mono">${p.calado_acceso_m.toFixed(1)} m</td>
                 <td>${escaparHtml(p.vhf)}</td>
@@ -574,7 +581,7 @@ ${rtePtsXml}
 </body>
 </html>`;
 
-    const win = window.open("", "_blank", "noopener,noreferrer");
+    const win = window.open("", "_blank");
     if (!win) {
       // Fallback: descargar como HTML imprimible si el navegador bloqueó popups
       const blob = new Blob([html], { type: "text/html;charset=utf-8" });
@@ -591,6 +598,15 @@ ${rtePtsXml}
     win.document.open();
     win.document.write(html);
     win.document.close();
+    const btnPrint = win.document.getElementById("btn-print-derrotero");
+    if (btnPrint) {
+      btnPrint.addEventListener("click", () => win.print());
+    }
+    try {
+      win.opener = null;
+    } catch {
+      // Ignorar si el navegador restringe opener
+    }
   }
 
   // ---- 3. Descargar Carta General / Regata en imagen PNG Ultra-HD (2200×1150 px) ----
