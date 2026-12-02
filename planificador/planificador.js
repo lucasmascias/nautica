@@ -2287,15 +2287,15 @@
       });
 
       if (sn.capa === "boyas_laterales") {
-        // Asignar nivel de zoom progresivo según cercanía a otras boyas ya visibles
-        const cercaLow = visiblesLowCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 2.3);
+        // Asignar nivel de zoom progresivo según cercanía a otras boyas ya visibles (reduce >70% DOM en zoom bajo)
+        const cercaLow = visiblesLowCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 4.5);
         let minZoom = 8.0;
         if (!cercaLow) {
           visiblesLowCoords.push({ lat: sn.lat, lon: sn.lon });
           visiblesMidCoords.push({ lat: sn.lat, lon: sn.lon });
           minZoom = 8.0;
         } else {
-          const cercaMid = visiblesMidCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 0.85);
+          const cercaMid = visiblesMidCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 1.35);
           if (!cercaMid) {
             visiblesMidCoords.push({ lat: sn.lat, lon: sn.lon });
             minZoom = 10.2;
@@ -2310,10 +2310,10 @@
       }
     });
 
-    // Agrupar boyas laterales ocultas en zoom bajo en chips interactivos de clúster
+    // Agrupar boyas laterales ocultas en zoom bajo en chips interactivos de clúster (siempre encima por zIndexOffset)
     const clusters = [];
     ocultasLow.forEach((sn) => {
-      let cl = clusters.find((c) => E.distanciaMN(sn.lat, sn.lon, c.lat, c.lon) < 3.6);
+      let cl = clusters.find((c) => E.distanciaMN(sn.lat, sn.lon, c.lat, c.lon) < 5.5);
       if (!cl) {
         cl = { lat: sn.lat, lon: sn.lon, items: [] };
         clusters.push(cl);
@@ -2331,7 +2331,7 @@
           iconSize: [44, 20],
           iconAnchor: [22, 10]
         });
-        const cm = L.marker([c.lat, c.lon], { icon });
+        const cm = L.marker([c.lat, c.lon], { icon, zIndexOffset: 650 });
         cm.on("click", (ev) => {
           L.DomEvent.stopPropagation(ev);
           state.map.flyTo([c.lat, c.lon], 11.6, { duration: 0.65 });
