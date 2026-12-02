@@ -1030,12 +1030,12 @@
     }
     buildQuizRound();
 
-    function renderVisualizer(seq, hideTokens = false) {
+    function renderVisualizer(seq) {
       return `<div class="lab-sound-viz">
         ${seq
           .map((tk, idx) => {
             const cls = `lab-pulse ${tk === "L" || tk === "BELL" ? "is-long" : ""} ${idx === activeStep ? "is-lit" : ""}`;
-            const sym = hideTokens ? "•" : tk === "S" ? "·" : tk === "L" ? "—" : tk === "BELL" ? "🔔~" : "🔔🔔🔔";
+            const sym = tk === "S" ? "•" : tk === "L" ? "—" : tk === "BELL" ? "🔔~" : "🔔🔔🔔";
             return `<span class="${cls}">${sym}</span>`;
           })
           .join("")}
@@ -1066,7 +1066,7 @@
                     <strong>${esc(s.nombre)}</strong>
                     <small>${esc(s.patron)}</small>
                   </div>
-                  ${isPl ? renderVisualizer(s.seq, false) : ""}
+                  ${isPl ? renderVisualizer(s.seq) : ""}
                   <button type="button" class="lab-play-btn" data-play="${s.id}">
                     ${isPl ? "■ Detener" : "▶ Escuchar"}
                   </button>
@@ -1142,7 +1142,7 @@
             <button type="button" id="lab-quiz-play" class="btn btn-primary">
               ${playingId === "quiz" ? "🔊 Sonando..." : "▶ Reproducir señal misteriosa"}
             </button>
-            ${playingId === "quiz" || answered ? renderVisualizer(quizTarget.seq, !answered) : `<p class="lab-hint" style="margin:0.6rem 0 0;">Tocá reproducir las veces que necesites para reconocer el ritmo.</p>`}
+            ${playingId === "quiz" || answered ? renderVisualizer(quizTarget.seq) : `<p class="lab-hint" style="margin:0.6rem 0 0;">Tocá reproducir las veces que necesites para reconocer el ritmo.</p>`}
           </div>
 
           <div class="lab-quiz-opts">
