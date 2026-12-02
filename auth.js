@@ -91,6 +91,7 @@
     configured: false,
     user: null,
     profile: null,
+    isGuest: false,
     navZoneId: "rdp_interior",
     reviewCounts: new Map(), // card_id -> times_reviewed
     modalObligatorio: false,
@@ -110,6 +111,9 @@
       authLoading: document.getElementById("auth-loading"),
       authGate: document.getElementById("auth-gate"),
       btnGoogleLogin: document.getElementById("btn-google-login"),
+      btnGuestLogin: document.getElementById("btn-guest-login"),
+      guestBanner: document.getElementById("guest-banner"),
+      btnGuestBannerGoogle: document.getElementById("btn-guest-banner-google"),
       authError: document.getElementById("auth-error"),
       authConfigNotice: document.getElementById("auth-config-notice"),
       authConfigNoticeText: document.getElementById("auth-config-notice-text"),
@@ -179,10 +183,12 @@
     const found = NAV_ZONES.find((z) => z.id === zoneId);
     if (!found) return;
     authState.navZoneId = found.id;
-    try {
-      window.localStorage.setItem(obtenerClaveZona(), found.id);
-    } catch {
-      // Ignorar errores de storage
+    if (!authState.isGuest) {
+      try {
+        window.localStorage.setItem(obtenerClaveZona(), found.id);
+      } catch {
+        // Ignorar errores de storage
+      }
     }
     poblarSelectorZona();
     authState.listenersNavZone.forEach((cb) => {
@@ -314,22 +320,35 @@
   }
 
   function renderPerfilUI() {
-    if (!authState.user || !authState.profile) return;
+    if (!authState.profile || (!authState.user && !authState.isGuest)) return;
 
-    const fullName =
-      authState.profile.full_name ||
-      authState.user.user_metadata?.full_name ||
-      authState.user.user_metadata?.name ||
-      "";
-    const email = authState.profile.email || authState.user.email || "";
-    const avatarUrl =
-      authState.profile.avatar_url ||
-      authState.user.user_metadata?.avatar_url ||
-      authState.user.user_metadata?.picture ||
-      "";
+    const fullName = authState.isGuest
+      ? "Invitado"
+      : authState.profile.full_name ||
+        authState.user.user_metadata?.full_name ||
+        authState.user.user_metadata?.name ||
+        "";
+    const email = authState.isGuest
+      ? "Modo invitado · el progreso no se guarda"
+      : authState.profile.email || authState.user.email || "";
+    const avatarUrl = authState.isGuest
+      ? ""
+      : authState.profile.avatar_url ||
+        authState.user.user_metadata?.avatar_url ||
+        authState.user.user_metadata?.picture ||
+        "";
 
     const cursoKey = authState.profile.curso_objetivo;
     const cursoInfo = CURSOS[cursoKey] || null;
+
+    if (dom.guestBanner) {
+      dom.guestBanner.hidden = !authState.isGuest;
+    }
+    if (dom.btnCerrarSesion) {
+      dom.btnCerrarSesion.textContent = authState.isGuest
+        ? "Salir del modo invitado"
+        : "Cerrar sesión";
+    }
 
     if (dom.userNameShort) {
       dom.userNameShort.textContent = obtenerPrimerNombre(fullName, email);
@@ -446,7 +465,27 @@
   }
 
   async function guardarCursoObjetivo(cursoId) {
-    if (!CURSOS[cursoId] || !authState.client || !authState.user || authState.guardandoCurso) {
+    if (!CURSOS[cursoId] || authState.guardandoCurso) {
+      return;
+    }
+
+    if (authState.isGuest) {
+      authState.profile = {
+        ...(authState.profile || { id: null, full_name: "Invitado", avatar_url: null }),
+        curso_objetivo: cursoId
+      };
+      const eraOnboarding = authState.modalObligatorio;
+      authState.modalObligatorio = false;
+      renderPerfilUI();
+      cerrarModalCurso();
+      if (eraOnboarding) {
+        mostrarVista("app");
+      }
+      notificarCursoActualizado();
+      return;
+    }
+
+    if (!authState.client || !authState.user) {
       return;
     }
 
@@ -591,12 +630,14 @@
 
   async function manejarSesion(session) {
     if (!session || !session.user) {
+      if (authState.isGuest) return;
       const seq = ++authState.sessionSequence;
       const prevUserId = authState.user?.id || null;
       const habiaUsuario = Boolean(authState.user);
       authState.inicializandoUserId = null;
       authState.user = null;
       authState.profile = null;
+      if (dom.guestBanner) dom.guestBanner.hidden = true;
       authState.navZoneId = NAV_ZONES[0].id;
       authState.reviewCounts.clear();
       authState.modalObligatorio = false;
@@ -641,6 +682,7 @@
       const profile = await cargarOCrearPerfil(session.user);
       if (seq !== authState.sessionSequence) return;
 
+      authState.isGuest = false;
       authState.user = session.user;
       authState.profile = profile;
       authState.inicializandoUserId = null;
@@ -703,9 +745,51 @@
     }
   }
 
+  function iniciarModoInvitado() {
+    authState.sessionSequence += 1;
+    authState.inicializandoUserId = null;
+    authState.isGuest = true;
+    authState.user = null;
+    authState.profile = {
+      id: null,
+      full_name: "Invitado",
+      avatar_url: null,
+      curso_objetivo: "timonel"
+    };
+    authState.navZoneId = NAV_ZONES[0].id;
+    authState.reviewCounts.clear();
+    mostrarErrorGate("");
+    poblarSelectorZona();
+    renderPerfilUI();
+    mostrarEstadoSync("Sin guardar (modo invitado)", "error");
+    mostrarVista("app");
+    notificarAuthListo();
+    abrirModalCurso(false);
+    if (dom.courseModalTitle) {
+      dom.courseModalTitle.textContent = "¡Bienvenido! ¿Qué curso querés probar?";
+    }
+    if (dom.courseModalSubtitle) {
+      dom.courseModalSubtitle.textContent =
+        "Estás entrando como invitado: podés recorrer todos los apuntes, preguntas y simulacros, pero tu progreso no se guardará al cerrar o recargar.";
+    }
+  }
+
   async function cerrarSesion() {
-    if (!authState.client) return;
     cerrarDropdown();
+    if (authState.isGuest) {
+      authState.isGuest = false;
+      authState.profile = null;
+      authState.user = null;
+      if (dom.guestBanner) dom.guestBanner.hidden = true;
+      if (dom.courseModal) {
+        dom.courseModal.hidden = true;
+        document.body.classList.remove("modal-open");
+      }
+      mostrarVista("gate");
+      notificarSignOut(null);
+      return;
+    }
+    if (!authState.client) return;
     try {
       const { error } = await authState.client.auth.signOut();
       if (error) throw error;
@@ -977,6 +1061,18 @@
     if (dom.btnGoogleLogin) {
       dom.btnGoogleLogin.addEventListener("click", iniciarLoginGoogle);
     }
+    if (dom.btnGuestLogin) {
+      dom.btnGuestLogin.addEventListener("click", iniciarModoInvitado);
+    }
+    if (dom.btnGuestBannerGoogle) {
+      dom.btnGuestBannerGoogle.addEventListener("click", () => {
+        if (authState.configured && authState.client) {
+          iniciarLoginGoogle();
+        } else {
+          cerrarSesion();
+        }
+      });
+    }
 
     if (dom.userMenuBtn) {
       dom.userMenuBtn.addEventListener("click", (event) => {
@@ -1119,6 +1215,7 @@
     CURSOS,
     NAV_ZONES,
     isAuthenticated: () => Boolean(authState.user),
+    isGuest: () => Boolean(authState.isGuest),
     isModalOpen: () => Boolean(dom.courseModal && !dom.courseModal.hidden),
     getClient: () => authState.client,
     getUser: () => authState.user,
@@ -1126,6 +1223,7 @@
     getCourse: () => authState.profile?.curso_objetivo || null,
     getNavZone,
     setNavZone,
+    loginWithGoogle: iniciarLoginGoogle,
     openCourseSelector: () => abrirModalCurso(false),
     loadProgress,
     setCardMastered,
@@ -1135,8 +1233,8 @@
     onAuthReady: (cb) => {
       if (typeof cb !== "function") return;
       authState.listenersReady.add(cb);
-      if (authState.user && authState.profile) {
-        cb({ user: authState.user, profile: authState.profile });
+      if ((authState.user || authState.isGuest) && authState.profile) {
+        cb({ user: authState.user, profile: authState.profile, isGuest: authState.isGuest });
       }
     },
     onCourseChange: (cb) => {

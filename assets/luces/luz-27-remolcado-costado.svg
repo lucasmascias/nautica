@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img">
+  <defs>
+    <linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#040b1d"/><stop offset="60%" stop-color="#0d214a"/><stop offset="100%" stop-color="#193b75"/></linearGradient>
+    <linearGradient id="nsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#071836"/><stop offset="100%" stop-color="#020814"/></linearGradient>
+    <radialGradient id="glowG"><stop offset="0%" stop-color="#ecfff3"/><stop offset="32%" stop-color="#18eb6b"/><stop offset="68%" stop-color="#00d856" stop-opacity="0.45"/><stop offset="100%" stop-color="#00c853" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowW"><stop offset="0%" stop-color="#ffffff"/><stop offset="36%" stop-color="#fffbe6"/><stop offset="70%" stop-color="#ffe9a3" stop-opacity="0.45"/><stop offset="100%" stop-color="#ffd54f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="680" height="232" fill="url(#nsky)"/>
+  <g fill="#dbeafe" opacity="0.65">
+    <circle cx="62" cy="30" r="1.2"/><circle cx="174" cy="48" r="1"/><circle cx="344" cy="26" r="1.3"/><circle cx="588" cy="44" r="1.1"/>
+  </g>
+  <rect y="232" width="680" height="68" fill="url(#nsea)"/>
+  <line x1="0" y1="232" x2="680" y2="232" stroke="#2c63ad" stroke-width="1.2" opacity="0.55"/>
+  <text x="340" y="274" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#93c5fd" letter-spacing="1.2">CONVOY VISTO POR ESTRIBOR (AVANZANDO HACIA LA DERECHA)</text>
+  <!-- Silueta del remolcado (izquierda) y remolcador (derecha) -->
+  <g fill="#060d1c" stroke="#1e3a5f" stroke-width="1">
+    <path d="M90,234 L98,210 L248,210 L262,202 L252,234 Z"/>
+    <line x1="258" y1="216" x2="386" y2="222" stroke="#334155" stroke-width="2" stroke-dasharray="5,4"/>
+    <path d="M384,234 L392,204 L554,204 L574,196 L562,234 Z"/>
+    <rect x="444" y="172" width="64" height="32" rx="3"/>
+    <line x1="478" y1="172" x2="478" y2="86" stroke="#0c182f" stroke-width="4"/>
+  </g>
+  <!-- Remolcador (derecha): 2 topes blancos + verde estribor -->
+  <circle cx="478" cy="96" r="13" fill="url(#glowW)"/><circle cx="478" cy="96" r="4.5" fill="#ffffff"/>
+  <circle cx="478" cy="128" r="13" fill="url(#glowW)"/><circle cx="478" cy="128" r="4.5" fill="#ffffff"/>
+  <circle cx="540" cy="210" r="13" fill="url(#glowG)"/><circle cx="540" cy="210" r="4.5" fill="#ffffff"/>
+  <!-- Remolcado (izquierda): SOLO luz verde de costado (SIN luz blanca de tope) -->
+  <circle cx="228" cy="214" r="13" fill="url(#glowG)"/><circle cx="228" cy="214" r="4.5" fill="#ffffff"/>
+</svg>

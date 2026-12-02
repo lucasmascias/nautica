@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f2942">
+  <title>Política de Privacidad y Aviso Náutico | Horizonte Náutico</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f2942;
+      --text: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #ea7019;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0b2239 0%, #16446b 100%);
+      color: #fff;
+      padding: 1.1rem 1.25rem;
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .back-link {
+      color: #dbeafe;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    main {
+      max-width: 820px;
+      margin: 2rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+    article {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 8px 28px rgba(15, 41, 66, 0.06);
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      color: var(--ink);
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+    .updated {
+      margin: 0 0 1.6rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    h2 {
+      margin: 1.8rem 0 0.55rem;
+      color: var(--ink);
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+    p { margin: 0.6rem 0; }
+    ul { margin: 0.5rem 0 0.9rem; padding-left: 1.3rem; }
+    li { margin: 0.35rem 0; }
+    .notice-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1.25rem 0;
+      color: #7c2d12;
+      font-size: 0.95rem;
+    }
+    .notice-box strong { color: #9a3412; }
+    @media (max-width: 600px) {
+      article { padding: 1.35rem 1.2rem; }
+      h1 { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">&#9875; Horizonte Náutico</a>
+      <a class="back-link" href="./">&larr; Volver a la aplicación</a>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <h1>Política de Privacidad y Aviso Náutico</h1>
+      <p class="updated">Última actualización: 2026 &middot; Aplicación educativa Horizonte Náutico</p>
+
+      <p>
+        <strong>Horizonte Náutico</strong> es una herramienta educativa gratuita para estudiar y practicar los
+        contenidos de <strong>Timonel de Yate</strong> y <strong>Patrón de Yate</strong>. Esta página explica de forma
+        clara qué información se utiliza cuando ingresás y cuáles son los límites de uso de la aplicación.
+      </p>
+
+      <h2>1. Datos que se guardan al iniciar sesión con Google</h2>
+      <p>Cuando elegís ingresar con tu cuenta de Google, recibimos únicamente los datos básicos provistos por el inicio de sesión:</p>
+      <ul>
+        <li>Nombre, dirección de correo electrónico y foto de perfil de Google (para mostrar tu sesión en la barra superior).</li>
+        <li>Tu curso objetivo elegido (Timonel o Patrón) y tu zona de navegación preferida.</li>
+        <li>Tu progreso de estudio (preguntas dominadas, historial de repasos) y, si usás el Planificador, los veleros o derrotas que decidas guardar.</li>
+      </ul>
+      <p>
+        Estos datos se almacenan en <strong>Supabase</strong> protegidos mediante reglas de acceso por usuario (Row Level Security),
+        de modo que cada persona solo puede ver y modificar su propio progreso.
+      </p>
+
+      <h2>2. Modo invitado (sin cuenta)</h2>
+      <p>
+        Si elegís ingresar como <strong>invitado</strong>, no se crea ninguna cuenta ni se recopilan datos personales.
+        Tu avance durante esa visita vive únicamente en memoria y <strong>no se guarda</strong> al cerrar o recargar la página.
+      </p>
+
+      <h2>3. Uso de la información y terceros</h2>
+      <ul>
+        <li>No vendemos, alquilamos ni compartimos tus datos personales con terceros, ni mostramos publicidad personalizada.</li>
+        <li>La aplicación consulta servicios externos solo para funciones específicas: <strong>Google</strong> (autenticación), <strong>Supabase</strong> (sincronización de progreso), <strong>Open-Meteo / MET Norway / Windy</strong> (datos meteorológicos orientativos) y <strong>OpenStreetMap / Esri</strong> (mapas base del planificador).</li>
+      </ul>
+
+      <h2>4. Control y eliminación de tus datos</h2>
+      <p>
+        Podés reiniciar todo tu progreso de estudio en cualquier momento desde el menú de tu perfil dentro de la
+        aplicación, y cerrar sesión cuando quieras. Si deseás eliminar completamente tu cuenta y tus registros de la
+        base de datos, podés solicitarlo a través del botón <strong>Enviar feedback / sugerencia</strong> dentro de la app
+        indicando el correo con el que ingresaste.
+      </p>
+
+      <h2>5. Descargo de responsabilidad náutica</h2>
+      <div class="notice-box">
+        <strong>Uso estrictamente educativo:</strong> Horizonte Náutico es una guía de estudio, práctica y simulación
+        de apoyo para el aprendizaje. <strong>No reemplaza</strong> las cartas náuticas oficiales publicadas por el
+        Servicio de Hidrografía Naval (SHN), los Avisos a los Navegantes, los pronósticos y alertas oficiales del
+        Servicio Meteorológico Nacional (SMN) ni la normativa vigente de la Prefectura Naval Argentina (PNA). Toda
+        decisión en el agua es responsabilidad exclusiva del patrón o timonel a cargo de la embarcación.
+      </div>
+    </article>
+  </main>
+</body>
+</html>

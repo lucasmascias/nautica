@@ -10,9 +10,30 @@
     content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://server.arcgisonline.com https://lh3.googleusercontent.com https://*.googleusercontent.com; connect-src 'self' https://ggsaxjizbwfftkygwcpz.supabase.co wss://ggsaxjizbwfftkygwcpz.supabase.co https://api.open-meteo.com https://marine-api.open-meteo.com https://api.met.no; frame-src 'self' https://embed.windy.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;"
   >
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
+  <meta name="description" content="Guía interactiva de estudio para Timonel y Patrón de Yate (Prefectura Naval Argentina): 5 áreas oficiales, 31 temas, 439 preguntas, apuntes PDF, simulacro de examen y planificador náutico.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Horizonte Náutico">
+  <meta property="og:title" content="Horizonte Náutico | Guía de Estudio Timonel y Patrón de Yate">
+  <meta property="og:description" content="5 áreas oficiales, 31 temas, 439 preguntas, apuntes claros con diagramas, simulacro de examen y planificador náutico.">
+  <meta property="og:url" content="https://lucasmascias.github.io/nautica/">
+  <meta property="og:image" content="https://lucasmascias.github.io/nautica/assets/og-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Horizonte Náutico — Guía de Estudio Timonel y Patrón de Yate">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Horizonte Náutico | Timonel y Patrón de Yate">
+  <meta name="twitter:description" content="Estudiá náutica con apuntes claros, 439 preguntas, simulacros y planificador de derrotas.">
+  <meta name="twitter:image" content="https://lucasmascias.github.io/nautica/assets/og-share.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Horizonte Náutico">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="laboratorio.css?v=2">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -69,7 +90,14 @@
         <span class="btn-google-label">Continuar con Google</span>
       </button>
 
-      <p class="auth-gate-footnote">Acceso exclusivo mediante cuenta de Google · Sin contraseñas extra</p>
+      <button id="btn-guest-login" type="button" class="btn-guest">
+        Entrar como invitado <small>(sin guardar progreso)</small>
+      </button>
+
+      <p class="auth-gate-footnote">
+        Iniciá sesión con Google para guardar tu avance en la nube &middot;
+        <a href="privacidad.html" class="auth-privacy-link">Privacidad y aviso náutico</a>
+      </p>
     </div>
   </section>
 
@@ -202,6 +230,18 @@
       </div>
     </div>
   </header>
+
+  <!-- Banner visible solo en Modo Invitado -->
+  <div id="guest-banner" class="guest-banner" role="status" aria-live="polite" hidden>
+    <div class="container guest-banner-inner">
+      <p class="guest-banner-text">
+        <strong>Modo invitado:</strong> tu progreso <strong>no se va a guardar</strong> al cerrar o recargar la página.
+      </p>
+      <button id="btn-guest-banner-google" type="button" class="guest-banner-btn">
+        Iniciar sesión con Google
+      </button>
+    </div>
+  </div>
 
   <main id="inicio">
     <div id="estado-carga-wrapper" class="container estado-carga-wrapper">
@@ -352,6 +392,21 @@
                 </svg>
                 <span>Modo Práctica</span>
               </button>
+              <button
+                id="tab-laboratorio"
+                class="tab-btn tab-btn-lab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="vista-laboratorio"
+                data-modo="laboratorio"
+                hidden
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span>Laboratorio</span>
+              </button>
             </div>
           </div>
 
@@ -391,9 +446,14 @@
                 <button id="btn-sub-anterior" type="button" class="btn btn-outline">&larr; Tema anterior</button>
                 <button id="btn-sub-siguiente" type="button" class="btn btn-outline">Siguiente tema &rarr;</button>
               </div>
-              <button id="btn-ir-practica" type="button" class="btn btn-primary">
-                Practicar preguntas de este tema &rarr;
-              </button>
+              <div class="apunte-cta-group">
+                <button id="btn-ir-laboratorio" type="button" class="btn btn-lab-cta" hidden>
+                  &#9889; Abrir Laboratorio interactivo
+                </button>
+                <button id="btn-ir-practica" type="button" class="btn btn-primary">
+                  Practicar preguntas de este tema &rarr;
+                </button>
+              </div>
             </div>
           </div>
 
@@ -474,6 +534,12 @@
                 <p id="quiz-feedback-titulo" class="quiz-feedback-titulo"></p>
                 <p id="quiz-feedback-texto" class="quiz-feedback-texto"></p>
               </div>
+
+              <div class="quiz-card-report-row">
+                <button id="btn-feedback-card" type="button" class="btn-report-subtle">
+                  &#9998; ¿Viste un error o sugerencia en esta pregunta?
+                </button>
+              </div>
             </article>
 
             <div id="quiz-resumen" class="quiz-resumen" aria-live="polite" hidden></div>
@@ -487,6 +553,9 @@
             <div id="flashcard-indicadores" class="indicadores" aria-label="Selección directa de preguntas"></div>
             <p class="atajos-ayuda">Atajos de teclado: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> responder &middot; <kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar</p>
           </div>
+
+          <!-- Vista 3: Laboratorio interactivo (Luces, Boyas, Audio, Cartografía, RIPA, Meteo, VHF) -->
+          <div id="vista-laboratorio" class="vista-contenido" role="tabpanel" aria-labelledby="tab-laboratorio" hidden></div>
         </div>
       </div>
     </section>
@@ -512,8 +581,19 @@
 
   <footer class="footer">
     <div class="container footer-content">
-      <p class="footer-brand">&#9875; Horizonte Náutico</p>
-      <p class="footer-copy">Guía interactiva de estudio para Timonel y Patrón de Yate &middot; &copy; 2026</p>
+      <div class="footer-top-row">
+        <div>
+          <p class="footer-brand">&#9875; Horizonte Náutico</p>
+          <p class="footer-copy">Guía interactiva de estudio para Timonel y Patrón de Yate &middot; &copy; 2026</p>
+        </div>
+        <div class="footer-links">
+          <button id="btn-footer-feedback" type="button" class="footer-link-btn">Sugerir corrección / Feedback</button>
+          <a class="footer-link" href="privacidad.html">Privacidad</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        Material educativo de estudio y práctica. No reemplaza cartas náuticas oficiales del SHN, partes meteorológicos oficiales ni la normativa vigente de la Prefectura Naval Argentina (PNA). Toda decisión en el agua es responsabilidad exclusiva del patrón o timonel.
+      </p>
     </div>
   </footer>
   </div>
@@ -621,6 +701,59 @@
     </div>
   </div>
 
+  <!-- Modal de Feedback y Sugerencia de Correcciones -->
+  <div
+    id="feedback-modal"
+    class="course-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="feedback-modal-title"
+    hidden
+  >
+    <div class="course-modal-card feedback-modal-card">
+      <div class="course-modal-header">
+        <div>
+          <p class="course-modal-eyebrow">Ayudanos a mejorar</p>
+          <h2 id="feedback-modal-title" class="course-modal-title">Sugerir corrección o feedback</h2>
+        </div>
+        <button id="feedback-modal-close" type="button" class="btn-icon-close course-modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <p id="feedback-contexto-pill" class="feedback-contexto-pill" hidden></p>
+
+      <form id="feedback-form" class="feedback-form">
+        <div class="feedback-field">
+          <label for="feedback-tipo">Tipo de mensaje</label>
+          <select id="feedback-tipo" class="feedback-input">
+            <option value="correccion">Corrección en una pregunta o apunte</option>
+            <option value="sugerencia">Sugerencia de mejora o tema nuevo</option>
+            <option value="error_tecnico">Error técnico / visual en la página</option>
+            <option value="otro">Otro comentario</option>
+          </select>
+        </div>
+
+        <div class="feedback-field">
+          <label for="feedback-mensaje">Contanos qué viste o qué mejorarías</label>
+          <textarea
+            id="feedback-mensaje"
+            class="feedback-textarea"
+            rows="4"
+            maxlength="2000"
+            required
+            placeholder="Ej.: En esta pregunta creo que conviene aclarar... / En el celular noté que..."
+          ></textarea>
+        </div>
+
+        <div id="feedback-status" class="feedback-status" role="status" hidden></div>
+
+        <div class="feedback-actions">
+          <button id="btn-feedback-enviar" type="submit" class="btn btn-primary">Enviar feedback</button>
+          <button id="btn-feedback-copiar" type="button" class="btn btn-outline">Copiar para WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script
     src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"
     integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5"
@@ -628,9 +761,10 @@
     defer
   ></script>
   <script src="supabase-config.js?v=10" defer></script>
-  <script src="auth.js?v=14" defer></script>
+  <script src="auth.js?v=15" defer></script>
   <script src="exportador-apuntes.js?v=3" defer></script>
   <script src="meteo-asistente.js?v=2" defer></script>
-  <script src="app.js?v=25" defer></script>
+  <script src="laboratorio.js?v=2" defer></script>
+  <script src="app.js?v=28" defer></script>
 </body>
 </html>

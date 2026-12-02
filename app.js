@@ -151,9 +151,12 @@
     subcategoriaResumen: document.getElementById("subcategoria-resumen"),
     tabApunte: document.getElementById("tab-apunte"),
     tabPractica: document.getElementById("tab-practica"),
+    tabLaboratorio: document.getElementById("tab-laboratorio"),
     vistaApunte: document.getElementById("vista-apunte"),
     vistaMeteoAsistente: document.getElementById("vista-meteo-asistente"),
     vistaPractica: document.getElementById("vista-practica"),
+    vistaLaboratorio: document.getElementById("vista-laboratorio"),
+    btnIrLaboratorio: document.getElementById("btn-ir-laboratorio"),
     apunteIntro: document.getElementById("apunte-intro"),
     apunteSecciones: document.getElementById("apunte-secciones"),
     bloqueFormulas: document.getElementById("bloque-formulas"),
@@ -212,8 +215,23 @@
     lightboxZoomOut: document.getElementById("lightbox-zoom-out"),
     lightboxZoomReset: document.getElementById("lightbox-zoom-reset"),
     lightboxDownload: document.getElementById("lightbox-download"),
-    lightboxClose: document.getElementById("lightbox-close")
+    lightboxClose: document.getElementById("lightbox-close"),
+    btnFeedbackCard: document.getElementById("btn-feedback-card"),
+    btnFooterFeedback: document.getElementById("btn-footer-feedback"),
+    feedbackModal: document.getElementById("feedback-modal"),
+    feedbackClose: document.getElementById("feedback-modal-close"),
+    feedbackForm: document.getElementById("feedback-form"),
+    feedbackContextoPill: document.getElementById("feedback-contexto-pill"),
+    feedbackTipo: document.getElementById("feedback-tipo"),
+    feedbackMensaje: document.getElementById("feedback-mensaje"),
+    feedbackStatus: document.getElementById("feedback-status"),
+    btnFeedbackEnviar: document.getElementById("btn-feedback-enviar"),
+    btnFeedbackCopiar: document.getElementById("btn-feedback-copiar")
   };
+
+  function esModoInvitado() {
+    return Boolean(window.HorizonteAuth?.isGuest?.());
+  }
 
   function obtenerUserKey() {
     return window.HorizonteAuth?.getUser?.()?.id || "anon";
@@ -233,6 +251,7 @@
     state.fechasRepaso.clear();
     state.diasEstudio.clear();
     state.ultimoTema = null;
+    if (esModoInvitado()) return;
     try {
       const rawPrev = window.localStorage.getItem(`${PREV_SCORES_PREFIX}${uid}`);
       if (rawPrev) {
@@ -299,6 +318,7 @@
   }
 
   function guardarFechasRepaso() {
+    if (esModoInvitado()) return;
     try {
       const obj = {};
       state.fechasRepaso.forEach((ts, id) => {
@@ -309,6 +329,7 @@
   }
 
   function guardarDiasEstudio() {
+    if (esModoInvitado()) return;
     try {
       const recientes = [...state.diasEstudio].sort().slice(-90);
       window.localStorage.setItem(`${STUDY_DAYS_PREFIX}${obtenerUserKey()}`, JSON.stringify(recientes));
@@ -395,6 +416,7 @@
   }
 
   function guardarPrevScores() {
+    if (esModoInvitado()) return;
     try {
       const obj = {};
       state.prevScores.forEach((v, k) => {
@@ -405,6 +427,7 @@
   }
 
   function guardarFalladas() {
+    if (esModoInvitado()) return;
     try {
       window.localStorage.setItem(`${FALLADAS_PREFIX}${obtenerUserKey()}`, JSON.stringify([...state.falladas]));
     } catch {}
@@ -413,13 +436,16 @@
   function guardarUltimoTema(cat, sub) {
     if (!cat || !sub) return;
     state.ultimoTema = { catId: cat.id, subId: sub.id, titulo: sub.titulo };
-    try {
-      window.localStorage.setItem(`${ULTIMO_TEMA_PREFIX}${obtenerUserKey()}`, JSON.stringify(state.ultimoTema));
-    } catch {}
+    if (!esModoInvitado()) {
+      try {
+        window.localStorage.setItem(`${ULTIMO_TEMA_PREFIX}${obtenerUserKey()}`, JSON.stringify(state.ultimoTema));
+      } catch {}
+    }
     actualizarBotonesHero();
   }
 
   function cargarProgresoGuardado() {
+    if (esModoInvitado()) return;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
@@ -433,6 +459,7 @@
   }
 
   function guardarProgreso() {
+    if (esModoInvitado()) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.dominadas]));
     } catch {
@@ -441,7 +468,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=19");
+    const response = await fetch("datos.json?v=20");
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }
@@ -899,6 +926,13 @@
       badge.textContent = esMeteo15 ? "EN VIVO" : completa ? "✓" : `${subDom}/${subTot}`;
 
       chip.appendChild(labelSpan);
+      if (!esMeteo15 && window.HorizonteLab?.hasLab?.(sub.id)) {
+        const labDot = document.createElement("span");
+        labDot.className = "subcat-chip-lab";
+        labDot.title = "Incluye Laboratorio interactivo";
+        labDot.textContent = "⚡";
+        chip.appendChild(labDot);
+      }
       chip.appendChild(badge);
       chip.addEventListener("click", () => seleccionarSubcategoria(cat.id, sub.id));
       dom.subcategoriasBar.appendChild(chip);
@@ -1109,8 +1143,11 @@
     if (dom.modoTabs) dom.modoTabs.hidden = esMeteo15;
 
     if (esMeteo15) {
+      window.HorizonteLab?.unmount?.();
       dom.vistaApunte.hidden = true;
       dom.vistaPractica.hidden = true;
+      if (dom.vistaLaboratorio) dom.vistaLaboratorio.hidden = true;
+      if (dom.tabLaboratorio) dom.tabLaboratorio.hidden = true;
       if (dom.vistaMeteoAsistente) {
         dom.vistaMeteoAsistente.hidden = false;
         if (window.HorizonteMeteoAsistente) {
@@ -1128,8 +1165,20 @@
     if (dom.vistaMeteoAsistente) {
       dom.vistaMeteoAsistente.hidden = true;
     }
+
+    const tieneLab = Boolean(window.HorizonteLab?.hasLab?.(sub.id));
+    if (dom.tabLaboratorio) dom.tabLaboratorio.hidden = !tieneLab;
+    if (dom.btnIrLaboratorio) dom.btnIrLaboratorio.hidden = !tieneLab;
+    if (state.modoActivo === "laboratorio" && !tieneLab) {
+      state.modoActivo = "apunte";
+      window.HorizonteLab?.unmount?.();
+    }
+
     dom.vistaApunte.hidden = state.modoActivo !== "apunte";
     dom.vistaPractica.hidden = state.modoActivo !== "practica";
+    if (dom.vistaLaboratorio) {
+      dom.vistaLaboratorio.hidden = state.modoActivo !== "laboratorio";
+    }
 
     dom.apunteIntro.hidden = !sub.teoria.introduccion;
     dom.apunteIntro.textContent = sub.teoria.introduccion || "";
@@ -2031,24 +2080,45 @@
   }
 
   function cambiarModo(nuevoModo, actualizarHash = true) {
-    if (nuevoModo !== "apunte" && nuevoModo !== "practica") return;
-    state.modoActivo = nuevoModo;
-
+    if (nuevoModo !== "apunte" && nuevoModo !== "practica" && nuevoModo !== "laboratorio") return;
     const sub = obtenerSubcategoriaActiva();
     if (sub && sub.tipoEspecial === "meteo15") {
       return;
     }
 
+    const tieneLab = Boolean(sub && window.HorizonteLab?.hasLab?.(sub.id));
+    if (nuevoModo === "laboratorio" && !tieneLab) {
+      nuevoModo = "apunte";
+    }
+    state.modoActivo = nuevoModo;
+
     const esApunte = nuevoModo === "apunte";
+    const esPractica = nuevoModo === "practica";
+    const esLab = nuevoModo === "laboratorio";
+
     dom.tabApunte.classList.toggle("is-active", esApunte);
     dom.tabApunte.setAttribute("aria-selected", String(esApunte));
-    dom.tabPractica.classList.toggle("is-active", !esApunte);
-    dom.tabPractica.setAttribute("aria-selected", String(!esApunte));
+    dom.tabPractica.classList.toggle("is-active", esPractica);
+    dom.tabPractica.setAttribute("aria-selected", String(esPractica));
+    if (dom.tabLaboratorio) {
+      dom.tabLaboratorio.hidden = !tieneLab;
+      dom.tabLaboratorio.classList.toggle("is-active", esLab);
+      dom.tabLaboratorio.setAttribute("aria-selected", String(esLab));
+    }
 
     dom.vistaApunte.hidden = !esApunte;
-    dom.vistaPractica.hidden = esApunte;
+    dom.vistaPractica.hidden = !esPractica;
+    if (dom.vistaLaboratorio) {
+      dom.vistaLaboratorio.hidden = !esLab;
+    }
 
-    if (!esApunte && sub) {
+    if (esLab && sub && dom.vistaLaboratorio) {
+      window.HorizonteLab?.mount?.(dom.vistaLaboratorio, sub);
+    } else {
+      window.HorizonteLab?.unmount?.();
+    }
+
+    if (esPractica && sub) {
       renderPractica(sub);
     }
     if (actualizarHash && state.vistaActual === "estudio") {
@@ -2065,6 +2135,7 @@
 
   function mostrarHome(actualizarHash = true) {
     detenerTimerSimulacro();
+    window.HorizonteLab?.unmount?.();
     cerrarMenusFlotantes();
     state.vistaActual = "home";
     dom.vistaHome.hidden = false;
@@ -2253,7 +2324,7 @@
     const subIdObjetivo = subIdForzado || state.subcategoriaActivaPorCat.get(cat.id);
     const subObjetivo = cat.subcategorias.find((s) => s.id === subIdObjetivo) || cat.subcategorias[0];
     state.subcategoriaActivaPorCat.set(cat.id, subObjetivo.id);
-    if (modoForzado === "apunte" || modoForzado === "practica") {
+    if (modoForzado === "apunte" || modoForzado === "practica" || modoForzado === "laboratorio") {
       state.modoActivo = modoForzado;
     }
 
@@ -2307,7 +2378,7 @@
       abrirEntrenamiento("repaso", false);
       return;
     }
-    const match = hash.match(/^#categoria\/([^/]+)(?:\/([^/]+))?(?:\/(apunte|practica))?$/);
+    const match = hash.match(/^#categoria\/([^/]+)(?:\/([^/]+))?(?:\/(apunte|practica|laboratorio))?$/);
     if (match) {
       const catId = decodeURIComponent(match[1]);
       const subId = match[2] ? decodeURIComponent(match[2]) : null;
@@ -2336,6 +2407,7 @@
     renderBarraSubcategorias(cat, sub);
     renderApunte(cat, sub);
     renderPractica(sub);
+    cambiarModo(state.modoActivo, false);
     sincronizarHashEstudio(true);
   }
 
@@ -2608,6 +2680,7 @@
 
   function abrirEntrenamiento(tipo, actualizarHash = true) {
     detenerTimerSimulacro();
+    window.HorizonteLab?.unmount?.();
     cerrarMenusFlotantes();
     state.vistaActual = "entrenamiento";
     state.entrenamiento.tipo = tipo;
@@ -2944,7 +3017,7 @@
           <div class="sim-config-box">
             <label>Cantidad de preguntas (disponibles: ${disponibles})</label>
             <div class="sim-pill-group">
-              ${[20, 30, 40]
+              ${[20, 30, 40, 50]
                 .map(
                   (n) =>
                     `<button type="button" class="sim-pill-btn ${e.cantidad === n ? "is-active" : ""}" data-sim-cant="${n}">${n} preguntas</button>`
@@ -3093,6 +3166,7 @@
     let aciertos = 0;
     const porArea = new Map();
     const errores = [];
+    const acertadas = [];
 
     e.preguntas.forEach((it) => {
       if (!porArea.has(it.cat.id)) {
@@ -3106,6 +3180,10 @@
       if (resp && resp.esCorrecta) {
         aciertos += 1;
         stat.ok += 1;
+        acertadas.push({
+          item: it,
+          correctaTxt: corrOp?.texto || "—"
+        });
       } else {
         errores.push({
           item: it,
@@ -3169,6 +3247,25 @@
                  .join("")}
              </div>`
           : `<div class="quiz-feedback is-correct"><p class="quiz-feedback-titulo">✓ ¡Puntaje perfecto sin errores!</p></div>`
+      }
+      ${
+        acertadas.length
+          ? `<details style="margin-top:1.25rem;">
+               <summary style="cursor:pointer;font-weight:700;color:var(--deep-lake);padding:0.4rem 0;">Ver explicaciones de tus respuestas correctas (${acertadas.length})</summary>
+               <div class="sim-review-list" style="margin-top:0.65rem;">
+                 ${acertadas
+                   .map(
+                     (ok) => `
+                     <div class="sim-review-item" style="border-left:3px solid var(--green-600);">
+                       <p class="sim-review-q">[${escHtml(ok.item.cat.titulo)}] ${escHtml(ok.item.card.pregunta)}</p>
+                       <p class="sim-review-ans"><strong style="color:var(--green-600);">✓ Correcta:</strong> ${escHtml(ok.correctaTxt)}</p>
+                       <p class="sim-review-exp">${escHtml(ok.item.card.explicacion || "")}</p>
+                     </div>`
+                   )
+                   .join("")}
+               </div>
+             </details>`
+          : ""
       }
     `;
 
@@ -3581,9 +3678,15 @@
 
     dom.tabApunte.addEventListener("click", () => cambiarModo("apunte"));
     dom.tabPractica.addEventListener("click", () => cambiarModo("practica"));
+    dom.tabLaboratorio?.addEventListener("click", () => cambiarModo("laboratorio"));
 
     dom.btnSubAnterior.addEventListener("click", () => navegarSubcategoriaVecina(-1));
     dom.btnSubSiguiente.addEventListener("click", () => navegarSubcategoriaVecina(1));
+
+    dom.btnIrLaboratorio?.addEventListener("click", () => {
+      cambiarModo("laboratorio");
+      dom.workspace.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     dom.btnIrPractica.addEventListener("click", () => {
       cambiarModo("practica");
@@ -3733,9 +3836,11 @@
         return;
       }
       if (state.lightbox.abierto || state.buscadorAbierto) return;
+      if (dom.feedbackModal && !dom.feedbackModal.hidden) return;
       if (
         window.HorizonteAuth &&
-        (!window.HorizonteAuth.isAuthenticated() || window.HorizonteAuth.isModalOpen())
+        ((!window.HorizonteAuth.isAuthenticated() && !esModoInvitado()) ||
+          window.HorizonteAuth.isModalOpen())
       ) {
         return;
       }
@@ -3904,6 +4009,10 @@
         sembrarFechasRepasoIniciales();
         const curso = window.HorizonteAuth.getCourse();
         aplicarFiltroNivel(curso === "timonel" ? "timonel" : "todos", false);
+      } else if (esModoInvitado()) {
+        state.dominadas.clear();
+        const curso = window.HorizonteAuth.getCourse();
+        aplicarFiltroNivel(curso === "timonel" ? "timonel" : "todos", false);
       } else {
         state.dominadas.clear();
         cargarProgresoGuardado();
@@ -3926,6 +4035,176 @@
       dom.estadoCarga.textContent = `Error al cargar el contenido: ${error.message}`;
     }
   }
+
+  // ============================================================================
+  // Modal de Feedback / Reporte de Correcciones
+  // ============================================================================
+  let feedbackContextoActual = { contexto: "", cardId: null, pregunta: "" };
+
+  function mostrarEstadoFeedback(texto, tipo = "ok") {
+    if (!dom.feedbackStatus) return;
+    if (!texto) {
+      dom.feedbackStatus.hidden = true;
+      dom.feedbackStatus.textContent = "";
+      dom.feedbackStatus.className = "feedback-status";
+      return;
+    }
+    dom.feedbackStatus.hidden = false;
+    dom.feedbackStatus.textContent = texto;
+    dom.feedbackStatus.className = `feedback-status is-${tipo}`;
+  }
+
+  function construirTextoReporteFeedback() {
+    const tipoLabel = dom.feedbackTipo?.selectedOptions?.[0]?.textContent || "Feedback";
+    const msg = (dom.feedbackMensaje?.value || "").trim();
+    const lineas = [
+      `Horizonte Náutico · ${tipoLabel}`,
+      feedbackContextoActual.contexto ? `Sección: ${feedbackContextoActual.contexto}` : null,
+      feedbackContextoActual.cardId ? `ID pregunta: ${feedbackContextoActual.cardId}` : null,
+      feedbackContextoActual.pregunta ? `Pregunta: ${feedbackContextoActual.pregunta}` : null,
+      `Comentario: ${msg || "(sin detalle)"}`
+    ].filter(Boolean);
+    return lineas.join("\n");
+  }
+
+  function abrirModalFeedback(desdeTarjeta = false) {
+    if (!dom.feedbackModal) return;
+    feedbackContextoActual = { contexto: "", cardId: null, pregunta: "" };
+
+    if (desdeTarjeta) {
+      const cat = obtenerCategoriaActiva();
+      const sub = obtenerSubcategoriaActiva();
+      const mazo = sub ? state.mazos.get(sub.id) || [] : [];
+      const idx = sub ? state.indiceTarjeta.get(sub.id) || 0 : 0;
+      const card = mazo[idx] || null;
+      if (cat && sub) {
+        feedbackContextoActual.contexto = `${cat.titulo} → ${sub.titulo}`;
+      }
+      if (card) {
+        feedbackContextoActual.cardId = card.id;
+        feedbackContextoActual.pregunta = card.pregunta || "";
+      }
+      if (dom.feedbackTipo) dom.feedbackTipo.value = "correccion";
+    } else {
+      const cat = obtenerCategoriaActiva();
+      const sub = obtenerSubcategoriaActiva();
+      if (state.vistaActual === "estudio" && cat && sub) {
+        feedbackContextoActual.contexto = `${cat.titulo} → ${sub.titulo}`;
+      } else {
+        feedbackContextoActual.contexto = `Vista: ${state.vistaActual}`;
+      }
+      if (dom.feedbackTipo) dom.feedbackTipo.value = "sugerencia";
+    }
+
+    if (dom.feedbackContextoPill) {
+      if (feedbackContextoActual.cardId) {
+        dom.feedbackContextoPill.textContent = `${feedbackContextoActual.contexto} · Pregunta ${feedbackContextoActual.cardId}`;
+        dom.feedbackContextoPill.hidden = false;
+      } else if (feedbackContextoActual.contexto) {
+        dom.feedbackContextoPill.textContent = feedbackContextoActual.contexto;
+        dom.feedbackContextoPill.hidden = false;
+      } else {
+        dom.feedbackContextoPill.hidden = true;
+      }
+    }
+
+    if (dom.feedbackMensaje) dom.feedbackMensaje.value = "";
+    mostrarEstadoFeedback("");
+    dom.feedbackModal.hidden = false;
+    document.body.classList.add("modal-open");
+    window.setTimeout(() => dom.feedbackMensaje?.focus(), 40);
+  }
+
+  function cerrarModalFeedback() {
+    if (!dom.feedbackModal) return;
+    dom.feedbackModal.hidden = true;
+    document.body.classList.remove("modal-open");
+  }
+
+  async function copiarReporteAlPortapapeles() {
+    const msg = (dom.feedbackMensaje?.value || "").trim();
+    if (msg.length < 3) {
+      mostrarEstadoFeedback("Escribí primero un breve comentario antes de copiar.", "warn");
+      dom.feedbackMensaje?.focus();
+      return;
+    }
+    const texto = construirTextoReporteFeedback();
+    try {
+      await navigator.clipboard.writeText(texto);
+      mostrarEstadoFeedback("✓ Reporte copiado. Ya podés pegarlo en WhatsApp y mandarlo.", "ok");
+    } catch {
+      mostrarEstadoFeedback("No se pudo copiar automáticamente; seleccioná tu mensaje y copialo.", "warn");
+    }
+  }
+
+  async function enviarFeedback(event) {
+    event.preventDefault();
+    const msg = (dom.feedbackMensaje?.value || "").trim();
+    if (msg.length < 5) {
+      mostrarEstadoFeedback("Por favor escribí al menos 5 caracteres para poder entender tu comentario.", "warn");
+      dom.feedbackMensaje?.focus();
+      return;
+    }
+
+    if (dom.btnFeedbackEnviar) dom.btnFeedbackEnviar.disabled = true;
+    mostrarEstadoFeedback("Enviando feedback...", "info");
+
+    const client = window.HorizonteAuth?.getClient?.();
+    const user = window.HorizonteAuth?.getUser?.();
+    let guardadoNube = false;
+
+    if (client) {
+      try {
+        const { error } = await client.from("feedback_usuarios").insert({
+          user_id: user?.id || null,
+          es_invitado: esModoInvitado(),
+          tipo: dom.feedbackTipo?.value || "otro",
+          contexto: feedbackContextoActual.contexto || null,
+          card_id: feedbackContextoActual.cardId || null,
+          mensaje: msg,
+          pagina_hash: window.location.hash || "#inicio"
+        });
+        if (!error) guardadoNube = true;
+      } catch {
+        guardadoNube = false;
+      }
+    }
+
+    if (dom.btnFeedbackEnviar) dom.btnFeedbackEnviar.disabled = false;
+
+    if (guardadoNube) {
+      mostrarEstadoFeedback("✓ ¡Gracias! Tu comentario se guardó correctamente.", "ok");
+      if (dom.feedbackMensaje) dom.feedbackMensaje.value = "";
+      return;
+    }
+
+    // Fallback confiable: copiar listo para WhatsApp si aún no se creó la tabla feedback_usuarios
+    const texto = construirTextoReporteFeedback();
+    try {
+      await navigator.clipboard.writeText(texto);
+      mostrarEstadoFeedback("✓ Copiamos tu reporte al portapapeles listo para pegar en WhatsApp y enviarlo.", "ok");
+    } catch {
+      mostrarEstadoFeedback("Tu mensaje está listo: usá 'Copiar para WhatsApp' para enviarlo.", "warn");
+    }
+  }
+
+  function registrarEventosFeedback() {
+    dom.btnFeedbackCard?.addEventListener("click", () => abrirModalFeedback(true));
+    dom.btnFooterFeedback?.addEventListener("click", () => abrirModalFeedback(false));
+    dom.feedbackClose?.addEventListener("click", cerrarModalFeedback);
+    dom.feedbackModal?.addEventListener("click", (event) => {
+      if (event.target === dom.feedbackModal) cerrarModalFeedback();
+    });
+    dom.feedbackForm?.addEventListener("submit", enviarFeedback);
+    dom.btnFeedbackCopiar?.addEventListener("click", copiarReporteAlPortapapeles);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && dom.feedbackModal && !dom.feedbackModal.hidden) {
+        cerrarModalFeedback();
+      }
+    });
+  }
+
+  registrarEventosFeedback();
 
   if (window.HorizonteAuth) {
     window.HorizonteAuth.onAuthReady(() => {
