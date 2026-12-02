@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img">
+  <rect width="680" height="340" rx="10" fill="#f4f8fb"/>
+    <!-- Panel izquierdo: Triangulo de Viento Aparente -->
+  <rect x="16" y="16" width="314" height="308" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="173" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#243d66">VIENTO REAL vs. APARENTE</text>
+  <!-- Barco navegando hacia arriba -->
+  <path d="M118,176 Q142,218 136,278 L100,278 Q94,218 118,176 Z" fill="#e2e8f0" stroke="#243d66" stroke-width="2.2"/>
+  <!-- Vector Viento de marcha (desde proa hacia abajo) -->
+  <line x1="118" y1="74" x2="118" y2="164" stroke="#0284c7" stroke-width="4"/>
+  <polygon points="118,172 111,158 125,158" fill="#0284c7"/>
+  <text x="108" y="114" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#0284c7">Viento de</text>
+  <text x="108" y="128" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#0284c7">marcha</text>
+  <!-- Vector Viento real (desde derecha hacia izquierda) -->
+  <line x1="274" y1="168" x2="128" y2="168" stroke="#16a34a" stroke-width="4"/>
+  <polygon points="120,168 134,161 134,175" fill="#16a34a"/>
+  <text x="206" y="188" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#15803d">Viento REAL (90°)</text>
+  <!-- Vector Viento aparente (diagonal resultante: MAS A PROA y MAS INTENSO) -->
+  <line x1="274" y1="74" x2="126" y2="163" stroke="#ea7019" stroke-width="4.5"/>
+  <polygon points="120,167 136,165 129,153" fill="#ea7019"/>
+  <line x1="274" y1="74" x2="274" y2="168" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="118" y1="74" x2="274" y2="74" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="226" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#c2410c">Viento APARENTE</text>
+  <text x="173" y="304" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">Siempre viene más a proa que el real</text>
+
+  <!-- Panel derecho: Equilibrio CV vs CRL -->
+  <rect x="348" y="16" width="316" height="308" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="506" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#243d66">EQUILIBRIO: CV vs. CRL</text>
+  <!-- Velero perfil -->
+  <path d="M390,224 L616,224 L596,246 L408,246 Z" fill="#e2e8f0" stroke="#243d66" stroke-width="2.2"/>
+  <path d="M474,246 L486,288 L528,288 L536,246 Z" fill="#1e40af"/>
+  <line x1="510" y1="224" x2="510" y2="66" stroke="#334155" stroke-width="3.5"/>
+  <polygon points="508,72 414,212 508,212" fill="#fef08a" stroke="#243d66" stroke-width="2"/>
+  <polygon points="512,72 608,218 512,218" fill="#fde047" stroke="#243d66" stroke-width="2"/>
+  <!-- Linea vertical CRL y CV -->
+  <circle cx="508" cy="264" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="2"/>
+  <text x="546" y="270" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800" fill="#1d4ed8">CRL (Orza)</text>
+  <circle cx="496" cy="162" r="7" fill="#ea7019" stroke="#fff" stroke-width="2"/>
+  <text x="454" y="156" text-anchor="end" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800" fill="#c2410c">CV (Velas)</text>
+  <line x1="496" y1="162" x2="496" y2="264" stroke="#ea7019" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="508" y1="162" x2="508" y2="264" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="506" y="304" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">CV a popa del CRL = Ardiente (orza)</text>
+</svg>

@@ -430,7 +430,7 @@
                                                  {
                                                      "id":  "luces-marcas-diurnas",
                                                      "titulo":  "Luces de Navegación y Marcas Diurnas",
-                                                     "resumen":  "Luces nocturnas (Timonel y Patrón), marcas diurnas, dragas, dragaminas y casos especiales.",
+                                                     "resumen":  "Luces nocturnas en 3 vistas (Estribor, Proa y Popa), marcas diurnas, dragas, dragaminas y casos especiales.",
                                                      "teoria":  {
                                                                     "introduccion":  "Las luces se exhiben desde la puesta hasta la salida del sol (y de día con visibilidad reducida), mientras que las marcas negras se exhiben de día para indicar situaciones especiales de maniobra o fondeo.",
                                                                     "secciones":  [
@@ -467,9 +467,13 @@
                                                                                       {
                                                                                           "titulo":  "Remolques y embarcaciones menores",
                                                                                           "puntos":  [
-                                                                                                         "Remolcador con longitud de remolque ≤200 m: 2 luces de tope blancas en vertical. Si la longitud supera los 200 m: 3 luces de tope blancas en vertical y 1 rombo negro de día tanto en remolcador como en remolcado.",
-                                                                                                         "Veleros en navegación: luces de costado y alcance (sin tope blanco); opcionalmente pueden exhibir roja sobre verde en el tope del palo.",
-                                                                                                         "Embarcaciones mecánicas \u003c12 m: pueden llevar una luz blanca todo horizonte (360°) en lugar de tope y alcance, más luces de costado."
+                                                                                                         "Embarcaciones mecánicas \u003c 7 m Y velocidad máxima \u003c 7 nudos: pueden exhibir únicamente 1 luz blanca todo horizonte (360°) — deben cumplirse AMBAS condiciones. Embarcaciones a vela \u003c 7 m o a remo: linterna o farol blanco listo para exhibir a tiempo.",
+                                                                                                         "Fondeados según eslora: \u003c 50 m llevan 1 luz blanca todo horizonte (día: 1 esfera negra); ≥ 50 m llevan 2 luces blancas (proa más ALTA y popa más BAJA); \u003e 100 m deben encender además luces de trabajo/cubierta. Embarcaciones \u003c 7 m fondeadas fuera de canal angosto quedan eximidas.",
+                                                                                                         "Pesca (detalles avanzados): el pesquero de arrastre ≥ 50 m añade luz de tope blanca a popa más alta que la verde. Si el aparejo de pesca (no arrastre) se extiende a más de 150 m, exhibe 1 luz blanca todo horizonte en dirección al aparejo (de día: 1 cono negro con vértice hacia ARRIBA).",
+                                                                                                         "Draga / Operaciones submarinas: luces de RAM (Roja–Blanca–Roja) en el centro, más 2 rojas verticales (día: 2 esferas negras) en la banda OBSTRUIDA y 2 verdes verticales (día: 2 rombos/biconos negros) en la banda LIBRE.",
+                                                                                                         "Dragaminas en operaciones: 3 luces verdes en triángulo (día: 3 esferas negras en triángulo). Peligro: mantenerse a más de 1.000 metros.",
+                                                                                                         "Farol tricolor y buceo: veleros \u003c 20 m pueden usar farol TRICOLOR en tope (nunca junto con luces bajas ni con roja/verde). Barco con buzo: luces RAM + bandera ALFA rígida. Buques \u003c 12 m están eximidos de luces NUC/RAM salvo operaciones de buceo. Marcas diurnas: negras, diámetro ≥ 0,60 m en barcos \u003e 20 m.",
+                                                                                                         "Aerodeslizadores sin desplazamiento: luz amarilla centelleante todo horizonte (≥ 120 centelleos/min). Dos reglas trampa: el buque REMOLCADO nunca lleva luz de tope blanca, y el PRÁCTICO conserva Blanca sobre Roja aun fondeado."
                                                                                                      ]
                                                                                       },
                                                                                       {
@@ -565,11 +569,11 @@
                                                                             "id":  "nav-luces-img-1",
                                                                             "tipo":  "multiple_choice",
                                                                             "nivel":  "timonel",
-                                                                            "pregunta":  "Navegando de noche avistás esta configuración de luces de proa (dos luces blancas verticales y luces de costado). ¿De qué buque se trata?",
+                                                                            "pregunta":  "Observá las tres vistas (estribor, proa y popa) de este buque en navegación nocturna. ¿Qué embarcación es?",
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-01-mecanico.svg",
                                                                                            "alt":  "Buque visto de proa con 2 topes blancos y luces verde y roja",
-                                                                                           "caption":  "Avistamiento nocturno · Vista de proa"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Buque de propulsión mecánica de eslora ≥ 50 metros viniendo hacia vos",
@@ -588,7 +592,7 @@
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-02-sin-gobierno.svg",
                                                                                            "alt":  "Buque con 2 luces rojas verticales y luces de costado",
-                                                                                           "caption":  "Avistamiento nocturno · Vista de proa"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Buque Sin Gobierno (NUC) con arrancada viniendo de proa",
@@ -607,7 +611,7 @@
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-03-ram.svg",
                                                                                            "alt":  "Buque con luces verticales Roja-Blanca-Roja y luces de costado",
-                                                                                           "caption":  "Avistamiento nocturno · Vista de proa"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Buque con Capacidad de Maniobra Restringida (RAM) con arrancada",
@@ -626,7 +630,7 @@
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-04-cbd.svg",
                                                                                            "alt":  "Buque con 3 luces rojas verticales, topes blancos y costado",
-                                                                                           "caption":  "Avistamiento nocturno · Vista de proa"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Buque Restringido por su Calado (CBD) — de día: 1 cilindro negro",
@@ -645,7 +649,7 @@
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-05-pesca-arrastre.svg",
                                                                                            "alt":  "Buque con luz verde sobre blanca vertical y luces de costado",
-                                                                                           "caption":  "Avistamiento nocturno · Vista de proa"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Buque dedicado a la pesca de ARRASTRE con arrancada",
@@ -664,7 +668,7 @@
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-06-pesca-no-arrastre.svg",
                                                                                            "alt":  "Buque con luz roja sobre blanca vertical y luces de costado",
-                                                                                           "caption":  "Avistamiento nocturno · Vista de proa"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Buque dedicado a la pesca NO de arrastre con arrancada",
@@ -683,7 +687,7 @@
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-07-velero.svg",
                                                                                            "alt":  "Velero visto de proa con roja sobre verde en tope y luces de costado",
-                                                                                           "caption":  "Avistamiento nocturno · Vista de proa"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Un buque de VELA en navegación (luces opcionales de tope)",
@@ -698,11 +702,11 @@
                                                                             "id":  "nav-luces-img-8",
                                                                             "tipo":  "multiple_choice",
                                                                             "nivel":  "patron",
-                                                                            "pregunta":  "Avistás TRES luces de tope blancas en vertical y luces de costado. ¿Qué tipo de buque es y qué marca lleva de día?",
+                                                                            "pregunta":  "Observá las 3 vistas (3 topes blancos en proa/estribor y amarilla sobre blanca en popa). ¿Qué buque es y qué marca diurna lleva?",
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-08-remolque-200.svg",
                                                                                            "alt":  "Buque con 3 luces de tope blancas verticales y luces de costado",
-                                                                                           "caption":  "Avistamiento nocturno · Vista de proa"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Remolcador con longitud de remolque \u003e 200 m · Día: 1 rombo negro en remolcador y remolcado",
@@ -721,7 +725,7 @@
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-09-varado.svg",
                                                                                            "alt":  "Buque visto de costado con 2 luces rojas verticales y luces blancas de fondeo",
-                                                                                           "caption":  "Avistamiento nocturno · Sin luces de costado"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Buque VARADO — de día: 3 esferas negras verticales",
@@ -740,7 +744,7 @@
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-10-practico.svg",
                                                                                            "alt":  "Buque con luz blanca sobre roja vertical y luces de costado",
-                                                                                           "caption":  "Avistamiento nocturno · Vista de proa"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Embarcación de PRÁCTICO en servicio · Conserva Blanca sobre Roja incluso fondeada (más luz de fondeo)",
@@ -755,11 +759,11 @@
                                                                             "id":  "nav-luces-img-11",
                                                                             "tipo":  "multiple_choice",
                                                                             "nivel":  "patron",
-                                                                            "pregunta":  "Esta draga muestra Roja–Blanca–Roja en el centro, DOS ROJAS a la izquierda de la imagen y DOS VERDES a la derecha. ¿Por qué lado podés pasar?",
+                                                                            "pregunta":  "Esta draga (≥ 50 m) muestra Roja–Blanca–Roja al centro, dos rojas verticales en una banda y dos verdes en la otra. ¿Por qué costado es seguro pasar?",
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-11-draga.svg",
                                                                                            "alt":  "Draga con Roja-Blanca-Roja al centro, 2 rojas a la izquierda y 2 verdes a la derecha",
-                                                                                           "caption":  "Avistamiento nocturno · Patrón (Luces 2)"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Por el lado de las DOS LUCES VERDES (banda libre) · Las dos rojas indican la banda obstruida",
@@ -778,7 +782,7 @@
                                                                             "imagen":  {
                                                                                            "src":  "assets/luces/luz-12-dragaminas.svg",
                                                                                            "alt":  "Buque con 3 luces verdes en triángulo y luces de navegación",
-                                                                                           "caption":  "Avistamiento nocturno · Patrón (Luces 2)"
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
                                                                                        },
                                                                             "opciones":  [
                                                                                              "Buque DRAGAMINAS en operaciones · Peligro de acercarse a menos de 1.000 metros (día: 3 esferas negras en triángulo)",
@@ -816,6 +820,82 @@
                                                                                          ],
                                                                             "correcta":  0,
                                                                             "explicacion":  "Regla 23(d)(ii): solo si mide menos de 7 m de eslora Y su velocidad máxima no supera los 7 nudos puede llevar una única luz blanca todo horizonte (si supera 7 kt, debe llevar también luces de costado)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-luces-img-13",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Observá estas tres vistas (luz blanca más alta en proa, luz blanca más baja en popa y SIN luces de costado). ¿Qué situación indica?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/luces/luz-13-fondeado-50.svg",
+                                                                                           "alt":  "Buque fondeado mayor de 50 m en 3 vistas: blanca alta en proa y blanca baja en popa",
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Buque FONDEADO de eslora mayor o igual a 50 metros",
+                                                                                             "Buque de propulsión mecánica ≥ 50 m navegando con arrancada",
+                                                                                             "Buque varado menor de 50 metros",
+                                                                                             "Remolcador con longitud de remolque menor a 200 m"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Un buque fondeado ≥ 50 m exhibe 1 luz blanca todo horizonte en proa y otra en popa a menor altura (sin luces de costado). Si supera 100 m debe iluminar además sus cubiertas."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-luces-img-14",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "En la vista de POPA ves luz AMARILLA sobre luz BLANCA, y en proa/estribor DOS luces de tope blancas verticales. ¿Qué buque es?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/luces/luz-14-remolque-menor200.svg",
+                                                                                           "alt":  "Remolcador menor de 200 m en 3 vistas con amarilla sobre blanca en popa",
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Remolcador cuya longitud total de remolque es menor o igual a 200 metros",
+                                                                                             "Remolcador cuya longitud de remolque supera los 200 metros",
+                                                                                             "Aerodeslizador sin desplazamiento",
+                                                                                             "Buque práctico fondeado"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Dos luces de tope blancas verticales + luz amarilla de remolque (135°) sobre la blanca de alcance en popa identifican a un remolcador con remolque ≤ 200 m."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-luces-img-15",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "Este buque muestra ROJA sobre BLANCA más una luz BLANCA adicional desplazada hacia una banda. ¿Qué indica esa luz blanca extra y qué marca lleva de día?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/luces/luz-15-pesca-aparejo150.svg",
+                                                                                           "alt":  "Pesquero no arrastre con luz blanca hacia el aparejo de más de 150 m",
+                                                                                           "caption":  "Vistas nocturnas simultáneas · Estribor · Proa · Popa"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Pesquero (no arrastre) con aparejo extendido a MÁS de 150 m hacia ese costado · Día: 1 cono negro con vértice hacia ARRIBA apuntando al aparejo",
+                                                                                             "Buque práctico pidiendo paso por esa banda · Día: bandera Hotel",
+                                                                                             "Buque varado señalando aguas seguras por babor · Día: 3 esferas",
+                                                                                             "Draga con costado libre por babor · Día: 2 rombos negros"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Cuando un pesquero (no arrastre) extiende redes/aparejos a más de 150 m, exhibe 1 luz blanca todo horizonte (de día un cono vértice arriba) en dirección al aparejo para evitar que otro buque lo enganche."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-luces-img-16",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "¿Qué tipo de embarcación puede llevar este farol combinado en el tope del mástil y con qué restricción?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/luces/luz-16-tricolor.svg",
+                                                                                           "alt":  "Farol tricolor combinado de tope de palo (rojo, verde y blanco)",
+                                                                                           "caption":  "Dispositivo luminoso en tope de palo"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Veleros de eslora inferior a 20 metros navegando a vela · NO puede usarse simultáneamente con las luces bajas ni con roja sobre verde",
+                                                                                             "Cualquier embarcación a motor de hasta 50 metros",
+                                                                                             "Veleros navegando a motor en reemplazo de la luz de tope blanca",
+                                                                                             "Buques fondeados menores de 12 metros"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "El farol tricolor en tope reúne babor (112,5°), estribor (112,5°) y alcance (135°) para veleros \u003c 20 m exclusivamente a vela; jamás se enciende junto con las luces de costado bajas ni con roja/verde."
                                                                         }
                                                                     ]
                                                  },
@@ -829,6 +909,7 @@
                                                                                       {
                                                                                           "titulo":  "Señales de maniobra a la vista (Regla 34)",
                                                                                           "puntos":  [
+                                                                                                         "Equipo acústico obligatorio: buques ≥ 12 m deben llevar pito y campana; buques \u003e 100 m suman además un GONG de tono inconfundible; menores de 12 m deben llevar otro medio eficaz para producir señales acústicas.",
                                                                                                          "Pitada corta ≈ 1 segundo; Pitada larga = 4 a 6 segundos.",
                                                                                                          "1 corta: \u0027Caigo a estribor\u0027. 2 cortas: \u0027Caigo a babor\u0027. 3 cortas: \u0027Estoy dando atrás\u0027.",
                                                                                                          "5 o más pitadas cortas y rápidas: duda sobre si el otro buque maniobra lo suficiente o advertencia de peligro de abordaje.",
@@ -1802,49 +1883,45 @@
                                                  {
                                                      "id":  "nomenclatura-instrumental",
                                                      "titulo":  "Nomenclatura Naval e Instrumental de a Bordo",
-                                                     "resumen":  "Partes del casco, dimensiones principales, jarcia firme y de labor, e instrumentos esenciales de navegación.",
+                                                     "resumen":  "Partes del casco, estructura, dimensiones, cubierta, herrajes, jarcia, velas, aparejos e instrumental.",
                                                      "teoria":  {
                                                                     "introduccion":  "Dominar el vocabulario náutico evita ambigüedades durante las maniobras. Asimismo, conocer las limitaciones y calibraciones del instrumental a bordo es esencial para no depender ciegamente de la electrónica.",
                                                                     "secciones":  [
                                                                                       {
-                                                                                          "titulo":  "Partes del casco y dimensiones",
+                                                                                          "titulo":  "El casco: sectores, corte transversal, estructura y dimensiones",
                                                                                           "puntos":  [
-                                                                                                         "Eslora: largo total de proa a popa. Manga: ancho máximo. Puntal: altura total desde la quilla hasta la cubierta.",
-                                                                                                         "Calado: profundidad máxima sumergida (desde la línea de flotación hasta la parte más baja de la quilla/timón). Francobordo: altura desde la línea de flotación hasta la borda.",
-                                                                                                         "Obra viva (carena): parte sumergida del casco. Obra muerta: parte emergida sobre la línea de flotación.",
-                                                                                                         "Sectores horizontales: Proa, Amuras (delanteros laterales), Través (90°), Aletas (traseros laterales) y Popa."
-                                                                                                     ],
-                                                                                          "figura":  {
-                                                                                                         "src":  "assets/teoria/nomenclatura-casco-direcciones.svg",
-                                                                                                         "alt":  "Perfil del casco y planta de sectores a bordo",
-                                                                                                         "pie":  "Partes principales del casco (eslora, calado, francobordo, obra viva y obra muerta) y sectores de banda (proa, amuras, través, aletas y popa)."
-                                                                                                     }
-                                                                                      },
-                                                                                      {
-                                                                                          "titulo":  "Jarcia firme, jarcia de labor y velas",
-                                                                                          "puntos":  [
-                                                                                                         "Jarcia firme (sostiene el palo): Estay de proa, Popel o Backstay (popa), Obenques (laterales) y Crucetas.",
-                                                                                                         "Jarcia de labor (cabos móviles): Drizas (izan velas), Escotas (cazan/filan el ángulo de la vela), Amantillo (sostiene la botavara), Contra o Vang (impide que suba la botavara).",
-                                                                                                         "Puños de una vela triangular: Puño de Driza (arriba), Puño de Amura (proa abajo) y Puño de Escota (popa abajo). Lados: Grátil (proa), Baluma (popa) y Pujamen (base)."
+                                                                                                         "Sectores horizontales: Proa (delante), Popa (atrás), Babor (izquierda mirando hacia proa), Estribor (derecha), Línea de crujía (eje longitudinal central), Amuras (tercio delantero lateral), Través (sector medio a 90°), Aletas (tercio trasero lateral) y Espejo (remate de popa).",
+                                                                                                         "Corte transversal y flotación: Obra viva o carena (parte sumergida), Obra muerta (parte emergida), Línea de flotación (división entre ambas), Carroza (estructura elevada sobre cubierta que alberga la cabina), Cubierta, Pasillos laterales, Regala (moldura de unión entre cubierta y banda), Piso interior, Sentina (fondo donde se acumulan líquidos) y Pantoque (transición curva del costado al fondo).",
+                                                                                                         "Elementos estructurales (\u0027esqueleto\u0027 del casco): Quilla (columna vertebral longitudinal inferior), Roda (pieza curva que prolonga la quilla hacia proa), Codaste (remate robusto de popa), Cuadernas (costillas transversales), Baos (travesaños superiores que unen cuadernas y sostienen la cubierta) y Borda (canto superior de los costados).",
+                                                                                                         "Arrufo y Quebranto: Arrufo es la curvatura longitudinal normal con proa y popa más elevadas que el centro; Quebranto es lo inverso (centro más alto que extremos, indica casco vencido).",
+                                                                                                         "Dimensiones y peso: Eslora máxima (extremos más distantes), Eslora en flotación (a nivel del agua), Manga máxima y Manga en flotación, Calado (desde flotación hasta extremo inferior del quillote/orza), Puntal (desde cubierta hasta la quilla), Francobordo (de flotación a borda) y Desplazamiento (peso del barco en toneladas métricas)."
                                                                                                      ]
                                                                                       },
                                                                                       {
-                                                                                          "titulo":  "Instrumental náutico básico",
+                                                                                          "titulo":  "Elementos de cubierta, gobierno y herrajes",
                                                                                           "puntos":  [
-                                                                                                         "Compás magnético: montado en suspensión Cardán con línea de fe alineada a crujía; no depende de electricidad pero sufre desvío magnético.",
-                                                                                                         "Ecosonda: mide profundidad por rebote acústico; siempre verificar si está calibrada para medir desde la superficie, desde el transductor o bajo la quilla.",
-                                                                                                         "Corredera: mide velocidad respecto al AGUA (STW), diferente a la velocidad sobre el fondo (SOG) que mide el GPS.",
-                                                                                                         "Barómetro aneroide, anemómetro/veleta, radio VHF y GPS/Chartplotter (siempre con cartas actualizadas y respaldo en papel)."
+                                                                                                         "Cubierta y seguridad: Púlpito de proa (baranda en V en proa), Balcón de popa, Candeleros (postes verticales en los bordes), Guardamancebos (cables de acero de proa a popa pasados por los candeleros), Tambucho (abertura/tapa en cubierta), Escotilla (acceso principal a la cabina) y Bañera o Cockpit (zona de maniobra a popa).",
+                                                                                                         "Gobierno y estabilidad: Pala del timón (direcciona el barco), Mecha (eje metálico que une la pala con la caña o rueda), Caña o Rueda, y Quillote (lastrado con plomo/hormigón para contrarrestar escora y abatimiento).",
+                                                                                                         "Herrajes clave de maniobra: Cornamusa (dos cuernos para amarrar cabos), Motón (polea con roldana cerrada para desviar cabos), Pasteca (motón abierto lateralmente para pasar un cabo sin desenhebrarlo), Mordaza (dos sectores dentados giratorios para hacer firmes escotas), Guiacabos (evita rozamiento en la borda), Stopper (traba drizas) y Molinete (tambor con manija para cazar escotas/drizas)."
                                                                                                      ]
                                                                                       },
                                                                                       {
-                                                                                          "titulo":  "Nomenclatura estructural e instrumental complementario (Timonel y Patrón)",
+                                                                                          "titulo":  "Arboladura, jarcia, velas y tipos de aparejos",
                                                                                           "puntos":  [
-                                                                                                         "Eje de crujía: plano longitudinal central que divide simétricamente al barco en babor y estribor. Eslora total = Eslora de flotación + lanzamientos de proa y popa.",
-                                                                                                         "Mástil y cubierta: Fogonadura (abertura en cubierta por donde pasa el palo) y Carlinga (base donde apoya y se encastra el pie del mástil). Alunamiento: curvatura convexa de la baluma de la vela mayor sostenida por los sables.",
-                                                                                                         "Pínula (alidada): mira óptica que se acopla al compás para tomar marcaciones precisas a puntos de la costa.",
-                                                                                                         "Escandallo: plomada tradicional con cabo graduado para medir profundidad manualmente (y tomar muestra del fondo con sebo en la base).",
-                                                                                                         "Clinómetro: instrumento que mide el ángulo de escora del barco (clave en veleros para evaluar estabilidad y estimar el abatimiento)."
+                                                                                                         "Jarcia firme y arboladura: Palo mayor (pasa por la fogonadura en cubierta y apoya en la carlinga), Crucetas (abren el ángulo de los obenques), Estay proel (sostiene a proa), Estay popel o Backstay (a popa), Obenques altos y bajos (laterales), Burdas (refuerzos laterales hacia popa), Botavara y Pinzote (articulación que une la botavara al palo).",
+                                                                                                         "Jarcia de labor: Drizas (izan velas), Escotas (cazan/filan la vela), Amantillo (sostiene la botavara) y Vang o Contra (impide que la botavara se levante).",
+                                                                                                         "Partes de la vela mayor: Puño de driza (arriba), Puño de amura (proa abajo), Puño de escota (popa abajo); lados Grátil (proa), Baluma (popa, con curvatura llamada alunamiento) y Pujamen (base); Sables o Battens (listones en la baluma), Faja o mano de rizos (línea horizontal para achicar vela) y Ollaos (ojales metálicos/plásticos).",
+                                                                                                         "Evolución de velas y velas de proa: Velas históricas/modernas: Cuadra (rectangular), Latina (triangular con entena inclinada), Cangreja (trapezoidal con pico) y Marconi o Bermudiana (triangular moderna). Velas de proa (de mayor a menor superficie según viento): Genoa 1, Genoa 2, Genoa 3, Foque (no sobrepasa el palo) y Tormentín (chico y muy reforzado para temporal).",
+                                                                                                         "Tipos de aparejos: Sloop (1 palo, mayor + 1 vela de proa), Cutter (1 palo, mayor + 2 velas de proa: Yankee y Trinquetilla), Queche o Ketch (2 palos: mayor + mesana ADELANTE de la mecha del timón), Yol o Yawl (2 palos: mayor + mesana más chica DETRÁS de la mecha del timón) y Goleta o Schooner (2 o más palos donde el de proa —trinquete— es de igual o menor altura que el mayor de popa)."
+                                                                                                     ]
+                                                                                      },
+                                                                                      {
+                                                                                          "titulo":  "Instrumental náutico básico y complementario (Timonel y Patrón)",
+                                                                                          "puntos":  [
+                                                                                                         "Compás magnético: montado en suspensión Cardán con línea de fe paralela a crujía; no depende de electricidad pero sufre desvío magnético.",
+                                                                                                         "Corredera vs. GPS: la corredera mide velocidad respecto al AGUA (STW), diferente a la velocidad sobre el fondo (SOG) que informa el GPS.",
+                                                                                                         "Ecosonda y Escandallo: miden profundidad (verificar si la ecosonda mide desde superficie, transductor o bajo quilla; el escandallo manual además permite recoger muestra del fondo).",
+                                                                                                         "Pínula (alidada), Barómetro, Anemómetro y Clinómetro: la pínula toma marcaciones visuales a costa; el barómetro mide presión atmosférica (normal 1013,2 hPa); el anemómetro mide viento y el clinómetro mide el ángulo de escora (clave para estimar abatimiento)."
                                                                                                      ]
                                                                                       }
                                                                                   ],
@@ -1896,20 +1973,21 @@
                                                                         {
                                                                             "id":  "nav-nom-1",
                                                                             "tipo":  "etiquetado",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Observá los números del 1 al 9 en la vela mayor y escribí el nombre náutico de cada parte:",
                                                                             "imagen":  {
-                                                                                           "src":  "assets/diagramas/nomenclatura-velas.svg",
-                                                                                           "alt":  "Diagrama numerado de lados y puños de la vela mayor",
-                                                                                           "caption":  "Identificá los 3 lados y los 3 puños de la vela triangular"
+                                                                                           "src":  "assets/diagramas/diag-01-vela.svg",
+                                                                                           "alt":  "Diagrama numerado de la vela mayor (1 al 9)",
+                                                                                           "caption":  "Partes de la vela mayor · Completá los 9 puntos"
                                                                                        },
-                                                                            "pregunta":  "Observá los números del 1 al 6 en la vela mayor y escribí el nombre náutico de cada parte:",
                                                                             "items":  [
                                                                                           {
                                                                                               "numero":  1,
                                                                                               "respuesta":  "Puño de driza",
                                                                                               "aceptadas":  [
                                                                                                                 "puno de driza",
-                                                                                                                "puno driza",
-                                                                                                                "driza"
+                                                                                                                "driza",
+                                                                                                                "cabeza"
                                                                                                             ]
                                                                                           },
                                                                                           {
@@ -1938,7 +2016,6 @@
                                                                                               "respuesta":  "Puño de amura",
                                                                                               "aceptadas":  [
                                                                                                                 "puno de amura",
-                                                                                                                "puno amura",
                                                                                                                 "amura"
                                                                                                             ]
                                                                                           },
@@ -1947,110 +2024,180 @@
                                                                                               "respuesta":  "Puño de escota",
                                                                                               "aceptadas":  [
                                                                                                                 "puno de escota",
-                                                                                                                "puno escota",
                                                                                                                 "escota"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  7,
+                                                                                              "respuesta":  "Sables",
+                                                                                              "aceptadas":  [
+                                                                                                                "sables",
+                                                                                                                "sable",
+                                                                                                                "battens",
+                                                                                                                "batten"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  8,
+                                                                                              "respuesta":  "Faja de rizos",
+                                                                                              "aceptadas":  [
+                                                                                                                "faja de rizos",
+                                                                                                                "mano de rizos",
+                                                                                                                "faja o mano de rizos",
+                                                                                                                "rizos"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  9,
+                                                                                              "respuesta":  "Ollaos",
+                                                                                              "aceptadas":  [
+                                                                                                                "ollaos",
+                                                                                                                "ollao",
+                                                                                                                "ojales",
+                                                                                                                "ojal"
                                                                                                             ]
                                                                                           }
                                                                                       ],
-                                                                            "explicacion":  "Una vela triangular tiene 3 lados: grátil (proa/mástil), baluma (popa) y pujamen (base); y 3 puños: driza (arriba), amura (proa abajo) y escota (popa abajo).",
-                                                                            "nivel":  "timonel"
+                                                                            "explicacion":  "Puños: 1=Puño de driza, 5=Puño de amura, 6=Puño de escota. Lados: 2=Grátil, 3=Baluma, 4=Pujamen. Elementos: 7=Sables (battens), 8=Faja o mano de rizos, 9=Ollaos."
                                                                         },
                                                                         {
                                                                             "id":  "nav-nom-2",
                                                                             "tipo":  "etiquetado",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Identificá las 10 partes de la arboladura y jarcia firme señaladas en el diagrama:",
                                                                             "imagen":  {
-                                                                                           "src":  "assets/diagramas/nomenclatura-aparejo.svg",
-                                                                                           "alt":  "Diagrama numerado del aparejo, jarcia firme y jarcia de labor de un velero",
-                                                                                           "caption":  "Jarcia firme, jarcia de labor y elementos del aparejo"
+                                                                                           "src":  "assets/diagramas/diag-02-jarcia.svg",
+                                                                                           "alt":  "Diagrama numerado de arboladura y jarcia firme (1 al 10)",
+                                                                                           "caption":  "Arboladura y jarcia · Completá del 1 al 10"
                                                                                        },
-                                                                            "pregunta":  "Escribí el nombre correspondiente a cada número (1 al 7) del aparejo y la jarcia del velero:",
                                                                             "items":  [
                                                                                           {
                                                                                               "numero":  1,
-                                                                                              "respuesta":  "Mástil",
+                                                                                              "respuesta":  "Palo mayor",
                                                                                               "aceptadas":  [
-                                                                                                                "mastil",
-                                                                                                                "palo"
+                                                                                                                "palo mayor",
+                                                                                                                "palo",
+                                                                                                                "mastil"
                                                                                                             ]
                                                                                           },
                                                                                           {
                                                                                               "numero":  2,
-                                                                                              "respuesta":  "Estay de proa",
+                                                                                              "respuesta":  "Cruceta",
                                                                                               "aceptadas":  [
-                                                                                                                "estay de proa",
-                                                                                                                "stay de proa",
-                                                                                                                "estay",
-                                                                                                                "stay",
-                                                                                                                "estay proa",
-                                                                                                                "stay proa"
+                                                                                                                "cruceta",
+                                                                                                                "crucetas"
                                                                                                             ]
                                                                                           },
                                                                                           {
                                                                                               "numero":  3,
-                                                                                              "respuesta":  "Obenque",
+                                                                                              "respuesta":  "Estay proel",
                                                                                               "aceptadas":  [
-                                                                                                                "obenque",
-                                                                                                                "obenques"
+                                                                                                                "estay proel",
+                                                                                                                "stay proel",
+                                                                                                                "estay de proa",
+                                                                                                                "stay de proa"
                                                                                                             ]
                                                                                           },
                                                                                           {
                                                                                               "numero":  4,
+                                                                                              "respuesta":  "Obenques altos",
+                                                                                              "aceptadas":  [
+                                                                                                                "obenques altos",
+                                                                                                                "obenque alto",
+                                                                                                                "obenques",
+                                                                                                                "obenque"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Obenques bajos",
+                                                                                              "aceptadas":  [
+                                                                                                                "obenques bajos",
+                                                                                                                "obenque bajo"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  6,
+                                                                                              "respuesta":  "Amantillo",
+                                                                                              "aceptadas":  [
+                                                                                                                "amantillo"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  7,
+                                                                                              "respuesta":  "Estay popel",
+                                                                                              "aceptadas":  [
+                                                                                                                "estay popel",
+                                                                                                                "stay popel",
+                                                                                                                "popel",
+                                                                                                                "backstay",
+                                                                                                                "estay de popa"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  8,
+                                                                                              "respuesta":  "Burdas",
+                                                                                              "aceptadas":  [
+                                                                                                                "burdas",
+                                                                                                                "burda"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  9,
                                                                                               "respuesta":  "Botavara",
                                                                                               "aceptadas":  [
                                                                                                                 "botavara"
                                                                                                             ]
                                                                                           },
                                                                                           {
-                                                                                              "numero":  5,
-                                                                                              "respuesta":  "Sables",
+                                                                                              "numero":  10,
+                                                                                              "respuesta":  "Pinzote",
                                                                                               "aceptadas":  [
-                                                                                                                "sables",
-                                                                                                                "sable"
-                                                                                                            ]
-                                                                                          },
-                                                                                          {
-                                                                                              "numero":  6,
-                                                                                              "respuesta":  "Driza de la mayor",
-                                                                                              "aceptadas":  [
-                                                                                                                "driza de la mayor",
-                                                                                                                "driza mayor",
-                                                                                                                "driza de mayor",
-                                                                                                                "driza"
-                                                                                                            ]
-                                                                                          },
-                                                                                          {
-                                                                                              "numero":  7,
-                                                                                              "respuesta":  "Escota de la mayor",
-                                                                                              "aceptadas":  [
-                                                                                                                "escota de la mayor",
-                                                                                                                "escota mayor",
-                                                                                                                "escota de mayor",
-                                                                                                                "escota"
+                                                                                                                "pinzote",
+                                                                                                                "gozne"
                                                                                                             ]
                                                                                           }
                                                                                       ],
-                                                                            "explicacion":  "La jarcia firme sostiene el mástil (estay de proa, obenques, popel) y la jarcia de labor mueve las velas (drizas para izar, escotas para cazar/filar). Los sables dan forma a la baluma y la botavara sostiene el pujamen.",
-                                                                            "nivel":  "timonel"
+                                                                            "explicacion":  "1=Palo mayor, 2=Cruceta, 3=Estay proel, 4=Obenques altos, 5=Obenques bajos, 6=Amantillo, 7=Estay popel (backstay), 8=Burdas, 9=Botavara y 10=Pinzote (unión de la botavara al palo)."
                                                                         },
                                                                         {
                                                                             "id":  "nav-nom-3",
                                                                             "tipo":  "etiquetado",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Completá los 7 nombres del perfil lateral del casco y la flotación:",
                                                                             "imagen":  {
-                                                                                           "src":  "assets/diagramas/nomenclatura-casco.svg",
-                                                                                           "alt":  "Diagrama numerado de partes del casco, obra viva, obra muerta, gobierno y calado",
-                                                                                           "caption":  "Anatomía lateral del casco, gobierno y calado"
+                                                                                           "src":  "assets/diagramas/diag-03-casco.svg",
+                                                                                           "alt":  "Diagrama lateral del casco numerado del 1 al 7",
+                                                                                           "caption":  "Perfil lateral del casco · Completá del 1 al 7"
                                                                                        },
-                                                                            "pregunta":  "Completá los nombres del 1 al 6 correspondientes a las partes del casco, gobierno y calado:",
                                                                             "items":  [
                                                                                           {
                                                                                               "numero":  1,
-                                                                                              "respuesta":  "Obra muerta",
+                                                                                              "respuesta":  "Carroza",
                                                                                               "aceptadas":  [
-                                                                                                                "obra muerta"
+                                                                                                                "carroza",
+                                                                                                                "cabina"
                                                                                                             ]
                                                                                           },
                                                                                           {
                                                                                               "numero":  2,
+                                                                                              "respuesta":  "Obra muerta",
+                                                                                              "aceptadas":  [
+                                                                                                                "obra muerta",
+                                                                                                                "banda",
+                                                                                                                "costado"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Línea de flotación",
+                                                                                              "aceptadas":  [
+                                                                                                                "linea de flotacion",
+                                                                                                                "flotacion"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
                                                                                               "respuesta":  "Obra viva",
                                                                                               "aceptadas":  [
                                                                                                                 "obra viva",
@@ -2058,53 +2205,45 @@
                                                                                                             ]
                                                                                           },
                                                                                           {
-                                                                                              "numero":  3,
-                                                                                              "respuesta":  "Orza",
-                                                                                              "aceptadas":  [
-                                                                                                                "orza",
-                                                                                                                "quilla",
-                                                                                                                "quillote"
-                                                                                                            ]
-                                                                                          },
-                                                                                          {
-                                                                                              "numero":  4,
-                                                                                              "respuesta":  "Pala de timón",
-                                                                                              "aceptadas":  [
-                                                                                                                "pala de timon",
-                                                                                                                "pala del timon",
-                                                                                                                "timon",
-                                                                                                                "pala"
-                                                                                                            ]
-                                                                                          },
-                                                                                          {
                                                                                               "numero":  5,
-                                                                                              "respuesta":  "Caña",
+                                                                                              "respuesta":  "Quillote",
                                                                                               "aceptadas":  [
-                                                                                                                "cana",
-                                                                                                                "cana de timon",
-                                                                                                                "cana del timon"
+                                                                                                                "quillote",
+                                                                                                                "quilla",
+                                                                                                                "orza"
                                                                                                             ]
                                                                                           },
                                                                                           {
                                                                                               "numero":  6,
-                                                                                              "respuesta":  "Calado",
+                                                                                              "respuesta":  "Pala del timón",
                                                                                               "aceptadas":  [
-                                                                                                                "calado"
+                                                                                                                "pala del timon",
+                                                                                                                "pala de timon",
+                                                                                                                "timon"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  7,
+                                                                                              "respuesta":  "Espejo",
+                                                                                              "aceptadas":  [
+                                                                                                                "espejo",
+                                                                                                                "espejo de popa",
+                                                                                                                "popa"
                                                                                                             ]
                                                                                           }
                                                                                       ],
-                                                                            "explicacion":  "La línea de flotación divide la obra muerta (emergida) de la obra viva o carena (sumergida). El calado es la profundidad máxima desde la flotación hasta la parte más baja de la quilla/orza.",
-                                                                            "nivel":  "timonel"
+                                                                            "explicacion":  "1=Carroza, 2=Obra muerta (sobre flotación), 3=Línea de flotación, 4=Obra viva/carena (sumergida), 5=Quillote, 6=Pala del timón y 7=Espejo."
                                                                         },
                                                                         {
                                                                             "id":  "nav-nom-4",
                                                                             "tipo":  "etiquetado",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Identificá los 8 sectores, bandas y el eje central del casco (mirando hacia el sentido de avance):",
                                                                             "imagen":  {
-                                                                                           "src":  "assets/diagramas/nomenclatura-sectores.svg",
-                                                                                           "alt":  "Diagrama numerado de sectores horizontales y bandas de una embarcación vista desde arriba",
-                                                                                           "caption":  "Vista en planta: bandas y sectores horizontales"
+                                                                                           "src":  "assets/diagramas/diag-04-sectores.svg",
+                                                                                           "alt":  "Diagrama superior del barco con sectores y bandas del 1 al 8",
+                                                                                           "caption":  "Sectores, bandas y crujía · Completá del 1 al 8"
                                                                                        },
-                                                                            "pregunta":  "Identificá los sectores y bandas del barco señalados del 1 al 6 (mirando hacia el sentido de avance):",
                                                                             "items":  [
                                                                                           {
                                                                                               "numero":  1,
@@ -2124,98 +2263,528 @@
                                                                                               "numero":  3,
                                                                                               "respuesta":  "Estribor",
                                                                                               "aceptadas":  [
-                                                                                                                "estribor",
-                                                                                                                "banda de estribor",
-                                                                                                                "traves de estribor",
-                                                                                                                "traves"
+                                                                                                                "estribor"
                                                                                                             ]
                                                                                           },
                                                                                           {
                                                                                               "numero":  4,
                                                                                               "respuesta":  "Babor",
                                                                                               "aceptadas":  [
-                                                                                                                "babor",
-                                                                                                                "banda de babor",
-                                                                                                                "traves de babor"
+                                                                                                                "babor"
                                                                                                             ]
                                                                                           },
                                                                                           {
                                                                                               "numero":  5,
-                                                                                              "respuesta":  "Amura",
+                                                                                              "respuesta":  "Línea de crujía",
                                                                                               "aceptadas":  [
-                                                                                                                "amura",
-                                                                                                                "amura de estribor",
-                                                                                                                "amuras"
+                                                                                                                "linea de crujia",
+                                                                                                                "eje de crujia",
+                                                                                                                "crujia"
                                                                                                             ]
                                                                                           },
                                                                                           {
                                                                                               "numero":  6,
+                                                                                              "respuesta":  "Amura",
+                                                                                              "aceptadas":  [
+                                                                                                                "amura",
+                                                                                                                "amura de estribor"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  7,
+                                                                                              "respuesta":  "Través",
+                                                                                              "aceptadas":  [
+                                                                                                                "traves"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  8,
                                                                                               "respuesta":  "Aleta",
                                                                                               "aceptadas":  [
                                                                                                                 "aleta",
-                                                                                                                "aleta de estribor",
-                                                                                                                "aletas"
+                                                                                                                "aleta de estribor"
                                                                                                             ]
                                                                                           }
                                                                                       ],
-                                                                            "explicacion":  "Mirando hacia proa: estribor queda a la derecha (luz verde) y babor a la izquierda (luz roja). Los sectores delanteros laterales son las amuras y los traseros laterales son las aletas.",
-                                                                            "nivel":  "timonel"
+                                                                            "explicacion":  "Mirando hacia proa: 1=Proa, 2=Popa, 3=Estribor (derecha), 4=Babor (izquierda), 5=Línea de crujía, 6=Amura, 7=Través (90°), 8=Aleta."
                                                                         },
                                                                         {
                                                                             "id":  "nav-nom-5",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "pregunta":  "¿Cuál es la diferencia entre la velocidad que mide la corredera y la que informa el GPS?",
-                                                                            "opciones":  [
-                                                                                             "La corredera mide velocidad sobre el fondo (SOG) y el GPS respecto al agua (STW)",
-                                                                                             "La corredera mide velocidad respecto al agua (STW) y el GPS sobre el fondo (SOG)",
-                                                                                             "Ambas miden exactamente lo mismo incluso con corriente intensa",
-                                                                                             "La corredera solo mide velocidad del viento aparente"
-                                                                                         ],
-                                                                            "correcta":  1,
-                                                                            "explicacion":  "La corredera mide STW (Speed Through Water) y el GPS mide SOG (Speed Over Ground). La diferencia entre ambas revela la influencia de la corriente.",
-                                                                            "nivel":  "timonel"
+                                                                            "tipo":  "etiquetado",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Observá el esqueleto estructural del casco y nombrá los 6 elementos internos:",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/diag-05-estructura.svg",
+                                                                                           "alt":  "Estructura interna del casco numerada del 1 al 6",
+                                                                                           "caption":  "Elementos estructurales del casco · Completá del 1 al 6"
+                                                                                       },
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Quilla",
+                                                                                              "aceptadas":  [
+                                                                                                                "quilla"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Roda",
+                                                                                              "aceptadas":  [
+                                                                                                                "roda"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Codaste",
+                                                                                              "aceptadas":  [
+                                                                                                                "codaste"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Cuadernas",
+                                                                                              "aceptadas":  [
+                                                                                                                "cuadernas",
+                                                                                                                "cuaderna"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Baos",
+                                                                                              "aceptadas":  [
+                                                                                                                "baos",
+                                                                                                                "bao"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  6,
+                                                                                              "respuesta":  "Borda",
+                                                                                              "aceptadas":  [
+                                                                                                                "borda"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "1=Quilla (soporte longitudinal), 2=Roda (proa), 3=Codaste (popa), 4=Cuadernas (costillas), 5=Baos (sostienen la cubierta) y 6=Borda (canto superior)."
                                                                         },
                                                                         {
                                                                             "id":  "nav-nom-6",
-                                                                            "tipo":  "multiple_choice",
-                                                                            "pregunta":  "¿Qué es la \u0027línea de fe\u0027 en un compás magnético?",
-                                                                            "opciones":  [
-                                                                                             "El eje magnético terrestre que pasa por el Norte verdadero",
-                                                                                             "La marca fija en el mortero, paralela a crujía hacia proa, donde se lee el rumbo",
-                                                                                             "La línea de flotación pintada en el costado del casco",
-                                                                                             "El cable eléctrico que ilumina el compás de noche"
-                                                                                         ],
-                                                                            "correcta":  1,
-                                                                            "explicacion":  "La línea de fe es la referencia fija pintada en el mortero del compás alineada con la proa (crujía) que indica el rumbo al que apunta el barco.",
-                                                                            "nivel":  "timonel"
+                                                                            "tipo":  "etiquetado",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Completá los 6 nombres correspondientes al corte transversal del casco:",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/diag-06-corte-transversal.svg",
+                                                                                           "alt":  "Corte transversal del casco numerado del 1 al 6",
+                                                                                           "caption":  "Corte transversal · Completá del 1 al 6"
+                                                                                       },
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Cubierta",
+                                                                                              "aceptadas":  [
+                                                                                                                "cubierta",
+                                                                                                                "carroza"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Pasillo",
+                                                                                              "aceptadas":  [
+                                                                                                                "pasillo",
+                                                                                                                "pasillos"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Regala",
+                                                                                              "aceptadas":  [
+                                                                                                                "regala"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Piso",
+                                                                                              "aceptadas":  [
+                                                                                                                "piso",
+                                                                                                                "pana",
+                                                                                                                "panas"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Sentina",
+                                                                                              "aceptadas":  [
+                                                                                                                "sentina"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  6,
+                                                                                              "respuesta":  "Pantoque",
+                                                                                              "aceptadas":  [
+                                                                                                                "pantoque"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "1=Cubierta, 2=Pasillo lateral, 3=Regala (unión cubierta-banda), 4=Piso interior, 5=Sentina (bajo el piso) y 6=Pantoque (curva hacia el fondo)."
                                                                         },
                                                                         {
                                                                             "id":  "nav-nom-7",
-                                                                            "tipo":  "multiple_choice",
+                                                                            "tipo":  "etiquetado",
                                                                             "nivel":  "timonel",
-                                                                            "pregunta":  "¿Qué diferencia existe entre la \u0027fogonadura\u0027 y la \u0027carlinga\u0027 en un velero?",
-                                                                            "opciones":  [
-                                                                                             "Fogonadura es la abertura en cubierta por donde pasa el mástil; Carlinga es la base donde apoya el pie del mástil",
-                                                                                             "Fogonadura es la base del timón; Carlinga es la punta de la botavara",
-                                                                                             "Fogonadura es la curvatura de la baluma; Carlinga es el stay de proa",
-                                                                                             "Son sinónimos para el eje de crujía"
-                                                                                         ],
-                                                                            "correcta":  0,
-                                                                            "explicacion":  "El palo atraviesa la cubierta por la fogonadura y descansa firmemente encastrado en la carlinga."
+                                                                            "pregunta":  "Identificá las 6 dimensiones principales del buque señaladas en perfil y planta:",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/diag-07-dimensiones.svg",
+                                                                                           "alt":  "Dimensiones del barco numeradas del 1 al 6",
+                                                                                           "caption":  "Dimensiones del buque · Completá del 1 al 6"
+                                                                                       },
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Puntal",
+                                                                                              "aceptadas":  [
+                                                                                                                "puntal"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Calado",
+                                                                                              "aceptadas":  [
+                                                                                                                "calado"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Eslora en flotación",
+                                                                                              "aceptadas":  [
+                                                                                                                "eslora en flotacion",
+                                                                                                                "eslora de flotacion"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Eslora máxima",
+                                                                                              "aceptadas":  [
+                                                                                                                "eslora maxima",
+                                                                                                                "eslora total",
+                                                                                                                "eslora"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Manga máxima",
+                                                                                              "aceptadas":  [
+                                                                                                                "manga maxima",
+                                                                                                                "manga total",
+                                                                                                                "manga"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  6,
+                                                                                              "respuesta":  "Manga en flotación",
+                                                                                              "aceptadas":  [
+                                                                                                                "manga en flotacion",
+                                                                                                                "manga de flotacion"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "1=Puntal (cubierta a quilla), 2=Calado (flotación a fondo del quillote), 3=Eslora en flotación, 4=Eslora máxima, 5=Manga máxima y 6=Manga en flotación."
                                                                         },
                                                                         {
                                                                             "id":  "nav-nom-8",
+                                                                            "tipo":  "etiquetado",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Nombrá los 8 elementos de cubierta y gobierno marcados en este velero:",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/diag-08-cubierta.svg",
+                                                                                           "alt":  "Elementos de cubierta numerados del 1 al 8",
+                                                                                           "caption":  "Cubierta y gobierno · Completá del 1 al 8"
+                                                                                       },
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Púlpito de proa",
+                                                                                              "aceptadas":  [
+                                                                                                                "pulpito de proa",
+                                                                                                                "pulpito"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Tambucho",
+                                                                                              "aceptadas":  [
+                                                                                                                "tambucho"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Guardamancebos",
+                                                                                              "aceptadas":  [
+                                                                                                                "guardamancebos",
+                                                                                                                "guardamancebo"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Escotilla",
+                                                                                              "aceptadas":  [
+                                                                                                                "escotilla"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Cockpit",
+                                                                                              "aceptadas":  [
+                                                                                                                "cockpit",
+                                                                                                                "banera"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  6,
+                                                                                              "respuesta":  "Balcón de popa",
+                                                                                              "aceptadas":  [
+                                                                                                                "balcon de popa",
+                                                                                                                "balcon",
+                                                                                                                "pulpito de popa"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  7,
+                                                                                              "respuesta":  "Caña",
+                                                                                              "aceptadas":  [
+                                                                                                                "cana",
+                                                                                                                "cana del timon",
+                                                                                                                "cana de timon"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  8,
+                                                                                              "respuesta":  "Candeleros",
+                                                                                              "aceptadas":  [
+                                                                                                                "candeleros",
+                                                                                                                "candelero"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "1=Púlpito de proa, 2=Tambucho, 3=Guardamancebos, 4=Escotilla, 5=Cockpit (bañera), 6=Balcón de popa, 7=Caña del timón y 8=Candeleros."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nom-9",
+                                                                            "tipo":  "etiquetado",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Identificá la mayor y las 5 velas de proa ordenadas por tamaño (del 1 al 6):",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/diag-09-velas-proa.svg",
+                                                                                           "alt":  "Velas de proa y mayor numeradas del 1 al 6",
+                                                                                           "caption":  "Distintos tipos de velas de proa · Completá del 1 al 6"
+                                                                                       },
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Mayor",
+                                                                                              "aceptadas":  [
+                                                                                                                "mayor",
+                                                                                                                "vela mayor"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Genoa 1",
+                                                                                              "aceptadas":  [
+                                                                                                                "genoa 1",
+                                                                                                                "genoa1",
+                                                                                                                "g1"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Genoa 2",
+                                                                                              "aceptadas":  [
+                                                                                                                "genoa 2",
+                                                                                                                "genoa2",
+                                                                                                                "g2"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Genoa 3",
+                                                                                              "aceptadas":  [
+                                                                                                                "genoa 3",
+                                                                                                                "genoa3",
+                                                                                                                "g3"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Foque",
+                                                                                              "aceptadas":  [
+                                                                                                                "foque"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  6,
+                                                                                              "respuesta":  "Tormentín",
+                                                                                              "aceptadas":  [
+                                                                                                                "tormentin"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "1=Mayor; de mayor a menor superficie en proa: 2=Genoa 1 (poco viento, gran solape), 3=Genoa 2, 4=Genoa 3, 5=Foque (llega hasta el palo) y 6=Tormentín (temporal)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nom-10",
+                                                                            "tipo":  "etiquetado",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Identificá los 5 tipos de aparejos (veleros) según sus palos y velas:",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/diag-10-aparejos.svg",
+                                                                                           "alt":  "Cinco tipos de aparejos de velero numerados del 1 al 5",
+                                                                                           "caption":  "Tipos de aparejos · Completá del 1 al 5"
+                                                                                       },
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Sloop",
+                                                                                              "aceptadas":  [
+                                                                                                                "sloop"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Cutter",
+                                                                                              "aceptadas":  [
+                                                                                                                "cutter",
+                                                                                                                "cuter"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Queche",
+                                                                                              "aceptadas":  [
+                                                                                                                "queche",
+                                                                                                                "ketch"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Yol",
+                                                                                              "aceptadas":  [
+                                                                                                                "yol",
+                                                                                                                "yawl"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  5,
+                                                                                              "respuesta":  "Goleta",
+                                                                                              "aceptadas":  [
+                                                                                                                "goleta",
+                                                                                                                "schooner"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "1=Sloop (1 palo, 1 vela proa), 2=Cutter (1 palo, 2 velas proa), 3=Queche (mesana adelante del timón), 4=Yol (mesana detrás del timón), 5=Goleta (palo de proa menor o igual al mayor de popa)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nom-11",
+                                                                            "tipo":  "etiquetado",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Identificá los 4 tipos clásicos de velas según su forma (del 1 al 4):",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/diag-11-tipos-velas.svg",
+                                                                                           "alt":  "Cuatro tipos de velas clásicas numeradas del 1 al 4",
+                                                                                           "caption":  "Tipos de velas · Completá del 1 al 4"
+                                                                                       },
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "numero":  1,
+                                                                                              "respuesta":  "Cuadra",
+                                                                                              "aceptadas":  [
+                                                                                                                "cuadra",
+                                                                                                                "vela cuadra",
+                                                                                                                "cuadrada"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  2,
+                                                                                              "respuesta":  "Latina",
+                                                                                              "aceptadas":  [
+                                                                                                                "latina",
+                                                                                                                "vela latina"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  3,
+                                                                                              "respuesta":  "Cangreja",
+                                                                                              "aceptadas":  [
+                                                                                                                "cangreja",
+                                                                                                                "vela cangreja"
+                                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                              "numero":  4,
+                                                                                              "respuesta":  "Marconi",
+                                                                                              "aceptadas":  [
+                                                                                                                "marconi",
+                                                                                                                "vela marconi",
+                                                                                                                "bermudiana"
+                                                                                                            ]
+                                                                                          }
+                                                                                      ],
+                                                                            "explicacion":  "Evolución histórica: 1=Cuadra (rectangular), 2=Latina (triangular con entena), 3=Cangreja (trapezoidal con pico) y 4=Marconi o Bermudiana (triangular moderna)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nom-12",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "¿Cuál es la diferencia entre un Queche y un Yol, y cuál es la diferencia entre un Motón y una Pasteca?",
+                                                                            "opciones":  [
+                                                                                             "Queche lleva el palo de mesana ADELANTE de la mecha del timón y el Yol DETRÁS · La pasteca es un motón abierto de un lado para pasar el cabo sin desenhebrarlo",
+                                                                                             "Queche tiene 1 palo y Yol tiene 3 · La pasteca es una cornamusa para amarras",
+                                                                                             "Queche lleva dos velas en proa y Yol solo una · El motón es abierto y la pasteca cerrada",
+                                                                                             "Son sinónimos tanto Queche/Yol como Motón/Pasteca"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "El Queche (ketch) ubica la mesana delante del timón y el Yol (yawl) detrás. En herrajes, una pasteca se abre lateralmente para calzar un cabo en cualquier punto de su recorrido."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nom-13",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "¿Qué diferencia existe entre \u0027Arrufo\u0027 y \u0027Quebranto\u0027, y entre \u0027Fogonadura\u0027 y \u0027Carlinga\u0027?",
+                                                                            "opciones":  [
+                                                                                             "Arrufo: proa y popa más altas que el centro (normal); Quebranto: centro más alto (casco vencido) · Fogonadura: abertura en cubierta del palo; Carlinga: base donde apoya el palo",
+                                                                                             "Arrufo: casco vencido; Quebranto: curvatura normal · Fogonadura: base del timón; Carlinga: punta de la botavara",
+                                                                                             "Arrufo es el ancho máximo y Quebranto el calado · Fogonadura y Carlinga son tipos de velas de proa",
+                                                                                             "Arrufo es el peso del barco y Quebranto la eslora en flotación"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Arrufo eleva proa y popa; quebranto curva el casco al revés (vencido). El mástil atraviesa la cubierta por la fogonadura y apoya en la carlinga."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nom-14",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "¿Qué diferencia hay entre la velocidad que mide la corredera y la del GPS, y qué es la \u0027línea de fe\u0027 en el compás?",
+                                                                            "opciones":  [
+                                                                                             "Corredera mide velocidad respecto al agua (STW) y GPS sobre el fondo (SOG) · Línea de fe es la marca fija en el mortero paralela a crujía hacia proa",
+                                                                                             "Corredera mide sobre el fondo y GPS respecto al agua · Línea de fe señala siempre el Norte magnético",
+                                                                                             "Ambas miden exactamente lo mismo · Línea de fe marca la escora del barco",
+                                                                                             "Corredera mide profundidad y GPS mide presión · Línea de fe es el eje de la botavara"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "La diferencia entre SOG (GPS) y STW (corredera) revela el efecto de la corriente. La línea de fe alineada a crujía indica el rumbo de compás que se está gobernando."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-nom-15",
                                                                             "tipo":  "multiple_choice",
                                                                             "nivel":  "patron",
                                                                             "pregunta":  "¿Para qué se utilizan la Pínula, el Escandallo y el Clinómetro a bordo?",
                                                                             "opciones":  [
-                                                                                             "Pínula: tomar marcaciones · Escandallo: medir profundidad y tipo de fondo manualmente · Clinómetro: medir el ángulo de escora",
+                                                                                             "Pínula: tomar marcaciones · Escandallo: medir profundidad y muestra de fondo manualmente · Clinómetro: medir el ángulo de escora",
                                                                                              "Pínula: medir velocidad · Escandallo: medir presión atmosférica · Clinómetro: medir rumbo magnético",
                                                                                              "Pínula: tensar obenques · Escandallo: sujetar el ancla · Clinómetro: medir distancia en la carta",
                                                                                              "Los tres son accesorios exclusivos de la radio VHF"
                                                                                          ],
                                                                             "correcta":  0,
-                                                                            "explicacion":  "La pínula permite tomar marcaciones visuales, el escandallo mide sonda/fondo sin electricidad y el clinómetro indica el ángulo de escora (muy usado para estimar abatimiento en Patrón)."
+                                                                            "explicacion":  "La pínula toma marcaciones visuales a tierra, el escandallo sondea sin electricidad y el clinómetro mide escora (fundamental para estimar el abatimiento)."
                                                                         }
                                                                     ]
                                                  },
@@ -4594,11 +5163,20 @@
                                                  },
                                                  {
                                                      "id":  "velamen-toma-rizos",
-                                                     "titulo":  "Gobierno y Maniobras de Velamen (Toma de Rizos)",
-                                                     "resumen":  "Rumbos respecto al viento, virada por avante vs trasluchada controlada y secuencia segura de toma de rizos.",
+                                                     "titulo":  "Teoría de la Vela y Maniobras de Velamen",
+                                                     "resumen":  "Aerodinámica, flujo laminar, viento real vs. aparente, equilibrio CV/CRL, virada, trasluchada y toma de rizos.",
                                                      "teoria":  {
-                                                                    "introduccion":  "El equilibrio vélico permite gobernar el barco con mínimo ángulo de timón y sin escora excesiva. Cuando el viento refresca, reducir trapo a tiempo mantiene la seguridad y a menudo hasta mejora la velocidad.",
+                                                                    "introduccion":  "Comprender cómo generan empuje las velas (aerodinámica), cómo interactúa el viento real con la velocidad del barco (viento aparente) y cómo se equilibran el Centro Vélico y el Centro de Resistencia Lateral explica cada maniobra a vela y la reducción de trapo a tiempo.",
                                                                     "secciones":  [
+                                                                                      {
+                                                                                          "titulo":  "Teoría de la vela: sustentación, viento aparente y equilibrio (CV vs. CRL)",
+                                                                                          "puntos":  [
+                                                                                                         "Principio aerodinámico (flujo laminar y sustentación): al navegar de ceñida o través, la vela trabaja como un ala de avión. El aire acelera por la cara curva exterior (sotavento) creando una zona de baja presión que \u0027succiona\u0027 la vela hacia adelante y hacia sotavento; el quillote/orza resiste la fuerza lateral y transforma el empuje en avance.",
+                                                                                                         "Viento Real vs. Viento Aparente: el viento aparente es el que realmente sienten las velas y la veleta (suma vectorial del viento real + viento de marcha creado por el avance del barco). El viento aparente SIEMPRE viene más de proa que el real; en ceñida es más intenso que el real y en popa es más débil. Las velas se triman siempre respecto al viento aparente.",
+                                                                                                         "Equilibrio vélico (CV vs. CRL): el Centro Vélico (CV) es el punto donde se concentra el empuje de las velas; el Centro de Resistencia Lateral (CRL) es el punto de resistencia sumergido (casco y quillote).",
+                                                                                                         "Barco ardiente vs. blando: si el CV queda a POPA del CRL, el velero tiende a ORZAR (barco ardiente — se busca una tendencia levemente ardiente por seguridad: al soltar el timón, orza y se frena). Si el CV queda a PROA del CRL, tiende a ARRIBAR (barco blando)."
+                                                                                                     ]
+                                                                                      },
                                                                                       {
                                                                                           "titulo":  "Rumbos respecto al viento, virada y trasluchada",
                                                                                           "puntos":  [
@@ -4642,6 +5220,53 @@
                                                                                      ]
                                                                 },
                                                      "flashcards":  [
+                                                                        {
+                                                                            "id":  "man-vel-7",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Observando el diagrama de Teoría de la Vela, ¿cómo se comporta el VIENTO APARENTE respecto al viento real cuando el velero avanza?",
+                                                                            "imagen":  {
+                                                                                           "src":  "assets/diagramas/diag-12-teoria-vela.svg",
+                                                                                           "alt":  "Diagrama de viento real vs aparente y equilibrio CV vs CRL",
+                                                                                           "caption":  "Teoría de la vela · Viento aparente y equilibrio CV / CRL"
+                                                                                       },
+                                                                            "opciones":  [
+                                                                                             "Viene siempre más de proa que el viento real; es más fuerte en ceñida y más débil en popa, y es el que se usa para trimar las velas",
+                                                                                             "Viene siempre más de popa que el real y no cambia con la velocidad del barco",
+                                                                                             "Es idéntico al viento real en dirección e intensidad en todos los rumbos",
+                                                                                             "Solo existe cuando se navega en popa redonda a orejas de burro"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "El viento aparente es la resultante vectorial del viento real más el viento de marcha: siempre rola hacia proa, aumenta su intensidad al ceñir y disminuye al correr en popa."
+                                                                        },
+                                                                        {
+                                                                            "id":  "man-vel-8",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "¿Qué ocurre con el gobierno del velero cuando el Centro Vélico (CV) queda ubicado a POPA del Centro de Resistencia Lateral (CRL)?",
+                                                                            "opciones":  [
+                                                                                             "El barco se vuelve ARDIENTE (tiende a orzar llevando la proa hacia el viento)",
+                                                                                             "El barco se vuelve blando (tiende a arribar alejando la proa del viento)",
+                                                                                             "El barco navega en línea recta sin ningún esfuerzo en el timón",
+                                                                                             "El quillote deja de generar resistencia lateral"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Cuando el CV se corre hacia popa respecto al CRL (por ejemplo con mucha escora o mayor sobrecazada), el par de fuerzas empuja la popa a sotavento y hace que la proa busque el viento (orza)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "man-vel-9",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Al navegar en ceñida o al través, ¿qué fenómeno aerodinámico genera la mayor parte del empuje de la vela y qué pieza evita que el barco derive de costado?",
+                                                                            "opciones":  [
+                                                                                             "El flujo laminar que crea sustentación (depresión en la cara de sotavento) · El quillote u orza contrarresta la deriva lateral",
+                                                                                             "Únicamente el empuje directo del viento chocando desde atrás como un paracaídas · El timón evita la deriva",
+                                                                                             "El peso de la botavara sobre la carlinga · Los obenques evitan la deriva",
+                                                                                             "La presión atmosférica dentro de la cabina · La roda evita la deriva"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "En ceñida y través la vela funciona como un perfil alar (flujo laminar y sustentación por baja presión en sotavento); el quillote/orza aporta la fuerza hidrodinámica que impide el abatimiento lateral."
+                                                                        },
                                                                         {
                                                                             "id":  "man-vel-1",
                                                                             "tipo":  "multiple_choice",

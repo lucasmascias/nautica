@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img">
+  <rect width="680" height="420" rx="10" fill="#f4f8fb"/>
+    <rect x="0" y="0" width="680" height="420" rx="10" fill="#eef6fc"/>
+  <!-- Casco visto desde arriba apuntando hacia arriba -->
+  <path d="M340,48 Q438,142 426,282 L404,358 L276,358 L254,282 Q242,142 340,48 Z" fill="#ffffff" stroke="#243d66" stroke-width="3.2"/>
+  <!-- Linea de crujia -->
+  <line x1="340" y1="32" x2="340" y2="376" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8,6"/>
+  <!-- Sombreado sutil babor / estribor -->
+  <path d="M340,52 Q248,144 258,282 L278,355 L340,355 Z" fill="#fee2e2" opacity="0.45"/>
+  <path d="M340,52 Q432,144 422,282 L402,355 L340,355 Z" fill="#dcfce7" opacity="0.45"/>
+  <!-- Flecha de avance -->
+  <polygon points="340,22 331,38 349,38" fill="#243d66"/>
+  <!-- Linea de traves -->
+  <line x1="210" y1="216" x2="470" y2="216" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,4"/>  <line x1="258" y1="46" x2="336" y2="52" stroke="#243d66" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="336" cy="52" r="4" fill="#ea7019"/>
+  <circle cx="258" cy="46" r="15" fill="#ea7019" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="258" y="51.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#ffffff">1</text>  <line x1="340" y1="394" x2="340" y2="358" stroke="#243d66" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="340" cy="358" r="4" fill="#ea7019"/>
+  <circle cx="340" cy="394" r="15" fill="#ea7019" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="340" y="399.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#ffffff">2</text>  <line x1="518" y1="164" x2="388" y2="184" stroke="#243d66" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="388" cy="184" r="4" fill="#ea7019"/>
+  <circle cx="518" cy="164" r="15" fill="#ea7019" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="518" y="169.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#ffffff">3</text>  <line x1="162" y1="252" x2="292" y2="246" stroke="#243d66" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="292" cy="246" r="4" fill="#ea7019"/>
+  <circle cx="162" cy="252" r="15" fill="#ea7019" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="162" y="257.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#ffffff">4</text>  <line x1="186" y1="112" x2="338" y2="148" stroke="#243d66" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="338" cy="148" r="4" fill="#ea7019"/>
+  <circle cx="186" cy="112" r="15" fill="#ea7019" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="186" y="117.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#ffffff">5</text>  <line x1="518" y1="96" x2="404" y2="114" stroke="#243d66" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="404" cy="114" r="4" fill="#ea7019"/>
+  <circle cx="518" cy="96" r="15" fill="#ea7019" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="518" y="101.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#ffffff">6</text>  <line x1="536" y1="220" x2="434" y2="216" stroke="#243d66" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="434" cy="216" r="4" fill="#ea7019"/>
+  <circle cx="536" cy="220" r="15" fill="#ea7019" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="536" y="225.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#ffffff">7</text>  <line x1="512" y1="330" x2="412" y2="316" stroke="#243d66" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="412" cy="316" r="4" fill="#ea7019"/>
+  <circle cx="512" cy="330" r="15" fill="#ea7019" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="512" y="335.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#ffffff">8</text>
+</svg>

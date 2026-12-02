@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" role="img">
+  <defs>
+    <linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#040b1d"/><stop offset="100%" stop-color="#163469"/></linearGradient>
+  </defs>
+  <rect width="500" height="300" fill="url(#tsky)"/>
+  <!-- Mastil soporte -->
+  <rect x="236" y="212" width="28" height="80" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Cuerpo del farol tricolor (3 sectores: rojo babor, verde estribor, blanco popa) -->
+  <!-- Sector verde (frente derecha/estribor) -->
+  <path d="M250,118 L302,102 L302,202 Q278,220 250,218 Z" fill="#16a34a" stroke="#0f172a" stroke-width="2.5"/>
+  <!-- Sector rojo (frente izquierda/babor) -->
+  <path d="M250,118 L198,102 L198,202 Q222,220 250,218 Z" fill="#dc2626" stroke="#0f172a" stroke-width="2.5"/>
+  <!-- Tapa superior mostrando division de sectores (112.5 verde, 112.5 rojo, 135 blanco atras) -->
+  <ellipse cx="250" cy="102" rx="52" ry="22" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M250,102 L250,124 A52,22 0 0,0 302,102 Z" fill="#22c55e" stroke="#0f172a" stroke-width="1.8"/>
+  <path d="M250,102 L198,102 A52,22 0 0,0 250,124 Z" fill="#ef4444" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Indicadores sutiles de sectores (sin decir el nombre) -->
+  <g font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#cbd5e1" text-anchor="middle">
+    <text x="250" y="62">135°</text>
+    <text x="150" y="156">112,5°</text>
+    <text x="352" y="156">112,5°</text>
+  </g>
+</svg>
