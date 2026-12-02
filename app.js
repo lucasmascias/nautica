@@ -107,6 +107,8 @@
     btnPopoverFalladas: document.getElementById("btn-popover-falladas"),
     btnPopoverRepaso: document.getElementById("btn-popover-repaso"),
     btnPopoverSimulacro: document.getElementById("btn-popover-simulacro"),
+    btnPopoverReiniciarTodo: document.getElementById("btn-popover-reiniciar-todo"),
+    btnDropdownReiniciarTodo: document.getElementById("btn-dropdown-reiniciar-todo"),
     btnHeroContinuar: document.getElementById("btn-hero-continuar"),
     btnHeroSimulacro: document.getElementById("btn-hero-simulacro"),
     btnHeroFalladas: document.getElementById("btn-hero-falladas"),
@@ -187,7 +189,6 @@
     quizFeedbackTitulo: document.getElementById("quiz-feedback-titulo"),
     quizFeedbackTexto: document.getElementById("quiz-feedback-texto"),
     btnAnterior: document.getElementById("btn-anterior"),
-    btnReintentar: document.getElementById("btn-reintentar"),
     btnSiguiente: document.getElementById("btn-siguiente"),
     btnMezclar: document.getElementById("btn-mezclar"),
     btnReiniciar: document.getElementById("btn-reiniciar"),
@@ -409,7 +410,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=17", { cache: "no-store" });
+    const response = await fetch("datos.json?v=18", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }
@@ -1553,7 +1554,6 @@
       dom.quizMedia.hidden = true;
       dom.quizEtiquetado.hidden = true;
       dom.quizFeedback.hidden = true;
-      dom.btnReintentar.hidden = true;
       dom.quizPregunta.textContent = state.soloFalladasSub
         ? "¡Excelente! Ya no tenés preguntas falladas pendientes en este tema."
         : "Este tema no tiene preguntas asignadas a tu curso actual (podés cambiar de Timonel a Patrón desde tu perfil arriba a la derecha).";
@@ -1710,11 +1710,9 @@
       }
       dom.quizFeedbackTexto.textContent =
         preguntaActual.explicacion || preguntaActual.respuesta || "";
-      dom.btnReintentar.hidden = false;
     } else {
       dom.quizFeedback.hidden = true;
       dom.quizFeedback.classList.remove("is-correct", "is-wrong");
-      dom.btnReintentar.hidden = true;
     }
 
     dom.btnAnterior.disabled = total <= 1;
@@ -1789,19 +1787,6 @@
     renderBarraSubcategorias(cat, sub);
     renderTarjetasCategorias();
     actualizarResumenGlobal();
-  }
-
-  function reintentarPreguntaActiva() {
-    const sub = obtenerSubcategoriaActiva();
-    if (!sub) return;
-    const mazo = state.mazos.get(sub.id) || [];
-    const indice = state.indiceTarjeta.get(sub.id) || 0;
-    const pregunta = mazo[indice];
-    if (!pregunta) return;
-
-    state.respuestasSesion.delete(pregunta.id);
-    state.opcionesOrdenadas.delete(pregunta.id);
-    renderPractica(sub);
   }
 
   function sincronizarHashEstudio(usarReplace = true) {
@@ -2114,6 +2099,93 @@
     renderTarjetasCategorias();
     actualizarResumenGlobal();
     renderPractica(sub);
+  }
+
+  function reiniciarTodoElProgreso() {
+    let totalPreguntas = 0;
+    let totalDominadas = 0;
+    state.categorias.forEach((cat) => {
+      cat.subcategorias.forEach((sub) => {
+        const filtradas = obtenerFlashcardsFiltradas(sub);
+        totalPreguntas += filtradas.length;
+        totalDominadas += contarDominadasSubcategoria(sub);
+      });
+    });
+
+    const pctGlobal = totalPreguntas > 0 ? Math.round((totalDominadas / totalPreguntas) * 100) : 0;
+    const huboAvance = totalDominadas > 0 || state.falladas.size > 0 || state.respuestasSesion.size > 0;
+    const msg = huboAvance
+      ? `¿Reiniciar TODAS las preguntas de todos los temas para empezar de cero?\n\nTu avance actual es ${pctGlobal}% (${totalDominadas}/${totalPreguntas} dominadas). El puntaje anterior de cada tema con progreso quedará guardado como referencia.`
+      : "¿Reiniciar el progreso global de todas las preguntas?";
+    if (!window.confirm(msg)) return;
+
+    // Guardar referencia de puntaje anterior por cada subcategoría que tenía avance
+    const ahoraIso = new Date().toISOString();
+    state.categorias.forEach((cat) => {
+      cat.subcategorias.forEach((sub) => {
+        const filtradas = obtenerFlashcardsFiltradas(sub);
+        const tot = filtradas.length;
+        if (tot === 0) return;
+        const dom = contarDominadasSubcategoria(sub);
+        const huboResp = filtradas.some((c) => state.respuestasSesion.has(c.id));
+        if (dom > 0 || huboResp) {
+          state.prevScores.set(sub.id, {
+            pct: Math.round((dom / tot) * 100),
+            dominadas: dom,
+            total: tot,
+            fecha: ahoraIso
+          });
+        }
+      });
+    });
+    guardarPrevScores();
+
+    state.dominadas.clear();
+    state.falladas.clear();
+    state.fechasRepaso.clear();
+    state.respuestasSesion.clear();
+    state.opcionesOrdenadas.clear();
+    state.bancosOrdenados.clear();
+    state.pistasAbiertas.clear();
+    state.soloFalladasSub = false;
+
+    guardarFalladas();
+    guardarFechasRepaso();
+
+    if (window.HorizonteAuth && window.HorizonteAuth.isAuthenticated()) {
+      if (typeof window.HorizonteAuth.resetAllProgress === "function") {
+        window.HorizonteAuth.resetAllProgress();
+      }
+    } else {
+      guardarProgreso();
+    }
+
+    reconstruirMazosPorFiltro();
+    state.categorias.forEach((cat) => {
+      cat.subcategorias.forEach((sub) => {
+        state.indiceTarjeta.set(sub.id, 0);
+      });
+    });
+
+    cerrarMenusFlotantes();
+    const userDropdown = document.getElementById("user-dropdown");
+    const userMenuBtn = document.getElementById("user-menu-btn");
+    if (userDropdown && !userDropdown.hidden) {
+      userDropdown.hidden = true;
+      userMenuBtn?.setAttribute("aria-expanded", "false");
+    }
+
+    renderTarjetasCategorias();
+    actualizarResumenGlobal();
+
+    if (state.vistaActual === "estudio") {
+      const cat = obtenerCategoriaActiva();
+      const sub = obtenerSubcategoriaActiva();
+      if (cat && sub) {
+        renderBarraSubcategorias(cat, sub);
+        renderPractica(sub);
+      }
+    }
   }
 
   // ============================================================================
@@ -3002,6 +3074,12 @@
     if (dom.btnPopoverFalladas) {
       dom.btnPopoverFalladas.addEventListener("click", () => abrirEntrenamiento("falladas", true));
     }
+    if (dom.btnPopoverReiniciarTodo) {
+      dom.btnPopoverReiniciarTodo.addEventListener("click", reiniciarTodoElProgreso);
+    }
+    if (dom.btnDropdownReiniciarTodo) {
+      dom.btnDropdownReiniciarTodo.addEventListener("click", reiniciarTodoElProgreso);
+    }
 
     // Acciones rápidas del Hero
     if (dom.btnHeroSimulacro) {
@@ -3092,7 +3170,6 @@
 
     dom.btnAnterior.addEventListener("click", () => cambiarTarjeta(-1));
     dom.btnSiguiente.addEventListener("click", () => cambiarTarjeta(1));
-    dom.btnReintentar.addEventListener("click", reintentarPreguntaActiva);
     dom.btnMezclar.addEventListener("click", mezclarMazoActivo);
     dom.btnReiniciar.addEventListener("click", reiniciarSubcategoriaActiva);
     dom.btnSoloFalladas?.addEventListener("click", alternarSoloFalladasSub);
@@ -3309,11 +3386,6 @@
       if (event.key === "Enter" && yaRespondida) {
         event.preventDefault();
         cambiarTarjeta(1);
-        return;
-      }
-      if (event.key.toLowerCase() === "r" && yaRespondida) {
-        event.preventDefault();
-        reintentarPreguntaActiva();
         return;
       }
       if (pregunta.tipo === "etiquetado" || yaRespondida) return;

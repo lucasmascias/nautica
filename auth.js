@@ -826,6 +826,34 @@
     }
   }
 
+  async function resetAllProgress() {
+    if (!authState.client || !authState.user) return;
+
+    const userId = authState.user.id;
+    guardarCacheLocalUsuario(userId, new Set());
+    authState.reviewCounts.clear();
+
+    mostrarEstadoSync("Reiniciando todo el progreso en la nube...", "syncing");
+    try {
+      const { error } = await authState.client
+        .from("card_progress")
+        .delete()
+        .eq("user_id", userId);
+
+      if (error) {
+        const { error: updError } = await authState.client
+          .from("card_progress")
+          .update({ mastered: false, last_reviewed_at: new Date().toISOString() })
+          .eq("user_id", userId);
+        if (updError) throw updError;
+      }
+      mostrarEstadoSync("Progreso reiniciado y sincronizado", "ok");
+    } catch (error) {
+      console.error("Error al reiniciar todo el progreso en Supabase:", error);
+      mostrarEstadoSync("Error al sincronizar reinicio total", "error");
+    }
+  }
+
   // ---- Eventos UI ----
 
   function registrarEventosUI() {
@@ -983,6 +1011,7 @@
     loadProgress,
     setCardMastered,
     resetSubcategoryProgress,
+    resetAllProgress,
     onAuthReady: (cb) => {
       if (typeof cb !== "function") return;
       authState.listenersReady.add(cb);

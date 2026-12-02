@@ -309,6 +309,19 @@ body.modal-open {
   border-color: var(--teal-900);
 }
 
+.btn-mini-danger {
+  flex-basis: 100%;
+  color: #b91c1c;
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+
+.btn-mini-danger:hover {
+  border-color: #ef4444;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
 /* Segundo renglón del encabezado: barra de subcategorías CLARA (rompe la pared oscura) */
 .subnav-bar-wrapper {
   background-color: #fbfaf6;

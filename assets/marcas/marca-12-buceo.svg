@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img">
+  <defs>
+    <linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient>
+  </defs>
+  <rect width="460" height="252" fill="url(#msky)"/>
+  <rect y="252" width="460" height="48" fill="#1d5b9b"/>
+  <!-- Driza / palo sutil -->
+  <line x1="230" y1="20" x2="230" y2="252" stroke="#475569" stroke-width="3"/>
+    <g transform="translate(234, 72)">
+    <rect x="0" y="0" width="84" height="122" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <polygon points="84,0 176,0 140,61 176,122 84,122" fill="#1d4ed8" stroke="#0f172a" stroke-width="2.5"/>
+  </g>
+</svg>

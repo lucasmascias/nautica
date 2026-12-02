@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img">
+  <defs>
+    <linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient>
+  </defs>
+  <rect width="460" height="252" fill="url(#msky)"/>
+  <rect y="252" width="460" height="48" fill="#1d5b9b"/>
+  <!-- Driza / palo sutil -->
+  <line x1="230" y1="20" x2="230" y2="252" stroke="#475569" stroke-width="3"/>
+  <rect x="196" y="72" width="68" height="136" rx="5" fill="#0f172a"/>
+</svg>
