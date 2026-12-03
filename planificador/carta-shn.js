@@ -891,27 +891,7 @@
       ctx.stroke();
     });
 
-    // 4. Bancos (borde punteado) y Refulados (tramado diagonal magenta SHN)
-    (region.bancos_peligros || []).forEach((b) => {
-      if (!b.poligono?.length) return;
-      ctx.save();
-      ctx.beginPath();
-      b.poligono.forEach(([la, lo], i) => {
-        const [x, y] = toXY(la, lo);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
-      ctx.fillStyle = "rgba(135, 196, 232, 0.25)";
-      ctx.fill();
-      ctx.setLineDash([4, 3]);
-      ctx.strokeStyle = "#2b6cb0";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.restore();
-    });
-
-    // Patrón diagonal para refulados
+    // 4. Refulados (tramado diagonal magenta SHN, sin etiqueta de texto encima)
     const patCanvas = document.createElement("canvas");
     patCanvas.width = 8;
     patCanvas.height = 8;
@@ -927,10 +907,8 @@
       if (!r.poligono?.length) return;
       ctx.save();
       ctx.beginPath();
-      let cx = 0, cy = 0;
       r.poligono.forEach(([la, lo], i) => {
         const [x, y] = toXY(la, lo);
-        cx += x; cy += y;
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
@@ -941,14 +919,6 @@
       ctx.strokeStyle = "#9d174d";
       ctx.lineWidth = 1.2;
       ctx.stroke();
-      cx /= r.poligono.length;
-      cy /= r.poligono.length;
-      if (cx > 12 && cx < width - 12 && cy > 12 && cy < height - 12) {
-        ctx.font = "bold 8px sans-serif";
-        ctx.fillStyle = "#831843";
-        ctx.textAlign = "center";
-        ctx.fillText("REFULADO", cx, cy + 3);
-      }
       ctx.restore();
     });
 

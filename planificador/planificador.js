@@ -4,18 +4,15 @@
   const REGION_BASE_PATH = "planificador/regiones/rdp-montevideo";
 
   const CAPAS_DEFAULT = {
-    batimetria: true,
-    isobatas: true,
     sondas: true,
     calidad_fondo: true,
     boyas_laterales: true,
     boyas_especiales: true,
     faros: true,
-    bancos: true,
     refulados: true,
     pecios: true,
-    canales: true,
-    cables_fondeaderos: true,
+    canales: false,
+    cables_fondeaderos: false,
     corrientes_carta: true,
     viento_carta: false,
     grilla: false,
@@ -1496,7 +1493,7 @@
     if (tipo === "shn" && window.HorizonteCartaSHN) {
       state.baseLayerActiva = window.HorizonteCartaSHN.crearCapaCartaSHN(state.region, () => ({
         modoNoche: state.modoNoche,
-        batimetria: state.capasVisibles.batimetria
+        batimetria: true
       }));
     } else if (tipo === "sat") {
       state.baseLayerActiva = window.L.tileLayer(
@@ -2096,41 +2093,7 @@
     const E = window.HorizonteEstima;
     const SHN = window.HorizonteCartaSHN;
 
-    // 1. Bancos y bajos fondos (estilo contorno SHN, sutil porque la batimetría ya los tiñe)
-    const gBancos = state.gruposMapa.bancos;
-    gBancos.clearLayers();
-    (state.region.bancos_peligros || []).forEach((b) => {
-      const esMuyPlayo = b.sonda_prs_m <= 1.2;
-      const poly = L.polygon(b.poligono, {
-        color: esMuyPlayo ? "#b91c1c" : "#1d6fa5",
-        weight: 1.25,
-        dashArray: "4 3",
-        fillColor: esMuyPlayo ? "#fca5a5" : "#7dd3fc",
-        fillOpacity: esMuyPlayo ? 0.22 : 0.12
-      });
-      vincularPanelInfo(poly, {
-        preview: () => ({
-          titulo: b.nombre,
-          subtitulo: "Banco / Bajo fondo · SHN",
-          html: `<div class="plan-insp-grid">
-            <div class="plan-insp-kv"><span>Sonda PRS</span><strong>${b.sonda_prs_m.toFixed(1)} m</strong></div>
-            <div class="plan-insp-kv"><span>Fondo</span><strong>${esc(b.fondo)}</strong></div>
-          </div>`
-        }),
-        detalle: () => ({
-          titulo: b.nombre,
-          subtitulo: "Banco / Bajo fondo · Carta SHN",
-          html: `<div class="plan-insp-grid">
-            <div class="plan-insp-kv"><span>Sonda ref. PRS</span><strong>${b.sonda_prs_m.toFixed(1)} m</strong></div>
-            <div class="plan-insp-kv"><span>Calidad de fondo</span><strong>${esc(b.fondo)}</strong></div>
-          </div>
-          <div class="plan-insp-warn">${esc(b.descripcion)}</div>`
-        })
-      });
-      poly.addTo(gBancos);
-    });
-
-    // 1b. REFULADOS DE LOS CANALES (Zonas de depósito de dragado — simbología SHN magenta/borgoña)
+    // 1. REFULADOS DE LOS CANALES (Zonas de depósito de dragado — simbología SHN magenta/borgoña sin texto encima)
     const gRef = state.gruposMapa.refulados;
     if (gRef) {
       gRef.clearLayers();
@@ -2164,21 +2127,6 @@
           })
         });
         poly.addTo(gRef);
-
-        // Etiqueta discreta "REFULADO" en el centroide del polígono
-        if (r.poligono?.length) {
-          const cLat = r.poligono.reduce((a, p) => a + p[0], 0) / r.poligono.length;
-          const cLon = r.poligono.reduce((a, p) => a + p[1], 0) / r.poligono.length;
-          L.marker([cLat, cLon], {
-            interactive: false,
-            icon: L.divIcon({
-              className: "",
-              html: `<div class="shn-refulado-label">REFULADO</div>`,
-              iconSize: [58, 14],
-              iconAnchor: [29, 7]
-            })
-          }).addTo(gRef);
-        }
       });
     }
 
@@ -2286,33 +2234,7 @@
       });
     }
 
-    // 3. Isobatas / Veriles vectoriales
-    const gIso = state.gruposMapa.isobatas;
-    gIso.clearLayers();
-    const coloresIso = { 1: "#c2410c", 2: "#2563eb", 3: "#0284c7", 5: "#1d4ed8", 10: "#1e3a8a" };
-    (state.region.isobatas || []).forEach((iso) => {
-      const col = coloresIso[iso.profundidad_m] || "#2563eb";
-      const line = L.polyline(iso.coords, {
-        color: col,
-        weight: 1.35,
-        opacity: 0.62
-      });
-      vincularPanelInfo(line, {
-        preview: () => ({
-          titulo: `Veril / Isobata ${iso.profundidad_m} m`,
-          subtitulo: "Profundidad referida al PRS",
-          html: `<div>${esc(iso.nombre)}</div>`
-        }),
-        detalle: () => ({
-          titulo: `Veril / Isobata ${iso.profundidad_m} m (PRS)`,
-          subtitulo: iso.nombre,
-          html: `<div>Curva de igual profundidad al Plano de Reducción de Sondajes (0 de carta). Sumale la altura de marea del día para obtener la profundidad real.</div>`
-        })
-      });
-      line.addTo(gIso);
-    });
-
-    // 4 y 5. Sondas SHN, calidad de fondo y etiquetas (progresivas por zoom)
+    // 3 y 4. Sondas SHN, calidad de fondo y etiquetas (progresivas por zoom)
     renderSondasFondosYEtiquetasPorZoom();
 
     // 6. Señales vectoriales interactivas con simbología INT-1 / IALA-B y densidad progresiva limpia por zoom (sin burbujas)
@@ -2552,8 +2474,6 @@
       {
         titulo: "Batimetría y Fondo (H-118)",
         items: [
-          ["batimetria", "Colores batimétricos y veriles SHN"],
-          ["isobatas", "Líneas de isobatas interactivas (1–10 m)"],
           ["sondas", "Sondas puntuales SHN (metros PRS)"],
           ["calidad_fondo", "Calidad de fondo (F, A, T, R, AF...)"]
         ]
@@ -2570,7 +2490,6 @@
         titulo: "Zonas, Refulados y Peligros",
         items: [
           ["refulados", "Refulados de canales (depósitos dragado)"],
-          ["bancos", "Bancos y bajos fondos"],
           ["pecios", "Cascos a pique y rocas"],
           ["canales", "Canales dragados y pasos"],
           ["cables_fondeaderos", "Cables submarinos, emisarios y fondeaderos"]
@@ -2624,12 +2543,6 @@
 
   function toggleCapa(key, visible) {
     state.capasVisibles[key] = visible;
-    if (key === "batimetria") {
-      if (state.baseLayerActiva && state.baseLayerActiva.redraw) {
-        state.baseLayerActiva.redraw();
-      }
-      return;
-    }
     const grupo = state.gruposMapa[key];
     if (!grupo || !state.map) return;
     if (visible) {
