@@ -2347,23 +2347,27 @@
       });
 
       if (sn.capa === "boyas_laterales") {
-        // Densidad progresiva estilo ECDIS/Navionics: en zoom amplio muestra boyas espaciadas; al acercar aparecen todas
-        const cercaLow = visiblesLowCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 2.2);
-        let minZoom = 8.0;
-        if (!cercaLow) {
-          visiblesLowCoords.push({ lat: sn.lat, lon: sn.lon });
-          visiblesMidCoords.push({ lat: sn.lat, lon: sn.lon });
-          minZoom = 8.0;
+        // Densidad progresiva estilo ECDIS/Navionics; las boyas UNEN oficiales (Costanero/Olivos/Núñez) aparecen completas al acercar a Zona Norte
+        if (sn.es_unen) {
+          state.boyasLateralesPool.push({ marker, minZoom: 9.8, added: false });
         } else {
-          const cercaMid = visiblesMidCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 0.85);
-          if (!cercaMid) {
+          const cercaLow = visiblesLowCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 2.2);
+          let minZoom = 8.0;
+          if (!cercaLow) {
+            visiblesLowCoords.push({ lat: sn.lat, lon: sn.lon });
             visiblesMidCoords.push({ lat: sn.lat, lon: sn.lon });
-            minZoom = 10.2;
+            minZoom = 8.0;
           } else {
-            minZoom = 11.2;
+            const cercaMid = visiblesMidCoords.some((p) => E.distanciaMN(sn.lat, sn.lon, p.lat, p.lon) < 0.85);
+            if (!cercaMid) {
+              visiblesMidCoords.push({ lat: sn.lat, lon: sn.lon });
+              minZoom = 10.2;
+            } else {
+              minZoom = 11.2;
+            }
           }
+          state.boyasLateralesPool.push({ marker, minZoom, added: false });
         }
-        state.boyasLateralesPool.push({ marker, minZoom, added: false });
       } else {
         marker.addTo(grupo);
       }
@@ -5104,8 +5108,8 @@
 
       try {
         const [regResp, senResp, marResp] = await Promise.all([
-          fetch(`${REGION_BASE_PATH}/region.json?v=5`),
-          fetch(`${REGION_BASE_PATH}/senales.json?v=2`),
+          fetch(`${REGION_BASE_PATH}/region.json?v=6`),
+          fetch(`${REGION_BASE_PATH}/senales.json?v=3`),
           fetch(`${REGION_BASE_PATH}/mareas-2026.json?v=2`)
         ]);
         state.region = await regResp.json();

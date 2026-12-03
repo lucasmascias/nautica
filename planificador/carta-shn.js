@@ -618,7 +618,13 @@
       let topSvg = "";
       let mastCol = "#0f172a";
       if (tipo.includes("lateral")) {
-        if (color.includes("red") && !color.includes("green")) {
+        if (color.includes("red") && color.includes("green")) {
+          const prefPort = cat === "preferred_channel_port" || color.startsWith("red");
+          mastCol = prefPort ? "#dc2626" : "#16a34a";
+          topSvg = prefPort
+            ? `<polygon points="14,4.5 17.8,10.5 10.2,10.5" fill="#dc2626" stroke="#0f172a" stroke-width="0.9"/><rect x="11.5" y="7.8" width="5" height="1.6" fill="#16a34a"/>`
+            : `<rect x="10.6" y="5" width="6.8" height="5.5" fill="#16a34a" stroke="#0f172a" stroke-width="0.9"/><rect x="10.8" y="7" width="6.4" height="1.7" fill="#dc2626"/>`;
+        } else if (color.includes("red")) {
           mastCol = "#dc2626";
           topSvg = `<polygon points="14,4.5 17.8,10.5 10.2,10.5" fill="#dc2626" stroke="#0f172a" stroke-width="0.9"/>`;
         } else {
@@ -631,7 +637,15 @@
         mastCol = "#dc2626";
         topSvg = `<circle cx="14" cy="7.5" r="3" fill="#dc2626" stroke="#fff" stroke-width="0.8"/>`;
       } else if (tipo.includes("cardinal")) {
-        topSvg = `<polygon points="14,3.5 16.8,7.2 11.2,7.2" fill="#0f172a"/><polygon points="14,7.8 16.8,11.2 11.2,11.2" fill="#facc15" stroke="#0f172a" stroke-width="0.8"/>`;
+        if (cat === "south") {
+          topSvg = `<polygon points="11.2,3.5 16.8,3.5 14,7.1" fill="#0f172a"/><polygon points="11.2,7.6 16.8,7.6 14,11.2" fill="#facc15" stroke="#0f172a" stroke-width="0.7"/>`;
+        } else if (cat === "east") {
+          topSvg = `<polygon points="14,3.2 16.8,6.8 11.2,6.8" fill="#0f172a"/><polygon points="11.2,7.5 16.8,7.5 14,11.1" fill="#facc15" stroke="#0f172a" stroke-width="0.7"/>`;
+        } else if (cat === "west") {
+          topSvg = `<polygon points="11.2,3.4 16.8,3.4 14,6.9" fill="#0f172a"/><polygon points="14,7.4 16.8,11 11.2,11" fill="#facc15" stroke="#0f172a" stroke-width="0.7"/>`;
+        } else {
+          topSvg = `<polygon points="14,3.5 16.8,7.2 11.2,7.2" fill="#0f172a"/><polygon points="14,7.8 16.8,11.2 11.2,11.2" fill="#facc15" stroke="#0f172a" stroke-width="0.8"/>`;
+        }
       } else {
         mastCol = "#ca8a04";
         topSvg = `<line x1="11.2" y1="5.2" x2="16.8" y2="10.8" stroke="#eab308" stroke-width="2.1"/><line x1="16.8" y1="5.2" x2="11.2" y2="10.8" stroke="#eab308" stroke-width="2.1"/>`;
@@ -698,7 +712,19 @@
           <line x1="11" y1="5.6" x2="15" y2="9.4" stroke="#ca8a04" stroke-width="1.7"/>
           <line x1="15" y1="5.6" x2="11" y2="9.4" stroke="#ca8a04" stroke-width="1.7"/>
         </g>`;
-    } else if (color.includes("red") && !color.includes("green")) {
+    } else if (color.includes("red") && color.includes("green")) {
+      // Bifurcación IALA-B: Rojo-Verde-Rojo (canal principal babor) o Verde-Rojo-Verde (canal principal estribor)
+      const prefPort = cat === "preferred_channel_port" || color.startsWith("red");
+      bodySvg = prefPort
+        ? `<g transform="rotate(16 13 18)">
+            <polygon points="8.6,18 13,8.5 17.4,18" fill="#dc2626" stroke="#0f172a" stroke-width="0.95"/>
+            <rect x="10.1" y="13.2" width="5.8" height="2.4" fill="#16a34a"/>
+          </g>`
+        : `<g transform="rotate(16 13 18)">
+            <rect x="9.3" y="9.8" width="7.4" height="8.2" rx="0.8" fill="#16a34a" stroke="#0f172a" stroke-width="0.95"/>
+            <rect x="9.5" y="12.7" width="7" height="2.5" fill="#dc2626"/>
+          </g>`;
+    } else if (color.includes("red")) {
       // Lateral Estribor IALA-B: boya cónica roja inclinada (estilo H-5000)
       bodySvg = `
         <g transform="rotate(16 13 18)">

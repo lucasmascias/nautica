@@ -2236,11 +2236,11 @@
       { src: LEAFLET_JS, sri: LEAFLET_JS_SRI },
       { src: "planificador/estima.js?v=5" },
       { src: "planificador/ruteo.js?v=5" },
-      { src: "planificador/carta-shn.js?v=7" },
+      { src: "planificador/carta-shn.js?v=8" },
       { src: "planificador/meteo.js?v=5" },
       { src: "planificador/storage.js?v=2" },
       { src: "planificador/exportador.js?v=7" },
-      { src: "planificador/planificador.js?v=18" }
+      { src: "planificador/planificador.js?v=19" }
     ];
 
     const jsPromise = scripts.reduce(
