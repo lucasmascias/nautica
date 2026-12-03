@@ -21,6 +21,9 @@
 
   let bathyGrid = null; // Float32Array(rows * cols)
   let bathyRegionId = null;
+  let islasCostaBB = [];
+  let islaMaskCanvas = null;
+  let islaMaskCtx = null;
 
   function puntoEnPoligono(lat, lon, poly) {
     let inside = false;
@@ -83,6 +86,7 @@
 
     const bancosBB = prepararPolis(bancos);
     const refBB = prepararPolis(refulados);
+    islasCostaBB = prepararPolis(region.islas_costa || []);
 
     for (let r = 0; r < rows; r++) {
       const lat = latMin + (r / (rows - 1)) * (latMax - latMin);
@@ -347,6 +351,58 @@
       }
     } else {
       waterMask.fill(1);
+    }
+
+    // 1b. Superponer islas reales de region.islas_costa (Esri Light Gray omite San Gabriel, Farallón, López, Hornos, Flores, etc.)
+    if (islasCostaBB.length > 0) {
+      const tileLatMin = lats[h - 1] - 0.002;
+      const tileLatMax = lats[0] + 0.002;
+      const tileLonMin = lons[0] - 0.002;
+      const tileLonMax = lons[w - 1] + 0.002;
+      const islasEnTile = [];
+      for (let k = 0; k < islasCostaBB.length; k++) {
+        const bb = islasCostaBB[k];
+        if (bb.maxLat >= tileLatMin && bb.minLat <= tileLatMax && bb.maxLon >= tileLonMin && bb.minLon <= tileLonMax) {
+          islasEnTile.push(bb);
+        }
+      }
+      if (islasEnTile.length > 0) {
+        if (!islaMaskCanvas || islaMaskCanvas.width !== w || islaMaskCanvas.height !== h) {
+          islaMaskCanvas = document.createElement("canvas");
+          islaMaskCanvas.width = w;
+          islaMaskCanvas.height = h;
+          islaMaskCtx = islaMaskCanvas.getContext("2d", { willReadFrequently: true });
+        }
+        islaMaskCtx.clearRect(0, 0, w, h);
+        islaMaskCtx.fillStyle = "#ffffff";
+        islaMaskCtx.strokeStyle = "#ffffff";
+        islaMaskCtx.lineWidth = 1.0;
+        for (let k = 0; k < islasEnTile.length; k++) {
+          const poly = islasEnTile[k].item.poligono;
+          if (!poly || poly.length < 3) continue;
+          islaMaskCtx.beginPath();
+          for (let j = 0; j < poly.length; j++) {
+            const la = poly[j][0];
+            const lo = poly[j][1];
+            const px = (((lo + 180) / 360) * n - coords.x) * w;
+            const rad = la * DEG2RAD;
+            const ty = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n;
+            const py = (ty - coords.y) * h;
+            if (j === 0) islaMaskCtx.moveTo(px, py);
+            else islaMaskCtx.lineTo(px, py);
+          }
+          islaMaskCtx.closePath();
+          islaMaskCtx.fill();
+          islaMaskCtx.stroke();
+        }
+        const mData = islaMaskCtx.getImageData(0, 0, w, h).data;
+        for (let p = 0, i = 0; p < waterMask.length; p++, i += 4) {
+          if (mData[i + 3] >= 96) {
+            waterMask[p] = 0;
+            data[i] = 242;
+          }
+        }
+      }
     }
 
     // 2. Calcular banda batimétrica con submuestreo 2×2 (4× más rápido; costa sigue pixel-perfect 1×1)
@@ -875,10 +931,12 @@
     ctx.scale(dpr, dpr);
 
     // 3. Dibujar polígonos de tierra e islas (pergamino SHN + costa sepia)
-    (region.tierras_exclusion || []).forEach((t) => {
-      if (!t.poligono?.length) return;
+    const tieneIslasReales = Array.isArray(region.islas_costa) && region.islas_costa.length > 0;
+    const omitirCajasIslas = new Set(["isla_farallon_tierra", "isla_san_gabriel_tierra", "islas_lopez_tierra"]);
+    const dibujarPoligonoTierra = (poly) => {
+      if (!poly?.length) return;
       ctx.beginPath();
-      t.poligono.forEach(([la, lo], i) => {
+      poly.forEach(([la, lo], i) => {
         const [x, y] = toXY(la, lo);
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
@@ -889,7 +947,14 @@
       ctx.strokeStyle = "#6c5c3e";
       ctx.lineWidth = 1.4;
       ctx.stroke();
+    };
+    (region.tierras_exclusion || []).forEach((t) => {
+      if (tieneIslasReales && omitirCajasIslas.has(t.id)) return;
+      dibujarPoligonoTierra(t.poligono);
     });
+    if (tieneIslasReales) {
+      region.islas_costa.forEach((isl) => dibujarPoligonoTierra(isl.poligono));
+    }
 
     // 4. Refulados (tramado diagonal magenta SHN, sin etiqueta de texto encima)
     const patCanvas = document.createElement("canvas");

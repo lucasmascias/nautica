@@ -5021,7 +5021,7 @@
 
       try {
         const [regResp, senResp, marResp] = await Promise.all([
-          fetch(`${REGION_BASE_PATH}/region.json?v=6`),
+          fetch(`${REGION_BASE_PATH}/region.json?v=7`),
           fetch(`${REGION_BASE_PATH}/senales.json?v=3`),
           fetch(`${REGION_BASE_PATH}/mareas-2026.json?v=2`)
         ]);
