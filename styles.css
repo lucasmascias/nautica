@@ -3819,6 +3819,531 @@ main {
   display: block;
 }
 
+/* Buscador libre, barra oficial, estaciones 24 h, Windguru, comparador 5 modelos y Go/No-Go */
+.meteo15-search-wrap {
+  position: relative;
+  min-width: 210px;
+  max-width: 280px;
+  flex: 1 1 210px;
+}
+
+.meteo15-search-input {
+  width: 100%;
+  padding: 0.44rem 0.72rem;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--deep-lake);
+  font-size: 0.84rem;
+  font-family: inherit;
+}
+
+.meteo15-search-input:focus {
+  outline: none;
+  border-color: var(--teal-600);
+}
+
+.meteo15-search-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(10, 32, 48, 0.16);
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.meteo15-search-item {
+  border: 0;
+  border-bottom: 1px solid #edf2f6;
+  background: transparent;
+  text-align: left;
+  padding: 0.52rem 0.72rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meteo15-search-item:hover {
+  background: var(--teal-50);
+}
+
+.meteo15-search-item strong {
+  font-size: 0.83rem;
+  color: var(--deep-lake);
+}
+
+.meteo15-search-item span {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.meteo15-official-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem 0.55rem;
+  font-size: 0.76rem;
+  padding: 0.5rem 0.85rem;
+  background: #f5f9fb;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.meteo15-official-lbl {
+  font-weight: 800;
+  color: var(--deep-lake);
+}
+
+.meteo15-official-link {
+  color: var(--teal-700);
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--white);
+  border: 1px solid #cde0e5;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  transition: all 0.14s ease;
+}
+
+.meteo15-official-link:hover {
+  background: var(--teal-700);
+  color: var(--white);
+  border-color: var(--teal-700);
+}
+
+.meteo15-smn-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.82rem;
+  color: #7f1d1d;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.65rem;
+  align-items: center;
+}
+
+.meteo15-smn-banner a {
+  color: #991b1b;
+  font-weight: 800;
+  margin-left: auto;
+}
+
+.meteo15-live-card {
+  border-top: 3px solid var(--teal-600);
+}
+
+.meteo15-st-group {
+  margin-bottom: 0.55rem;
+}
+
+.meteo15-st-label {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.32rem;
+}
+
+.meteo15-st-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.meteo15-st-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  border: 1px solid var(--border);
+  background: #f8fbfc;
+  color: var(--deep-lake);
+  border-radius: 8px;
+  padding: 0.32rem 0.62rem;
+  font-size: 0.77rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.meteo15-st-chip:hover {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+}
+
+.meteo15-st-chip.is-active {
+  background: var(--deep-lake);
+  border-color: var(--deep-lake);
+  color: var(--white);
+}
+
+.meteo15-st-chip strong {
+  font-weight: 800;
+}
+
+.st-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.st-dot-wind {
+  background: #0f766e;
+}
+
+.st-dot-tide {
+  background: #2563eb;
+}
+
+.meteo15-st-chip.is-active .st-dot-wind {
+  background: #5eead4;
+}
+
+.meteo15-st-chip.is-active .st-dot-tide {
+  background: #93c5fd;
+}
+
+.meteo15-live-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.meteo15-live-kpi {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meteo15-live-kpi.is-warn {
+  background: #fff7ed;
+  border-color: #fdba74;
+}
+
+.meteo15-live-kpi .kpi-lbl {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.meteo15-live-kpi .kpi-val {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--deep-lake);
+}
+
+.meteo15-live-kpi .kpi-val small {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #c2410c;
+}
+
+.meteo15-live-kpi .kpi-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.meteo15-taf-box {
+  margin-top: 0.55rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.45rem 0.7rem;
+}
+
+.meteo15-taf-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--deep-lake);
+}
+
+.meteo15-taf-box code {
+  font-size: 0.73rem;
+  word-break: break-word;
+}
+
+.meteo15-calib-strip {
+  margin-top: 0.78rem;
+  padding-top: 0.72rem;
+  border-top: 1px solid #e2ecf0;
+}
+
+.meteo15-calib-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  color: var(--deep-lake);
+  margin-bottom: 0.48rem;
+}
+
+.meteo15-calib-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.meteo15-calib-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  color: var(--deep-lake);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.meteo15-calib-pill.is-winner {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.meteo15-calib-pill.is-selected {
+  outline: 2px solid var(--teal-600);
+}
+
+.meteo15-calib-pill small {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.meteo15-live-empty {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.meteo15-windguru-frame-wrap {
+  width: 100%;
+  height: 410px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.meteo15-subbar {
+  margin-bottom: 0.65rem;
+}
+
+.conf-sol {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.meteo15-wg-table thead th.wg-hour-head.is-night-col {
+  background: #dbe6ef;
+  color: #1e3a5f;
+}
+
+.meteo15-wg-table td.is-night-cell {
+  box-shadow: inset 0 0 0 999px rgba(15, 41, 66, 0.055);
+}
+
+.wg-range {
+  font-weight: 600;
+  font-size: 0.64rem;
+  color: #334e68;
+}
+
+.wg-acuerdo-cell {
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.wg-acuerdo-cell.ac-alto {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.wg-acuerdo-cell.ac-medio {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.wg-acuerdo-cell.ac-divergencia {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.wg-acuerdo-cell.ac-unico {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.mod-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.cmp-cell-na {
+  color: #94a3b8;
+  background: #f8fafc;
+}
+
+.cmp-cell-val {
+  font-size: 0.76rem;
+  line-height: 1.1;
+}
+
+.cmp-cell-val small {
+  font-size: 0.66rem;
+  opacity: 0.8;
+}
+
+.cmp-cell-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: #334e68;
+}
+
+.cmp-spread-cell.is-ok {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.cmp-spread-cell.is-med {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.cmp-spread-cell.is-div {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.meteo15-win-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--deep-lake);
+}
+
+.meteo15-win-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.meteo15-win-controls input[type="number"] {
+  width: 58px;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-weight: 700;
+  color: var(--deep-lake);
+}
+
+.meteo15-win-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.72rem;
+}
+
+.meteo15-win-card {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.8rem 0.92rem;
+  background: var(--white);
+}
+
+.meteo15-win-card.is-top-win {
+  border-color: #16a34a;
+  background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.12);
+}
+
+.meteo15-win-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--deep-lake);
+}
+
+.win-top-badge {
+  display: inline-block;
+  background: #16a34a;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-right: 5px;
+}
+
+.win-score-pill {
+  background: var(--deep-lake);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.meteo15-win-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--text-main);
+}
+
+.win-calm-note {
+  margin-top: 0.42rem;
+  font-size: 0.73rem;
+  color: #9a3412;
+  font-weight: 600;
+}
+
 /* Análisis didáctico completo */
 .meteo15-tramos-grid {
   display: grid;
@@ -3879,6 +4404,24 @@ main {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.35rem;
+}
+
+.meteo15-phenom-head-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.meteo15-phenom-time {
+  display: inline-block;
+  background: var(--deep-lake);
+  color: var(--white);
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .meteo15-phenom-top strong {

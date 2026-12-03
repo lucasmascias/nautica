@@ -204,10 +204,13 @@
     const corriente = corrientePre || obtenerCorriente(nodo.lat, nodo.lon, nodo.tiempo);
     const angMin = Number(velero.angulo_cenida_deg || 40);
     const umbral = Number(velero.umbral_motor_kt || 5.0);
-    // Histéresis (+0.8 kt para izar velas al salir de motor)
+    // Evaluar motor auxiliar por RACHA (no por base), con histéresis +0.8 kt al volver a vela
+    const rachaEfectiva = Number.isFinite(Number(viento.gusts))
+      ? Math.max(Number(viento.kt || 0), Number(viento.gusts))
+      : Number(viento.kt || 0);
     const usaMotor = Boolean(
       velero.usar_motor_bajo_viento &&
-      (nodo.usaMotor ? viento.kt < umbral + 0.8 : viento.kt < umbral)
+      (nodo.usaMotor ? rachaEfectiva < umbral + 0.8 : rachaEfectiva < umbral)
     );
 
     const twaConSigno = E.diferenciaAngularConSigno(viento.dir, rumboProa);
@@ -385,7 +388,10 @@
       costoH: 0,
       amura: null,
       rumboProa: null,
-      usaMotor: Boolean(velero.usar_motor_bajo_viento && wIni.kt < Number(velero.umbral_motor_kt || 5.0)),
+      usaMotor: Boolean(
+        velero.usar_motor_bajo_viento &&
+        (Number.isFinite(Number(wIni.gusts)) ? Math.max(Number(wIni.kt || 0), Number(wIni.gusts)) : Number(wIni.kt || 0)) < Number(velero.umbral_motor_kt || 5.0)
+      ),
       vientoDir: wIni.dir,
       vientoKt: wIni.kt,
       corrEstado: cIni?.estado || "estoa",

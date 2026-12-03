@@ -64,6 +64,8 @@
     fechaZarpada: null,
     ajusteMareaMeteoM: 0,
     meteogramaAbierto: false,
+    modeloMeteo: "consenso", // "consenso" | "conservador" | "ecmwf" | "gfs" | "icon" | "gem" | "metno"
+    liveInaSugerencia: null,
     pronosticoCache: null,
     pronosticoAviso: "",
     serieMeteoActual: [],
@@ -85,6 +87,7 @@
     compareLayer: null,
     compareOverlay: null,
     compareResultados: [],
+    compareOptimoRefinado: null,
     compareRango: "dia_2h",
     hoverTrackLayer: null,
     directLineLayer: null,
@@ -168,9 +171,38 @@
     return d;
   }
 
-  // ---- Pronóstico real horario multi-zona (San Isidro / Colonia / Montevideo) vía HorizonteMeteo ----
+  // ---- Pronóstico real horario multi-zona y multi-modelo (5 fuentes) vía HorizonteMeteo ----
+  async function cargarSugerenciaInaEnVivo() {
+    const C = window.HorizonteMeteoCore;
+    if (!C || typeof C.fetchEstacionesEnVivo !== "function") return;
+    try {
+      const refPt = state.waypoints[0] || { lat: -34.48, lon: -58.44 };
+      const live = await C.fetchEstacionesEnVivo(refPt.lat, refPt.lon, false);
+      const ina = (live?.estacionesIna || []).filter((e) => e.disponible && e.actual && e.desvioMeteo_m !== null);
+      if (!ina.length) return;
+      const st = ina[0];
+      const clamped = Number(Math.max(-1.2, Math.min(1.8, st.desvioMeteo_m)).toFixed(1));
+      state.liveInaSugerencia = {
+        estacion: st.nombre,
+        alturaReal_m: st.actual.altura_m,
+        mareaAstro_m: st.mareaAstro_m,
+        desvioReal_m: st.desvioMeteo_m,
+        ajusteSlider_m: clamped,
+        tendencia: st.actual.tendencia,
+        ms: st.actual.ms
+      };
+      if (state.curvaMareaAbierta) actualizarPillYCurvaMareas();
+      if (state.meteogramaAbierto) actualizarPillYMeteograma();
+    } catch {
+      // silencioso si no hay conexión a estaciones en vivo
+    }
+  }
+
   async function obtenerPronosticoReal() {
     const now = Date.now();
+    if (!state.liveInaSugerencia) {
+      cargarSugerenciaInaEnVivo();
+    }
     if (state.pronosticoCache && state.pronosticoCache.zonas?.length && now - state.pronosticoCache.fetchedAt < 20 * 60000) {
       return state.pronosticoCache;
     }
@@ -190,7 +222,8 @@
         fecha,
         state.modo,
         state.ficticio,
-        state.fechaZarpada
+        state.fechaZarpada,
+        state.modeloMeteo
       );
       if (m.fueraRango && state.modo !== "ficticio") {
         state.pronosticoAviso = "La fecha elegida supera los 14 días del pronóstico horario real. Usá una fecha dentro de los próximos 14 días o pasá a Escenario ficticio.";
@@ -301,9 +334,9 @@
                 </svg>
               </div>
               <div class="plan-hud-meta">
-                <span class="plan-hud-label">Viento real</span>
+                <span class="plan-hud-label">Viento</span>
                 <span id="plan-hud-wind-val" class="plan-hud-value">—</span>
-                <span id="plan-hud-wind-sub" class="plan-hud-sub">Desde —</span>
+                <span id="plan-hud-wind-sub" class="plan-hud-sub">Rachas —</span>
               </div>
             </div>
 
@@ -432,6 +465,7 @@
               <button id="plan-tide-close" type="button" class="plan-btn plan-btn-outline plan-btn-sm">Ocultar</button>
             </div>
           </div>
+          <div id="plan-tide-ina-banner" class="plan-tide-ina-banner" hidden></div>
           <div id="plan-tide-svg-wrap" class="plan-tide-svg-wrap"></div>
           <div id="plan-tide-extremos" class="plan-tide-extremos"></div>
         </div>
@@ -440,19 +474,32 @@
         <div id="plan-meteo-drawer" class="plan-tide-drawer" hidden>
           <div class="plan-tide-drawer-head">
             <div>
-              <strong id="plan-meteo-title">Meteograma Náutico · Evolución del Viento y Presión</strong>
+              <strong id="plan-meteo-title">Meteograma Náutico · Cross-Check 5 Modelos</strong>
               <span id="plan-meteo-subtitle" style="font-size:0.77rem;color:#4b5d75;margin-left:8px;"></span>
             </div>
             <div class="plan-tide-controls">
+              <label style="font-size:0.76rem;">
+                Escenario:
+                <select id="plan-meteo-model-select" class="plan-meteo-model-select">
+                  <option value="consenso">Consenso (5 modelos)</option>
+                  <option value="conservador">Conservador (Peor modelo)</option>
+                  <option value="ecmwf">ECMWF IFS (Windy)</option>
+                  <option value="gfs">NOAA GFS (Windguru)</option>
+                  <option value="icon">DWD ICON</option>
+                  <option value="gem">CMC GEM</option>
+                  <option value="metno">MET Norway</option>
+                </select>
+              </label>
               <button id="plan-meteo-close" type="button" class="plan-btn plan-btn-outline plan-btn-sm">Ocultar</button>
             </div>
           </div>
           <div id="plan-meteo-alerts" class="plan-meteo-alerts"></div>
           <div class="plan-meteo-legend">
-            <span style="color:#0284c7;font-weight:700;">&#9473; Viento sostenido (kt)</span>
+            <span style="color:#0284c7;font-weight:700;">&#9473; Viento (kt)</span>
+            <span style="color:#0369a1;">&#9644; Banda = rango 5 modelos</span>
             <span style="color:#ea580c;font-weight:700;">&#9477; Ráfagas (kt)</span>
             <span style="color:#7c3aed;font-weight:700;">&#9473; Presión MSL (hPa)</span>
-            <span style="color:#9a3412;">&#9632; Zona sombreada = ventana de tu travesía</span>
+            <span style="color:#9a3412;">&#9632; Naranja = travesía</span>
           </div>
           <div id="plan-meteo-svg-wrap" class="plan-tide-svg-wrap"></div>
           <div id="plan-meteo-wg-wrap"></div>
@@ -607,7 +654,7 @@
             <button type="button" class="btn-icon-close" data-close-modal="plan-modal-compare">&times;</button>
           </div>
           <div class="plan-cmp-toolbar">
-            <div class="plan-field" style="min-width:240px;">
+            <div class="plan-field" style="min-width:220px;">
               <label for="plan-cmp-rango">Ventanas a evaluar</label>
               <select id="plan-cmp-rango">
                 <option value="dia_2h">Día elegido cada 2 h (06:00 a 20:00)</option>
@@ -615,8 +662,20 @@
                 <option value="48h_3h">Día elegido + día siguiente cada 3 h</option>
               </select>
             </div>
+            <div class="plan-field" style="min-width:205px;">
+              <label for="plan-cmp-modelo">Criterio meteorológico</label>
+              <select id="plan-cmp-modelo">
+                <option value="consenso">Consenso (5 modelos)</option>
+                <option value="conservador">Conservador (Peor modelo)</option>
+                <option value="ecmwf">ECMWF IFS (Windy)</option>
+                <option value="gfs">NOAA GFS (Windguru)</option>
+                <option value="icon">DWD ICON</option>
+                <option value="gem">CMC GEM</option>
+                <option value="metno">MET Norway</option>
+              </select>
+            </div>
             <div class="plan-controls-cta">
-              <button id="plan-cmp-recalc" type="button" class="plan-btn plan-btn-primary plan-btn-sm">Recalcular ventanas</button>
+              <button id="plan-cmp-recalc" type="button" class="plan-btn plan-btn-primary plan-btn-sm">Buscar horario óptimo</button>
               <button id="plan-cmp-clear-overlay" type="button" class="plan-btn plan-btn-outline plan-btn-sm" hidden>Quitar superposición azul</button>
             </div>
           </div>
@@ -2944,23 +3003,41 @@
     const currVal = document.getElementById("plan-hud-curr-val");
     const currSub = document.getElementById("plan-hud-curr-sub");
 
-    const rachaTxt = w.gusts && w.gusts > w.kt + 1.5 ? ` (R${Math.round(w.gusts)})` : "";
-    const sufHora = puntoOverride?.hora
+    const rachaVal = Number.isFinite(Number(w.gusts)) ? Math.round(Math.max(w.kt, Number(w.gusts))) : Math.round(w.kt);
+    const sufContexto = puntoOverride?.hora
       ? ` · ${E.formatoHoraLocal(puntoOverride.hora)}h`
       : pierna
-        ? ` (Borde ${pierna.indice + 1})`
+        ? ` · B${pierna.indice + 1}`
         : "";
 
     if (windArrow) windArrow.style.transform = `rotate(${E.normalizarAngulo(w.dir)}deg)`;
-    if (windVal) windVal.textContent = `${w.kt.toFixed(1)} kt${rachaTxt} · ${E.direccionCardinal(w.dir)}`;
-    if (windSub) windSub.textContent = `Desde ${E.formatoGrados(w.dir)}${sufHora}`;
+    if (windVal) windVal.textContent = `${w.kt.toFixed(1)} kt · ${E.direccionCardinal(w.dir)}`;
+    if (windSub) {
+      windSub.textContent = `Rachas ${rachaVal} kt${sufContexto}`;
+      windSub.title = `Viento desde ${E.formatoGrados(w.dir)} (${E.direccionCardinal(w.dir)})`;
+    }
 
+    const estadoCorrCap = c.estado ? `${c.estado.charAt(0).toUpperCase()}${c.estado.slice(1)}` : "Estoa";
     if (currArrow) currArrow.style.transform = `rotate(${E.normalizarAngulo(c.dir)}deg)`;
     if (currVal) currVal.textContent = `${c.kt.toFixed(2)} kt · ${E.direccionCardinal(c.dir)}`;
-    if (currSub) currSub.textContent = `Hacia ${E.formatoGrados(c.dir)} (${c.estado})`;
+    if (currSub) {
+      currSub.textContent = estadoCorrCap;
+      currSub.title = `Corriente hacia ${E.formatoGrados(c.dir)} (${c.estado})`;
+    }
   }
 
-  // ---- Pill y Cajón de Meteograma Náutico (Evolución horaria + Alertas Rioplatenses) ----
+  // ---- Pill y Cajón de Meteograma Náutico (Evolución horaria + Alertas Rioplatenses + 5 Modelos) ----
+  function aplicarAjusteMareaMeteo(val, motivo = "ajuste meteorológico") {
+    const clamped = Number(Math.max(-1.2, Math.min(1.8, Number(val) || 0)).toFixed(1));
+    state.ajusteMareaMeteoM = clamped;
+    const sl = document.getElementById("plan-tide-meteo-slider");
+    const vl = document.getElementById("plan-tide-meteo-val");
+    if (sl) sl.value = String(clamped);
+    if (vl) vl.textContent = `${clamped >= 0 ? "+" : ""}${clamped.toFixed(1)} m`;
+    recalcularDerrota();
+    mostrarToast(`Ajuste de marea aplicado (${clamped >= 0 ? "+" : ""}${clamped.toFixed(1)} m · ${motivo}).`);
+  }
+
   function actualizarPillYMeteograma() {
     const M = window.HorizonteMeteo;
     if (!M) return;
@@ -2971,7 +3048,8 @@
       piernas: state.piernas,
       fechaZarpada: state.fechaZarpada,
       modo: state.modo,
-      ficticio: state.ficticio
+      ficticio: state.ficticio,
+      modeloModo: state.modeloMeteo
     });
     const alertas = M.analizarAlertasMeteo(serie);
     state.serieMeteoActual = serie;
@@ -2985,7 +3063,8 @@
     if (pillBtn) pillBtn.classList.toggle("has-alert", tieneAlertaGrave);
     if (pillTxt && pt0) {
       const badgeAl = tieneAlertaGrave ? " ⚠" : "";
-      pillTxt.textContent = `${pt0.climaIcono} ${pt0.kt} kt (R${Math.round(pt0.gusts)}) · ${Math.round(pt0.pressure)} hPa${badgeAl}`;
+      const modTag = state.modeloMeteo === "conservador" ? " [Peor mod.]" : state.modeloMeteo !== "consenso" ? ` [${state.modeloMeteo.toUpperCase()}]` : "";
+      pillTxt.textContent = `${pt0.climaIcono} ${pt0.kt} kt (R${Math.round(pt0.gusts)}) · ${Math.round(pt0.pressure)} hPa${modTag}${badgeAl}`;
     }
 
     if (!state.meteogramaAbierto) return;
@@ -2999,17 +3078,37 @@
     const alEl = document.getElementById("plan-meteo-alerts");
     const svgEl = document.getElementById("plan-meteo-svg-wrap");
     const wgEl = document.getElementById("plan-meteo-wg-wrap");
+    const modSel = document.getElementById("plan-meteo-model-select");
+    if (modSel) modSel.value = state.modeloMeteo || "consenso";
 
-    const fuente = serie[0]?.fuente || "Open-Meteo";
+    const fuente = serie[0]?.fuente || "Multi-Modelo";
     if (subEl) {
       subEl.textContent = `Fuente: ${fuente} · Ventana ${serie[0]?.hora || ""} a ${serie[serie.length - 1]?.hora || ""} hs (interpolado a lo largo de tu derrota)`;
     }
 
     if (alEl) {
-      if (alertas.length) {
-        alEl.innerHTML = alertas
-          .map(
-            (a) => {
+      const ina = state.liveInaSugerencia;
+      let inaHtml = "";
+      if (ina && state.modo !== "ficticio" && Math.abs(ina.desvioReal_m) >= 0.25) {
+        const esBaj = ina.desvioReal_m < 0;
+        const niv = esBaj && ina.desvioReal_m <= -0.4 ? "peligro" : "precaucion";
+        const signo = ina.desvioReal_m >= 0 ? "+" : "";
+        const signoSl = ina.ajusteSlider_m >= 0 ? "+" : "";
+        inaHtml = `
+          <div class="plan-meteo-alert is-${niv}">
+            <div>
+              <strong>📡 Nivel real INA (${esc(ina.estacion)}):</strong>
+              ${ina.alturaReal_m.toFixed(2)} m medidos vs. ${ina.mareaAstro_m.toFixed(2)} m astron. (<strong>${signo}${ina.desvioReal_m.toFixed(2)} m</strong> · ${esBaj ? "bajante real, ojo calado" : "crecida real en curso"}).
+            </div>
+            <button type="button" class="plan-btn plan-btn-primary plan-btn-sm" data-apply-ina-tide="${ina.ajusteSlider_m}">Aplicar ${signoSl}${ina.ajusteSlider_m.toFixed(1)} m real</button>
+          </div>`;
+      }
+
+      if (alertas.length || inaHtml) {
+        alEl.innerHTML =
+          inaHtml +
+          alertas
+            .map((a) => {
               const niv = String(a.nivel || "info").replace(/[^a-z0-9_-]/gi, "");
               const sug = Number(a.sugerirMareaMeteo);
               const sugBtn = Number.isFinite(sug) && sug > 0
@@ -3020,23 +3119,20 @@
               <div><strong>${esc(a.titulo)}:</strong> ${esc(a.texto)}</div>
               ${sugBtn}
             </div>`;
-            }
-          )
-          .join("");
+            })
+            .join("");
         alEl.querySelectorAll("[data-apply-sudestada]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const val = Number(btn.dataset.applySudestada) || 0.7;
-            state.ajusteMareaMeteoM = val;
-            const sl = document.getElementById("plan-tide-meteo-slider");
-            const vl = document.getElementById("plan-tide-meteo-val");
-            if (sl) sl.value = String(val);
-            if (vl) vl.textContent = `+${val.toFixed(1)} m`;
-            recalcularDerrota();
-            mostrarToast(`Ajuste de marea meteorológica aplicado (+${val.toFixed(1)} m por Sudestada).`);
+            aplicarAjusteMareaMeteo(Number(btn.dataset.applySudestada) || 0.7, "Sudestada");
+          });
+        });
+        alEl.querySelectorAll("[data-apply-ina-tide]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            aplicarAjusteMareaMeteo(Number(btn.dataset.applyInaTide) || 0, `lectura real INA ${ina?.estacion || ""}`);
           });
         });
       } else {
-        alEl.innerHTML = `<div class="plan-meteo-alert is-info"><div>✓ Sin alertas severas de Pampero, Sudestada, ráfagas fuertes ni tormentas en la ventana planificada.</div></div>`;
+        alEl.innerHTML = `<div class="plan-meteo-alert is-info"><div>✓ Sin alertas severas de Pampero, Sudestada, divergencia entre modelos ni tormentas en la ventana planificada.</div></div>`;
       }
     }
 
@@ -3142,6 +3238,25 @@
       extWrap.innerHTML = (curva.extremos || [])
         .map((ex) => `<span class="plan-tide-chip">${esc(ex.tipo)}: ${esc(ex.hora)} hs (${ex.altura_m >= 0 ? "+" : ""}${Number(ex.altura_m).toFixed(2)} m)</span>`)
         .join("");
+    }
+
+    const inaBanner = document.getElementById("plan-tide-ina-banner");
+    const ina = state.liveInaSugerencia;
+    if (inaBanner) {
+      if (ina && state.modo !== "ficticio") {
+        const signo = ina.desvioReal_m >= 0 ? "+" : "";
+        const signoSl = ina.ajusteSlider_m >= 0 ? "+" : "";
+        const tipoTxt = ina.desvioReal_m >= 0.3 ? "Crecida" : ina.desvioReal_m <= -0.3 ? "Bajante" : "Normal";
+        inaBanner.innerHTML = `
+          <span>📡 <strong>${esc(ina.estacion)} en vivo:</strong> ${ina.alturaReal_m.toFixed(2)} m (astron. ${ina.mareaAstro_m.toFixed(2)} m → desvío <strong>${signo}${ina.desvioReal_m.toFixed(2)} m · ${tipoTxt}</strong>)</span>
+          <button id="plan-btn-apply-ina-banner" type="button" class="plan-btn plan-btn-primary plan-btn-sm">Aplicar ${signoSl}${ina.ajusteSlider_m.toFixed(1)} m al slider</button>
+        `;
+        inaBanner.hidden = false;
+        const b = document.getElementById("plan-btn-apply-ina-banner");
+        if (b) b.addEventListener("click", () => aplicarAjusteMareaMeteo(ina.ajusteSlider_m, `INA ${ina.estacion}`));
+      } else {
+        inaBanner.hidden = true;
+      }
     }
   }
 
@@ -3363,7 +3478,8 @@
           f,
           state.modo,
           state.ficticio,
-          fechaCand
+          fechaCand,
+          state.modeloMeteo
         );
       }
       return consultarVientoEnHora(lat, lon, f);
@@ -3402,7 +3518,6 @@
       }
     }
 
-    // Resolver todas las piernas de esta ventana para obtener métricas exactas
     const piernas = [];
     let horaAct = new Date(fechaCand.getTime());
     const dmOverride = state.modo === "ficticio" ? Number(state.ficticio.dm) : NaN;
@@ -3466,6 +3581,11 @@
     const llegaDeDia = piernas.length ? !piernas[piernas.length - 1].es_nocturno : true;
 
     let alertasMeteo = [];
+    let acuerdoMedio = 85;
+    let hayDivergencia = false;
+    let peorRachaModelos = Math.round(vientoMaxKt * 1.25);
+    let modelosCount = 1;
+
     if (M) {
       const serie = M.generarSerieMeteograma({
         cache: state.pronosticoCache,
@@ -3473,25 +3593,48 @@
         piernas,
         fechaZarpada: fechaCand,
         modo: state.modo,
-        ficticio: state.ficticio
+        ficticio: state.ficticio,
+        modeloModo: state.modeloMeteo
       });
-      // Filtrar solo el tramo de viaje (desde -1h hasta fin de travesía) para puntuar alertas relevantes
       const serieViaje = serie.filter((pt) => pt.horasRel >= -1 && pt.horasRel <= durTotalH + 2);
-      alertasMeteo = M.analizarAlertasMeteo(serieViaje.length >= 2 ? serieViaje : serie);
+      const muestra = serieViaje.length >= 2 ? serieViaje : serie;
+      alertasMeteo = M.analizarAlertasMeteo(muestra);
+      if (muestra.length) {
+        acuerdoMedio = Math.round(muestra.reduce((a, b) => a + (b.acuerdoScore ?? 80), 0) / muestra.length);
+        hayDivergencia = muestra.some((x) => x.acuerdo === "divergencia" && (x.modelosCount || 1) >= 2);
+        peorRachaModelos = Number(Math.max(...muestra.map((x) => x.gustWorst ?? x.gusts ?? x.kt)).toFixed(1));
+        modelosCount = Math.max(...muestra.map((x) => x.modelosCount || 1));
+      }
     }
 
     const cantPelMeteo = alertasMeteo.filter((a) => a.nivel === "peligro").length;
     const cantPrecMeteo = alertasMeteo.filter((a) => a.nivel === "precaucion").length;
 
-    // Puntaje compuesto (menor = mejor ventana)
+    // Puntaje compuesto multi-modelo (menor = mejor ventana)
     let score = durTotalH * 10;
     if (caladoEstado === "peligro") score += 1000;
     else if (caladoEstado === "precaucion") score += 120;
     score += cantPelMeteo * 500 + cantPrecMeteo * 90;
     if (vientoMaxKt >= 26) score += 160;
+    if (peorRachaModelos >= 29) score += 75;
+    if (hayDivergencia) score += 45;
+    score += Math.max(0, 100 - acuerdoMedio) * 0.45;
     score += (pctMotor / 100) * 14;
     score += viradas * 1.6;
-    if (!llegaDeDia) score += 8;
+    if (!llegaDeDia) score += 10;
+    if (tramosNoche > 0) score += tramosNoche * 3;
+
+    // Razones claras para explicar por qué es una buena o mala ventana
+    const motivos = [];
+    const advertencias = [];
+    if (caladoEstado === "ok") motivos.push(`Calado holgado (${caladoMin.toFixed(2)} m)`);
+    if (corrClase === "favor") motivos.push(`Corriente a favor (+${corrMedia.toFixed(2)} kt)`);
+    if (acuerdoMedio >= 80 && modelosCount >= 2) motivos.push(`Alto acuerdo entre ${modelosCount} modelos (${acuerdoMedio}%)`);
+    else if (hayDivergencia) advertencias.push(`Modelos divergen (peor racha ${peorRachaModelos} kt)`);
+    if (tramosNoche === 0) motivos.push("100% luz diurna");
+    else if (llegaDeDia) motivos.push("Llegada con luz de día");
+    if (cantPelMeteo === 0 && cantPrecMeteo === 0) motivos.push("Sin alertas meteorológicas");
+    if (pctMotor <= 15) motivos.push("Navegación mayormente a vela");
 
     return {
       fecha: fechaCand,
@@ -3505,7 +3648,13 @@
       vientoIniDir,
       vientoMaxKt: Number(vientoMaxKt.toFixed(1)),
       vientoMaxDir,
+      acuerdoMedio,
+      hayDivergencia,
+      peorRachaModelos,
+      modelosCount,
       alertasMeteo,
+      motivos,
+      advertencias,
       corrMedia,
       corrClase,
       corrTexto,
@@ -3557,11 +3706,13 @@
     if (!modal || !wrap) return;
 
     if (sel) sel.value = state.compareRango || "dia_2h";
+    const selMod = document.getElementById("plan-cmp-modelo");
+    if (selMod) selMod.value = state.modeloMeteo || "consenso";
     if (sub) {
       sub.textContent = `${ctx.titulo} · Velero: ${state.veleroActivo.nombre} (calado ${Number(state.veleroActivo.calado_m).toFixed(2)} m + ${Number(state.veleroActivo.resguardo_quilla_m || 0.35).toFixed(2)} m resguardo)`;
     }
     if (best) best.hidden = true;
-    wrap.innerHTML = `<div class="plan-cmp-loading">Simulando ventanas de zarpada con mareas, corrientes y pronóstico horario...</div>`;
+    wrap.innerHTML = `<div class="plan-cmp-loading">Simulando ventanas de zarpada con mareas, corrientes y pronóstico multi-modelo (5 fuentes)...</div>`;
     modal.hidden = false;
 
     if (state.modo !== "ficticio") {
@@ -3583,6 +3734,7 @@
 
     const myToken = ++compareRunToken;
     state.compareRango = rango || "dia_2h";
+    state.compareOptimoRefinado = null;
     const candidatos = generarHorariosCandidatos(state.fechaZarpada, state.compareRango);
     const E = window.HorizonteEstima;
     const resultados = [];
@@ -3592,7 +3744,7 @@
     for (let i = 0; i < candidatos.length; i++) {
       if (myToken !== compareRunToken || (modal && modal.hidden)) return;
       const f = candidatos[i];
-      const pct = Math.round(((i + 1) / candidatos.length) * 100);
+      const pct = Math.round(((i + 1) / (candidatos.length + 4)) * 100);
       wrap.innerHTML = `
         <div class="plan-cmp-loading">
           <div>Evaluando ventana ${i + 1} de ${candidatos.length} (${esc(E.formatoFechaHoraCorta(f))})...</div>
@@ -3605,7 +3757,41 @@
     }
 
     if (myToken !== compareRunToken) return;
+
+    // Refinamiento fino automático (±60 min en pasos de 30 min alrededor del mejor candidato)
+    // para estimar el Horario Óptimo de Salida exacto
+    let mejorGrid = resultados[0];
+    for (let i = 1; i < resultados.length; i++) {
+      if (resultados[i].score < mejorGrid.score) mejorGrid = resultados[i];
+    }
+
+    let optimo = mejorGrid;
+    if (mejorGrid) {
+      const yaEval = new Set(resultados.map((r) => Math.round(r.fecha.getTime() / 60000)));
+      const offsetsMin = [-60, -30, 30, 60];
+      for (let k = 0; k < offsetsMin.length; k++) {
+        if (myToken !== compareRunToken || (modal && modal.hidden)) return;
+        const candMs = mejorGrid.fecha.getTime() + offsetsMin[k] * 60000;
+        const keyMin = Math.round(candMs / 60000);
+        if (yaEval.has(keyMin)) continue;
+        yaEval.add(keyMin);
+        const fRef = new Date(candMs);
+        wrap.innerHTML = `
+          <div class="plan-cmp-loading">
+            <div>Refinando horario óptimo estimado (${esc(E.formatoFechaHoraCorta(fRef))})...</div>
+            <div class="plan-cmp-progress"><span style="width:${Math.min(99, Math.round(((candidatos.length + k + 1) / (candidatos.length + 4)) * 100))}%"></span></div>
+          </div>
+        `;
+        await new Promise((resolve) => window.setTimeout(resolve, 0));
+        if (myToken !== compareRunToken || (modal && modal.hidden)) return;
+        const ev = evaluarVentanaZarpada(fRef, ctx);
+        if (ev.score < optimo.score) optimo = ev;
+      }
+    }
+
+    if (myToken !== compareRunToken) return;
     state.compareResultados = resultados;
+    state.compareOptimoRefinado = optimo;
     renderTablaComparativa();
   }
 
@@ -3625,28 +3811,65 @@
     for (let i = 1; i < resultados.length; i++) {
       if (resultados[i].score < resultados[mejorIdx].score) mejorIdx = i;
     }
-    const best = resultados[mejorIdx];
+    const bestGrid = resultados[mejorIdx];
+    const optimo = state.compareOptimoRefinado || bestGrid;
+    const top3 = resultados.slice().sort((a, b) => a.score - b.score).slice(0, 3);
 
-    if (bestEl && best) {
-      const calTxt = best.caladoEstado === "ok"
-        ? `Calado OK (${best.caladoMin} m)`
-        : best.caladoEstado === "precaucion"
-          ? `Resguardo justo (${best.caladoMin} m)`
-          : `Atención calado (${best.caladoMin} m)`;
-      const metTxt = best.alertasMeteo.length
-        ? `${best.alertasMeteo.length} aviso(s) meteo`
-        : "Sin alertas meteo";
+    if (bestEl && optimo) {
+      const calTxt = optimo.caladoEstado === "ok"
+        ? `Calado OK (${optimo.caladoMin} m)`
+        : optimo.caladoEstado === "precaucion"
+          ? `Resguardo justo (${optimo.caladoMin} m)`
+          : `Atención calado (${optimo.caladoMin} m)`;
+      const acTxt = optimo.modelosCount >= 2
+        ? (optimo.hayDivergencia ? `⚠ Modelos divergen (${optimo.acuerdoMedio}%)` : `Acuerdo ${optimo.modelosCount} mod.: ${optimo.acuerdoMedio}%`)
+        : "Pronóstico activo";
+      const motivosHtml = [
+        ...(optimo.motivos || []).slice(0, 4).map((m) => `<span class="cmp-reason-chip">✓ ${esc(m)}</span>`),
+        ...(optimo.advertencias || []).slice(0, 2).map((a) => `<span class="cmp-reason-chip is-warn">⚠ ${esc(a)}</span>`)
+      ].join("");
+
+      const top3Html = top3
+        .map(
+          (t, i) =>
+            `<button type="button" class="cmp-top-pill" data-cmp-pick-top="${i}" title="Aplicar ${esc(t.label)}">#${i + 1} ${esc(t.label)} (${E.formatoDuracion(t.durTotalH)})</button>`
+        )
+        .join("");
+
       bestEl.innerHTML = `
-        <div>
-          <span class="cmp-best-pill">&#11088; Ventana recomendada</span>
-          <strong>${esc(best.label)} &rarr; ETA ${E.formatoHoraLocal(best.eta)}</strong>
-          <span>· ${E.formatoDuracion(best.durTotalH)} · ${best.distTotal} MN · ${calTxt} · ${esc(best.corrTexto)} · ${metTxt}</span>
+        <div class="cmp-optimo-box">
+          <div class="cmp-optimo-top">
+            <div>
+              <span class="cmp-best-pill">&#127919; Horario óptimo de salida estimado</span>
+              <strong class="cmp-optimo-hora">${esc(optimo.label)} &rarr; ETA ${E.formatoHoraLocal(optimo.eta)}</strong>
+            </div>
+            <div class="cmp-optimo-actions">
+              <button id="plan-cmp-apply-best" type="button" class="plan-btn plan-btn-primary plan-btn-sm">Aplicar horario óptimo (${E.formatoHoraLocal(optimo.fecha)})</button>
+            </div>
+          </div>
+          <div class="cmp-optimo-stats">
+            <span>⏱ <strong>${E.formatoDuracion(optimo.durTotalH)}</strong> (${optimo.distTotal} MN)</span>
+            <span>💨 <strong>${optimo.vientoIniKt}→${optimo.vientoMaxKt} kt</strong> (peor racha ${optimo.peorRachaModelos} kt)</span>
+            <span>🌊 ${esc(optimo.corrTexto)}</span>
+            <span>⚓ ${calTxt}</span>
+            <span>⚖️ ${esc(acTxt)}</span>
+          </div>
+          ${motivosHtml ? `<div class="cmp-reasons-row">${motivosHtml}</div>` : ""}
+          <div class="cmp-top3-row">
+            <span class="cmp-sub">Alternativas destacadas:</span>
+            ${top3Html}
+          </div>
         </div>
-        <button id="plan-cmp-apply-best" type="button" class="plan-btn plan-btn-primary plan-btn-sm">Aplicar recomendada</button>
       `;
       bestEl.hidden = false;
       const btnBest = document.getElementById("plan-cmp-apply-best");
-      if (btnBest) btnBest.addEventListener("click", () => aplicarVentanaComparada(best));
+      if (btnBest) btnBest.addEventListener("click", () => aplicarVentanaComparada(optimo));
+      bestEl.querySelectorAll("[data-cmp-pick-top]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = top3[Number(btn.dataset.cmpPickTop)];
+          if (item) aplicarVentanaComparada(item);
+        });
+      });
     }
 
     const actualMs = state.fechaZarpada ? state.fechaZarpada.getTime() : 0;
@@ -3661,13 +3884,15 @@
           .map((a) => `<span class="cmp-alert-chip is-${a.nivel}">${esc(a.titulo)}</span>`)
           .join("");
         const diaIcon = r.tramosNoche === 0 ? "☀ Día" : r.llegaDeDia ? "🌗 Mixta" : "🌙 Noct.";
+        const acCls = r.hayDivergencia ? "peligro" : r.acuerdoMedio >= 80 ? "ok" : "precaucion";
+        const acLbl = r.hayDivergencia ? `⚠ Div. (${r.acuerdoMedio}%)` : r.acuerdoMedio >= 80 ? `✓ Alto (${r.acuerdoMedio}%)` : `~ Med (${r.acuerdoMedio}%)`;
 
         return `
           <tr class="${esBest ? "is-best-row" : ""} ${esAzul ? "is-overlay-row" : ""}">
             <td>
               <div class="cmp-time-main">
                 <strong>${esc(r.label)}</strong>
-                ${esBest ? '<span class="cmp-badge-star">&#11088; Recomendada</span>' : ""}
+                ${esBest ? '<span class="cmp-badge-star">&#11088; Mejor franja</span>' : ""}
                 ${esActual ? '<span class="cmp-badge-now">Actual</span>' : ""}
               </div>
               <div class="cmp-sub">ETA ${E.formatoHoraLocal(r.eta)} · <strong>${E.formatoDuracion(r.durTotalH)}</strong></div>
@@ -3679,6 +3904,10 @@
             <td>
               <div><strong>${r.vientoIniKt}→${r.vientoMaxKt} kt</strong> <span class="cmp-sub">${E.direccionCardinal(r.vientoIniDir)}→${E.direccionCardinal(r.vientoMaxDir)}</span></div>
               <div class="cmp-alerts-row">${meteoBadges || '<span class="cmp-sub">Sin alertas</span>'}</div>
+            </td>
+            <td>
+              <span class="cmp-pill is-${acCls}">${acLbl}</span>
+              <div class="cmp-sub">Peor R: ${r.peorRachaModelos} kt</div>
             </td>
             <td>
               <span class="cmp-corr is-${r.corrClase}">${esc(r.corrTexto)}</span>
@@ -3705,6 +3934,7 @@
             <th>Zarpada &rarr; ETA</th>
             <th>Calado / Agua</th>
             <th>Viento y Meteo</th>
+            <th>Certeza (5 mod.)</th>
             <th>Corriente</th>
             <th>Derrota</th>
             <th>Acciones</th>
@@ -3878,9 +4108,11 @@
           .map((p, idx) => {
             const sel = idx === state.piernaSeleccionadaIdx ? "is-selected" : "";
             const rowSt = p.estado === "peligro" ? "row-peligro" : p.estado === "precaucion" ? "row-precaucion" : "";
+            const hayDivPierna = p.viento?.acuerdo === "divergencia" && (p.viento?.modelosCount || 1) >= 2;
             const badges = [
               p.usa_motor ? `<span class="plan-badge plan-badge-motor">Motor</span>` : "",
               p.es_nocturno ? `<span class="plan-badge plan-badge-night">🌙 Noche</span>` : "",
+              hayDivPierna ? `<span class="plan-badge plan-badge-warn" title="Los 5 modelos discrepan en este tramo (${p.viento.ktMin}–${p.viento.ktMax} kt)">⚖️ Modelos divergen</span>` : "",
               p.estado === "peligro" ? `<span class="plan-badge plan-badge-danger">Alerta</span>` : p.estado === "precaucion" ? `<span class="plan-badge plan-badge-warn">Atención</span>` : ""
             ].filter(Boolean).join(" ");
 
@@ -3893,7 +4125,7 @@
                 <td><strong>${p.distancia_mn} MN</strong><br><small>${esc(E.formatoDuracion(p.duracion_h))} · ETA ${esc(E.formatoHoraLocal(p.eta))}</small></td>
                 ${c.rumbos ? `<td>COG ${E.formatoGrados(p.cog)}<br><strong>Rv ${E.formatoGrados(p.rv)}</strong> · Rm ${E.formatoGrados(p.rm)}${p.desvio ? `<br><small>Rc ${E.formatoGrados(p.rc)}</small>` : ""}</td>` : ""}
                 ${c.velocidades ? `<td>Vp ${p.vp} kt<br><strong>SOG ${p.sog} kt</strong></td>` : ""}
-                ${c.viento ? `<td>${p.viento.kt} kt (${esc(E.direccionCardinal(p.viento.dir))})<br><small>${esc(p.amura.texto)}</small></td>` : ""}
+                ${c.viento ? `<td>${p.viento.kt} kt (${esc(E.direccionCardinal(p.viento.dir))})${p.viento.modelosCount > 1 && p.viento.ktSpread >= 2 ? ` <small style="color:#475569;">(${Math.round(p.viento.ktMin)}–${Math.round(p.viento.ktMax)})</small>` : ""}<br><small>${esc(p.amura.texto)}</small></td>` : ""}
                 ${c.corriente ? `<td>${E.formatoGrados(p.corriente.dir)} · ${p.corriente.kt} kt<br><small>Abat. ${p.abatimiento_deg}° (${esc(p.corriente.estado)})</small></td>` : ""}
                 ${c.profundidad ? `<td><strong>${p.calado_determinante_m.toFixed(2)} m</strong> <small>(PRS ${p.sonda_min_prs_m.toFixed(1)}m)</small><br><small>${esc(p.calidad_fondo)}</small></td>` : ""}
                 ${c.peligros ? `<td style="max-width:210px;"><small>${p.peligros.length ? p.peligros.slice(0, 2).map(esc).join(" · ") : "Libre en margen"}</small></td>` : ""}
@@ -4137,7 +4369,7 @@
 
     if (pill && state.veleroActivo) {
       const v = state.veleroActivo;
-      pill.textContent = `${v.eslora_ft} ft · Calado ${Number(v.calado_m).toFixed(2)} m · Ceñida ${v.angulo_cenida_deg}°${v.usar_motor_bajo_viento ? ` · Motor <${v.umbral_motor_kt}kt (${v.velocidad_motor_kt}kt)` : ""}`;
+      pill.textContent = `${v.eslora_ft} ft · Calado ${Number(v.calado_m).toFixed(2)} m · Ceñida ${v.angulo_cenida_deg}°${v.usar_motor_bajo_viento ? ` · Motor si racha <${v.umbral_motor_kt}kt (${v.velocidad_motor_kt}kt)` : ""}`;
     }
   }
 
@@ -4177,10 +4409,10 @@
       <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:0.65rem 0.85rem;margin-bottom:0.85rem;">
         <label class="plan-layer-check" style="font-weight:700;margin-bottom:0.45rem;">
           <input id="vb-motor-on" type="checkbox" ${v.usar_motor_bajo_viento ? "checked" : ""} />
-          <span>Prender motor auxiliar si el viento cae por debajo del umbral (apunta directo corrigiendo corriente)</span>
+          <span>Prender motor auxiliar si las rachas caen por debajo del umbral (apunta directo corrigiendo corriente)</span>
         </label>
         <div class="plan-form-grid" style="margin-bottom:0;">
-          <div class="plan-field"><label>Umbral de viento para motor (kt)</label><input id="vb-motor-umbral" type="number" step="0.5" min="0" max="15" value="${numAttr(v.umbral_motor_kt ?? 5, 5)}" /></div>
+          <div class="plan-field"><label>Umbral de racha para motor (kt)</label><input id="vb-motor-umbral" type="number" step="0.5" min="0" max="15" value="${numAttr(v.umbral_motor_kt ?? 5, 5)}" /></div>
           <div class="plan-field"><label>Velocidad promedio a motor (kt)</label><input id="vb-motor-vel" type="number" step="0.5" min="1" max="20" value="${numAttr(v.velocidad_motor_kt ?? 5.5, 5.5)}" /></div>
         </div>
       </div>
@@ -4590,6 +4822,17 @@
     document.getElementById("plan-meteo-pill").addEventListener("click", toggleMeteo);
     document.getElementById("plan-meteo-close").addEventListener("click", toggleMeteo);
 
+    const meteoModelSel = document.getElementById("plan-meteo-model-select");
+    if (meteoModelSel) {
+      meteoModelSel.addEventListener("change", (e) => {
+        state.modeloMeteo = e.target.value || "consenso";
+        const cmpMod = document.getElementById("plan-cmp-modelo");
+        if (cmpMod) cmpMod.value = state.modeloMeteo;
+        recalcularDerrota();
+        mostrarToast(`Escenario meteorológico: ${meteoModelSel.options[meteoModelSel.selectedIndex]?.text || state.modeloMeteo}.`);
+      });
+    }
+
     document.getElementById("plan-tide-hour-slider").addEventListener("input", (e) => {
       const hFloat = Number(e.target.value);
       const hh = Math.floor(hFloat);
@@ -4709,6 +4952,7 @@
 
     // Eventos de Comparativa de Horarios y Superposición Visual
     const cmpRango = document.getElementById("plan-cmp-rango");
+    const cmpModelo = document.getElementById("plan-cmp-modelo");
     const cmpRecalc = document.getElementById("plan-cmp-recalc");
     const cmpClearOv = document.getElementById("plan-cmp-clear-overlay");
     const cmpBannerClear = document.getElementById("plan-compare-clear");
@@ -4716,6 +4960,15 @@
 
     if (cmpRango) {
       cmpRango.addEventListener("change", () => ejecutarComparativaHorarios(cmpRango.value));
+    }
+    if (cmpModelo) {
+      cmpModelo.addEventListener("change", (e) => {
+        state.modeloMeteo = e.target.value || "consenso";
+        const drMod = document.getElementById("plan-meteo-model-select");
+        if (drMod) drMod.value = state.modeloMeteo;
+        recalcularDerrota();
+        ejecutarComparativaHorarios(cmpRango ? cmpRango.value : state.compareRango);
+      });
     }
     if (cmpRecalc) {
       cmpRecalc.addEventListener("click", () => ejecutarComparativaHorarios(cmpRango ? cmpRango.value : state.compareRango));

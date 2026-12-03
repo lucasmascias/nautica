@@ -2229,18 +2229,18 @@
 
     const cssPromise = Promise.all([
       cargarCssDinamico(LEAFLET_CSS, LEAFLET_CSS_SRI),
-      cargarCssDinamico("planificador/planificador.css?v=13")
+      cargarCssDinamico("planificador/planificador.css?v=14")
     ]);
 
     const scripts = [
       { src: LEAFLET_JS, sri: LEAFLET_JS_SRI },
-      { src: "planificador/estima.js?v=4" },
-      { src: "planificador/ruteo.js?v=4" },
+      { src: "planificador/estima.js?v=5" },
+      { src: "planificador/ruteo.js?v=5" },
       { src: "planificador/carta-shn.js?v=7" },
-      { src: "planificador/meteo.js?v=4" },
+      { src: "planificador/meteo.js?v=5" },
       { src: "planificador/storage.js?v=2" },
       { src: "planificador/exportador.js?v=7" },
-      { src: "planificador/planificador.js?v=16" }
+      { src: "planificador/planificador.js?v=18" }
     ];
 
     const jsPromise = scripts.reduce(

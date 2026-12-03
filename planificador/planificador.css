@@ -2512,3 +2512,110 @@
 .cmp-dot-blue {
   background: #2563eb;
 }
+
+/* Selector multi-modelo, banner INA en vivo y Horario Óptimo de Salida Estimado */
+.plan-meteo-model-select {
+  padding: 3px 7px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--navy-950);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: inherit;
+  margin-left: 4px;
+}
+
+.plan-tide-ina-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid #2563eb;
+  border-radius: 7px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  color: #1e3a8a;
+}
+
+.cmp-optimo-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cmp-optimo-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cmp-optimo-hora {
+  font-size: 0.96rem;
+  color: #064e3b;
+}
+
+.cmp-optimo-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.78rem;
+  color: #14532d;
+}
+
+.cmp-reasons-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cmp-reason-chip {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #86efac;
+  color: #166534;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+
+.cmp-reason-chip.is-warn {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
+}
+
+.cmp-top3-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed #bbf7d0;
+}
+
+.cmp-top-pill {
+  border: 1px solid #86efac;
+  background: #ffffff;
+  color: #14532d;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.cmp-top-pill:hover {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}

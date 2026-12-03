@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0f2942">
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://unpkg.com https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://server.arcgisonline.com https://lh3.googleusercontent.com https://*.googleusercontent.com; connect-src 'self' https://ggsaxjizbwfftkygwcpz.supabase.co wss://ggsaxjizbwfftkygwcpz.supabase.co https://accounts.google.com/gsi/ https://api.open-meteo.com https://marine-api.open-meteo.com https://api.met.no; frame-src 'self' https://accounts.google.com/gsi/ https://embed.windy.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;"
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://unpkg.com https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://server.arcgisonline.com https://lh3.googleusercontent.com https://*.googleusercontent.com; connect-src 'self' https://ggsaxjizbwfftkygwcpz.supabase.co wss://ggsaxjizbwfftkygwcpz.supabase.co https://accounts.google.com/gsi/ https://api.open-meteo.com https://marine-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.met.no; frame-src 'self' https://accounts.google.com/gsi/ https://embed.windy.com https://www.windguru.cz; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:;"
   >
   <title>Horizonte Náutico | Guía de Estudio Timonel y Patrón</title>
   <meta name="description" content="Guía interactiva de estudio para Timonel y Patrón de Yate (Prefectura Naval Argentina): 5 áreas oficiales, 31 temas, 439 preguntas, apuntes PDF, simulacro de examen y planificador náutico.">
@@ -32,7 +32,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=24">
   <link rel="stylesheet" href="laboratorio.css?v=2">
 </head>
 <body>
@@ -768,8 +768,9 @@
   <script src="supabase-config.js?v=11" defer></script>
   <script src="auth.js?v=17" defer></script>
   <script src="exportador-apuntes.js?v=3" defer></script>
-  <script src="meteo-asistente.js?v=3" defer></script>
+  <script src="meteo-core.js?v=3" defer></script>
+  <script src="meteo-asistente.js?v=5" defer></script>
   <script src="laboratorio.js?v=4" defer></script>
-  <script src="app.js?v=29" defer></script>
+  <script src="app.js?v=31" defer></script>
 </body>
 </html>

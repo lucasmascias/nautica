@@ -826,11 +826,14 @@
   }) {
     const angMin = Number(velero.angulo_cenida_deg || 40);
     const umbral = Number(velero.umbral_motor_kt || 5.0);
-    // Histéresis de +0.8 kt al salir de motor para evitar alternar en el límite exacto
+    // Evaluar el motor auxiliar por RACHA (no solo viento base), con histéresis de +0.8 kt al volver a vela
+    const rachaEfectiva = Number.isFinite(Number(viento.gusts))
+      ? Math.max(Number(viento.kt || 0), Number(viento.gusts))
+      : Number(viento.kt || 0);
     const umbralIzado = umbral + 0.8;
     const usaMotor = Boolean(
       velero.usar_motor_bajo_viento &&
-      (motorPrevio ? viento.kt < umbralIzado : viento.kt < umbral)
+      (motorPrevio ? rachaEfectiva < umbralIzado : rachaEfectiva < umbral)
     );
 
     let rv = cog;
@@ -1188,10 +1191,11 @@
         texto: `${flecha} (${100 - pctMotor}% vela · viento ${vientoInicio.kt.toFixed(0)}→${vientoFin.kt.toFixed(0)} kt)`
       };
     } else if (usaMotor) {
+      const rachaTxt = Number.isFinite(Number(viento.gusts)) ? Math.max(viento.kt, Number(viento.gusts)) : viento.kt;
       amuraInfo = {
         banda: "Motor",
         punto: "Motor auxiliar",
-        texto: `Motor auxiliar (viento ${viento.kt.toFixed(1)} kt < ${velero.umbral_motor_kt} kt)`
+        texto: `Motor auxiliar (racha ${rachaTxt.toFixed(1)} kt < ${velero.umbral_motor_kt} kt)`
       };
     } else {
       amuraInfo = nombreAmuraYPopa(twaConSigno, angMin);
