@@ -14,8 +14,8 @@
   <rect x="0" y="0" width="820" height="295" rx="10" fill="#ffffff"/>
   <rect x="12" y="12" width="796" height="271" rx="8" fill="#f7fbfc" stroke="#c5d6dc" stroke-width="1.2"/>
 
-  <text x="410" y="36" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0a2030">Diferencia Clave: Rumbo (Rv), Demora (Dv) y Marcación (M)</text>
-  <text x="410" y="53" text-anchor="middle" font-size="10.4" fill="#4b6273">Demora se mide siempre desde el NORTE · Marcación se mide siempre desde la PROA del barco</text>
+  <text x="410" y="36" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0a2030">Diferencia Clave: Rumbo (Rv), Marcación (Mv) y Demora (D)</text>
+  <text x="410" y="53" text-anchor="middle" font-size="10.4" fill="#4b6273">Marcación se mide siempre desde el NORTE · Demora se mide siempre desde la PROA del barco</text>
 
   <!-- Left graphic: Boat at (210, 210) -->
   <rect x="26" y="66" width="424" height="204" rx="7" fill="#ffffff" stroke="#c5d6dc"/>
@@ -46,27 +46,27 @@
   <path d="M 175 162 A 53 53 0 0 1 218 184" fill="none" stroke="#116268" stroke-width="2.2"/>
   <text x="206" y="156" font-size="10.2" font-weight="800" fill="#116268">Rv = 055°</text>
 
-  <!-- Arc for Marcación M (Proa -> Faro) -->
+  <!-- Arc for Demora D (Proa -> Faro) -->
   <path d="M 244 167 A 84 84 0 0 1 259 223" fill="none" stroke="#137356" stroke-width="2.4"/>
-  <text x="272" y="198" font-size="10.5" font-weight="800" fill="#137356">M = +50° (Er)</text>
+  <text x="272" y="198" font-size="10.5" font-weight="800" fill="#137356">D = +50° (Er)</text>
 
-  <!-- Outer Arc for Demora Dv (Nv -> Faro) -->
+  <!-- Outer Arc for Marcación Verdadera Mv (Nv -> Faro) -->
   <path d="M 175 106 A 109 109 0 0 1 283 226" fill="none" stroke="#d96b1f" stroke-width="2" stroke-dasharray="4 2"/>
-  <text x="284" y="156" font-size="10.5" font-weight="800" fill="#d96b1f">Dv = 105°</text>
+  <text x="284" y="156" font-size="10.5" font-weight="800" fill="#d96b1f">Mv = 105°</text>
 
   <!-- Right panel: Formulas & Rules -->
   <rect x="464" y="66" width="330" height="204" rx="7" fill="#ffffff" stroke="#c5d6dc"/>
   <text x="629" y="89" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0a2030">Fórmulas Clave para la Carta</text>
 
   <rect x="480" y="102" width="298" height="44" rx="6" fill="#eff8f8" stroke="#167a80"/>
-  <text x="629" y="120" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0c444a">Dv = Rv + M   (Estribor: + · Babor: −)</text>
-  <text x="629" y="137" text-anchor="middle" font-size="9.5" fill="#4b6273">Ejemplo: Rv 055° + M 50° Er = Dv 105°</text>
+  <text x="629" y="120" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0c444a">Mv = Rv + D   (Estribor: + · Babor: −)</text>
+  <text x="629" y="137" text-anchor="middle" font-size="9.5" fill="#4b6273">Ejemplo: Rv 055° + D 50° Er = Mv 105°</text>
 
   <rect x="480" y="156" width="298" height="44" rx="6" fill="#fdf3e7" stroke="#ef9a56"/>
   <text x="629" y="174" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">Conversión con Compás y Carta</text>
-  <text x="629" y="191" text-anchor="middle" font-size="9.8" font-weight="700" fill="#12283a">Dv = Dc + Ct    (donde Ct = Dm + Δ)</text>
+  <text x="629" y="191" text-anchor="middle" font-size="9.8" font-weight="700" fill="#12283a">Mv = Mc + Vt    (donde Vt = Dm + Desv)</text>
 
-  <text x="482" y="220" font-size="9.8" font-weight="700" fill="#11354a">• En la carta se traza SIEMPRE la Demora Verdadera (Dv).</text>
+  <text x="482" y="220" font-size="9.8" font-weight="700" fill="#11354a">• En la carta se traza SIEMPRE la Marcación Verdadera (Mv).</text>
   <text x="482" y="237" font-size="9.8" font-weight="700" fill="#11354a">• Al trazar desde el Faro hacia el mar, usar la opuesta:</text>
-  <text x="494" y="253" font-size="9.8" font-weight="800" fill="#116268">Dv opuesta = Dv ± 180°</text>
+  <text x="494" y="253" font-size="9.8" font-weight="800" fill="#116268">Mv opuesta = Mv ± 180°</text>
 </svg>

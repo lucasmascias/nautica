@@ -186,7 +186,7 @@
               "opciones": [
                 "Tiene paso B",
                 "Tiene paso A",
-                "Deben trasluchar ambos a la vez",
+                "Deben virar por redondo ambos a la vez",
                 "Tiene paso el que esté a sotavento"
               ],
               "correcta": 0,
@@ -782,7 +782,7 @@
                   "Draga en operaciones: exhibe luces de RAM (Roja–Blanca–Roja) en el centro, más 2 luces rojas verticales (día: 2 esferas negras) en la banda OBSTRUIDA y 2 luces verdes verticales (día: 2 biconos/rombos negros) en la banda LIBRE para pasar.",
                   "Dragaminas en operaciones: 3 luces verdes en triángulo (1 en el tope y 2 en los extremos de la verga; de día: 3 esferas negras en triángulo). Indica peligro: mantenerse a más de 1.000 metros.",
                   "Barco con buzo sumergido: luces de RAM (Roja–Blanca–Roja) de noche y bandera ALFA rígida de día (mín. 1 m en embarcaciones pequeñas).",
-                  "Veleros < 20 m: pueden reunir las luces de costado y alcance en un único farol TRICOLOR en el tope del mástil (nunca simultáneamente con las luces bajas ni con roja sobre verde).",
+                  "Veleros < 20 m: pueden reunir las luces de costado y alcance en un único farol TRICOLOR en el tope del palo (nunca simultáneamente con las luces bajas ni con roja sobre verde).",
                   "Dos reglas trampa de examen: el buque REMOLCADO nunca lleva luz de tope blanca (solo costado y alcance); y la embarcación de PRÁCTICO conserva sus luces Blanca sobre Roja incluso cuando está fondeada."
                 ]
               }
@@ -805,7 +805,7 @@
               },
               {
                 "regla": "Rojo sobre Verde, velero que se pierde",
-                "significado": "Combinación opcional en el tope del mástil exclusiva de embarcaciones a vela."
+                "significado": "Combinación opcional en el tope del palo exclusiva de embarcaciones a vela."
               },
               {
                 "regla": "Bolas negras: 1 Fondeado · 2 Sin Gobierno · 3 Varado",
@@ -982,7 +982,7 @@
               "id": "nav-luces-img-7",
               "tipo": "multiple_choice",
               "nivel": "timonel",
-              "pregunta": "¿Qué embarcación lleva luz roja sobre verde en el tope del mástil y luces de costado, sin luz blanca de tope?",
+              "pregunta": "¿Qué embarcación lleva luz roja sobre verde en el tope del palo y luces de costado, sin luz blanca de tope?",
               "imagen": {
                 "src": "assets/luces/luz-07-velero.svg",
                 "alt": "Velero visto de proa con roja sobre verde en tope y luces de costado",
@@ -995,7 +995,7 @@
                 "Remolcador con remolque corto"
               ],
               "correcta": 0,
-              "explicacion": "Roja sobre Verde todo horizonte en el tope del mástil (mnemotecnia: 'roja sobre verde, vela se pierde') es la combinación opcional exclusiva de un buque de vela navegando únicamente a vela."
+              "explicacion": "Roja sobre Verde todo horizonte en el tope del palo (mnemotecnia: 'roja sobre verde, vela se pierde') es la combinación opcional exclusiva de un buque de vela navegando únicamente a vela."
             },
             {
               "id": "nav-luces-img-8",
@@ -1181,7 +1181,7 @@
               "id": "nav-luces-img-16",
               "tipo": "multiple_choice",
               "nivel": "timonel",
-              "pregunta": "¿Qué embarcación puede llevar este farol tricolor combinado en el tope del mástil?",
+              "pregunta": "¿Qué embarcación puede llevar este farol tricolor combinado en el tope del palo?",
               "imagen": {
                 "src": "assets/luces/luz-16-tricolor.svg",
                 "alt": "Farol tricolor combinado de tope de palo (rojo, verde y blanco)",
@@ -1654,7 +1654,7 @@
               "pregunta": "Además de las dos luces blancas de fondeo (proa alta y popa baja), ¿qué debe encender de noche un buque fondeado de 100 metros o más?",
               "opciones": [
                 "Sus luces de trabajo para iluminar las cubiertas",
-                "Dos luces rojas verticales en el mástil de proa",
+                "Dos luces rojas verticales en el palo de proa",
                 "Una luz amarilla centelleante en el tope del palo",
                 "Las luces de costado verde y roja a media intensidad"
               ],
@@ -1700,12 +1700,12 @@
                 }
               },
               {
-                "titulo": "Canales angostos (Regla 9) y señales de adelantamiento",
+                "titulo": "Canales angostos (Regla 9) y señales de sobrepaso",
                 "puntos": [
                   "Mantenerse lo más cerca posible del límite exterior del canal que quede por el costado de ESTRIBOR.",
                   "Embarcaciones menores de 20 m, veleros y pesqueros NO deben estorbar el tránsito de buques que solo puedan navegar con seguridad dentro del canal.",
                   "Evitar fondear dentro de un canal angosto y cruzarlo si ello estorba a buques restringidos al canal.",
-                  "Adelantamiento en canal (cuando requiere maniobra del alcanzado): 2 largas + 1 corta ('Pretendo alcanzarlo por su estribor'); 2 largas + 2 cortas ('Pretendo alcanzarlo por su babor'). Conformidad del alcanzado: 1 larga – 1 corta – 1 larga – 1 corta (letra C en Morse)."
+                  "Sobrepaso en canal (cuando requiere maniobra del alcanzado): 2 largas + 1 corta ('Pretendo alcanzarlo por su estribor'); 2 largas + 2 cortas ('Pretendo alcanzarlo por su babor'). Conformidad del alcanzado: 1 larga – 1 corta – 1 larga – 1 corta (letra C en Morse)."
                 ]
               },
               {
@@ -1800,7 +1800,7 @@
                 "Cinco pitadas cortas y rápidas (· · · · ·)"
               ],
               "correcta": 2,
-              "explicacion": "Regla 34(c): en canales angostos, cuando el adelantamiento requiere que el otro barco maniobre, 2 largas + 2 cortas significa 'Pretendo alcanzarlo por su babor' (y 2 largas + 1 corta, por su estribor). Si está de acuerdo, contesta con C en Morse (— · — ·).",
+              "explicacion": "Regla 34(c): en canales angostos, cuando el sobrepaso requiere que el otro barco maniobre, 2 largas + 2 cortas significa 'Pretendo alcanzarlo por su babor' (y 2 largas + 1 corta, por su estribor). Si está de acuerdo, contesta con C en Morse (— · — ·).",
               "nivel": "timonel"
             },
             {
@@ -1848,7 +1848,7 @@
                 "Caigo a estribor · Caigo a babor · Doy atrás",
                 "Caigo a babor · Caigo a estribor · Peligro",
                 "Doy atrás · Caigo a estribor · Caigo a babor",
-                "Parado · Caigo a babor · Pido adelantamiento"
+                "Parado · Caigo a babor · Pido sobrepaso"
               ],
               "correcta": 0,
               "explicacion": "Regla 34(a) (maniobras a la vista): 1 corta (~1 segundo) = 'Caigo a estribor'; 2 cortas = 'Caigo a babor'; 3 cortas = 'Estoy dando atrás'."
@@ -1860,7 +1860,7 @@
               "pregunta": "¿Qué significa escuchar 5 o más pitadas cortas y rápidas emitidas por otro barco a la vista?",
               "opciones": [
                 "Duda sobre la maniobra o peligro de choque",
-                "Conformidad para ser adelantado en un canal",
+                "Conformidad para ser pasado en un canal",
                 "Buque fondeado en zona de niebla cerrada",
                 "Aviso de aproximación a un recodo sin vista"
               ],
@@ -1885,7 +1885,7 @@
               "id": "nav-acus-8",
               "tipo": "multiple_choice",
               "nivel": "timonel",
-              "pregunta": "En un canal angosto, ¿qué señal pedís para adelantar por estribor y cuál responde el alcanzado si está conforme?",
+              "pregunta": "En un canal angosto, ¿qué señal pedís para pasar por estribor y cuál responde el alcanzado si está conforme?",
               "opciones": [
                 "Pedido: 2 largas + 1 corta · Respuesta: larga–corta–larga–corta",
                 "Pedido: 2 largas + 2 cortas · Respuesta: 5 pitadas cortas",
@@ -1974,7 +1974,7 @@
                 "Embarcación de práctico en servicio",
                 "Buque remolcado tripulado al final del convoy",
                 "Buque varado menor de 100 metros",
-                "Pedido de adelantamiento por la banda de babor"
+                "Pedido de sobrepaso por la banda de babor"
               ],
               "correcta": 0,
               "explicacion": "Regla 35(k): una embarcación de práctico en servicio de practicaje puede emitir, además de su señal normal de niebla, una señal de identificación de 4 pitadas cortas (· · · ·)."
@@ -3071,7 +3071,7 @@
               {
                 "titulo": "Elementos de cubierta, gobierno y herrajes",
                 "puntos": [
-                  "Cubierta y seguridad: Púlpito de proa (baranda en V en proa), Balcón de popa, Candeleros (postes verticales en los bordes), Guardamancebos (cables de acero de proa a popa pasados por los candeleros), Tambucho (abertura/tapa en cubierta), Escotilla (acceso principal a la cabina) y Bañera o Cockpit (zona de maniobra a popa).",
+                  "Cubierta y seguridad: Púlpito de proa (baranda en V en proa), Púlpito de popa (o balcón de popa), Candeleros (postes verticales en los bordes), Guardamancebos (cables de acero de proa a popa pasados por los candeleros), Tambucho (abertura/tapa en cubierta), Escotilla (acceso principal a la cabina) y Cockpit (zona de maniobra a popa).",
                   "Gobierno y estabilidad: Pala del timón (direcciona el barco), Mecha (eje metálico que une la pala con la caña o rueda), Caña o Rueda, y Quillote (lastrado con plomo/hormigón para contrarrestar escora y abatimiento).",
                   "Herrajes clave de maniobra: Cornamusa (dos cuernos para amarrar cabos), Motón (polea con roldana cerrada para desviar cabos), Pasteca (motón abierto lateralmente para pasar un cabo sin desenhebrarlo), Mordaza (dos sectores dentados giratorios para hacer firmes escotas), Guiacabos (evita rozamiento en la borda), Stopper (traba drizas) y Molinete (tambor con manija para cazar escotas/drizas)."
                 ]
@@ -3079,11 +3079,11 @@
               {
                 "titulo": "Arboladura, jarcia, velas y tipos de aparejos",
                 "puntos": [
-                  "Jarcia firme y arboladura: Palo mayor (pasa por la fogonadura en cubierta y apoya en la carlinga), Crucetas (abren el ángulo de los obenques), Estay proel (sostiene a proa), Estay popel o Backstay (a popa), Obenques altos y bajos (laterales), Burdas (refuerzos laterales hacia popa), Botavara y Pinzote (articulación que une la botavara al palo).",
-                  "Jarcia de labor: Drizas (izan velas), Escotas (cazan/filan la vela), Amantillo (sostiene la botavara) y Vang o Contra (impide que la botavara se levante).",
-                  "Partes de la vela mayor: Puño de driza (arriba), Puño de amura (proa abajo), Puño de escota (popa abajo); lados Grátil (proa), Baluma (popa, con curvatura llamada alunamiento) y Pujamen (base); Sables o Battens (listones en la baluma), Faja o mano de rizos (línea horizontal para achicar vela) y Ollaos (ojales metálicos/plásticos).",
+                  "Jarcia firme y arboladura: Palo mayor (pasa por la fogonadura en cubierta y apoya en la carlinga), Crucetas (abren el ángulo de los obenques), Stay proel (sostiene a proa), Stay popel o Backstay (a popa), Obenques altos y bajos (laterales), Burdas (refuerzos laterales hacia popa), Botavara y Pinzote (articulación que une la botavara al palo).",
+                  "Jarcia de labor: Drizas (izan velas), Escotas (cazan/filan la vela), Amantillo (sostiene la botavara) y Vang (impide que la botavara se levante).",
+                  "Partes de la vela mayor: Puño de driza (arriba), Puño de amura (proa abajo), Puño de escota (popa abajo); lados Grátil (proa), Baluma (popa, con curvatura llamada alunamiento) y Pujamen (base); Battens (listones en la baluma), Faja o mano de rizos (línea horizontal para achicar vela) y Ojales u ollaos (metálicos/plásticos).",
                   "Evolución de velas y velas de proa: Velas históricas/modernas: Cuadra (rectangular), Latina (triangular con entena inclinada), Cangreja (trapezoidal con pico) y Marconi o Bermudiana (triangular moderna). Velas de proa (de mayor a menor superficie según viento): Genoa 1, Genoa 2, Genoa 3, Foque (no sobrepasa el palo) y Tormentín (chico y muy reforzado para temporal).",
-                  "Tipos de aparejos: Sloop (1 palo, mayor + 1 vela de proa), Cutter (1 palo, mayor + 2 velas de proa: Yankee y Trinquetilla), Queche o Ketch (2 palos: mayor + mesana ADELANTE de la mecha del timón), Yol o Yawl (2 palos: mayor + mesana más chica DETRÁS de la mecha del timón) y Goleta o Schooner (2 o más palos donde el de proa —trinquete— es de igual o menor altura que el mayor de popa)."
+                  "Tipos de aparejos: Sloop (1 palo, mayor + 1 vela de proa), Cutter (1 palo, mayor + 2 velas de proa: Yankee y Trinquetilla), Ketch (2 palos: mayor + mesana ADELANTE de la mecha del timón), Yawl (2 palos: mayor + mesana más chica DETRÁS de la mecha del timón) y Goleta o Schooner (2 o más palos donde el de proa —trinquete— es de igual o menor altura que el mayor de popa)."
                 ]
               },
               {
@@ -3092,7 +3092,7 @@
                   "Compás magnético: montado en suspensión Cardán con línea de fe paralela a crujía; no depende de electricidad pero sufre desvío magnético.",
                   "Corredera vs. GPS: la corredera mide velocidad respecto al AGUA (STW), diferente a la velocidad sobre el fondo (SOG) que informa el GPS.",
                   "Ecosonda y Escandallo: miden profundidad (verificar si la ecosonda mide desde superficie, transductor o bajo quilla; el escandallo manual además permite recoger muestra del fondo).",
-                  "Pínula (alidada), Barómetro, Anemómetro y Clinómetro: la pínula toma marcaciones visuales a costa; el barómetro mide presión atmosférica (normal 1013,2 hPa); el anemómetro mide viento y el clinómetro mide el ángulo de escora (clave para estimar abatimiento)."
+                  "Pínula (compás de marcación), Barómetro, Anemómetro y Clinómetro: la pínula toma marcaciones visuales a costa; el barómetro mide presión atmosférica (normal 1013,2 hPa); el anemómetro mide viento y el clinómetro mide el ángulo de escora (clave para estimar abatimiento)."
                 ]
               }
             ],
@@ -3118,7 +3118,7 @@
                   "Indica el rumbo de compás (línea de fe alineada a crujía; sujeto a desvío)."
                 ],
                 [
-                  "Pínula (alidada)",
+                  "Pínula (compás de marcación)",
                   "Toma marcaciones magnéticas a puntos notables de la costa."
                 ],
                 [
@@ -3200,12 +3200,12 @@
                 },
                 {
                   "numero": 7,
-                  "respuesta": "Sables",
+                  "respuesta": "Battens",
                   "aceptadas": [
-                    "sables",
-                    "sable",
                     "battens",
-                    "batten"
+                    "batten",
+                    "sables",
+                    "sable"
                   ]
                 },
                 {
@@ -3220,16 +3220,17 @@
                 },
                 {
                   "numero": 9,
-                  "respuesta": "Ollaos",
+                  "respuesta": "Ojales",
                   "aceptadas": [
-                    "ollaos",
-                    "ollao",
                     "ojales",
-                    "ojal"
+                    "ojal",
+                    "ojalillos",
+                    "ollaos",
+                    "ollao"
                   ]
                 }
               ],
-              "explicacion": "Puños: 1=Puño de driza, 5=Puño de amura, 6=Puño de escota. Lados: 2=Grátil, 3=Baluma, 4=Pujamen. Elementos: 7=Sables (battens), 8=Faja o mano de rizos, 9=Ollaos."
+              "explicacion": "Puños: 1=Puño de driza, 5=Puño de amura, 6=Puño de escota. Lados: 2=Grátil, 3=Baluma, 4=Pujamen. Elementos: 7=Battens, 8=Faja o mano de rizos, 9=Ojales (ollaos)."
             },
             {
               "id": "nav-nom-2",
@@ -3261,12 +3262,13 @@
                 },
                 {
                   "numero": 3,
-                  "respuesta": "Estay proel",
+                  "respuesta": "Stay proel",
                   "aceptadas": [
-                    "estay proel",
                     "stay proel",
-                    "estay de proa",
-                    "stay de proa"
+                    "stay de proa",
+                    "proel",
+                    "estay proel",
+                    "estay de proa"
                   ]
                 },
                 {
@@ -3296,12 +3298,13 @@
                 },
                 {
                   "numero": 7,
-                  "respuesta": "Estay popel",
+                  "respuesta": "Stay popel",
                   "aceptadas": [
-                    "estay popel",
                     "stay popel",
                     "popel",
                     "backstay",
+                    "stay de popa",
+                    "estay popel",
                     "estay de popa"
                   ]
                 },
@@ -3310,7 +3313,9 @@
                   "respuesta": "Burdas",
                   "aceptadas": [
                     "burdas",
-                    "burda"
+                    "burda",
+                    "pateras",
+                    "patera"
                   ]
                 },
                 {
@@ -3329,7 +3334,7 @@
                   ]
                 }
               ],
-              "explicacion": "1=Palo mayor, 2=Cruceta, 3=Estay proel, 4=Obenques altos, 5=Obenques bajos, 6=Amantillo, 7=Estay popel (backstay), 8=Burdas, 9=Botavara y 10=Pinzote (unión de la botavara al palo)."
+              "explicacion": "1=Palo mayor, 2=Cruceta, 3=Stay proel, 4=Obenques altos, 5=Obenques bajos, 6=Amantillo, 7=Stay popel (backstay), 8=Burdas, 9=Botavara y 10=Pinzote (unión de la botavara al palo)."
             },
             {
               "id": "nav-nom-3",
@@ -3682,7 +3687,9 @@
                   "numero": 2,
                   "respuesta": "Tambucho",
                   "aceptadas": [
-                    "tambucho"
+                    "tambucho",
+                    "tambucho de proa",
+                    "escotilla de proa"
                   ]
                 },
                 {
@@ -3697,7 +3704,9 @@
                   "numero": 4,
                   "respuesta": "Escotilla",
                   "aceptadas": [
-                    "escotilla"
+                    "escotilla",
+                    "escotilla de acceso",
+                    "escotilla de cabina"
                   ]
                 },
                 {
@@ -3710,11 +3719,11 @@
                 },
                 {
                   "numero": 6,
-                  "respuesta": "Balcón de popa",
+                  "respuesta": "Púlpito de popa",
                   "aceptadas": [
+                    "pulpito de popa",
                     "balcon de popa",
-                    "balcon",
-                    "pulpito de popa"
+                    "balcon"
                   ]
                 },
                 {
@@ -3735,7 +3744,7 @@
                   ]
                 }
               ],
-              "explicacion": "1=Púlpito de proa, 2=Tambucho, 3=Guardamancebos, 4=Escotilla, 5=Cockpit (bañera), 6=Balcón de popa, 7=Caña del timón y 8=Candeleros."
+              "explicacion": "1=Púlpito de proa, 2=Tambucho, 3=Guardamancebos, 4=Escotilla, 5=Cockpit, 6=Púlpito de popa (o balcón de popa), 7=Caña del timón y 8=Candeleros."
             },
             {
               "id": "nav-nom-9",
@@ -3828,18 +3837,18 @@
                 },
                 {
                   "numero": 3,
-                  "respuesta": "Queche",
+                  "respuesta": "Ketch",
                   "aceptadas": [
-                    "queche",
-                    "ketch"
+                    "ketch",
+                    "queche"
                   ]
                 },
                 {
                   "numero": 4,
-                  "respuesta": "Yol",
+                  "respuesta": "Yawl",
                   "aceptadas": [
-                    "yol",
-                    "yawl"
+                    "yawl",
+                    "yol"
                   ]
                 },
                 {
@@ -3851,7 +3860,7 @@
                   ]
                 }
               ],
-              "explicacion": "1=Sloop (1 palo, 1 vela proa), 2=Cutter (1 palo, 2 velas proa), 3=Queche (mesana adelante del timón), 4=Yol (mesana detrás del timón), 5=Goleta (palo de proa menor o igual al mayor de popa)."
+              "explicacion": "1=Sloop (1 palo, 1 vela proa), 2=Cutter (1 palo, 2 velas proa), 3=Ketch (mesana adelante del timón), 4=Yawl (mesana detrás del timón), 5=Goleta (palo de proa menor o igual al mayor de popa)."
             },
             {
               "id": "nav-nom-11",
@@ -3905,15 +3914,15 @@
               "id": "nav-nom-12",
               "tipo": "multiple_choice",
               "nivel": "timonel",
-              "pregunta": "¿Qué diferencia a un velero tipo Queche (Ketch) de un Yol (Yawl)?",
+              "pregunta": "¿Qué diferencia a un velero tipo Ketch de un Yawl?",
               "opciones": [
-                "En el Queche la mesana va delante del timón y en el Yol detrás",
-                "El Queche tiene un solo palo y el Yol tiene tres palos",
-                "El Queche lleva dos velas en proa y el Yol una sola vela",
-                "En el Queche el palo de proa es más bajo que el de popa"
+                "En el Ketch la mesana va delante del timón y en el Yawl detrás",
+                "El Ketch tiene un solo palo y el Yawl tiene tres palos",
+                "El Ketch lleva dos velas en proa y el Yawl una sola vela",
+                "En el Ketch el palo de proa es más bajo que el de popa"
               ],
               "correcta": 0,
-              "explicacion": "Ambos tienen 2 palos (mayor adelante y mesana más chico atrás), pero la diferencia clave es la posición respecto a la mecha del timón: en el Queche la mesana está ADELANTE del timón, y en el Yol está DETRÁS."
+              "explicacion": "Ambos tienen 2 palos (mayor adelante y mesana más chico atrás), pero la diferencia clave es la posición respecto a la mecha del timón: en el Ketch la mesana está ADELANTE del timón, y en el Yawl está DETRÁS."
             },
             {
               "id": "nav-nom-13",
@@ -3924,7 +3933,7 @@
                 "Arrufo: extremos más altos que el centro · Quebranto: centro más alto",
                 "Arrufo: centro más alto que extremos · Quebranto: curvatura normal",
                 "Arrufo: ancho máximo del casco · Quebranto: profundidad sumergida",
-                "Arrufo: abertura del mástil · Quebranto: apoyo inferior del mástil"
+                "Arrufo: abertura del palo · Quebranto: apoyo inferior del palo"
               ],
               "correcta": 0,
               "explicacion": "El arrufo es la curvatura longitudinal normal hacia arriba en proa y popa (ayuda a cortar las olas y embarcar menos agua). El quebranto es lo contrario (el centro más alto que los extremos), señal de un casco deformado o vencido."
@@ -3955,7 +3964,7 @@
                 "Medir corriente · medir temperatura del agua · medir viento"
               ],
               "correcta": 0,
-              "explicacion": "La pínula (alidada) sirve para tomar marcaciones visuales a tierra; el escandallo mide profundidad sin electricidad (y permite ver el tipo de fondo); el clinómetro mide el ángulo de escora (muy útil para estimar el abatimiento)."
+              "explicacion": "La pínula (compás de marcación) sirve para tomar marcaciones visuales a tierra; el escandallo mide profundidad sin electricidad (y permite ver el tipo de fondo); el clinómetro mide el ángulo de escora (muy útil para estimar el abatimiento)."
             },
             {
               "id": "nav-nom-16",
@@ -4022,10 +4031,10 @@
                 "Fogonadura: paso del palo en cubierta · Carlinga: base donde apoya el palo",
                 "Fogonadura: base del timón · Carlinga: unión de la botavara con el palo",
                 "Fogonadura: abertura de la cabina · Carlinga: caja donde se guarda el ancla",
-                "Fogonadura: soporte de los obenques · Carlinga: punta superior del mástil"
+                "Fogonadura: soporte de los obenques · Carlinga: punta superior del palo"
               ],
               "correcta": 0,
-              "explicacion": "Cuando el mástil baja hasta el interior del casco, atraviesa la cubierta por la fogonadura y apoya su pie (mecha) en la carlinga sobre la quilla."
+              "explicacion": "Cuando el palo baja hasta el interior del casco, atraviesa la cubierta por la fogonadura y apoya su pie (mecha) en la carlinga sobre la quilla."
             }
           ]
         },
@@ -4527,7 +4536,7 @@
                   "Proyección cilíndrica CONFORME: respeta los ángulos reales en cualquier punto; meridianos y paralelos se cruzan a 90°.",
                   "Loxodrómica (rumbo constante): se representa como una LÍNEA RECTA, lo que facilita trazar derrotas con talco o reglas paralelas.",
                   "Escala de distancias: 1 minuto (1') de LATITUD equivale exactamente a 1 Milla Náutica (1.852 metros). Las distancias se miden SIEMPRE en la escala vertical lateral de latitudes, a la altura de la zona de trabajo (NUNCA en la escala de longitudes).",
-                  "Escala grande (ej. 1:15.000, cuarterón de puerto) muestra mucho detalle y poca superficie; escala pequeña (ej. 1:500.000, arrumbamiento) muestra gran superficie y menos detalle."
+                  "Escala grande (ej. 1:15.000, cuarterón de puerto) muestra mucho detalle y poca superficie; escala pequeña (ej. 1:500.000, carta general) muestra gran superficie y menos detalle."
                 ]
               },
               {
@@ -4757,7 +4766,7 @@
                 "titulo": "Los tres Nortes y sus ángulos",
                 "puntos": [
                   "Norte Verdadero (Nv): dirección del Polo Norte geográfico (meridianos de la carta).",
-                  "Norte Magnético (Nm): dirección hacia donde apunta una aguja imantada libre de interferencias. El ángulo entre Nv y Nm es la Declinación Magnética (Dm).",
+                  "Norte Magnético (Nm): dirección hacia donde apunta la rosa de un compás magnético libre de interferencias. El ángulo entre Nv y Nm es la Declinación Magnética (Dm).",
                   "Norte de Compás (Nc): dirección que marca el compás de nuestro barco, afectado por hierros y equipos eléctricos a bordo. El ángulo entre Nm y Nc es el Desvío de Compás (Desv o Δ).",
                   "Convención de signos: Oeste (W) es NEGATIVO (−) y Este (E) es POSITIVO (+)."
                 ],
@@ -4777,8 +4786,8 @@
                 ],
                 "figura": {
                   "src": "assets/teoria/demora-marcacion-rumbos.svg",
-                  "alt": "Esquema comparativo entre Rumbo Verdadero, Demora Verdadera y Marcación",
-                  "pie": "Diferencia visual entre Rumbo (Rv), Demora (Dv, medida desde el Norte) y Marcación (M, medida desde la proa): Dv = Rv + M."
+                  "alt": "Esquema comparativo entre Rumbo Verdadero, Marcación Verdadera y Demora",
+                  "pie": "Diferencia visual entre Rumbo (Rv), Marcación Verdadera (Mv, medida desde el Norte) y Demora o Marcación Polar (D / Mp, medida desde la proa): Mv = Rv + D."
                 }
               }
             ],
@@ -5050,8 +5059,8 @@
             ],
             "formulas": [
               {
-                "titulo": "Conversión de Marcación Polar y de Compás",
-                "expresion": "Mv = Rv + Mp (Estribor +, Babor −)  |  Mv = Mc + Vt",
+                "titulo": "Conversión de Demora (Marcación Polar) y Marcación de Compás",
+                "expresion": "Mv = Rv + D (Estribor +, Babor −)  |  Mv = Mc + Vt",
                 "explicacion": "Para trazar desde el faro hacia el mar en la carta, se usa la marcación inversa: Mv ± 180°."
               }
             ],
@@ -5084,7 +5093,7 @@
             {
               "id": "cart-pos-2",
               "tipo": "vof",
-              "pregunta": "Verdadero o Falso: Una enfilación es una línea de posición muy precisa porque no depende del compás, y además sirve para verificar el desvío total del compás al compararla con su valor en la carta.",
+              "pregunta": "Verdadero o Falso: Una enfilación es una línea de posición muy precisa porque no depende del compás, y además sirve para verificar la variación total (y el desvío) del compás al compararla con su valor en la carta.",
               "correcta": true,
               "explicacion": "Verdadero. Al alinear dos puntos visuales reales no hay error de lectura de compás, y comparar su dirección verdadera con la del compás permite calcular la variación total.",
               "nivel": "timonel"
@@ -5177,7 +5186,7 @@
               "id": "cart-pos-9",
               "tipo": "multiple_choice",
               "nivel": "patron",
-              "pregunta": "Navegás a Rv = 120° y marcás un faro a 30° por BABOR (marcación polar = −30°). ¿Cuál es la Marcación Verdadera y qué ángulo trazás desde el faro en la carta?",
+              "pregunta": "Navegás a Rv = 120° y marcás un faro a 30° por BABOR (demora / marcación polar = −30°). ¿Cuál es la Marcación Verdadera y qué ángulo trazás desde el faro en la carta?",
               "opciones": [
                 "Mv = 090° · Trazar 270° desde el faro",
                 "Mv = 150° · Trazar 330° desde el faro",
@@ -6199,7 +6208,7 @@
                 "Cortesía en cruceta de estribor (más baja) · Pabellón nacional en popa",
                 "Cortesía en cruceta de babor (más alta) · Pabellón nacional en proa",
                 "Cortesía en popa reemplazando al pabellón nacional durante la estadía",
-                "Cortesía en el tope del mástil · Pabellón nacional en la cruceta de babor"
+                "Cortesía en el tope del palo · Pabellón nacional en la cruceta de babor"
               ],
               "correcta": 0,
               "explicacion": "Por cortesía náutica internacional, el pabellón nacional del barco siempre se mantiene en popa, y la bandera del país visitado (bandera de cortesía) se iza en la cruceta de ESTRIBOR, a menor altura o jerarquía que el pabellón nacional."
@@ -6468,7 +6477,7 @@
                 "De transmitir por el Canal 70 en lugar del 16"
               ],
               "correcta": 0,
-              "explicacion": "Las ondas VHF viajan casi en línea recta (horizonte radioeléctrico). Por eso un velero con antena en el tope del mástil (~12–15 m) tiene muchísimo más alcance que un VHF portátil a nivel de la mano, incluso con la misma potencia."
+              "explicacion": "Las ondas VHF viajan casi en línea recta (horizonte radioeléctrico). Por eso un velero con antena en el tope del palo (~12–15 m) tiene muchísimo más alcance que un VHF portátil a nivel de la mano, incluso con la misma potencia."
             },
             {
               "id": "seg-vhf-12",
@@ -6510,16 +6519,16 @@
               {
                 "titulo": "Elementos de salvamento y pirotecnia reglamentaria",
                 "puntos": [
-                  "Chalecos salvavidas (DAF): aprobados por PNA, uno por cada persona a bordo (tallajes adecuados para niños), con silbato y cintas reflectivas, guardados en lugar de acceso inmediato.",
+                  "Chalecos salvavidas (DAF): aprobados por PNA, uno por cada persona a bordo (talles adecuados para niños), con silbato y cintas reflectivas, guardados en lugar de acceso inmediato.",
                   "Salvavidas circular: con cabo flotante de 27,5 m (y boya luminosa autoencendible en zonas exteriores/marítimas).",
                   "Bengala de mano roja: visibilidad nocturna de corto alcance (~3–5 MN, dura ~60 s); sostenerla SIEMPRE a sotavento (brazo extendido fuera de la borda) para que las chispas caigan al agua y no sobre el barco o la balsa.",
                   "Cohete con paracaídas rojo: sube hasta ~300 m, dura ~40 s y es visible hasta ~20–25 MN (ideal para pedir auxilio a larga distancia).",
-                  "Señal fumígena naranja (bote de humo): uso DIURNO; emite humo naranja denso durante ~3 minutos visible desde el aire y el mar (se lanza al agua a sotavento)."
+                  "Señal fumígena naranja (pote de humo): uso DIURNO; emite humo naranja denso durante ~3 minutos visible desde el aire y el mar (se lanza al agua a sotavento)."
                 ],
                 "figura": {
                   "src": "assets/teoria/equipo-seguridad-pirotecnia.svg",
                   "alt": "Equipo de seguridad, salvamento y pirotecnia reglamentaria",
-                  "pie": "Guía visual de pirotecnia (bengala de mano, cohete paracaídas, fumígena naranja) y salvamento (chaleco DAF, aro salvavidas y VHF/EPIRB)."
+                  "pie": "Guía visual de pirotecnia (bengala de mano, cohete paracaídas, fumígena naranja) y salvamento (chaleco DAF, salvavidas circular y VHF/EPIRB)."
                 }
               },
               {
@@ -6579,7 +6588,7 @@
               "pregunta": "¿En qué momento corresponde abandonar el barco hacia la balsa salvavidas?",
               "opciones": [
                 "Apenas entra una ola grande en el cockpit",
-                "Ante cualquier rotura del mástil o del motor",
+                "Ante cualquier rotura del palo o del motor",
                 "Solo ante hundimiento inminente o incendio incontrolable",
                 "Siempre que el viento supere Fuerza 6 Beaufort"
               ],
@@ -6674,7 +6683,7 @@
                 "Posición fetal HELP con rodillas al pecho",
                 "Nadar rápido en círculos para entrar en calor",
                 "Flotar estirado con brazos y piernas abiertos",
-                "Quitarse la ropa mojada para pesar menos"
+                "Sacarse la ropa mojada para pesar menos"
               ],
               "correcta": 0,
               "explicacion": "La posición HELP (juntar piernas al pecho y cruzar brazos sobre el tórax) protege las zonas de mayor pérdida de calor (ingles, axilas y torso). Si son varias personas, se abrazan en grupo (posición Huddle). Nadar quema energía y acelera la hipotermia."
@@ -6737,7 +6746,7 @@
                   "Clase A (sólidos: madera, cabos, colchones): agua, espuma o polvo químico ABC.",
                   "Clase B (líquidos inflamables: nafta, gasoil, aceite): polvo ABC, CO2 o espuma. NUNCA usar agua a chorro (dispersa el combustible ardiendo sobre la superficie).",
                   "Clase C (instalaciones eléctricas bajo tensión): CO2 o polvo ABC; cortar de inmediato la llave general de baterías.",
-                  "Incendio en compartimento de motor: cortar combustible, cortar electricidad y ventilación; NO abrir de par en par la tapa del motor (el oxígeno aviva violentamente el fuego) — descargar el extintor a través del orificio/mirilla."
+                  "Incendio en compartimento de motor: cortar combustible, cortar electricidad y ventilación; NO abrir de par en par la tapa del motor (el oxígeno aviva violentamente el fuego) — descargar el matafuego a través del orificio/mirilla."
                 ]
               },
               {
@@ -6757,8 +6766,8 @@
             ],
             "mnemotecnias": [
               {
-                "regla": "A = Arde sólido · B = Bencina/líquidos · C = Corriente eléctrica",
-                "significado": "Clasificación rápida de fuegos. Un extintor triclase ABC cubre los tres tipos habituales a bordo."
+                "regla": "A = Arde sólido · B = Bidón de nafta / líquidos · C = Corriente eléctrica",
+                "significado": "Clasificación rápida de fuegos. Un matafuego triclase ABC cubre los tres tipos habituales a bordo."
               },
               {
                 "regla": "Fuego en motor = Cerrar aire, cortar nafta/luz, disparar por mirilla",
@@ -6786,7 +6795,7 @@
               "tipo": "vof",
               "pregunta": "Verdadero o Falso: Ante un incendio dentro de la caja de motor, conviene abrir rápido y por completo la tapa para ver las llamas y tirar mejor con el matafuego.",
               "correcta": false,
-              "explicacion": "Falso. Abrir la tapa deja entrar oxígeno de golpe y aviva explosivamente el fuego. Se debe cortar combustible/corriente y descargar el extintor por el orificio de extinción con la tapa cerrada.",
+              "explicacion": "Falso. Abrir la tapa deja entrar oxígeno de golpe y aviva explosivamente el fuego. Se debe cortar combustible/corriente y descargar el matafuego por el orificio de extinción con la tapa cerrada.",
               "nivel": "timonel"
             },
             {
@@ -6835,7 +6844,7 @@
               "id": "seg-av-6",
               "tipo": "multiple_choice",
               "nivel": "timonel",
-              "pregunta": "¿Qué extintores sirven para incendios Clase B (líquidos inflamables) y Clase C (eléctricos)?",
+              "pregunta": "¿Qué matafuegos sirven para incendios Clase B (líquidos inflamables) y Clase C (eléctricos)?",
               "opciones": [
                 "Clase B: polvo ABC, CO2 o espuma · Clase C: CO2 o polvo ABC",
                 "Clase B: agua a chorro o arena · Clase C: espuma o agua",
@@ -6894,7 +6903,7 @@
               "pregunta": "Al terminar de usar la cocina a gas envasado (garrafa) a bordo, ¿por qué conviene cerrar siempre la llave de paso de la garrafa además de las perillas?",
               "opciones": [
                 "El gas envasado es más pesado que el aire y una fuga baja a la sentina",
-                "El gas envasado sube al techo y corroe las drizas del mástil",
+                "El gas envasado sube al techo y corroe las drizas del palo",
                 "Si queda abierta la llave de la garrafa se descarga la batería",
                 "Solo hace falta cerrarla cuando se navega en zona oceánica"
               ],
@@ -7502,7 +7511,7 @@
                 "puntos": [
                   "Largo de proa: sale desde proa hacia adelante en el muelle; impide que el barco se desplace hacia ATRÁS y aleje la proa.",
                   "Largo de popa: sale desde popa hacia atrás en el muelle; impide que el barco avance hacia ADELANTE y aleje la popa.",
-                  "Spring de proa (esprín): sale desde proa hacia ATRÁS en el muelle; impide que el barco avance hacia ADELANTE.",
+                  "Spring de proa: sale desde proa hacia ATRÁS en el muelle; impide que el barco avance hacia ADELANTE.",
                   "Spring de popa: sale desde popa hacia ADELANTE en el muelle; impide que el barco retroceda hacia ATRÁS.",
                   "Traveses (de proa y popa): perpendiculares al muelle; mantienen el costado pegado al muelle (dar seno suficiente ante amplitud de marea o crecidas por Sudestada)."
                 ],
@@ -7810,7 +7819,7 @@
                 "Atadas únicamente al púlpito de proa"
               ],
               "correcta": 0,
-              "explicacion": "Defensas, bichero y cabos se preparan ANTES de entrar a la dársena, y las amarras siempre se pasan por FUERA de obenques, estays y guardamancebos para que trabajen limpias sin enredarse."
+              "explicacion": "Defensas, bichero y cabos se preparan ANTES de entrar a la dársena, y las amarras siempre se pasan por FUERA de obenques, stays y guardamancebos para que trabajen limpias sin enredarse."
             },
             {
               "id": "man-pto-6",
@@ -7828,8 +7837,8 @@
               "opciones": [
                 "Reducir vela al mínimo antes o fondear y acercarse con cabo",
                 "Entrar con mayor y foque completos y frenar contra el muelle",
-                "Trasluchar justo sobre el muelle en los últimos dos metros",
-                "Entrar de popa con la mayor cazada al centro de la bañera"
+                "Virar por redondo justo sobre el muelle en los últimos dos metros",
+                "Entrar de popa con la mayor cazada al centro del cockpit"
               ],
               "correcta": 0,
               "explicacion": "Con viento de popa no podés frenar soltando escotas porque la vela sigue empujando. Hay que bajar superficie vélica con mucha anticipación (o fondear antes y acercarse filando cabo) y tener siempre pensada una vía de escape a sotavento."
@@ -7944,7 +7953,7 @@
               "opciones": [
                 "Dar marcha atrás a fondo durante un par de minutos",
                 "Estado de la tripulación y sentinas buscando vías de agua",
-                "Cortar de inmediato las drizas para aliviar el mástil",
+                "Cortar de inmediato las drizas para aliviar el palo",
                 "Lanzar una bengala roja y emitir un MAYDAY"
               ],
               "correcta": 1,
@@ -8010,7 +8019,7 @@
                 "Levanta sedimento que puede tapar la refrigeración del motor",
                 "Hace girar el barco sin control sobre el mismo banco",
                 "Aumenta el calado del barco en la zona de popa",
-                "Puede romper de inmediato los obenques del mástil"
+                "Puede romper de inmediato los obenques del palo"
               ],
               "correcta": 0,
               "explicacion": "Acelerar mucho en aguas muy bajas succiona barro o arena por la toma de agua de refrigeración, tapando el circuito o arruinando el impeller y recalentando el motor."
@@ -8076,7 +8085,7 @@
         {
           "id": "velamen-toma-rizos",
           "titulo": "Teoría de la Vela y Maniobras de Velamen",
-          "resumen": "Aerodinámica, flujo laminar, viento real vs. aparente, equilibrio CV/CRL, virada, trasluchada y toma de rizos.",
+          "resumen": "Aerodinámica, flujo laminar, viento real vs. aparente, equilibrio CV/CRL, virada por avante, virada por redondo y toma de rizos.",
           "teoria": {
             "introduccion": "Comprender cómo generan empuje las velas (aerodinámica), cómo interactúa el viento real con la velocidad del barco (viento aparente) y cómo se equilibran el Centro Vélico y el Centro de Resistencia Lateral explica cada maniobra a vela y la reducción de trapo a tiempo.",
             "secciones": [
@@ -8086,28 +8095,28 @@
                   "Principio aerodinámico (flujo laminar y sustentación): al navegar de ceñida o través, la vela trabaja como un ala de avión. El aire acelera por la cara curva exterior (sotavento) creando una zona de baja presión que 'succiona' la vela hacia adelante y hacia sotavento; el quillote/orza resiste la fuerza lateral y transforma el empuje en avance.",
                   "Viento Real vs. Viento Aparente: el viento aparente es el que realmente sienten las velas y la veleta (suma vectorial del viento real + viento de marcha creado por el avance del barco). El viento aparente SIEMPRE viene más de proa que el real; en ceñida es más intenso que el real y en popa es más débil. Las velas se triman siempre respecto al viento aparente.",
                   "Equilibrio vélico (CV vs. CRL): el Centro Vélico (CV) es el punto donde se concentra el empuje de las velas; el Centro de Resistencia Lateral (CRL) es el punto de resistencia sumergido (casco y quillote).",
-                  "Barco ardiente vs. blando: si el CV queda a POPA del CRL, el velero tiende a ORZAR (barco ardiente — se busca una tendencia levemente ardiente por seguridad: al soltar el timón, orza y se frena). Si el CV queda a PROA del CRL, tiende a ARRIBAR (barco blando)."
+                  "Barco ardiente vs. blando: si el CV queda a POPA del CRL, el velero tiende a ORZAR (barco ardiente — se busca una tendencia levemente ardiente por seguridad: al soltar el timón, orza y se frena). Si el CV queda a PROA del CRL, tiende a DERIVAR (barco blando)."
                 ]
               },
               {
-                "titulo": "Rumbos respecto al viento, virada y trasluchada",
+                "titulo": "Rumbos respecto al viento, virada por avante y virada por redondo",
                 "puntos": [
                   "Rumbos de vela (de proa a popa): Ceñida (~40°–45° al viento), Descuartelar (~60°), Través (90°), Aleta/Largo (~120°–150°) y Popa redonda (180°). Dentro de ~45° de proa está la zona muerta (proa al viento).",
                   "Virada por avante: cruzar la proa por la línea del viento; maniobra segura donde la vela flamea antes de llenarse por la otra banda.",
-                  "Trasluchada (virada por redondo): cruzar la popa por la línea del viento; maniobra delicada porque la botavara pasa con fuerza de una banda a otra. Para hacerla segura: cazar la mayor al centro ANTES de cruzar el viento, pasar suavemente y filar escota controladamente por la nueva banda.",
-                  "Barco ardiente (tiende a orzar al viento): exceso de vela en popa (mayor muy cazada o mucha escora); se corrige filando mayor o tomando un rizo. Barco blando (tiende a arribar): exceso de vela en proa."
+                  "Virada por redondo (trabuchada): cruzar la popa por la línea del viento; maniobra delicada porque la botavara pasa con fuerza de una banda a otra. Para hacerla segura: cazar la mayor al centro ANTES de cruzar el viento, pasar suavemente y filar escota controladamente por la nueva banda.",
+                  "Barco ardiente (tiende a orzar al viento): exceso de vela en popa (mayor muy cazada o mucha escora); se corrige filando mayor o tomando un rizo. Barco blando (tiende a derivar): exceso de vela en proa."
                 ],
                 "figura": {
                   "src": "assets/teoria/velamen-rumbos-viradas.svg",
-                  "alt": "Rosa de rumbos respecto al viento y virada por avante vs trasluchada",
-                  "pie": "Figura 4.6 — Rumbos de vela respecto al viento y zona muerta (izq.) y diferencia entre virada por avante y trasluchada (der.)."
+                  "alt": "Rosa de rumbos respecto al viento y virada por avante vs virada por redondo",
+                  "pie": "Figura 4.6 — Rumbos de vela respecto al viento y zona muerta (izq.) y diferencia entre virada por avante y virada por redondo (der.)."
                 }
               },
               {
                 "titulo": "Toma de rizos (reducción de superficie de la vela mayor)",
                 "puntos": [
                   "Regla práctica: 'En el momento en que te preguntás si conviene tomar un rizo, es momento de tomarlo'.",
-                  "Secuencia ordenada: 1) Ponerse en rumbo de ceñida abierta/descuartelar (o proa al viento si se usa motor), 2) Cazar ligeramente el amantillo para sostener la botavara, 3) Filar la escota de mayor y la contra (vang) para quitar presión a la vela, 4) Arriar la driza de mayor hasta la marca del rizo, 5) Enganchar el ollao de amura (proa) en el gancho/cabo de rizo, 6) Re-tesar la driza, 7) Cazar firme el amante de rizo de escota (popa), 8) Aflojar amantillo, cazar escota y atar los matafiones del paño sobrante sin apretarlos a la botavara."
+                  "Secuencia ordenada: 1) Ponerse en rumbo de ceñida abierta/descuartelar (o proa al viento si se usa motor), 2) Cazar ligeramente el amantillo para sostener la botavara, 3) Filar la escota de mayor y el vang para quitar presión a la vela, 4) Arriar la driza de mayor hasta la marca del rizo, 5) Enganchar el ojal (ollao) de amura (proa) en el gancho/cabo de rizo, 6) Re-tesar la driza, 7) Cazar firme el amante de rizo de escota (popa), 8) Aflojar amantillo, cazar escota y atar los matafiones del paño sobrante sin apretarlos a la botavara."
                 ]
               },
               {
@@ -8122,11 +8131,11 @@
             ],
             "mnemotecnias": [
               {
-                "regla": "Orzar = Acercar proa al viento · Arribar = Alejar proa del viento",
+                "regla": "Orzar = Acercar proa al viento · Derivar = Alejar proa del viento",
                 "significado": "Vocabulario básico de gobierno a vela."
               },
               {
-                "regla": "Trasluchada segura: Cazar al centro → Pasar popa → Filar controlado",
+                "regla": "Virada por redondo segura: Cazar al centro → Pasar popa → Filar controlado",
                 "significado": "Evita el golpe violento de la botavara sobre la tripulación y la jarcia."
               }
             ]
@@ -8158,7 +8167,7 @@
               "pregunta": "¿Qué ocurre con el gobierno del velero si el Centro Vélico (CV) queda a popa del Centro de Resistencia Lateral (CRL)?",
               "opciones": [
                 "El barco se vuelve ardiente (tiende a orzar)",
-                "El barco se vuelve blando (tiende a arribar)",
+                "El barco se vuelve blando (tiende a derivar)",
                 "El barco mantiene rumbo recto sin tocar el timón",
                 "El quillote deja de frenar el abatimiento lateral"
               ],
@@ -8182,7 +8191,7 @@
             {
               "id": "man-vel-1",
               "tipo": "multiple_choice",
-              "pregunta": "¿Cómo se hace una trasluchada controlada para evitar que la botavara cruce de golpe?",
+              "pregunta": "¿Cómo se hace una virada por redondo controlada para evitar que la botavara cruce de golpe?",
               "opciones": [
                 "Filando toda la escota de mayor antes de cruzar la popa",
                 "Cazando la mayor al centro antes de cruzar y filando suave después",
@@ -8198,7 +8207,7 @@
               "tipo": "multiple_choice",
               "pregunta": "¿Qué significa que un velero tenga tendencia 'ardiente' y cómo se alivia?",
               "opciones": [
-                "Tiende a arribar · se corrige cazando más la mayor",
+                "Tiende a derivar · se corrige cazando más la mayor",
                 "Tiende a orzar · se corrige filando mayor o tomando un rizo",
                 "Deriva mucho · se corrige izando un genoa más grande",
                 "Escora poco · se corrige aflojando las drizas de proa"
@@ -8210,7 +8219,7 @@
             {
               "id": "man-vel-3",
               "tipo": "vof",
-              "pregunta": "Verdadero o Falso: Antes de bajar la driza para tomar un rizo en la vela mayor, debés filar la contra (vang) y sostener la botavara con el amantillo.",
+              "pregunta": "Verdadero o Falso: Antes de bajar la driza para tomar un rizo en la vela mayor, debés filar el vang y sostener la botavara con el amantillo.",
               "correcta": true,
               "explicacion": "Verdadero. Filar el vang quita tensión a la baluma y afirmar el amantillo impide que la botavara se desplome sobre el cockpit al aflojar la driza.",
               "nivel": "timonel"
@@ -8218,9 +8227,9 @@
             {
               "id": "man-vel-4",
               "tipo": "vof",
-              "pregunta": "Verdadero o Falso: 'Orzar' significa alejar la proa de la dirección de donde viene el viento, y 'arribar' significa acercarla hacia el viento.",
+              "pregunta": "Verdadero o Falso: 'Orzar' significa alejar la proa de la dirección de donde viene el viento, y 'derivar' significa acercarla hacia el viento.",
               "correcta": false,
-              "explicacion": "Falso, es al revés: ORZAR es llevar la proa hacia donde viene el viento (achicar el ángulo); ARRIBAR (o caer) es alejar la proa del viento.",
+              "explicacion": "Falso, es al revés: ORZAR es llevar la proa hacia donde viene el viento (achicar el ángulo); DERIVAR (o caer) es alejar la proa del viento.",
               "nivel": "timonel"
             },
             {
@@ -8244,7 +8253,7 @@
               "pregunta": "Navegando a vela, ¿qué tendencia provocás si filás del todo el foque y sobrecazás la vela mayor?",
               "opciones": [
                 "Fuerte tendencia a orzar (barco ardiente)",
-                "Fuerte tendencia a arribar (barco blando)",
+                "Fuerte tendencia a derivar (barco blando)",
                 "Aumento inmediato de velocidad sin escora",
                 "El barco se frena parejo sin cambiar rumbo"
               ],
@@ -8313,13 +8322,13 @@
               "nivel": "patron",
               "pregunta": "Navegando en ceñida con el foque/genoa, notás que el catavientos (lanita) de BARLOVENTO empieza a flamear hacia arriba. ¿Qué te indica?",
               "opciones": [
-                "Vas muy orzado o la vela está muy filada (cazar un poco o arribar)",
-                "Vas muy arribado o la vela está sobrecazada (filar un poco u orzar)",
+                "Vas muy orzado o la vela está muy filada (cazar un poco o derivar)",
+                "Vas muy derivado o la vela está sobrecazada (filar un poco u orzar)",
                 "Ambas caras tienen flujo laminar perfecto y no hay que tocar nada",
-                "Es señal de que el barco está a punto de hacer una trasluchada"
+                "Es señal de que el barco está a punto de hacer una virada por redondo"
               ],
               "correcta": 0,
-              "explicacion": "Regla fácil para leer catavientos en ceñida: ambos deben volar horizontales hacia atrás. Si flamea el de BARLOVENTO, falta viento en esa cara (estás muy al viento o escota suelta → arribá un poquito o cazá). Si flamea el de SOTAVENTO, está sobrecazada → filá un poco u orzá."
+              "explicacion": "Regla fácil para leer catavientos en ceñida: ambos deben volar horizontales hacia atrás. Si flamea el de BARLOVENTO, falta viento en esa cara (estás muy al viento o escota suelta → derivá un poquito o cazá). Si flamea el de SOTAVENTO, está sobrecazada → filá un poco u orzá."
             },
             {
               "id": "man-vel-15",
@@ -8327,7 +8336,7 @@
               "nivel": "patron",
               "pregunta": "En una travesía larga navegando en popa o aleta con ola, ¿para qué se arma una 'retenida de botavara' (preventer)?",
               "opciones": [
-                "Evitar una trasluchada involuntaria y violenta si el barco guiña",
+                "Evitar una virada por redondo involuntaria y violenta si el barco guiña",
                 "Ayudar a izar la vela mayor más rápido con poco viento",
                 "Reducir la superficie de la vela mayor sin usar las fajas de rizos",
                 "Mantener el foque abierto a barlovento en reemplazo del tangón"
@@ -8554,7 +8563,7 @@
                 "15 nudos"
               ],
               "correcta": 0,
-              "explicacion": "Sumamos los símbolos internacionales: 1 triángulo relleno (50 nudos) + 1 pluma larga (10 nudos) = 60 nudos (fuerza 11 en Beaufort, borrasca muy dura)."
+              "explicacion": "Sumamos los símbolos internacionales: 1 triángulo relleno (50 nudos) + 1 pluma larga (10 nudos) = 60 nudos (fuerza 11 en Beaufort, temporal muy duro)."
             },
             {
               "id": "met-pres-12",
@@ -8596,7 +8605,7 @@
                 "titulo": "Escala Beaufort (viento) y Escala Douglas (mar)",
                 "puntos": [
                   "Escala Beaufort: clasifica la fuerza del viento del 0 (Calma, <1 kt) al 12 (Huracán, ≥64 kt) observando su efecto sobre la superficie del mar.",
-                  "Referencias útiles de Beaufort: F3 (7–10 kt, primeros borreguillos aislados), F4 (11–16 kt, brisa moderada ideal para navegar), F5 (17–21 kt, brisa fresca con muchos borreguillos), F6 (22–27 kt, viento fuerte, tomar rizos), F7 (28–33 kt, viento muy fuerte), F8 (34–40 kt, temporal).",
+                  "Referencias útiles de Beaufort: F3 (7–10 kt, primeros corderitos aislados), F4 (11–16 kt, brisa moderada ideal para navegar), F5 (17–21 kt, brisa fresca con muchos corderitos), F6 (22–27 kt, viento fuerte, tomar rizos), F7 (28–33 kt, viento muy fuerte), F8 (34–40 kt, temporal).",
                   "Escala Douglas: clasifica el estado del mar según la altura significativa de las olas, desde grado 0 (Calma / Llana, 0 m) y grado 3 (Marejadilla, 0,5–1,25 m) hasta grado 9 (Enorme, >14 m)."
                 ],
                 "figura": {
@@ -8652,7 +8661,7 @@
                 [
                   "F5 (Brisa fresca)",
                   "17 – 21 kt (~30 – 39 km/h)",
-                  "1 rizo en mayor; muchos borreguillos."
+                  "1 rizo en mayor; muchos corderitos."
                 ],
                 [
                   "F6 (Viento fuerte)",
@@ -8782,7 +8791,7 @@
                 "≈ 37 nudos · Beaufort F8"
               ],
               "correcta": 0,
-              "explicacion": "Como 1 nudo = 1,852 km/h, dividimos 37 ÷ 1,852 ≈ 20 nudos, que cae en Beaufort Fuerza 5 (17 a 21 nudos, brisa fresca con muchos borreguillos)."
+              "explicacion": "Como 1 nudo = 1,852 km/h, dividimos 37 ÷ 1,852 ≈ 20 nudos, que cae en Beaufort Fuerza 5 (17 a 21 nudos, brisa fresca con muchos corderitos)."
             },
             {
               "id": "met-fr-9",
@@ -8796,7 +8805,7 @@
                 "F3: 10–14 kt · F4: 18–22 kt · F8: 28–33 kt"
               ],
               "correcta": 0,
-              "explicacion": "Referencias útiles de Beaufort: F3 = 7–10 kt (primeros borreguillos), F4 = 11–16 kt (brisa moderada ideal), F5 = 17–21 kt, F6 = 22–27 kt, F7 = 28–33 kt y F8 (Temporal) = 34–40 kt."
+              "explicacion": "Referencias útiles de Beaufort: F3 = 7–10 kt (primeros corderitos), F4 = 11–16 kt (brisa moderada ideal), F5 = 17–21 kt, F6 = 22–27 kt, F7 = 28–33 kt y F8 (Temporal) = 34–40 kt."
             },
             {
               "id": "met-fr-10",
@@ -8810,7 +8819,7 @@
                 "Rota en sentido horario pasando del Sur al Oeste y al Norte"
               ],
               "correcta": 0,
-              "explicacion": "En el Hemisferio Sur, al acercarse y pasar un frente frío, el viento rota en sentido antihorario ('a la izquierda'): viene cálido del Norte/Noroeste, rola al Oeste y entra frío y racheado del Sudoeste/Sur (el típico Pampero)."
+              "explicacion": "En el Hemisferio Sur, al acercarse y pasar un frente frío, el viento rota en sentido antihorario ('a la izquierda'): viene cálido del Norte/Noroeste, rola al Oeste y entra frío y con ráfagas del Sudoeste/Sur (el típico Pampero)."
             },
             {
               "id": "met-fr-11",
@@ -9059,7 +9068,7 @@
               "id": "met-loc-10",
               "tipo": "multiple_choice",
               "nivel": "timonel",
-              "pregunta": "Estás fondeado en una caleta o navegando cerca de un banco poco profundo en el Río de la Plata y entra un Pampero fuerte. ¿Qué riesgo inmediato tenés que prever?",
+              "pregunta": "Estás fondeado en un fondeadero playo o navegando cerca de un banco poco profundo en el Río de la Plata y entra un Pampero fuerte. ¿Qué riesgo inmediato tenés que prever?",
               "opciones": [
                 "Bajante rápida del río con alto riesgo de quedar varado",
                 "Crecida violenta de más de dos metros en pocas horas",
@@ -9096,7 +9105,7 @@
                 "titulo": "Familias de nubes por altura",
                 "puntos": [
                   "Altas (>6.000 m, cristales de hielo): Cirrus (Ci, fibrosas 'colas de caballo'), Cirrostratus (Cs, velo blanquecino que forma halo solar/lunar) y Cirrocumulus (Cc). Cuando Cirrus aumentan y se espesan en Cs suelen anunciar frente en 12–24 horas.",
-                  "Medias (2.000 a 6.000 m): Altostratus (As, manto gris que apaga el sol) y Altocumulus (Ac, borreguitos medios).",
+                  "Medias (2.000 a 6.000 m): Altostratus (As, manto gris que apaga el sol) y Altocumulus (Ac, corderitos medios).",
                   "Bajas (<2.000 m): Stratus (St, capas bajas grises), Stratocumulus (Sc) y Nimbostratus (Ns, gris oscura de lluvia continua y prolongada).",
                   "Desarrollo Vertical: Cumulus (Cu, de buen tiempo cuando son pequeños y aislados) y Cumulonimbus (Cb, nube gigante de tormenta con cima plana en forma de yunque)."
                 ],
@@ -9110,7 +9119,7 @@
                 "titulo": "Fenómenos meteorológicos peligrosos para el navegante",
                 "puntos": [
                   "Cumulonimbus (Cb) y frente de ráfaga (nube rolo / arcus): provocan microrráfagas violentas (downbursts), rotación súbita del viento, granizo, pérdida de visibilidad y rayos. Al avistar una nube rolo acercándose, arriar velas o rizar de inmediato y ponerse chalecos.",
-                  "Tormenta eléctrica a bordo: mantenerse lejos de mástil, obenques y partes metálicas; no usar VHF durante la descarga directa (desconectar electrónica no esencial si es posible) y buscar resguardo en puerto.",
+                  "Tormenta eléctrica a bordo: mantenerse lejos del palo, obenques y partes metálicas; no usar VHF durante la descarga directa (desconectar electrónica no esencial si es posible) y buscar resguardo en puerto.",
                   "Niebla: nube a ras del agua que reduce la visibilidad por debajo de 1 km. En el Río de la Plata predomina la niebla de ADVECCIÓN (aire cálido y húmedo desplazándose sobre agua fría). Exige velocidad de seguridad, señales acústicas de niebla (Regla 35) y vigilancia extrema.",
                   "Punto de rocío y humedad relativa: el punto de rocío es la temperatura a la cual el aire se satura (100% de humedad relativa) y el vapor de agua se condensa formando niebla, nubes o rocío."
                 ],
@@ -9182,13 +9191,13 @@
               "tipo": "multiple_choice",
               "pregunta": "¿Qué precauciones debés tomar a bordo si te sorprende una tormenta eléctrica intensa?",
               "opciones": [
-                "Alejarse de mástil, obenques y metales, bajar a cabina y reducir velas",
-                "Sujetarse firme de los obenques y del mástil para mantener equilibrio",
+                "Alejarse del palo, obenques y metales, bajar a cabina y reducir velas",
+                "Sujetarse firme de los obenques y del palo para mantener el equilibrio",
                 "Izar toda la superficie vélica para escapar rápido de la nube",
                 "Mantener el VHF transmitiendo continuo y conectar toda la electrónica"
               ],
               "correcta": 0,
-              "explicacion": "Con rayos hay que evitar todo contacto con piezas metálicas ligadas al aparejo o al agua (mástil, obenques, estays, guardamancebos), resguardarse adentro si es posible, reducir velamen y evitar usar el VHF salvo emergencia.",
+              "explicacion": "Con rayos hay que evitar todo contacto con piezas metálicas ligadas al aparejo o al agua (palo, obenques, stays, guardamancebos), resguardarse adentro si es posible, reducir velamen y evitar usar el VHF salvo emergencia.",
               "nivel": "timonel"
             },
             {

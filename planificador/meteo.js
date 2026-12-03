@@ -506,7 +506,7 @@
         nivel: "peligro",
         codigo: "tormenta",
         titulo: "⛈️ Tormenta eléctrica prevista",
-        texto: `Actividad eléctrica estimada alrededor de las ${torm.hora} hs (rachas ${torm.gusts} kt). Evaluar postergar zarpada o planificar puerto de abrigo.`
+        texto: `Actividad eléctrica estimada alrededor de las ${torm.hora} hs (ráfagas ${torm.gusts} kt). Evaluar postergar zarpada o planificar puerto de abrigo.`
       });
     }
 
@@ -533,7 +533,7 @@
         nivel: "peligro",
         codigo: "pampero",
         titulo: "🌬️ Posible entrada de Frente Frío / Pampero",
-        texto: `Caída barométrica (${minDp.toFixed(1)} hPa${horaBaja ? ` hacia las ${horaBaja} hs` : ""}) y/o rotación marcada hacia el SW/S. Atento a rachas súbitas y bajante del río.`
+        texto: `Caída barométrica (${minDp.toFixed(1)} hPa${horaBaja ? ` hacia las ${horaBaja} hs` : ""}) y/o rotación marcada hacia el SW/S. Atento a ráfagas súbitas y bajante del río.`
       });
     }
 
@@ -556,7 +556,7 @@
       alertas.push({
         nivel: maxGustObj.gusts >= 30 ? "peligro" : "precaucion",
         codigo: "rachas",
-        titulo: `💨 Rachas fuertes de hasta ${maxGustObj.gusts} kt`,
+        titulo: `💨 Ráfagas fuertes de hasta ${maxGustObj.gusts} kt`,
         texto: `Pico previsto cerca de las ${maxGustObj.hora} hs (${maxGustObj.cardinal}, ola est. ${maxGustObj.ola_m} m). Preparar maniobra de rizos y líneas de vida.`
       });
     }
@@ -700,7 +700,7 @@
           <thead><tr><th>Hora</th>${thHoras}</tr></thead>
           <tbody>
             <tr><th>Viento (kt)</th>${tdKt}</tr>
-            <tr><th>Rachas (kt)</th>${tdGust}</tr>
+            <tr><th>Ráfagas (kt)</th>${tdGust}</tr>
             <tr><th>Dirección</th>${tdDir}</tr>
             <tr><th>Presión (hPa)</th>${tdPres}</tr>
             <tr><th>Clima / Lluvia</th>${tdClima}</tr>

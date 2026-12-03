@@ -381,7 +381,7 @@
               <span id="plan-tide-pill-text">Marea: —</span>
               <span>&#9662;</span>
             </button>
-            <button id="plan-meteo-pill" type="button" class="plan-meteo-pill" title="Abrir/cerrar meteograma náutico (rotación de viento, rachas, presión y alertas Pampero/Sudestada)">
+            <button id="plan-meteo-pill" type="button" class="plan-meteo-pill" title="Abrir/cerrar meteograma náutico (rotación de viento, ráfagas, presión y alertas Pampero/Sudestada)">
               <span id="plan-meteo-pill-text">Meteo: —</span>
               <span>&#9662;</span>
             </button>
@@ -450,7 +450,7 @@
           <div id="plan-meteo-alerts" class="plan-meteo-alerts"></div>
           <div class="plan-meteo-legend">
             <span style="color:#0284c7;font-weight:700;">&#9473; Viento sostenido (kt)</span>
-            <span style="color:#ea580c;font-weight:700;">&#9477; Rachas (kt)</span>
+            <span style="color:#ea580c;font-weight:700;">&#9477; Ráfagas (kt)</span>
             <span style="color:#7c3aed;font-weight:700;">&#9473; Presión MSL (hPa)</span>
             <span style="color:#9a3412;">&#9632; Zona sombreada = ventana de tu travesía</span>
           </div>
@@ -814,7 +814,7 @@
         ? `<div class="regata-tactic-banner">
             <span class="regata-tactic-badge">&#127942; Táctica de Regata${state.regata.borneoActivoDeg ? ` (Borneo ${state.regata.borneoActivoDeg > 0 ? "+" : ""}${state.regata.borneoActivoDeg}°)` : ""}</span>
             <span><strong>Largada:</strong> ${esc(tact.extremoFavorecido)} (${tact.ventajaDeg}° · ~${tact.ventajaM} m ventaja)</span>
-            <span><strong>Viradas/Trasl.:</strong> ${tact.viradas}</span>
+            <span><strong>Viradas (av./red.):</strong> ${tact.viradas}</span>
             <span><strong>VMG media:</strong> ${tact.vmgMedia} kt</span>
             ${tact.notas ? `<span style="color:#475569;">${esc(tact.notas)}</span>` : ""}
           </div>`
@@ -1904,7 +1904,7 @@
       <div class="plan-insp-sec">
         <h5>Viento, Corriente y Estima</h5>
         <div><strong>Propulsión:</strong> ${esc(p.amura.texto)} · Abatimiento ${p.abatimiento_deg}°</div>
-        <div><strong>Viento real:</strong> ${p.viento.kt} kt${p.viento.gusts ? ` (rachas ${p.viento.gusts} kt)` : ""} del ${E.direccionCardinal(p.viento.dir)} (${E.formatoGrados(p.viento.dir)})${p.viento.ola_m ? ` · Ola est. ${p.viento.ola_m} m` : ""}</div>
+        <div><strong>Viento real:</strong> ${p.viento.kt} kt${p.viento.gusts ? ` (ráfagas ${p.viento.gusts} kt)` : ""} del ${E.direccionCardinal(p.viento.dir)} (${E.formatoGrados(p.viento.dir)})${p.viento.ola_m ? ` · Ola est. ${p.viento.ola_m} m` : ""}</div>
         ${p.viento.pressure ? `<div><strong>Meteo:</strong> ${p.viento.climaIcono || ""} ${esc(p.viento.climaTexto || "")} · Presión ${p.viento.pressure} hPa</div>` : ""}
         <div><strong>Corriente:</strong> ${p.corriente.kt} kt hacia ${E.formatoGrados(p.corriente.dir)} (${esc(p.corriente.estado)})</div>
         <div><strong>Sonda mín. + Marea:</strong> ${p.sonda_min_prs_m.toFixed(1)} m + ${p.marea.altura_m >= 0 ? "+" : ""}${p.marea.altura_m.toFixed(2)} m</div>
@@ -2508,7 +2508,7 @@
         items: [
           ["refulados", "Refulados de canales (depósitos dragado)"],
           ["bancos", "Bancos y bajos fondos"],
-          ["pecios", "Cascos a pique (pecios) y rocas"],
+          ["pecios", "Cascos a pique y rocas"],
           ["canales", "Canales dragados y pasos"],
           ["cables_fondeaderos", "Cables submarinos, emisarios y fondeaderos"]
         ]
@@ -3036,7 +3036,7 @@
           });
         });
       } else {
-        alEl.innerHTML = `<div class="plan-meteo-alert is-info"><div>✓ Sin alertas severas de Pampero, Sudestada, rachas fuertes ni tormentas en la ventana planificada.</div></div>`;
+        alEl.innerHTML = `<div class="plan-meteo-alert is-info"><div>✓ Sin alertas severas de Pampero, Sudestada, ráfagas fuertes ni tormentas en la ventana planificada.</div></div>`;
       }
     }
 

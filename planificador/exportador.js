@@ -314,7 +314,7 @@ ${rtePtsXml}
           <table>
             <thead>
               <tr>
-                <th>Hora</th><th>Viento (kt)</th><th>Rachas</th><th>Dirección</th><th>Presión</th><th>Clima / Lluvia</th><th>Ola est.</th><th>Temp.</th>
+                <th>Hora</th><th>Viento (kt)</th><th>Ráfagas</th><th>Dirección</th><th>Presión</th><th>Clima / Lluvia</th><th>Ola est.</th><th>Temp.</th>
               </tr>
             </thead>
             <tbody>
@@ -417,7 +417,7 @@ ${rtePtsXml}
     <div class="box-info">
       <strong>&#127942; Táctica de Regata (${escaparHtml(regataInfo.nombre)}):</strong>
       ${escaparHtml(regataInfo.tactica.extremoFavorecido)} (${regataInfo.tactica.ventajaDeg}° / ~${regataInfo.tactica.ventajaM} m) ·
-      Viradas/Trasluchadas: <strong>${regataInfo.tactica.viradas}</strong> · VMG media: <strong>${regataInfo.tactica.vmgMedia} kt</strong>.
+      Viradas (avante/redondo): <strong>${regataInfo.tactica.viradas}</strong> · VMG media: <strong>${regataInfo.tactica.vmgMedia} kt</strong>.
       ${regataInfo.tactica.notas ? `<br>${escaparHtml(regataInfo.tactica.notas)}` : ""}
     </div>` : ""}
 

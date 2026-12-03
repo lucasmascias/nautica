@@ -32,7 +32,7 @@
 
   <!-- Panel 2: Canal Angosto -->
   <rect x="282" y="14" width="256" height="247" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
-  <text x="410" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Adelantamiento en Canal</text>
+  <text x="410" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Sobrepaso en Canal</text>
   <text x="410" y="55" text-anchor="middle" font-size="10.5" fill="#64748b">Cuando requiere maniobra del alcanzado</text>
 
   <g transform="translate(298, 82)">

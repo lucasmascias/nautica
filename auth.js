@@ -65,7 +65,7 @@
       lon: -71.30,
       zoom: 10,
       esRioPlata: false,
-      descripcion: "Aguas interiores de cordillera, vientos intensos del cuadrante W/NW y rachas orográficas."
+      descripcion: "Aguas interiores de cordillera, vientos intensos del cuadrante W/NW y ráfagas orográficas."
     }
   ];
 

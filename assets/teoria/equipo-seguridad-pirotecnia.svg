@@ -53,13 +53,13 @@
     <text x="64" y="72" font-size="9.2" fill="#4b6273">Debe dar vuelta boca arriba a una</text>
     <text x="64" y="85" font-size="9.2" fill="#4b6273">persona inconsciente (cuello flotante)</text>
 
-    <!-- Aro salvavidas -->
+    <!-- Salvavidas circular -->
     <rect x="261" y="0" width="246" height="94" rx="7" fill="#ffffff" stroke="#8adadd" stroke-width="1.3"/>
     <circle cx="290" cy="48" r="19" fill="none" stroke="#ea580c" stroke-width="8"/>
     <circle cx="290" cy="48" r="19" fill="none" stroke="#ffffff" stroke-width="8" stroke-dasharray="6 24"/>
-    <text x="322" y="25" font-size="11.2" font-weight="800" fill="#0c444a">Aro Salvavidas + Rabiza</text>
+    <text x="322" y="25" font-size="10.8" font-weight="800" fill="#0c444a">Salvavidas Circular + Cabo</text>
     <text x="322" y="42" font-size="9.4" fill="#12283a">• Al alcance inmediato en popa/banda</text>
-    <text x="322" y="57" font-size="9.4" fill="#12283a">• Rabiza flotante de 27,5 m + luz</text>
+    <text x="322" y="57" font-size="9.4" fill="#12283a">• Cabo flotante de 27,5 m + luz</text>
     <text x="322" y="72" font-size="9.2" fill="#4b6273">Primer elemento a lanzar ante MOB</text>
     <text x="322" y="85" font-size="9.2" fill="#4b6273">(marca visual + flotabilidad)</text>
 

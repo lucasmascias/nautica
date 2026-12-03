@@ -45,7 +45,7 @@
   <g fill="#cbd5e1" stroke="#64748b" stroke-width="1">
     <circle cx="332" cy="127" r="10"/><circle cx="350" cy="123" r="11"/><circle cx="368" cy="127" r="10"/><circle cx="386" cy="125" r="10"/>
   </g>
-  <text x="358" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Altocumulus (Ac · borreguitos)</text>
+  <text x="358" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#183446">Altocumulus (Ac · corderitos)</text>
 
   <!-- LOW CLOUDS: St (organic), Ns (organic), Cu -->
   <path d="M 122 198 C 110 198 110 184 126 182 C 146 174 190 174 214 182 C 230 184 228 198 214 198 Z" fill="#94a3b8" stroke="#64748b" stroke-width="1"/>

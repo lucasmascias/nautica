@@ -13,7 +13,7 @@
   <!-- Calm sea graphic -->
   <rect x="38" y="106" width="122" height="44" rx="5" fill="#e6f5fa"/>
   <path d="M 42 134 Q 72 131 100 134 T 156 134" fill="none" stroke="#167a80" stroke-width="2"/>
-  <text x="99" y="167" text-anchor="middle" font-size="10.8" font-weight="800" fill="#11354a">Calma a Flojito</text>
+  <text x="99" y="167" text-anchor="middle" font-size="10.4" font-weight="800" fill="#11354a">Calma a Brisa débil</text>
   <text x="99" y="184" text-anchor="middle" font-size="9.5" fill="#4b6273">Douglas 0–1 (0–0,1 m)</text>
   <text x="99" y="200" text-anchor="middle" font-size="9.2" fill="#4b6273">Mar espejo / rizos sin espuma</text>
   <rect x="38" y="216" width="122" height="50" rx="5" fill="#f0f9f9"/>
@@ -29,7 +29,7 @@
   <path d="M 198 134 Q 214 126 230 134 T 262 134 T 294 134 T 312 134" fill="none" stroke="#116268" stroke-width="2.2"/>
   <circle cx="246" cy="129" r="2" fill="#ffffff"/>
   <circle cx="278" cy="129" r="2" fill="#ffffff"/>
-  <text x="255" y="167" text-anchor="middle" font-size="10.8" font-weight="800" fill="#11354a">Flojo a Bonancible</text>
+  <text x="255" y="167" text-anchor="middle" font-size="10.2" font-weight="800" fill="#11354a">Brisa leve a Moderada</text>
   <text x="255" y="184" text-anchor="middle" font-size="9.5" fill="#4b6273">Douglas 2–3 (0,2–1,2 m)</text>
   <text x="255" y="200" text-anchor="middle" font-size="9.2" fill="#4b6273">Primeros corderitos aislados</text>
   <rect x="194" y="216" width="122" height="50" rx="5" fill="#e8f7f1"/>
@@ -47,9 +47,9 @@
   <circle cx="396" cy="122" r="2.5" fill="#ffffff"/>
   <circle cx="424" cy="124" r="2.5" fill="#ffffff"/>
   <circle cx="452" cy="122" r="2.5" fill="#ffffff"/>
-  <text x="411" y="167" text-anchor="middle" font-size="10.8" font-weight="800" fill="#11354a">Fresquito</text>
+  <text x="411" y="167" text-anchor="middle" font-size="10.8" font-weight="800" fill="#11354a">Brisa fresca</text>
   <text x="411" y="184" text-anchor="middle" font-size="9.5" fill="#4b6273">Douglas 4 (1,2–2,5 m)</text>
-  <text x="411" y="200" text-anchor="middle" font-size="9.2" fill="#4b6273">Cabrillas frecuentes y espuma</text>
+  <text x="411" y="200" text-anchor="middle" font-size="9.2" fill="#4b6273">Corderitos frecuentes y espuma</text>
   <rect x="350" y="216" width="122" height="50" rx="5" fill="#fffbeb"/>
   <text x="411" y="233" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b45309">Atención / 1º Rizo</text>
   <text x="411" y="248" text-anchor="middle" font-size="8.8" fill="#4b6273">Reducir paño a tiempo</text>
@@ -62,7 +62,7 @@
   <rect x="506" y="106" width="122" height="44" rx="5" fill="#a7d7f0"/>
   <path d="M 510 139 Q 524 116 538 138 Q 552 114 566 138 Q 580 116 594 138 Q 608 114 624 139" fill="none" stroke="#0a2030" stroke-width="2.6"/>
   <path d="M 521 119 L 529 116 M 549 117 L 558 114 M 577 119 L 586 116" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-  <text x="567" y="167" text-anchor="middle" font-size="10.8" font-weight="800" fill="#11354a">Fresco</text>
+  <text x="567" y="167" text-anchor="middle" font-size="10.8" font-weight="800" fill="#11354a">Viento fuerte</text>
   <text x="567" y="184" text-anchor="middle" font-size="9.5" fill="#4b6273">Douglas 5 (2,5–4 m)</text>
   <text x="567" y="200" text-anchor="middle" font-size="9.2" fill="#4b6273">Crestas rompientes y rociones</text>
   <rect x="506" y="216" width="122" height="50" rx="5" fill="#fff4eb"/>
@@ -77,7 +77,7 @@
   <rect x="662" y="106" width="120" height="44" rx="5" fill="#82bce0"/>
   <path d="M 664 142 Q 678 110 694 140 Q 710 108 726 140 Q 742 110 758 140 Q 770 112 780 138" fill="none" stroke="#0a2030" stroke-width="2.8"/>
   <path d="M 674 114 L 686 111 M 706 112 L 718 109 M 738 114 L 750 111" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-  <text x="722" y="167" text-anchor="middle" font-size="10.8" font-weight="800" fill="#991b1b">Frescachón a Temporal</text>
+  <text x="722" y="167" text-anchor="middle" font-size="10.2" font-weight="800" fill="#991b1b">Muy fuerte a Temporal</text>
   <text x="722" y="184" text-anchor="middle" font-size="9.5" fill="#4b6273">Douglas 6–7 (&gt; 4 m)</text>
   <text x="722" y="200" text-anchor="middle" font-size="9.2" fill="#4b6273">Bandas de espuma · visibilidad ↓</text>
   <rect x="662" y="216" width="120" height="50" rx="5" fill="#fef2f2"/>

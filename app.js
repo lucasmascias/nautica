@@ -468,7 +468,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=20");
+    const response = await fetch("datos.json?v=21");
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }
@@ -972,7 +972,7 @@
 
     const img = document.createElement("img");
     img.className = "apunte-figura-img is-zoomable-img";
-    img.src = `${figura.src}?v=4`;
+    img.src = `${figura.src}?v=5`;
     img.alt = figura.alt || figura.pie || "Diagrama explicativo";
     img.loading = "lazy";
     img.title = "Tocá para ampliar el diagrama";
@@ -2237,10 +2237,10 @@
       { src: "planificador/estima.js?v=4" },
       { src: "planificador/ruteo.js?v=4" },
       { src: "planificador/carta-shn.js?v=7" },
-      { src: "planificador/meteo.js?v=3" },
+      { src: "planificador/meteo.js?v=4" },
       { src: "planificador/storage.js?v=2" },
-      { src: "planificador/exportador.js?v=6" },
-      { src: "planificador/planificador.js?v=15" }
+      { src: "planificador/exportador.js?v=7" },
+      { src: "planificador/planificador.js?v=16" }
     ];
 
     const jsPromise = scripts.reduce(

@@ -82,12 +82,12 @@
     const v = Number(kt) || 0;
     if (v < 1) return { f: 0, nombre: "Calma" };
     if (v < 4) return { f: 1, nombre: "Ventolina" };
-    if (v < 7) return { f: 2, nombre: "Flojito" };
-    if (v < 11) return { f: 3, nombre: "Flojo" };
-    if (v < 17) return { f: 4, nombre: "Bonancible" };
-    if (v < 22) return { f: 5, nombre: "Fresquito" };
-    if (v < 28) return { f: 6, nombre: "Fresco" };
-    if (v < 34) return { f: 7, nombre: "Frescachón" };
+    if (v < 7) return { f: 2, nombre: "Brisa muy débil" };
+    if (v < 11) return { f: 3, nombre: "Brisa débil" };
+    if (v < 17) return { f: 4, nombre: "Brisa moderada" };
+    if (v < 22) return { f: 5, nombre: "Brisa fresca" };
+    if (v < 28) return { f: 6, nombre: "Viento fuerte" };
+    if (v < 34) return { f: 7, nombre: "Viento muy fuerte" };
     if (v < 41) return { f: 8, nombre: "Temporal" };
     return { f: 9, nombre: "Temporal fuerte" };
   }
@@ -522,7 +522,7 @@
       return {
         titulo: `${r.titulo}`,
         fechas: rangoFechas,
-        texto: `Predominio de vientos del sector ${dirs} con picos de ${maxKt} kt (Beaufort F${bf.f} · ${bf.nombre}, rachas hasta ${maxGust} kt), ${presTxt} y ${climaTxt}.`
+        texto: `Predominio de vientos del sector ${dirs} con picos de ${maxKt} kt (Beaufort F${bf.f} · ${bf.nombre}, ráfagas hasta ${maxGust} kt), ${presTxt} y ${climaTxt}.`
       };
     });
 
@@ -535,7 +535,7 @@
       fenomenos.push({
         nivel: "peligro",
         titulo: `⛈️ Actividad convectiva / Tormentas eléctricas (${diasTorm.map((d) => d.etiquetaCorta).join(", ")})`,
-        explicacion: `El modelo marca señal de tormenta (Cumulonimbus) con ráfagas de hasta ${Math.max(...diasTorm.map((d) => d.maxGust))} kt. Cómo verlo arriba: buscá picos simultáneos en la fila de Nubes Bajas, Lluvia y saltos bruscos de Rachas sobre el viento sostenido; en Windy activá la capa "Lluvia / Tormenta".`,
+        explicacion: `El modelo marca señal de tormenta (Cumulonimbus) con ráfagas de hasta ${Math.max(...diasTorm.map((d) => d.maxGust))} kt. Cómo verlo arriba: buscá picos simultáneos en la fila de Nubes Bajas, Lluvia y saltos bruscos de Ráfagas sobre el viento sostenido; en Windy activá la capa "Lluvia / Tormenta".`,
         teoriaSubId: "nubes-fenomenos-peligrosos",
         teoriaLabel: "Repasar Nubes Cb y Turbonadas"
       });
@@ -564,7 +564,7 @@
       fenomenos.push({
         nivel: ev.dia.maxGust >= 25 ? "peligro" : "precaucion",
         titulo: `🌬️ Paso de Frente Frío${zona.esRioPlata ? " / Patrón Pampero" : ""} hacia ${ev.dia.etiqueta}${extras.length ? ` (y ${extras.join(", ")})` : ""}`,
-        explicacion: `Se detecta caída barométrica (${ev.dp} hPa) acompañada de rotación del viento hacia el sector ${ev.dia.cardinalDom} (hasta ${ev.dia.maxKt} kt / rachas ${ev.dia.maxGust} kt).${notaRdP} Cómo verlo arriba: mirá la caída de la curva violeta de presión en el meteograma, las flechas girando al SW en la tabla y el apretamiento de isobaras en Windy (capa Presión).`,
+        explicacion: `Se detecta caída barométrica (${ev.dp} hPa) acompañada de rotación del viento hacia el sector ${ev.dia.cardinalDom} (hasta ${ev.dia.maxKt} kt / ráfagas ${ev.dia.maxGust} kt).${notaRdP} Cómo verlo arriba: mirá la caída de la curva violeta de presión en el meteograma, las flechas girando al SW en la tabla y el apretamiento de isobaras en Windy (capa Presión).`,
         teoriaSubId: zona.esRioPlata ? "vientos-locales-rio-plata" : "masas-frentes-escalas",
         teoriaLabel: zona.esRioPlata ? "Repasar Pampero y Vientos Locales" : "Repasar Frentes Fríos y Cálidos"
       });
@@ -671,7 +671,7 @@
     <div class="box">${meteogramaSvg}</div>
     <h3>Resumen Diario (Escala Beaufort, Presión y Ventana)</h3>
     <table>
-      <thead><tr><th>Día</th><th>Confianza</th><th>Viento Máx</th><th>Rachas</th><th>Dir.</th><th>Beaufort</th><th>Presión</th><th>Lluvia</th><th>Ola est.</th><th>Temp.</th></tr></thead>
+      <thead><tr><th>Día</th><th>Confianza</th><th>Viento Máx</th><th>Ráfagas</th><th>Dir.</th><th>Beaufort</th><th>Presión</th><th>Lluvia</th><th>Ola est.</th><th>Temp.</th></tr></thead>
       <tbody>
         ${dias
           .map(
@@ -834,7 +834,7 @@
               </thead>
               <tbody>
                 <tr><th class="wg-sticky-col" data-m15-hint="viento">Viento (kt)</th>${tdKt}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="rachas">Rachas (kt)</th>${tdGust}</tr>
+                <tr><th class="wg-sticky-col" data-m15-hint="rachas">Ráfagas (kt)</th>${tdGust}</tr>
                 <tr><th class="wg-sticky-col" data-m15-hint="direccion">Dirección</th>${tdDir}</tr>
                 <tr><th class="wg-sticky-col" data-m15-hint="olas">Olas (m / s)</th>${tdOlas}</tr>
                 <tr><th class="wg-sticky-col" data-m15-hint="nubesA">Nubes Altas (%)</th>${tdCloudH}</tr>
@@ -912,7 +912,7 @@
                     <span>${wmoInfo(d.maxWmo).ic}</span>
                   </div>
                   <div style="font-weight:700;color:#0c444a;">${Number(d.maxKt) || 0} kt · ${esc(d.cardinalDom)}</div>
-                  <div style="color:var(--text-muted);">Rachas ${Number(d.maxGust) || 0} kt · F${Number(d.bf?.f) || 0}</div>
+                  <div style="color:var(--text-muted);">Ráfagas ${Number(d.maxGust) || 0} kt · F${Number(d.bf?.f) || 0}</div>
                   <div style="color:var(--text-muted);">${Number(d.minPres) || 0}–${Number(d.maxPres) || 0} hPa</div>
                 </div>`
               )

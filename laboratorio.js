@@ -284,7 +284,7 @@
       id: "ch-mec50",
       mode: "night_bow",
       titulo: "Buque a motor menor de 50 m viniendo de proa",
-      pista: "Recordá qué ves en el mástil y a qué lado queda la verde y la roja cuando viene hacia vos.",
+      pista: "Recordá qué ves en el palo y a qué lado queda la verde y la roja cuando viene hacia vos.",
       expected: { m0: "W", m1: "", m2: "", left: "G", right: "R" },
       exp: "De proa ves 1 luz blanca de tope arriba, su estribor VERDE a tu izquierda y su babor ROJA a tu derecha."
     },
@@ -294,7 +294,7 @@
       titulo: "Buque Sin Gobierno (NUC) CON arrancada viniendo de proa",
       pista: "Sin gobierno lleva dos luces rojas verticales, y como tiene arrancada enciende sus luces de costado.",
       expected: { m0: "R", m1: "R", m2: "", left: "G", right: "R" },
-      exp: "NUC con arrancada: 2 rojas verticales en el mástil + verde a tu izquierda + roja a tu derecha."
+      exp: "NUC con arrancada: 2 rojas verticales en el palo + verde a tu izquierda + roja a tu derecha."
     },
     {
       id: "ch-nuc-parado",
@@ -356,7 +356,7 @@
       id: "ch-rem-200",
       mode: "night_bow",
       titulo: "Remolcador con remolque MAYOR a 200 m viniendo de proa",
-      pista: "Más de 200 m lleva 3 luces blancas verticales en el mástil.",
+      pista: "Más de 200 m lleva 3 luces blancas verticales en el palo.",
       expected: { m0: "W", m1: "W", m2: "W", left: "G", right: "R" },
       exp: "Remolcador > 200 m de proa: 3 luces blancas de tope verticales + luces de costado."
     },
@@ -717,9 +717,9 @@
             { key: "d2", cx: 260, cy: 140, label: "Posición 3 (abajo)" }
           ]
         : [
-            { key: "m0", cx: 260, cy: 62, label: "Mástil arriba" },
-            { key: "m1", cx: 260, cy: 96, label: "Mástil medio" },
-            { key: "m2", cx: 260, cy: 130, label: "Mástil abajo" },
+            { key: "m0", cx: 260, cy: 62, label: "Palo arriba" },
+            { key: "m1", cx: 260, cy: 96, label: "Palo medio" },
+            { key: "m2", cx: 260, cy: 130, label: "Palo abajo" },
             { key: "left", cx: 214, cy: 188, label: "Costado izquierdo (estribor del barco)" },
             { key: "right", cx: 306, cy: 188, label: "Costado derecho (babor del barco)" }
           ];
@@ -883,9 +883,9 @@
     { id: "s-atras", grupo: "Maniobra a la vista", nombre: "Estoy dando atrás", patron: "· · · (3 cortas)", seq: ["S", "S", "S"], exp: "Regla 34(a): 3 pitadas cortas indican 'Estoy dando atrás'." },
     { id: "s-duda", grupo: "Maniobra a la vista", nombre: "Duda / peligro de abordaje", patron: "· · · · · (5 cortas rápidas)", seq: ["S", "S", "S", "S", "S"], exp: "Regla 34(d): 5 o más pitadas cortas y rápidas advierten duda sobre la maniobra o peligro de choque." },
     { id: "s-recodo", grupo: "Canal angosto", nombre: "Recodo sin visibilidad", patron: "— (1 larga)", seq: ["L"], exp: "Regla 34(e): al acercarse a un recodo sin visibilidad se toca 1 pitada larga (4–6 s), contestada con otra larga." },
-    { id: "s-adel-est", grupo: "Canal angosto", nombre: "Adelantamiento por estribor", patron: "— — · (2 largas + 1 corta)", seq: ["L", "L", "S"], exp: "Regla 34(c): 2 largas + 1 corta = 'Pretendo alcanzarlo por su banda de estribor'." },
-    { id: "s-adel-bab", grupo: "Canal angosto", nombre: "Adelantamiento por babor", patron: "— — · · (2 largas + 2 cortas)", seq: ["L", "L", "S", "S"], exp: "Regla 34(c): 2 largas + 2 cortas = 'Pretendo alcanzarlo por su banda de babor'." },
-    { id: "s-conf", grupo: "Canal angosto", nombre: "Conformidad de adelantamiento (C)", patron: "— · — · (larga-corta-larga-corta)", seq: ["L", "S", "L", "S"], exp: "Regla 34(c): el buque alcanzado responde con la letra C en Morse (— · — ·) confirmando que es seguro pasar." },
+    { id: "s-adel-est", grupo: "Canal angosto", nombre: "Sobrepaso por estribor", patron: "— — · (2 largas + 1 corta)", seq: ["L", "L", "S"], exp: "Regla 34(c): 2 largas + 1 corta = 'Pretendo alcanzarlo por su banda de estribor'." },
+    { id: "s-adel-bab", grupo: "Canal angosto", nombre: "Sobrepaso por babor", patron: "— — · · (2 largas + 2 cortas)", seq: ["L", "L", "S", "S"], exp: "Regla 34(c): 2 largas + 2 cortas = 'Pretendo alcanzarlo por su banda de babor'." },
+    { id: "s-conf", grupo: "Canal angosto", nombre: "Conformidad de sobrepaso (C)", patron: "— · — · (larga-corta-larga-corta)", seq: ["L", "S", "L", "S"], exp: "Regla 34(c): el buque alcanzado responde con la letra C en Morse (— · — ·) confirmando que es seguro pasar." },
     { id: "s-niebla-mec", grupo: "Visibilidad reducida", nombre: "Mecánico con arrancada (niebla)", patron: "— (1 larga cada ≤ 2 min)", seq: ["L"], exp: "Regla 35(a): buque a motor en navegación con arrancada emite 1 pitada larga cada ≤ 2 min." },
     { id: "s-niebla-parado", grupo: "Visibilidad reducida", nombre: "Mecánico parado sin arrancada", patron: "— — (2 largas cada ≤ 2 min)", seq: ["L", "L"], exp: "Regla 35(b): buque a motor en navegación pero parado sin arrancada emite 2 pitadas largas seguidas cada ≤ 2 min." },
     { id: "s-niebla-esp", grupo: "Visibilidad reducida", nombre: "Vela / Pesca / NUC / RAM / CBD / Remolcador", patron: "— · · (1 larga + 2 cortas)", seq: ["L", "S", "S"], exp: "Regla 35(c): 1 pitada larga + 2 cortas cada ≤ 2 min corresponde a veleros, pesqueros, remolcadores, NUC, RAM y CBD." },
