@@ -2240,7 +2240,7 @@
       { src: "planificador/meteo.js?v=5" },
       { src: "planificador/storage.js?v=2" },
       { src: "planificador/exportador.js?v=7" },
-      { src: "planificador/planificador.js?v=21" }
+      { src: "planificador/planificador.js?v=22" }
     ];
 
     const jsPromise = scripts.reduce(
