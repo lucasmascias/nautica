@@ -798,10 +798,16 @@
       window.google.accounts.id.initialize(initOpts);
 
       dom.googleGsiBtn.textContent = "";
-      const cardAncho = dom.googleGsiWrap.parentElement?.clientWidth || 0;
-      const ancho = cardAncho > 240
-        ? Math.min(380, Math.floor(cardAncho - 4))
-        : Math.min(360, Math.max(240, window.innerWidth - 72));
+      const cardEl = dom.googleGsiWrap.parentElement;
+      let innerAncho = 0;
+      if (cardEl) {
+        const cs = window.getComputedStyle(cardEl);
+        const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        innerAncho = Math.max(0, cardEl.clientWidth - padX);
+      }
+      const ancho = innerAncho > 220
+        ? Math.min(380, Math.floor(innerAncho))
+        : Math.min(360, Math.max(220, window.innerWidth - 76));
 
       window.google.accounts.id.renderButton(dom.googleGsiBtn, {
         type: "standard",

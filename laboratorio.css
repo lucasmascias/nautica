@@ -707,15 +707,19 @@
 }
 
 @media (max-width: 600px) {
-  .modo-tabs {
-    flex-wrap: wrap;
-    width: 100%;
+  .lab-top {
+    gap: 0.6rem;
+    padding-bottom: 0.65rem;
   }
-  .modo-tabs .tab-btn {
-    flex: 1 1 auto;
-    justify-content: center;
-    padding: 0.5rem 0.65rem;
-    font-size: 0.84rem;
+  .lab-title {
+    font-size: 1.08rem;
+  }
+  .lab-sub {
+    font-size: 0.85rem;
+  }
+  .lab-select-wrap {
+    min-width: 0;
+    flex: 1 1 100%;
   }
   .lab-ripa-btns {
     grid-template-columns: 1fr;
@@ -729,6 +733,8 @@
   .lab-seg {
     flex: 1 1 auto;
     text-align: center;
+    padding: 0.42rem 0.55rem;
+    font-size: 0.8rem;
   }
   .lab-buoy-day-box {
     flex: 1 1 100%;

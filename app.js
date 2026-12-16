@@ -802,8 +802,9 @@
       btn.addEventListener("mouseleave", () => programarCierreSubnav(190));
       btn.addEventListener("focus", () => abrirSubnavParaCategoria(cat.id));
       btn.addEventListener("click", () => {
+        const esMovil = esViewportMovil();
         const esTouch = Boolean(window.matchMedia && window.matchMedia("(hover: none)").matches);
-        if (esTouch && state.vistaActual === "estudio" && state.categoriaActivaId === cat.id) {
+        if (!esMovil && esTouch && state.vistaActual === "estudio" && state.categoriaActivaId === cat.id) {
           if (state.subnavAbierta && state.subnavHoverCatId === cat.id) {
             cerrarSubnav();
           } else {
@@ -831,6 +832,13 @@
     btnPlan.addEventListener("click", () => mostrarPlanificador(true));
     liPlan.appendChild(btnPlan);
     dom.navCategorias.appendChild(liPlan);
+
+    if (esViewportMovil()) {
+      const activo = dom.navCategorias.querySelector(".nav-cat-btn.is-active");
+      if (activo && typeof activo.scrollIntoView === "function") {
+        activo.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+      }
+    }
   }
 
   function renderTarjetasCategorias() {
@@ -1076,7 +1084,12 @@
     });
   }
 
+  function esViewportMovil() {
+    return Boolean(window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
+  }
+
   function abrirSubnavParaCategoria(catId) {
+    if (esViewportMovil()) return;
     const cat = state.categorias.find((c) => c.id === catId);
     if (!cat || !cat.subcategorias.length || !dom.subnavBarWrapper) return;
     cancelarCierreSubnav();
@@ -1106,8 +1119,14 @@
     }
     actualizarBotonExportarPdf(cat);
 
-    if (!state.subnavHoverCatId || state.subnavHoverCatId === cat.id) {
+    if (esViewportMovil() || !state.subnavHoverCatId || state.subnavHoverCatId === cat.id) {
       renderChipsSubcategorias(cat, subActiva?.id || null);
+      if (esViewportMovil() && dom.subcategoriasBar) {
+        const chipActivo = dom.subcategoriasBar.querySelector(".subcat-chip.is-active");
+        if (chipActivo && typeof chipActivo.scrollIntoView === "function") {
+          chipActivo.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+        }
+      }
     }
   }
 
@@ -2526,7 +2545,7 @@
 
     const cssPromise = Promise.all([
       cargarCssDinamico(LEAFLET_CSS, LEAFLET_CSS_SRI),
-      cargarCssDinamico("planificador/planificador.css?v=14")
+      cargarCssDinamico("planificador/planificador.css?v=15")
     ]);
 
     const scripts = [

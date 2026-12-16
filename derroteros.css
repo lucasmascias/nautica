@@ -1269,7 +1269,52 @@
   }
 
   .dr-controls-bar {
-    padding: 0.75rem;
+    padding: 0.72rem;
+    gap: 0.65rem;
+  }
+
+  .dr-control-group,
+  .dr-controls-right {
+    width: 100%;
+  }
+
+  .dr-pill-btn {
+    font-size: 0.8rem;
+    padding: 0.38rem 0.68rem;
+  }
+
+  .dr-seg-group {
+    width: 100%;
+    display: flex;
+  }
+
+  .dr-seg-btn {
+    flex: 1 1 0;
+    text-align: center;
+    font-size: 0.78rem;
+    padding: 0.36rem 0.45rem;
+  }
+
+  .dr-hero-card {
+    padding: 0.85rem;
+  }
+
+  .dr-hero-title {
+    font-size: 1.1rem;
+  }
+
+  .dr-go-trainer-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dr-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .dr-chart-wrap {
+    padding: 0.45rem;
   }
 
   .dr-ex-select-wrap {
