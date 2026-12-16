@@ -157,6 +157,7 @@
     vistaPractica: document.getElementById("vista-practica"),
     vistaLaboratorio: document.getElementById("vista-laboratorio"),
     btnIrLaboratorio: document.getElementById("btn-ir-laboratorio"),
+    apunteDerroterosRoot: document.getElementById("apunte-derroteros-root"),
     apunteIntro: document.getElementById("apunte-intro"),
     apunteSecciones: document.getElementById("apunte-secciones"),
     bloqueFormulas: document.getElementById("bloque-formulas"),
@@ -614,6 +615,9 @@
         renderBarraSubcategorias(cat, sub);
         renderApunte(cat, sub);
         renderPractica(sub);
+        if (state.modoActivo === "laboratorio" && dom.vistaLaboratorio && window.HorizonteLab?.hasLab?.(sub.id)) {
+          window.HorizonteLab.mount(dom.vistaLaboratorio, sub);
+        }
       } else if (state.vistaActual === "entrenamiento" && state.entrenamiento.fase === "setup") {
         renderEntrenamiento();
       }
@@ -972,7 +976,7 @@
 
     const img = document.createElement("img");
     img.className = "apunte-figura-img is-zoomable-img";
-    img.src = `${figura.src}?v=5`;
+    img.src = `${figura.src}?v=6`;
     img.alt = figura.alt || figura.pie || "Diagrama explicativo";
     img.loading = "lazy";
     img.title = "Tocá para ampliar el diagrama";
@@ -1155,6 +1159,21 @@
             onAbrirTeoria: (subId) => {
               seleccionarSubcategoria("meteorologia", subId);
               cambiarModo("apunte");
+            },
+            onAbrirPlanificador: async (msIni) => {
+              await mostrarPlanificador(true);
+              if (Number.isFinite(msIni)) {
+                const dt = new Date(msIni);
+                const pad = (n) => String(n).padStart(2, "0");
+                const localVal = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+                window.setTimeout(() => {
+                  const inp = document.getElementById("plan-inp-fecha");
+                  if (inp) {
+                    inp.value = localVal;
+                    inp.dispatchEvent(new Event("change", { bubbles: true }));
+                  }
+                }, 250);
+              }
             }
           });
         }
@@ -1167,8 +1186,18 @@
     }
 
     const tieneLab = Boolean(window.HorizonteLab?.hasLab?.(sub.id));
-    if (dom.tabLaboratorio) dom.tabLaboratorio.hidden = !tieneLab;
-    if (dom.btnIrLaboratorio) dom.btnIrLaboratorio.hidden = !tieneLab;
+    const esDerroteros = sub.id === "derroteros";
+    if (dom.tabLaboratorio) {
+      dom.tabLaboratorio.hidden = !tieneLab;
+      const labSpan = dom.tabLaboratorio.querySelector("span");
+      if (labSpan) labSpan.textContent = esDerroteros ? "Práctica de Tramos" : "Laboratorio";
+    }
+    if (dom.btnIrLaboratorio) {
+      dom.btnIrLaboratorio.hidden = !tieneLab;
+      dom.btnIrLaboratorio.textContent = esDerroteros
+        ? "⚡ Practicar rumbos y puntos notables"
+        : "⚡ Abrir Laboratorio interactivo";
+    }
     if (state.modoActivo === "laboratorio" && !tieneLab) {
       state.modoActivo = "apunte";
       window.HorizonteLab?.unmount?.();
@@ -1180,96 +1209,112 @@
       dom.vistaLaboratorio.hidden = state.modoActivo !== "laboratorio";
     }
 
-    dom.apunteIntro.hidden = !sub.teoria.introduccion;
-    dom.apunteIntro.textContent = sub.teoria.introduccion || "";
-
-    // Secciones de teoría completas de la subcategoría
-    dom.apunteSecciones.hidden = false;
-    dom.apunteSecciones.innerHTML = "";
-    const secciones = Array.isArray(sub.teoria.secciones) ? sub.teoria.secciones : [];
     const esPerfilTimonel = obtenerCursoPerfil() === "timonel";
 
-    secciones.forEach((seccion, idx) => {
-      const esSeccionPatron = /patr[oó]n/i.test(seccion.titulo || "");
-      const numStr = String(idx + 1).padStart(2, "0");
-
-      const ul = document.createElement("ul");
-      ul.className = "apunte-lista";
-      (seccion.puntos || []).forEach((punto) => {
-        ul.appendChild(crearPuntoApunte(punto));
+    if (esDerroteros && dom.apunteDerroterosRoot && window.HorizonteDerroteros) {
+      dom.apunteDerroterosRoot.hidden = false;
+      dom.apunteIntro.hidden = true;
+      dom.apunteSecciones.hidden = true;
+      dom.apunteSecciones.innerHTML = "";
+      window.HorizonteDerroteros.mountTeoria(dom.apunteDerroterosRoot, {
+        onIrEntrenador: () => cambiarModo("laboratorio")
       });
+    } else {
+      if (dom.apunteDerroterosRoot) {
+        dom.apunteDerroterosRoot.hidden = true;
+        dom.apunteDerroterosRoot.innerHTML = "";
+      }
+      dom.apunteIntro.hidden = !sub.teoria.introduccion;
+      dom.apunteIntro.textContent = sub.teoria.introduccion || "";
 
-      if (esPerfilTimonel && esSeccionPatron) {
-        const details = document.createElement("details");
-        details.className = "apunte-patron-collapsible";
+      // Secciones de teoría completas de la subcategoría
+      dom.apunteSecciones.hidden = false;
+      dom.apunteSecciones.innerHTML = "";
+      const secciones = Array.isArray(sub.teoria.secciones) ? sub.teoria.secciones : [];
 
-        const summary = document.createElement("summary");
-        summary.className = "apunte-patron-summary";
+      secciones.forEach((seccion, idx) => {
+        const tituloSec = String(seccion.titulo || "");
+        const esSeccionPatron = /patr[oó]n/i.test(tituloSec) && !/timonel\s+y\s+patr[oó]n/i.test(tituloSec);
+        const numStr = String(idx + 1).padStart(2, "0");
+
+        const ul = document.createElement("ul");
+        ul.className = "apunte-lista";
+        (seccion.puntos || []).forEach((punto) => {
+          ul.appendChild(crearPuntoApunte(punto));
+        });
+
+        if (esPerfilTimonel && esSeccionPatron) {
+          const details = document.createElement("details");
+          details.className = "apunte-patron-collapsible";
+
+          const summary = document.createElement("summary");
+          summary.className = "apunte-patron-summary";
+          const numSpan = document.createElement("span");
+          numSpan.className = "apunte-numero";
+          numSpan.textContent = numStr;
+          const titleSpan = document.createElement("span");
+          titleSpan.textContent = seccion.titulo;
+          const patronTag = document.createElement("span");
+          patronTag.className = "apunte-patron-badge";
+          patronTag.textContent = "SOLO PATRÓN";
+          summary.appendChild(numSpan);
+          summary.appendChild(titleSpan);
+          summary.appendChild(patronTag);
+
+          const body = document.createElement("div");
+          body.className = "apunte-patron-collapsible-body";
+          body.appendChild(ul);
+          if (seccion.figura && seccion.figura.src) {
+            body.appendChild(crearFiguraApunte(seccion.figura));
+          }
+          if (seccion.galeria && Array.isArray(seccion.galeria.items) && seccion.galeria.items.length > 0) {
+            body.appendChild(crearGaleriaApunte(seccion.galeria));
+          }
+
+          details.appendChild(summary);
+          details.appendChild(body);
+          dom.apunteSecciones.appendChild(details);
+          return;
+        }
+
+        const article = document.createElement("article");
+        article.className = "apunte-bloque";
+
+        const heading = document.createElement("h4");
+        heading.className = "apunte-bloque-titulo";
         const numSpan = document.createElement("span");
         numSpan.className = "apunte-numero";
         numSpan.textContent = numStr;
         const titleSpan = document.createElement("span");
         titleSpan.textContent = seccion.titulo;
-        const patronTag = document.createElement("span");
-        patronTag.className = "apunte-patron-badge";
-        patronTag.textContent = "SOLO PATRÓN";
-        summary.appendChild(numSpan);
-        summary.appendChild(titleSpan);
-        summary.appendChild(patronTag);
+        heading.appendChild(numSpan);
+        heading.appendChild(titleSpan);
 
-        const body = document.createElement("div");
-        body.className = "apunte-patron-collapsible-body";
-        body.appendChild(ul);
+        if (esSeccionPatron) {
+          const patronTag = document.createElement("span");
+          patronTag.className = "apunte-patron-badge";
+          patronTag.textContent = "PATRÓN";
+          heading.appendChild(patronTag);
+        }
+
+        article.appendChild(heading);
+        article.appendChild(ul);
+
         if (seccion.figura && seccion.figura.src) {
-          body.appendChild(crearFiguraApunte(seccion.figura));
+          article.appendChild(crearFiguraApunte(seccion.figura));
         }
+
         if (seccion.galeria && Array.isArray(seccion.galeria.items) && seccion.galeria.items.length > 0) {
-          body.appendChild(crearGaleriaApunte(seccion.galeria));
+          article.appendChild(crearGaleriaApunte(seccion.galeria));
         }
 
-        details.appendChild(summary);
-        details.appendChild(body);
-        dom.apunteSecciones.appendChild(details);
-        return;
+        dom.apunteSecciones.appendChild(article);
+      });
+
+      // Tabla de síntesis del tema (si existe)
+      if (sub.teoria.tabla && Array.isArray(sub.teoria.tabla.filas) && sub.teoria.tabla.filas.length > 0) {
+        dom.apunteSecciones.appendChild(crearTablaApunte(sub.teoria.tabla));
       }
-
-      const article = document.createElement("article");
-      article.className = "apunte-bloque";
-
-      const heading = document.createElement("h4");
-      heading.className = "apunte-bloque-titulo";
-      const numSpan = document.createElement("span");
-      numSpan.className = "apunte-numero";
-      numSpan.textContent = numStr;
-      const titleSpan = document.createElement("span");
-      titleSpan.textContent = seccion.titulo;
-      heading.appendChild(numSpan);
-      heading.appendChild(titleSpan);
-
-      if (esSeccionPatron) {
-        const patronTag = document.createElement("span");
-        patronTag.className = "apunte-patron-badge";
-        patronTag.textContent = "PATRÓN";
-        heading.appendChild(patronTag);
-      }
-
-      article.appendChild(heading);
-      article.appendChild(ul);
-
-      if (seccion.figura && seccion.figura.src) {
-        article.appendChild(crearFiguraApunte(seccion.figura));
-      }
-
-      if (seccion.galeria && Array.isArray(seccion.galeria.items) && seccion.galeria.items.length > 0) {
-        article.appendChild(crearGaleriaApunte(seccion.galeria));
-      }
-
-      dom.apunteSecciones.appendChild(article);
-    });
-
-    // Tabla de síntesis del tema (si existe)
-    if (sub.teoria.tabla && Array.isArray(sub.teoria.tabla.filas) && sub.teoria.tabla.filas.length > 0) {
-      dom.apunteSecciones.appendChild(crearTablaApunte(sub.teoria.tabla));
     }
 
     // Cuadro resaltado de fórmulas (si existen)
@@ -1303,7 +1348,8 @@
     }
 
     // Cuadro resaltado de reglas mnemotécnicas (si existen)
-    const mnemos = Array.isArray(sub.teoria.mnemotecnias) ? sub.teoria.mnemotecnias : [];
+    const mnemosRaw = Array.isArray(sub.teoria.mnemotecnias) ? sub.teoria.mnemotecnias : [];
+    const mnemos = esPerfilTimonel ? mnemosRaw.filter((m) => m.nivel !== "patron") : mnemosRaw;
     dom.apunteMnemotecnias.innerHTML = "";
     if (mnemos.length > 0) {
       dom.bloqueMnemotecnias.hidden = false;
@@ -2237,7 +2283,7 @@
       { src: "planificador/estima.js?v=5" },
       { src: "planificador/ruteo.js?v=5" },
       { src: "planificador/carta-shn.js?v=10" },
-      { src: "planificador/meteo.js?v=5" },
+      { src: "planificador/meteo.js?v=6" },
       { src: "planificador/storage.js?v=2" },
       { src: "planificador/exportador.js?v=7" },
       { src: "planificador/planificador.js?v=22" }

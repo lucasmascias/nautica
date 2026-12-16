@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 305" width="820" height="305" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="305" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Anderson (Giro Simple 270°) -->
+  <rect x="14" y="14" width="252" height="277" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="140" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">1. Anderson (270°)</text>
+  <text x="140" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Motor · Acción inmediata y contacto visual</text>
+
+  <rect x="26" y="60" width="228" height="148" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <!-- Initial heading up -->
+  <line x1="94" y1="194" x2="94" y2="146" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- MOB dot -->
+  <circle cx="94" cy="146" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="72" y="149" text-anchor="end" font-size="9" font-weight="800" fill="#dc2626">MOB</text>
+  <!-- 270° continuous circle to starboard -->
+  <path d="M 94 140 C 94 78, 214 78, 214 134 C 214 184, 152 178, 106 150" fill="none" stroke="#0369a1" stroke-width="2.6" marker-end="url(#arr-b)"/>
+  <text x="166" y="114" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">Todo timón a la</text>
+  <text x="166" y="126" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">banda de caída</text>
+  <text x="166" y="142" text-anchor="middle" font-size="8.6" fill="#475569">(giro ~250°–270°)</text>
+
+  <rect x="26" y="216" width="228" height="64" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="140" y="233" text-anchor="middle" font-size="9.3" font-weight="700" fill="#183446">Más rápida si ves al náufrago</text>
+  <text x="140" y="248" text-anchor="middle" font-size="8.8" fill="#334155">Timón a la banda de caída aparta la</text>
+  <text x="140" y="261" text-anchor="middle" font-size="8.8" font-weight="700" fill="#dc2626">hélice/popa hacia la banda opuesta.</text>
+
+  <!-- Panel 2: Scharnow (240° — Patrón) -->
+  <rect x="278" y="14" width="260" height="277" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="408" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">2. Scharnow (240° · Patrón)</text>
+  <text x="408" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Pérdida diferida (cayó hace minutos)</text>
+
+  <rect x="290" y="60" width="236" height="148" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <!-- Original track -->
+  <line x1="358" y1="196" x2="358" y2="112" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="358" cy="182" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="346" y="185" text-anchor="end" font-size="8.5" font-weight="800" fill="#dc2626">MOB (?)</text>
+  <!-- 240° turn then reverse rudder back to reciprocal track -->
+  <path d="M 358 112 C 358 68, 466 68, 466 116 C 466 154, 412 166, 384 136 C 368 122, 358 134, 358 168" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-r)"/>
+  <text x="424" y="106" text-anchor="middle" font-size="9.2" font-weight="800" fill="#dc2626">1. Todo timón 240°</text>
+  <text x="424" y="119" text-anchor="middle" font-size="8.6" fill="#475569">2. Cambiar timón</text>
+  <text x="424" y="131" text-anchor="middle" font-size="8.6" fill="#475569">3. Rumbo opuesto</text>
+
+  <rect x="290" y="216" width="236" height="64" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="408" y="233" text-anchor="middle" font-size="9.3" font-weight="700" fill="#991b1b">Ahorra distancia sobre la estela</text>
+  <text x="408" y="248" text-anchor="middle" font-size="8.8" fill="#334155">Te devuelve sobre tu estela exacta en</text>
+  <text x="408" y="261" text-anchor="middle" font-size="8.8" fill="#334155">rumbo inverso (NO usar si acaba de caer).</text>
+
+  <!-- Panel 3: Quick Stop (Vela) -->
+  <rect x="550" y="14" width="256" height="277" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="678" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">3. Quick Stop (Vela)</text>
+  <text x="678" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Permanecer lo más cerca posible del MOB</text>
+
+  <rect x="562" y="60" width="232" height="148" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <!-- Wind arrow from top -->
+  <line x1="678" y1="68" x2="678" y2="90" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="690" y="82" font-size="8.8" font-weight="700" fill="#0369a1">Viento</text>
+
+  <!-- MOB point -->
+  <circle cx="676" cy="156" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="664" y="160" text-anchor="end" font-size="9" font-weight="800" fill="#dc2626">MOB</text>
+
+  <!-- Sailboat tacking immediately without releasing jib -> hove-to -> tight loop back to leeward -->
+  <path d="M 624 188 L 676 156 C 696 142, 694 114, 668 104 C 640 100, 626 126, 650 144 C 674 160, 728 186, 718 192 C 708 198, 690 176, 682 164" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr-g)"/>
+  <text x="616" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">1. Virar sin</text>
+  <text x="616" y="124" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">soltar foque</text>
+  <text x="748" y="136" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">2. Al pairo</text>
+  <text x="748" y="147" text-anchor="middle" font-size="8.2" fill="#475569">(frena cerca)</text>
+  <text x="748" y="182" text-anchor="middle" font-size="8.4" font-weight="700" fill="#15803d">3. Recoger</text>
+  <text x="748" y="192" text-anchor="middle" font-size="8.2" fill="#475569">(frenar velas)</text>
+
+  <rect x="562" y="216" width="232" height="64" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="678" y="233" text-anchor="middle" font-size="9.2" font-weight="700" fill="#15803d">Clave de seguridad en todas las MOB:</text>
+  <text x="678" y="248" text-anchor="middle" font-size="8.7" fill="#334155">Nunca se tira otro sin chaleco/cabo.</text>
+  <text x="678" y="261" text-anchor="middle" font-size="8.7" fill="#334155">Punto muerto al recoger · Izar horizontal si hipotermia.</text>
+</svg>

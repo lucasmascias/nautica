@@ -481,7 +481,7 @@
       });
     }
 
-    // 2. Pampero / Frente frío
+    // 2. Pampero / Frente frío (exige rotación real hacia S/SW o caída barométrica marcada)
     let minDp = 0;
     let horaBaja = "";
     for (let i = 1; i < muestra.length; i++) {
@@ -495,28 +495,46 @@
     const rotaASW = muestra.some((x, idx) => {
       if (idx === 0) return false;
       const ant = muestra[idx - 1];
-      const entraSW = x.dir >= 185 && x.dir <= 255 && x.kt >= 14;
-      const veniaNorte = ant.dir <= 90 || ant.dir >= 310;
-      return entraSW && (veniaNorte || Math.abs(diffAng(x.dir, ant.dir)) >= 45);
+      const entraSW = x.dir >= 180 && x.dir <= 265 && (x.kt >= 13 || x.gusts >= 19);
+      const veniaNorte = ant.dir <= 115 || ant.dir >= 295;
+      return entraSW && (veniaNorte || Math.abs(diffAng(x.dir, ant.dir)) >= 55);
     });
-    if (minDp <= -3.0 || rotaASW) {
+    if (rotaASW) {
       alertas.push({
         nivel: "peligro",
         codigo: "pampero",
         titulo: "🌬️ Posible entrada de Frente Frío / Pampero",
-        texto: `Caída barométrica (${minDp.toFixed(1)} hPa${horaBaja ? ` hacia las ${horaBaja} hs` : ""}) y/o rotación marcada hacia el SW/S. Atento a rachas súbitas y bajante del río.`
+        texto: `Rotación marcada hacia el SW/S${minDp <= -2.0 ? ` con caída barométrica (${minDp.toFixed(1)} hPa${horaBaja ? ` hacia las ${horaBaja} hs` : ""})` : ""}. Atento a rachas súbitas y bajante del río.`
+      });
+    } else if (minDp <= -4.5) {
+      alertas.push({
+        nivel: "precaucion",
+        codigo: "pampero",
+        titulo: "📉 Caída barométrica pre-frontal",
+        texto: `Descenso marcado de presión (${minDp.toFixed(1)} hPa${horaBaja ? ` hacia las ${horaBaja} hs` : ""}). Vigilar rotación posterior al S/SW e inestabilidad.`
       });
     }
 
-    // 3. Sudestada
-    const sudestadaPts = muestra.filter((x) => x.dir >= 105 && x.dir <= 165 && x.kt >= 17);
-    if (sudestadaPts.length >= 2) {
-      const maxSE = Math.max(...sudestadaPts.map((x) => x.kt));
+    // 3. Sudestada (persistencia continua del SE >= 15 kt)
+    let rachaSE = 0;
+    let maxRachaSE = 0;
+    let maxSE = 0;
+    for (let i = 0; i < muestra.length; i++) {
+      const x = muestra[i];
+      if (x.dir >= 105 && x.dir <= 165 && x.kt >= 15) {
+        rachaSE++;
+        if (rachaSE > maxRachaSE) maxRachaSE = rachaSE;
+        if (x.kt > maxSE) maxSE = x.kt;
+      } else {
+        rachaSE = 0;
+      }
+    }
+    if (maxRachaSE >= 3) {
       alertas.push({
-        nivel: "precaucion",
+        nivel: maxSE >= 22 ? "peligro" : "precaucion",
         codigo: "sudestada",
         titulo: "🌊 Condición de Sudestada (SE sostenido)",
-        texto: `Viento del SE de hasta ${maxSE} kt: esperar ola corta incómoda y crecida extraordinaria del Río de la Plata (+0,5 a +1,2 m sobre tabla).`,
+        texto: `Viento persistente del SE de hasta ${maxSE} kt: esperar ola corta incómoda y crecida extraordinaria del Río de la Plata (+0,5 a +1,2 m sobre tabla).`,
         sugerirMareaMeteo: 0.7
       });
     }
@@ -567,14 +585,14 @@
       }
     }
 
-    // 7. Calma
-    const calma = muestra.find((x) => x.kt < 5);
+    // 7. Calma (alineado al criterio de motor auxiliar: rachas < 5 kt)
+    const calma = muestra.find((x) => (x.gusts ?? x.kt) < 5);
     if (calma) {
       alertas.push({
         nivel: "info",
         codigo: "calma",
         titulo: "⛽ Ventana de calma prevista",
-        texto: `El viento cae a ${calma.kt} kt cerca de las ${calma.hora} hs. Verificar autonomía de combustible para motor auxiliar.`
+        texto: `Las rachas caen por debajo de 5 kt (${calma.kt} kt / R${calma.gusts} kt) cerca de las ${calma.hora} hs. Verificar autonomía de combustible para motor auxiliar.`
       });
     }
 

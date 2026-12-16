@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 295" width="820" height="295" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="295" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Partes del Cabo (Chicote, Seno, Firme, Mena) -->
+  <rect x="14" y="14" width="268" height="267" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="148" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#183446">Anatomía de un Cabo</text>
+  <text x="148" y="51" text-anchor="middle" font-size="9.5" fill="#475569">Vocabulario base de cabuyería y nudos</text>
+
+  <rect x="26" y="62" width="244" height="132" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <!-- Rope with standing part (firme), bight (seno), working end (chicote) -->
+  <path d="M 42 152 L 112 152 C 148 152, 166 86, 188 86 C 210 86, 210 152, 248 152" fill="none" stroke="#b45309" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 42 152 L 112 152 C 148 152, 166 86, 188 86 C 210 86, 210 152, 248 152" fill="none" stroke="#fde68a" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <text x="74" y="176" text-anchor="middle" font-size="9.8" font-weight="800" fill="#183446">FIRME</text>
+  <text x="74" y="187" text-anchor="middle" font-size="8" fill="#475569">(parte larga / tensa)</text>
+
+  <text x="188" y="76" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0369a1">SENO (curva)</text>
+
+  <text x="244" y="176" text-anchor="middle" font-size="9.8" font-weight="800" fill="#dc2626">CHICOTE</text>
+  <text x="244" y="187" text-anchor="middle" font-size="8" fill="#475569">(extremo libre)</text>
+
+  <!-- Mena callout -->
+  <line x1="76" y1="142" x2="76" y2="162" stroke="#15803d" stroke-width="1.8"/>
+  <text x="76" y="135" text-anchor="middle" font-size="8.6" font-weight="800" fill="#15803d">MENA (grosor)</text>
+
+  <rect x="26" y="202" width="244" height="68" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="36" y="218" font-size="8.9" fill="#183446">• <tspan font-weight="700" fill="#dc2626">Chicote:</tspan> punta con la que se hace el nudo.</text>
+  <text x="36" y="233" font-size="8.9" fill="#183446">• <tspan font-weight="700" fill="#0369a1">Seno:</tspan> curva del cabo (también holgura por marea).</text>
+  <text x="36" y="248" font-size="8.9" fill="#183446">• <tspan font-weight="700">Firme:</tspan> tramo principal · <tspan font-weight="700" fill="#15803d">Mena:</tspan> grosor/diámetro.</text>
+  <text x="36" y="262" font-size="8.5" fill="#475569">• Adujar: enrollar · Azocar: apretar · Falcacear: rematar.</text>
+
+  <!-- Panel 2: Amarre "Por Seno" en Bita -->
+  <rect x="294" y="14" width="234" height="267" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="411" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Amarre "Por Seno"</text>
+  <text x="411" y="51" text-anchor="middle" font-size="9.5" fill="#475569">Largar desde a bordo sin bajar al muelle</text>
+
+  <rect x="306" y="62" width="210" height="132" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <!-- Pier & Bollard -->
+  <rect x="444" y="72" width="62" height="112" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="475" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">MUELLE</text>
+  <circle cx="472" cy="128" r="14" fill="#334155" stroke="#183446" stroke-width="2"/>
+  <text x="472" y="131" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">BITA</text>
+
+  <!-- Boat on left -->
+  <rect x="316" y="84" width="44" height="88" rx="8" fill="#dbeafe" stroke="#183446" stroke-width="1.8"/>
+  <text x="338" y="132" text-anchor="middle" font-size="8.5" font-weight="700" fill="#183446">BARCO</text>
+
+  <!-- Doubled line around bollard returning to boat -->
+  <path d="M 360 116 L 472 112 A 16 16 0 0 1 472 144 L 360 140" fill="none" stroke="#0369a1" stroke-width="3.2"/>
+  <line x1="408" y1="146" x2="372" y2="146" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-r)"/>
+  <text x="400" y="160" text-anchor="middle" font-size="8.3" font-weight="700" fill="#dc2626">Se cobra a bordo</text>
+
+  <rect x="306" y="202" width="210" height="68" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="411" y="219" text-anchor="middle" font-size="9.2" font-weight="700" fill="#15803d">Dos puntas afirmadas a bordo</text>
+  <text x="411" y="234" text-anchor="middle" font-size="8.6" fill="#334155">Al zarpar, soltás un extremo y cobrás el</text>
+  <text x="411" y="247" text-anchor="middle" font-size="8.6" fill="#334155">otro sin necesidad de tripulante en tierra.</text>
+  <text x="411" y="262" text-anchor="middle" font-size="8.3" font-weight="700" fill="#b45309">Bita ocupada: pasar gaza por debajo/dentro.</text>
+
+  <!-- Panel 3: Vuelta de Cornamusa (Paso a Paso) -->
+  <rect x="540" y="14" width="266" height="267" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="673" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">Vuelta de Cornamusa</text>
+  <text x="673" y="51" text-anchor="middle" font-size="9.5" fill="#475569">Firme, rápida y fácil de largar bajo carga</text>
+
+  <rect x="552" y="62" width="242" height="132" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <!-- Cleat silhouette -->
+  <path d="M 596 122 L 750 122 Q 762 122 762 130 Q 762 138 750 138 L 710 138 L 702 152 L 644 152 L 636 138 L 596 138 Q 584 138 584 130 Q 584 122 596 122 Z" fill="#94a3b8" stroke="#183446" stroke-width="2"/>
+  <!-- Step 1: full base turn -->
+  <path d="M 564 166 L 636 146 L 706 146" fill="none" stroke="#0369a1" stroke-width="3.6"/>
+  <!-- Step 2: figure-8 cross -->
+  <path d="M 706 146 L 614 120 L 732 140 L 622 140" fill="none" stroke="#15803d" stroke-width="3"/>
+  <!-- Step 3: final locking half-hitch -->
+  <path d="M 622 140 C 622 112, 660 112, 660 138" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="4 2"/>
+
+  <text x="588" y="182" font-size="8.6" font-weight="700" fill="#0369a1">1. Base completa</text>
+  <text x="674" y="106" text-anchor="middle" font-size="8.6" font-weight="700" fill="#15803d">2. Cruce en OCHO (×2)</text>
+  <text x="742" y="182" text-anchor="middle" font-size="8.4" font-weight="700" fill="#dc2626">3. Cote invertido</text>
+
+  <rect x="552" y="202" width="242" height="68" rx="6" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="562" y="219" font-size="8.8" fill="#183446"><tspan font-weight="700" fill="#0369a1">1°</tspan> Entrá por el cuerno más lejano y da vuelta base.</text>
+  <text x="562" y="234" font-size="8.8" fill="#183446"><tspan font-weight="700" fill="#15803d">2°</tspan> Hacé 1 o 2 cruces en <tspan font-weight="700">ocho (∞)</tspan> entre cuernos.</text>
+  <text x="562" y="249" font-size="8.8" fill="#183446"><tspan font-weight="700" fill="#dc2626">3°</tspan> Cerrá con <tspan font-weight="700">1 solo cote invertido</tspan> (no hacer</text>
+  <text x="572" y="262" font-size="8.5" fill="#475569">múltiples cotes o se traba bajo tensión).</text>
+</svg>

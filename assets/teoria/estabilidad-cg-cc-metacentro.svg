@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="310" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Par Adrizante (CG, CC, Metacentro M y Brazo GZ) -->
+  <rect x="14" y="14" width="290" height="282" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="159" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#183446">Estabilidad: CG, CC y Metacentro</text>
+  <text x="159" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Par adrizante en casco escorado (Patrón)</text>
+
+  <!-- Waterline -->
+  <rect x="26" y="148" width="266" height="86" rx="4" fill="#e0f2fe"/>
+  <line x1="26" y1="148" x2="292" y2="148" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+  <!-- Heeled hull rotated 22 deg around (158,150) -->
+  <g transform="rotate(22 158 150)">
+    <!-- Hull section -->
+    <path d="M 96 130 L 220 130 C 216 178, 190 192, 158 194 C 126 192, 100 178, 96 130 Z" fill="#ffffff" stroke="#183446" stroke-width="2.4"/>
+    <!-- Keel with ballast -->
+    <path d="M 150 194 L 166 194 L 162 232 L 154 232 Z" fill="#1e3a8a" stroke="#183446" stroke-width="1.6"/>
+    <!-- Centerline (crujia) -->
+    <line x1="158" y1="68" x2="158" y2="230" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Vertical line of weight from CG downward -->
+  <circle cx="152" cy="164" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="142" y="168" text-anchor="end" font-size="10.2" font-weight="800" fill="#dc2626">CG</text>
+  <line x1="152" y1="170" x2="152" y2="220" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-r)"/>
+  <text x="142" y="218" text-anchor="end" font-size="8.8" font-weight="700" fill="#dc2626">Peso (↓)</text>
+
+  <!-- Vertical line of buoyancy from shifted CC upward through M -->
+  <circle cx="182" cy="172" r="5" fill="#0369a1" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="192" y="176" font-size="10.2" font-weight="800" fill="#0369a1">CC'</text>
+  <line x1="182" y1="166" x2="182" y2="86" stroke="#0369a1" stroke-width="2.6" marker-end="url(#arr-b)"/>
+  <text x="190" y="102" font-size="8.8" font-weight="700" fill="#0369a1">Empuje (↑)</text>
+
+  <!-- Metacentro M -->
+  <circle cx="182" cy="96" r="4.5" fill="#15803d" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="190" y="90" font-size="10" font-weight="800" fill="#15803d">M (Metacentro)</text>
+
+  <!-- GZ righting lever -->
+  <line x1="152" y1="164" x2="182" y2="164" stroke="#15803d" stroke-width="2.5"/>
+  <text x="167" y="158" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">GZ</text>
+
+  <rect x="26" y="242" width="266" height="44" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.1"/>
+  <text x="159" y="259" text-anchor="middle" font-size="9.4" font-weight="700" fill="#15803d">Estable mientras M esté ARRIBA de CG (GM &gt; 0)</text>
+  <text x="159" y="274" text-anchor="middle" font-size="9" fill="#475569">GZ = brazo del par adrizante que vuelve el barco a 0°.</text>
+
+  <!-- Panel 2: Estabilidad de Forma vs. Peso -->
+  <rect x="316" y="14" width="240" height="282" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="436" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Forma vs. Peso (Lastre)</text>
+  <text x="436" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Cómo resiste la escora cada casco</text>
+
+  <!-- Form stability (wide beam / catamaran) -->
+  <rect x="328" y="62" width="216" height="104" rx="6" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
+  <text x="436" y="78" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0369a1">Estabilidad de FORMA</text>
+  <path d="M 372 104 L 500 104 L 492 126 L 380 126 Z" fill="#dbeafe" stroke="#183446" stroke-width="2"/>
+  <line x1="352" y1="118" x2="520" y2="118" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="436" y="143" text-anchor="middle" font-size="9" fill="#334155">Gran manga (lanchas, catamaranes):</text>
+  <text x="436" y="156" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0369a1">muy estable al inicio, pero vuelca si se pasa.</text>
+
+  <!-- Weight stability (ballast keel) -->
+  <rect x="328" y="176" width="216" height="110" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="436" y="192" text-anchor="middle" font-size="10.2" font-weight="700" fill="#15803d">Estabilidad de PESO (Quillote)</text>
+  <path d="M 402 204 L 470 204 Q 464 226 436 228 Q 408 226 402 204 Z" fill="#dcfce7" stroke="#183446" stroke-width="2"/>
+  <path d="M 430 228 L 442 228 L 446 250 L 426 250 Z" fill="#1e3a8a" stroke="#183446" stroke-width="1.6"/>
+  <text x="436" y="244" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">LASTRE</text>
+  <text x="436" y="266" text-anchor="middle" font-size="9" fill="#334155">CG muy bajo (veleros de quilla):</text>
+  <text x="436" y="279" text-anchor="middle" font-size="8.8" font-weight="700" fill="#15803d">autoadrizable incluso a grandes escoras.</text>
+
+  <!-- Panel 3: Peligros que reducen la estabilidad -->
+  <rect x="568" y="14" width="238" height="282" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="687" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Pérdida de Estabilidad</text>
+  <text x="687" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Pesos altos y Superficies Libres</text>
+
+  <!-- Free surface effect -->
+  <rect x="580" y="62" width="214" height="122" rx="6" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="687" y="79" text-anchor="middle" font-size="10.2" font-weight="700" fill="#dc2626">Efecto de Superficie Libre</text>
+  <g transform="rotate(14 687 124)">
+    <path d="M 632 106 L 742 106 L 732 142 L 642 142 Z" fill="#ffffff" stroke="#183446" stroke-width="2"/>
+  </g>
+  <!-- Sloshed liquid inside to right -->
+  <polygon points="658,130 734,130 726,149 652,138" fill="#60a5fa" opacity="0.85"/>
+  <line x1="670" y1="120" x2="718" y2="120" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-r)"/>
+  <text x="687" y="164" text-anchor="middle" font-size="8.9" fill="#334155">Agua en sentina o tanques a medio llenar</text>
+  <text x="687" y="177" text-anchor="middle" font-size="8.9" font-weight="700" fill="#dc2626">se corre a la banda escorada y sube el CG.</text>
+
+  <!-- High weights -->
+  <rect x="580" y="192" width="214" height="94" rx="6" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.2"/>
+  <text x="687" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">Reglas Prácticas de Estiba</text>
+  <text x="590" y="227" font-size="9" fill="#334155">• <tspan font-weight="700">Pesos pesados:</tspan> abajo y en crujía.</text>
+  <text x="590" y="242" font-size="9" fill="#334155">• <tspan font-weight="700">Evitar pesos altos</tspan> (suben CG y achican GM).</text>
+  <text x="590" y="257" font-size="9" fill="#334155">• <tspan font-weight="700">Sentina seca</tspan> y tanques con mamparos</text>
+  <text x="598" y="270" font-size="8.8" fill="#475569">o llenos/vacíos para evitar superficie libre.</text>
+</svg>

@@ -343,7 +343,7 @@
   }
 
   function construirUrlWindguruIframe(spotId, lang = "es") {
-    const id = Math.round(Number(spotId) || 74092);
+    const id = Math.round(Number(spotId) || 88345);
     return (
       `https://www.windguru.cz/widget-fcst-iframe.php?s=${id}&m=100&wj=kts&tj=c&waj=m&odh=0&doh=24&fhours=240&hrsm=2&vt=forecasts` +
       `&lng=${encodeURIComponent(lang)}&idbs=1&p=WINDSPD,GUST,SMER,HTSGW,PERPW,DIRPW,TMP,CDC,APCP1s,RATING`
@@ -655,6 +655,9 @@
       acuerdoScore,
       modelosCount: keys.length,
       modelos: modelosMap,
+      lat,
+      lon,
+      esRioPlata: Boolean(esRioPlata),
       esDia: esHoraDiurna(new Date(ms), lat, lon),
       dp3h: 0
     };
@@ -711,7 +714,7 @@
         cloudL: m.cloudL ?? p.cloudL,
         temp: m.temp ?? p.temp,
         wmo: m.wmo ?? p.wmo,
-        olaM: p.olaEsModelo ? p.olaM : estimarOlaLocal(m.kt, m.dir, -34.5, -58.0, true),
+        olaM: p.olaEsModelo ? p.olaM : estimarOlaLocal(m.kt, m.dir, p.lat ?? -34.5, p.lon ?? -58.0, p.esRioPlata ?? true),
         modoAplicado: modo
       };
     }

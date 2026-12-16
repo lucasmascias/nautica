@@ -6,9 +6,14 @@
   color: #b45309;
 }
 
+.tab-btn-lab.is-active,
+.tab-btn-lab.is-active:hover,
+.tab-btn.is-active:hover {
+  color: #ffffff;
+}
+
 .tab-btn-lab.is-active {
   background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
-  color: #ffffff;
   border-color: transparent;
 }
 

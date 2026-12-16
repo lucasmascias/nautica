@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="300" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Horizonte Radioeléctrico VHF (Altura de Antena) -->
+  <rect x="14" y="14" width="490" height="272" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="259" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="#183446">Horizonte Radioeléctrico VHF (Altura de Antena)</text>
+  <text x="259" y="51" text-anchor="middle" font-size="9.8" fill="#475569">Las ondas VHF viajan en línea recta: el alcance depende de la ALTURA, no solo de la potencia</text>
+
+  <!-- Curved Earth/Sea -->
+  <path d="M 28 216 Q 259 156 490 216 L 490 232 L 28 232 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+
+  <!-- Small boat with handheld VHF (left) -->
+  <path d="M 60 202 L 96 202 L 90 210 L 66 210 Z" fill="#183446"/>
+  <line x1="78" y1="202" x2="78" y2="188" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="78" y="176" text-anchor="middle" font-size="8.8" font-weight="700" fill="#dc2626">Portátil (~2 m)</text>
+  <text x="78" y="226" text-anchor="middle" font-size="8.5" font-weight="700" fill="#075985">1–5 W · ~4–5 MN</text>
+
+  <!-- Sailboat with masthead antenna (center) -->
+  <path d="M 218 184 L 266 184 L 258 193 L 226 193 Z" fill="#183446"/>
+  <line x1="242" y1="184" x2="242" y2="118" stroke="#183446" stroke-width="2.6"/>
+  <circle cx="242" cy="116" r="3.5" fill="#0369a1"/>
+  <text x="242" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">Tope de palo (~15 m)</text>
+  <text x="242" y="210" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0369a1">VHF Fijo 25 W · ~15–20 MN entre veleros</text>
+
+  <!-- Coastal PNA Tower (right) -->
+  <rect x="442" y="120" width="12" height="82" fill="#475569"/>
+  <polygon points="434,120 462,120 448,96" fill="#dc2626"/>
+  <circle cx="448" cy="94" r="4" fill="#dc2626"/>
+  <text x="440" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">Costera PNA (~50 m)</text>
+  <text x="438" y="226" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">Alcance ~30+ MN</text>
+
+  <!-- Line-of-sight rays -->
+  <line x1="78" y1="188" x2="242" y2="116" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <line x1="242" y1="116" x2="448" y2="94" stroke="#0369a1" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+  <rect x="28" y="240" width="462" height="36" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="259" y="255" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Fórmula práctica: Alcance (MN) ≈ 2,2 × (√h₁ + √h₂)   (alturas en metros)</text>
+  <text x="259" y="269" text-anchor="middle" font-size="8.8" fill="#475569">Usar 1 W en puerto / cortas distancias · 25 W (fijo) o 5 W (portátil) en mar abierto o socorro.</text>
+
+  <!-- Panel 2: Reglas Operativas Clave -->
+  <rect x="516" y="14" width="290" height="272" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="661" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Procedimientos Clave VHF</text>
+  <text x="661" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Radio Check, Relay y Falsa Alerta DSC</text>
+
+  <rect x="528" y="62" width="266" height="66" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="661" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">1. Prueba de Radio (Radio Check)</text>
+  <text x="538" y="95" font-size="8.9" fill="#334155">• Hacerla en <tspan font-weight="700">canal de trabajo</tspan> o canal del club.</text>
+  <text x="538" y="109" font-size="8.9" font-weight="700" fill="#dc2626">• NUNCA probar en C70 (DSC) ni saturar C16.</text>
+
+  <rect x="528" y="136" width="266" height="72" rx="6" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="661" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">2. MAYDAY RELAY (Si nadie responde)</text>
+  <text x="538" y="169" font-size="8.9" fill="#334155">• Anotar barco, posición y emergencia.</text>
+  <text x="538" y="183" font-size="8.9" fill="#334155">• Esperar breve margen (para que responda PNA).</text>
+  <text x="538" y="197" font-size="8.9" fill="#334155">• Acusar recibo y retransmitir <tspan font-weight="700" fill="#dc2626">MAYDAY RELAY ×3</tspan>.</text>
+
+  <rect x="528" y="216" width="266" height="60" rx="6" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.2"/>
+  <text x="661" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">3. Cancelación de Falsa Alerta DSC</text>
+  <text x="538" y="248" font-size="8.9" fill="#334155">• Apagar/cancelar transmisor DSC, pasar a <tspan font-weight="700">C16 voz</tspan></text>
+  <text x="538" y="262" font-size="8.9" fill="#334155">  y anunciar: "A todas las estaciones... <tspan font-weight="700">anulo alerta</tspan>".</text>
+</svg>

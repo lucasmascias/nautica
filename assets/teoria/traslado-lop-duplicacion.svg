@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="310" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Traslado de LOP (2 Marcaciones Sucesivas + Distancia) -->
+  <rect x="14" y="14" width="276" height="282" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="152" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#183446">Traslado de LOP (Running Fix)</text>
+  <text x="152" y="51" text-anchor="middle" font-size="9.6" fill="#475569">2 marcaciones sucesivas al mismo faro</text>
+
+  <rect x="26" y="60" width="252" height="162" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Lighthouse F -->
+  <polygon points="152,74 146,92 158,92" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <circle cx="152" cy="74" r="3" fill="#dc2626"/>
+  <text x="166" y="84" font-size="9.5" font-weight="800" fill="#92400e">Faro F</text>
+
+  <!-- Auxiliary course line from F (Rv, length d) -->
+  <line x1="152" y1="92" x2="230" y2="92" stroke="#0369a1" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <text x="192" y="86" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0369a1">Rv · dist. d</text>
+  <circle cx="234" cy="92" r="3.5" fill="#0369a1"/>
+  <text x="242" y="96" font-size="9" font-weight="800" fill="#0369a1">F'</text>
+
+  <!-- LOP 1 from F -->
+  <line x1="152" y1="92" x2="64" y2="196" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="80" y="152" font-size="8.8" font-weight="700" fill="#475569">LOP 1 (t₁)</text>
+
+  <!-- Translated LOP 1' parallel from F' -->
+  <line x1="234" y1="92" x2="146" y2="196" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="206" y="152" font-size="8.8" font-weight="700" fill="#dc2626">LOP 1' (≫)</text>
+
+  <!-- LOP 2 from F -->
+  <line x1="152" y1="92" x2="188" y2="206" stroke="#15803d" stroke-width="2.2"/>
+  <text x="148" y="208" text-anchor="end" font-size="8.8" font-weight="700" fill="#15803d">LOP 2 (t₂)</text>
+
+  <!-- Fix intersection -->
+  <circle cx="176" cy="161" r="5" fill="none" stroke="#15803d" stroke-width="2.2"/>
+  <circle cx="176" cy="161" r="2" fill="#15803d"/>
+  <text x="218" y="176" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">PO (t₂) ⊙</text>
+
+  <rect x="26" y="228" width="252" height="58" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="34" y="244" font-size="9" fill="#183446"><tspan font-weight="700">1.</tspan> Trazá LOP 1 y LOP 2 desde el Faro (opuestas).</text>
+  <text x="34" y="258" font-size="9" fill="#183446"><tspan font-weight="700">2.</tspan> Desde F marcá <tspan font-weight="700" fill="#0369a1">Rv y distancia d</tspan> hasta F'.</text>
+  <text x="34" y="272" font-size="9" fill="#183446"><tspan font-weight="700">3.</tspan> Trasladá <tspan font-weight="700" fill="#dc2626">LOP 1 paralela</tspan> por F' → corta LOP 2.</text>
+
+  <!-- Panel 2: Duplicación del Ángulo en Proa (45° → 90°) -->
+  <rect x="302" y="14" width="248" height="282" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="426" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Duplicación de Ángulo</text>
+  <text x="426" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Caso clásico: 45° → 90° (través)</text>
+
+  <rect x="314" y="60" width="224" height="162" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Lighthouse -->
+  <polygon points="484,82 478,100 490,100" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <text x="484" y="76" text-anchor="middle" font-size="9.2" font-weight="800" fill="#92400e">Faro F</text>
+
+  <!-- Boat track A -> B -->
+  <line x1="340" y1="192" x2="516" y2="192" stroke="#183446" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <circle cx="384" cy="192" r="4" fill="#0369a1"/>
+  <text x="384" y="208" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">A (t₁)</text>
+  <circle cx="484" cy="192" r="4.5" fill="#15803d"/>
+  <text x="484" y="208" text-anchor="middle" font-size="9" font-weight="700" fill="#15803d">B (t₂)</text>
+
+  <!-- Triangle sides -->
+  <line x1="384" y1="192" x2="484" y2="100" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="484" y1="192" x2="484" y2="100" stroke="#15803d" stroke-width="2.4"/>
+
+  <!-- Angle labels -->
+  <text x="412" y="184" font-size="9.5" font-weight="800" fill="#dc2626">45°</text>
+  <rect x="474" y="182" width="10" height="10" fill="none" stroke="#15803d" stroke-width="1.4"/>
+  <text x="466" y="176" text-anchor="end" font-size="9.5" font-weight="800" fill="#15803d">90°</text>
+  <text x="434" y="205" text-anchor="middle" font-size="9.5" font-weight="800" fill="#183446">d</text>
+  <text x="492" y="150" font-size="9.5" font-weight="800" fill="#15803d">Dist = d</text>
+
+  <rect x="314" y="228" width="224" height="58" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="426" y="245" text-anchor="middle" font-size="9.4" font-weight="700" fill="#15803d">Triángulo isósceles (α → 2α)</text>
+  <text x="426" y="260" text-anchor="middle" font-size="9" fill="#334155">Cuando la demora se duplica (ej. 45°→90°</text>
+  <text x="426" y="274" text-anchor="middle" font-size="9" fill="#334155">o 30°→60°), <tspan font-weight="700" fill="#183446">dist. al faro = dist. navegada</tspan>.</text>
+
+  <!-- Panel 3: Triángulo de Error y Hoja de Papel -->
+  <rect x="562" y="14" width="244" height="282" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="684" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Triángulo de Error y Hoja</text>
+  <text x="684" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Criterio de seguridad y 3 marcaciones</text>
+
+  <!-- Error triangle -->
+  <rect x="574" y="60" width="220" height="106" rx="6" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="684" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#183446">Triángulo de Error (3 LOP)</text>
+  <!-- Coast / danger bottom left -->
+  <path d="M 580 158 Q 618 140 652 158 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
+  <text x="614" y="155" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">PELIGRO / COSTA</text>
+  <!-- 3 lines forming small triangle -->
+  <line x1="654" y1="86" x2="722" y2="148" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="744" y1="88" x2="660" y2="144" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="646" y1="126" x2="754" y2="118" stroke="#64748b" stroke-width="1.5"/>
+  <!-- Shaded triangle + safest vertex closest to danger -->
+  <polygon points="682,123 704,121 693,112" fill="#fecaca" stroke="#dc2626" stroke-width="1.4"/>
+  <circle cx="682" cy="123" r="4" fill="#dc2626"/>
+  <text x="738" y="138" text-anchor="middle" font-size="8.4" font-weight="700" fill="#dc2626">Elegir vértice</text>
+  <text x="738" y="149" text-anchor="middle" font-size="8.4" font-weight="700" fill="#dc2626">más cercano</text>
+  <text x="738" y="160" text-anchor="middle" font-size="8" fill="#475569">(si es grande: repetir)</text>
+
+  <!-- Paper strip method -->
+  <rect x="574" y="174" width="220" height="112" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="684" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Hoja de Papel (3 LOP sucesivas)</text>
+  <!-- 3 rays from lighthouse -->
+  <circle cx="684" cy="202" r="3" fill="#f59e0b"/>
+  <line x1="684" y1="202" x2="604" y2="254" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="684" y1="202" x2="684" y2="256" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="684" y1="202" x2="764" y2="254" stroke="#94a3b8" stroke-width="1.3"/>
+  <!-- Paper strip kept PARALLEL to Rv -->
+  <rect x="614" y="232" width="140" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <circle cx="634" cy="239" r="2.5" fill="#dc2626"/>
+  <circle cx="684" cy="239" r="2.5" fill="#dc2626"/>
+  <circle cx="734" cy="239" r="2.5" fill="#dc2626"/>
+  <text x="684" y="264" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b45309">Deslizar el borde SIEMPRE PARALELO al Rv</text>
+  <text x="684" y="277" text-anchor="middle" font-size="8.4" fill="#475569">con las marcas d₁ y d₂ a escala de la carta.</text>
+</svg>

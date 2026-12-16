@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 315" width="820" height="315" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="315" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Ángulos Seguros vs. Peligrosos frente al Oleaje -->
+  <rect x="14" y="14" width="254" height="287" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="141" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Ángulos frente al Oleaje</text>
+  <text x="141" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Capear, correr y zona prohibida (90°)</text>
+
+  <!-- Waves coming from top -->
+  <line x1="100" y1="62" x2="100" y2="86" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <line x1="141" y1="62" x2="141" y2="86" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <line x1="182" y1="62" x2="182" y2="86" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="141" y="99" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">Dirección de olas rompientes ↓</text>
+
+  <!-- Polar diagram centered at (141, 174) -->
+  <circle cx="141" cy="174" r="64" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <!-- Red danger sectors around 90° (beam) -->
+  <path d="M 141 174 L 198 144 A 64 64 0 0 1 198 204 Z" fill="#fecaca" opacity="0.8"/>
+  <path d="M 141 174 L 84 144 A 64 64 0 0 0 84 204 Z" fill="#fecaca" opacity="0.8"/>
+  <!-- Green safe bow-quartering sectors (30°-45°) -->
+  <path d="M 141 174 L 106 120 A 64 64 0 0 1 176 120 Z" fill="#bbf7d0" opacity="0.75"/>
+  <!-- Blue stern running sector -->
+  <path d="M 141 174 L 116 232 A 64 64 0 0 0 166 232 Z" fill="#bae6fd" opacity="0.75"/>
+  <!-- Boat silhouette at 35° -->
+  <g transform="translate(141, 174) rotate(-32)">
+    <path d="M 0 -22 C 9 -10, 10 10, 6 22 L -6 22 C -10 10, -9 -10, 0 -22 Z" fill="#183446"/>
+  </g>
+  <text x="141" y="132" text-anchor="middle" font-size="8.6" font-weight="800" fill="#15803d">AMURA 30°–45°</text>
+  <text x="141" y="226" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0369a1">CORRER (estacha)</text>
+  <text x="86" y="177" text-anchor="middle" font-size="8.2" font-weight="800" fill="#b91c1c">90°</text>
+  <text x="196" y="177" text-anchor="middle" font-size="8.2" font-weight="800" fill="#b91c1c">90°</text>
+
+  <rect x="26" y="246" width="230" height="44" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <text x="141" y="262" text-anchor="middle" font-size="9.2" font-weight="800" fill="#dc2626">¡NUNCA recibir olas rompientes al través!</text>
+  <text x="141" y="276" text-anchor="middle" font-size="8.8" fill="#475569">Riesgo máximo de atravesada (broaching) y vuelco.</text>
+
+  <!-- Panel 2: RCP, PAS y Ahogamiento / PLS -->
+  <rect x="280" y="14" width="266" height="287" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="413" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">RCP (PAS) y Ahogamiento</text>
+  <text x="413" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Protocolo vital a bordo</text>
+
+  <!-- PAS + RCP card -->
+  <rect x="292" y="60" width="242" height="114" rx="6" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="413" y="77" text-anchor="middle" font-size="10.4" font-weight="800" fill="#dc2626">1. PAS: Proteger · Avisar · Socorrer</text>
+  <rect x="304" y="86" width="66" height="36" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="337" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">30 : 2</text>
+  <text x="337" y="115" text-anchor="middle" font-size="7.8" fill="#7f1d1d">comp. / vent.</text>
+  <rect x="380" y="86" width="70" height="36" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="415" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">100–120</text>
+  <text x="415" y="115" text-anchor="middle" font-size="7.8" fill="#1e3a8a">por minuto</text>
+  <rect x="460" y="86" width="62" height="36" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="491" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">5–6 cm</text>
+  <text x="491" y="115" text-anchor="middle" font-size="7.8" fill="#166534">profundidad</text>
+  <text x="413" y="140" text-anchor="middle" font-size="8.8" fill="#334155">Centro del pecho · dejar reexpandir tórax.</text>
+  <text x="413" y="154" text-anchor="middle" font-size="8.8" font-weight="700" fill="#183446">Si respira normal → Posición Lateral (PLS).</text>
+
+  <!-- Drowning card -->
+  <rect x="292" y="182" width="242" height="108" rx="6" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
+  <text x="413" y="199" text-anchor="middle" font-size="10.4" font-weight="800" fill="#0369a1">2. Ahogamiento / Casi-ahogamiento</text>
+  <text x="302" y="217" font-size="8.9" fill="#334155">• <tspan font-weight="700" fill="#dc2626">NO intentar sacar agua</tspan> de pulmones ni presionar</text>
+  <text x="310" y="229" font-size="8.6" fill="#475569">abdomen (riesgo de vómito y broncoaspiración).</text>
+  <text x="302" y="245" font-size="8.9" fill="#334155">• Priorizar <tspan font-weight="700">ventilación + RCP</tspan> (origen hipóxico).</text>
+  <text x="302" y="261" font-size="8.9" fill="#334155">• Si recupera conciencia: <tspan font-weight="700">PLS + abrigo</tspan>.</text>
+  <text x="302" y="277" font-size="8.9" font-weight="700" fill="#b45309">• Control médico SIEMPRE (ahogamiento secundario).</text>
+
+  <!-- Panel 3: Shock, Hipotermia y Mareo -->
+  <rect x="558" y="14" width="248" height="287" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="682" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">Shock, Hipotermia y Mareo</text>
+  <text x="682" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Emergencias frecuentes en navegación</text>
+
+  <!-- Shock box -->
+  <rect x="570" y="60" width="224" height="72" rx="6" fill="#ffffff" stroke="#fde68a" stroke-width="1.2"/>
+  <text x="682" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Estado de Shock (pálido, frío, pulso rápido)</text>
+  <text x="580" y="93" font-size="8.8" fill="#334155">• Acostar, aflojar ropa, <tspan font-weight="700">elevar piernas 30 cm</tspan></text>
+  <text x="588" y="105" font-size="8.4" fill="#475569">(solo si NO hay trauma craneal/columna/abdomen).</text>
+  <text x="580" y="120" font-size="8.8" fill="#334155">• Abrigar · <tspan font-weight="700" fill="#dc2626">No dar líquidos</tspan> si está confuso.</text>
+
+  <!-- Hypothermia box -->
+  <rect x="570" y="139" width="224" height="72" rx="6" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
+  <text x="682" y="155" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Hipotermia (&lt; 35 °C · Recalentamiento)</text>
+  <text x="580" y="172" font-size="8.8" fill="#334155">• Ropa seca, aislar del viento, calor en <tspan font-weight="700">tronco/cuello</tspan>.</text>
+  <text x="580" y="186" font-size="8.8" fill="#334155">• <tspan font-weight="700" fill="#dc2626">PROHIBIDO:</tspan> alcohol, fricciones o agua muy caliente.</text>
+  <text x="580" y="200" font-size="8.8" fill="#334155">• Mover en <tspan font-weight="700">horizontal</tspan> si es severa.</text>
+
+  <!-- Seasickness & Heatstroke box -->
+  <rect x="570" y="218" width="224" height="72" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="682" y="234" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Mareo (Cinetosis) y Golpe de Calor</text>
+  <text x="580" y="251" font-size="8.8" fill="#334155">• <tspan font-weight="700">Mareo:</tspan> cubierta con arnés, mirar horizonte, sorbos.</text>
+  <text x="580" y="266" font-size="8.8" fill="#334155">• <tspan font-weight="700">Golpe de calor:</tspan> sombra, paños frescos (cuello/axilas).</text>
+  <text x="580" y="280" font-size="8.6" font-weight="700" fill="#0369a1">• Consulta médica en travesía: Radiomédico PNA.</text>
+</svg>

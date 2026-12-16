@@ -2,20 +2,21 @@
   "use strict";
 
   // ============================================================================
-  // Horizonte Náutico — Asistente Meteorológico Profesional (Multi-Modelo + En Vivo)
-  // 1) Estaciones reales en vivo 24 h (Pilote Norden, Oyarvide, San Fernando, Aeroparque, Colonia, etc.)
-  //    + gráfico SVG de evolución 24 h + desvío real del río + calibración de modelos en vivo
-  // 2) Mapa interactivo Windy (ECMWF + Isobaras) + pestaña opcional Tabla Oficial Windguru
-  // 3) Tabla Multi-Modelo 15 días (Consenso / Conservador / Modelo individual), Comparador 5 Modelos
-  //    y Buscador de Mejor Ventana Go/No-Go personalizable
-  // 4) Análisis sinóptico, alertas de divergencia entre modelos y Briefing PDF HD
+  // Horizonte Náutico — Asistente Meteorológico 15 Días (Puente Náutico v3)
+  // Arquitectura limpia en 4 pestañas + Hero de decisión en 5 segundos:
+  // - Cabecera compacta + Decision Strip (Estado Hoy · METAR · Río INA · Mejor Ventana)
+  // - Pestaña 1: Pronóstico 15d (Meteograma SVG interactivo + Tabla Windguru limpia
+  //              + Comparador 5 modelos + Fenómenos cronológicos + Semáforo 15d)
+  // - Pestaña 2: Mapa Windy / Windguru (iframe persistente, cero recargas innecesarias)
+  // - Pestaña 3: Estaciones en Vivo 24 h (gráfico interactivo + calibración 5 modelos)
+  // - Pestaña 4: Ventanas Go/No-Go (3 presets de barco + botón "Simular en Planificador")
   // ============================================================================
 
   const C = window.HorizonteMeteoCore;
   const LIMITES_KEY = "hn_meteo_limites_v1";
 
   const OVERLAYS_WINDY = [
-    { id: "wind", label: "Viento + Isobaras" },
+    { id: "wind", label: "Viento" },
     { id: "gust", label: "Ráfagas" },
     { id: "pressure", label: "Presión" },
     { id: "waves", label: "Olas" },
@@ -23,28 +24,34 @@
     { id: "clouds", label: "Nubes" }
   ];
 
+  const PRESETS_VENTANA = [
+    { id: "paseo", label: "🚤 Paseo tranquilo", desc: "≤14 kt · R19 · ola 0.7 m", vals: { maxKt: 14, minKt: 4, maxGust: 19, maxOla: 0.7, minHoras: 3, soloDia: true, sinLluvia: true } },
+    { id: "crucero", label: "⛵ Crucero estándar", desc: "≤18 kt · R24 · ola 1.0 m", vals: { maxKt: 18, minKt: 5, maxGust: 24, maxOla: 1.0, minHoras: 3, soloDia: true, sinLluvia: true } },
+    { id: "regata", label: "🏁 Regata / Fuerte", desc: "≤25 kt · R33 · ola 1.6 m", vals: { maxKt: 25, minKt: 7, maxGust: 33, maxOla: 1.6, minHoras: 3, soloDia: true, sinLluvia: false } }
+  ];
+
   const HINTS_FILAS = {
-    viento: "Viento sostenido a 10 m en nudos (kt). En modo Consenso muestra la mediana de los 5 modelos y debajo el rango mín–máx entre ellos.",
-    rachas: "Ráfagas máximas previstas. Si superan en más de 35–40% al viento sostenido indican atmósfera inestable (chubascos o frente frío cercano).",
-    direccion: "Flecha apunta HACIA DONDE va el viento (igual que las partículas en Windy). El texto muestra el cuadrante DESDE donde sopla (ej. SW = Pampero).",
-    acuerdo: "Índice de acuerdo entre ECMWF, GFS, ICON, GEM y MET.no. 'Alto' = modelos alineados; 'Diverg.' = discrepan fuerte en intensidad u horario del frente (extrema prudencia).",
-    olas: "Altura significativa de ola (m) y período (s). En el Río de la Plata el SE/S genera ola corta e incómoda por fetch y baja profundidad.",
-    nubesA: "Nubes Altas (Cirrus >6.000 m): en aumento anticipan sistema frontal en 18–36 horas.",
-    nubesM: "Nubes Medias (Altostratus 2.000–6.000 m): su espesamiento con presión en descenso confirma acercamiento frontal.",
-    nubesB: "Nubes Bajas (<2.000 m): asociadas a llovizna, baja visibilidad (Sudestada) o tormentas convectivas.",
-    lluvia: "Precipitación acumulada (mm) en el intervalo. Más de 3–5 mm en 3 h ya implica lluvia moderada/fuerte y baja visibilidad.",
-    presion: "Presión MSL (hPa) y tendencia en 3 h (↘ baja ≥1.4 hPa/3h, ↗ sube ≥1.4 hPa/3h). Caídas ≥2.5 hPa/3h avisan entrada frontal inminente.",
-    temp: "Temperatura del aire a 2 m (°C). Descenso brusco + rotación al SW/S confirma el pasaje del frente frío."
+    viento: "Viento sostenido a 10 m en nudos (kt). En Consenso muestra la mediana ponderada de los 5 modelos y el rango mín–máx.",
+    rachas: "Ráfagas máximas previstas. Si superan >35% al viento sostenido indican atmósfera inestable (chubascos o frente cercano).",
+    direccion: "La flecha apunta HACIA DONDE va el viento (igual que Windy). El texto indica el cuadrante DESDE donde sopla.",
+    acuerdo: "Acuerdo entre ECMWF, GFS, ICON, GEM y MET.no. 'Div' indica fuerte desacuerdo en intensidad u horario del frente.",
+    olas: "Altura significativa de ola (m) y período (s). En el Río de la Plata el SE/S levanta ola corta e incómoda.",
+    nubesA: "Nubes Altas (Cirrus >6.000 m): su aumento suele anticipar un frente en 18–36 h.",
+    nubesM: "Nubes Medias (2.000–6.000 m): al espesarse con presión bajando confirman acercamiento frontal.",
+    nubesB: "Nubes Bajas (<2.000 m): asociadas a llovizna, niebla/baja visibilidad (Sudestada) o tormenta.",
+    lluvia: "Precipitación (mm) en el intervalo. Más de 3–5 mm en 3 h implica lluvia moderada/fuerte y baja visibilidad.",
+    presion: "Presión MSL (hPa) y tendencia en 3 h (↘ baja ≥1.4 hPa/3h). Caídas ≥2.5 hPa/3h avisan entrada frontal inminente.",
+    temp: "Temperatura a 2 m (°C). Descenso brusco + rotación al SW/S confirma el pasaje del frente frío."
   };
 
   function cargarLimites() {
     try {
       const raw = window.localStorage.getItem(LIMITES_KEY);
-      if (raw) return { maxKt: 18, minKt: 4, maxGust: 24, maxOla: 1.0, minHoras: 3, soloDia: true, sinLluvia: true, ...JSON.parse(raw) };
+      if (raw) return { maxKt: 18, minKt: 5, maxGust: 24, maxOla: 1.0, minHoras: 3, soloDia: true, sinLluvia: true, ...JSON.parse(raw) };
     } catch {
       // ignore
     }
-    return { maxKt: 18, minKt: 4, maxGust: 24, maxOla: 1.0, minHoras: 3, soloDia: true, sinLluvia: true };
+    return { maxKt: 18, minKt: 5, maxGust: 24, maxOla: 1.0, minHoras: 3, soloDia: true, sinLluvia: true };
   }
 
   function guardarLimites(lim) {
@@ -58,13 +65,16 @@
   const state = {
     container: null,
     onAbrirTeoria: null,
+    onAbrirPlanificador: null,
     zonaId: "rdp_interior",
     zonaCustomActiva: null,
-    modeloModo: "consenso", // "consenso" | "conservador" | "ecmwf" | "gfs" | "icon" | "gem" | "metno"
+    modeloModo: "consenso",
+    tabPrincipal: "pronostico", // "pronostico" | "mapa" | "envivo" | "ventanas"
+    subVistaPronostico: "tabla", // "tabla" | "comparar"
     tabVisual: "windy", // "windy" | "windguru"
-    tabTabla: "consenso", // "consenso" | "comparar" | "ventanas"
     overlay: "wind",
-    resolucion: "6h", // "3h" | "6h" | "diario"
+    resolucion: "3h", // "3h" | "6h" | "diario"
+    mostrarNubesDetalle: false,
     hintActivo: "viento",
     datos: null,
     cargando: false,
@@ -76,7 +86,12 @@
     busquedaResultados: [],
     busquedaAbierta: false,
     busquedaTexto: "",
-    limites: cargarLimites()
+    limites: cargarLimites(),
+    // Cache de iframe para NO recargar Windy/Windguru al cambiar pestañas o tocar controles
+    iframeCacheKey: "",
+    iframeEl: null,
+    // Series interactivas activas para hover/tap en gráficos SVG
+    chartSeriesMap: new Map()
   };
 
   const esc = (s) => C.esc(s);
@@ -125,8 +140,36 @@
     return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   }
 
+  function fmtDiaHoraEvento(ms) {
+    const d = new Date(ms);
+    const diasSem = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${diasSem[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)} ~${pad(d.getHours())}h`;
+  }
+
+  // Filtrar alertas SMN para mostrar solo las relevantes a la zona seleccionada
+  function filtrarAlertasSmnParaZona(alertas, zona) {
+    if (!Array.isArray(alertas) || !alertas.length) return [];
+    const lat = Number(zona?.lat);
+    const lon = Number(zona?.lon);
+    let keywords = [];
+    if (zona?.esRioPlata) {
+      keywords = ["río de la plata", "rio de la plata", "ciudad autónoma", "capital federal", "buenos aires", "amba", "la plata", "conurbano", "tigre", "san isidro", "quilmes"];
+    } else if (lat <= -37 && lat >= -40 && lon >= -63) {
+      keywords = ["buenos aires", "mar del plata", "costa atlántica", "costa atlantica", "necochea", "bahía blanca", "bahia blanca"];
+    } else if (lat <= -40) {
+      keywords = ["río negro", "rio negro", "neuquén", "neuquen", "bariloche", "cordillera", "chubut", "patagonia"];
+    }
+    if (!keywords.length) return alertas.slice(0, 2);
+    const matches = alertas.filter((a) => {
+      const texto = `${a.titulo || ""} ${(a.zonas || []).join(" ")} ${a.descripcion || ""}`.toLowerCase();
+      return keywords.some((kw) => texto.includes(kw));
+    });
+    return matches.slice(0, 3);
+  }
+
   // ============================================================================
-  // Gráficos SVG de Evolución 24 h (Estaciones En Vivo: METAR viento/presión e INA altura)
+  // Gráficos SVG Interactivos (Hover/Tap Crosshair + Tooltip en Vivo)
   // ============================================================================
   function renderGraficoMetar24hSVG(estacion) {
     const hist = (estacion?.historial || []).filter((h) => h.kt !== null || h.pressure !== null);
@@ -134,10 +177,10 @@
       return `<div class="meteo15-live-empty">Sin suficientes lecturas horarias en las últimas 24 h para graficar.</div>`;
     }
 
-    const W = 780;
-    const H = 186;
-    const padL = 40;
-    const padR = 46;
+    const W = 820;
+    const H = 196;
+    const padL = 42;
+    const padR = 48;
     const padT = 26;
     const padB = 34;
 
@@ -167,12 +210,9 @@
         ? `${pathKt} L ${xOf(lastKt.ms).toFixed(1)} ${(H - padB).toFixed(1)} L ${xOf(firstKt.ms).toFixed(1)} ${(H - padB).toFixed(1)} Z`
         : "";
 
-    const gustPts = hist.filter((h) => h.gusts !== null && h.gusts > (h.kt ?? 0));
-    const gustDots = gustPts
-      .map(
-        (h) =>
-          `<circle cx="${xOf(h.ms).toFixed(1)}" cy="${yW(h.gusts).toFixed(1)}" r="3.2" fill="#d96b1f" stroke="#fff" stroke-width="1"><title>${formatHoraCorta(h.ms)} · Racha ${h.gusts} kt</title></circle>`
-      )
+    const gustDots = hist
+      .filter((h) => h.gusts !== null && h.gusts > (h.kt ?? 0))
+      .map((h) => `<circle cx="${xOf(h.ms).toFixed(1)}" cy="${yW(h.gusts).toFixed(1)}" r="3.2" fill="#d96b1f" stroke="#fff" stroke-width="1"/>`)
       .join("");
 
     const pathPres = hist
@@ -180,14 +220,13 @@
       .map((h, i) => `${i === 0 ? "M" : "L"} ${xOf(h.ms).toFixed(1)} ${yP(h.pressure).toFixed(1)}`)
       .join(" ");
 
-    // Eje X + flechitas de dirección cada ~2-3h
     const step = Math.max(1, Math.ceil(hist.length / 10));
     const ticks = [];
     for (let i = 0; i < hist.length; i += step) {
       const h = hist[i];
       const x = xOf(h.ms);
-      ticks.push(`<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="#e4edf2"/>`);
-      ticks.push(`<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9" fill="#4b6273" font-weight="600">${formatHoraCorta(h.ms)}</text>`);
+      ticks.push(`<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="#e6eef3"/>`);
+      ticks.push(`<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#52697a" font-weight="600">${formatHoraCorta(h.ms)}</text>`);
       if (h.dir !== null) {
         const rot = Math.round(C.normAng(h.dir));
         ticks.push(
@@ -196,33 +235,55 @@
       }
     }
 
+    const chartId = "metar24h";
+    state.chartSeriesMap.set(chartId, {
+      type: "metar",
+      W, H, padL, padR, padT, padB,
+      pts: hist.map((h) => ({
+        x: xOf(h.ms),
+        y: h.kt !== null ? yW(h.kt) : yW(0),
+        hora: formatHoraCorta(h.ms),
+        kt: h.kt,
+        gusts: h.gusts,
+        dir: h.dir,
+        vrb: h.vrb,
+        pressure: h.pressure,
+        temp: h.temp
+      }))
+    });
+
     return `
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución 24 horas en ${esc(estacion.nombre)}">
-        <rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="#ffffff"/>
-        ${ticks.join("")}
-        <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="9" font-weight="700" fill="#0f766e">${maxW}kt</text>
-        <text x="${padL - 6}" y="${yW(maxW / 2).toFixed(1)}" text-anchor="end" font-size="9" fill="#0f766e">${Math.round(maxW / 2)}kt</text>
-        <text x="${padL - 6}" y="${H - padB}" text-anchor="end" font-size="9" fill="#0f766e">0kt</text>
-        ${
-          presVals.length
-            ? `<text x="${W - padR + 6}" y="${padT + 4}" text-anchor="start" font-size="9" font-weight="700" fill="#6d28d9">${maxP}hPa</text>
-               <text x="${W - padR + 6}" y="${H - padB}" text-anchor="start" font-size="9" fill="#6d28d9">${minP}hPa</text>`
-            : ""
-        }
-        ${areaKt ? `<path d="${areaKt}" fill="rgba(15, 118, 110, 0.14)"/>` : ""}
-        ${pathKt ? `<path d="${pathKt}" fill="none" stroke="#0f766e" stroke-width="2.2"/>` : ""}
-        ${gustDots}
-        ${pathPres ? `<path d="${pathPres}" fill="none" stroke="#6d28d9" stroke-width="1.8" opacity="0.9"/>` : ""}
-        <g font-size="9.5" font-weight="700">
-          <line x1="${padL + 4}" y1="12" x2="${padL + 20}" y2="12" stroke="#0f766e" stroke-width="2.5"/>
-          <text x="${padL + 24}" y="15" fill="#0f766e">Viento real (kt)</text>
-          <circle cx="${padL + 132}" cy="12" r="3.2" fill="#d96b1f"/>
-          <text x="${padL + 140}" y="15" fill="#d96b1f">Ráfagas</text>
-          <line x1="${padL + 206}" y1="12" x2="${padL + 222}" y2="12" stroke="#6d28d9" stroke-width="2"/>
-          <text x="${padL + 226}" y="15" fill="#6d28d9">Presión QNH (hPa)</text>
-          <text x="${W - padR}" y="15" text-anchor="end" fill="#4b6273" font-weight="600">Últimas 24 h · flechas = dirección</text>
-        </g>
-      </svg>`;
+      <div class="m15-chart-interactive" data-m15-chart="${chartId}">
+        <div class="m15-chart-tooltip" hidden></div>
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución 24 horas en ${esc(estacion.nombre)}">
+          <rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="#ffffff" rx="4"/>
+          ${ticks.join("")}
+          <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="9.5" font-weight="700" fill="#0f766e">${maxW}kt</text>
+          <text x="${padL - 6}" y="${yW(maxW / 2).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#0f766e">${Math.round(maxW / 2)}kt</text>
+          <text x="${padL - 6}" y="${H - padB}" text-anchor="end" font-size="9.5" fill="#0f766e">0kt</text>
+          ${
+            presVals.length
+              ? `<text x="${W - padR + 6}" y="${padT + 4}" text-anchor="start" font-size="9.5" font-weight="700" fill="#6d28d9">${maxP}hPa</text>
+                 <text x="${W - padR + 6}" y="${H - padB}" text-anchor="start" font-size="9.5" fill="#6d28d9">${minP}hPa</text>`
+              : ""
+          }
+          ${areaKt ? `<path d="${areaKt}" fill="rgba(15, 118, 110, 0.14)"/>` : ""}
+          ${pathKt ? `<path d="${pathKt}" fill="none" stroke="#0f766e" stroke-width="2.3"/>` : ""}
+          ${gustDots}
+          ${pathPres ? `<path d="${pathPres}" fill="none" stroke="#6d28d9" stroke-width="1.8" opacity="0.88"/>` : ""}
+          <line class="m15-chart-cursor" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="#0f2942" stroke-width="1.2" stroke-dasharray="3 3" visibility="hidden"/>
+          <circle class="m15-chart-dot" cx="0" cy="0" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="2" visibility="hidden"/>
+          <g font-size="9.5" font-weight="700">
+            <line x1="${padL + 4}" y1="12" x2="${padL + 20}" y2="12" stroke="#0f766e" stroke-width="2.5"/>
+            <text x="${padL + 24}" y="15" fill="#0f766e">Viento real (kt)</text>
+            <circle cx="${padL + 132}" cy="12" r="3.2" fill="#d96b1f"/>
+            <text x="${padL + 140}" y="15" fill="#d96b1f">Ráfagas</text>
+            <line x1="${padL + 204}" y1="12" x2="${padL + 220}" y2="12" stroke="#6d28d9" stroke-width="2"/>
+            <text x="${padL + 224}" y="15" fill="#6d28d9">Presión QNH</text>
+            <text x="${W - padR}" y="15" text-anchor="end" fill="#52697a" font-weight="600">Pasá el mouse o tocá para inspeccionar</text>
+          </g>
+        </svg>
+      </div>`;
   }
 
   function renderGraficoIna24hSVG(estacion) {
@@ -231,9 +292,9 @@
       return `<div class="meteo15-live-empty">Sin lecturas de altura en las últimas 24 h para esta estación INA.</div>`;
     }
 
-    const W = 780;
-    const H = 176;
-    const padL = 44;
+    const W = 820;
+    const H = 186;
+    const padL = 46;
     const padR = 24;
     const padT = 26;
     const padB = 28;
@@ -267,36 +328,58 @@
     for (let i = 0; i < hist.length; i += stepX) {
       const h = hist[i];
       const x = xOf(h.ms);
-      ticks.push(`<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="#e4edf2"/>`);
-      ticks.push(`<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#4b6273" font-weight="600">${formatHoraCorta(h.ms)}</text>`);
+      ticks.push(`<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="#e6eef3"/>`);
+      ticks.push(`<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#52697a" font-weight="600">${formatHoraCorta(h.ms)}</text>`);
     }
 
     const yZero = yOf(0);
     const yMid = yOf((yMin + yMax) / 2);
 
+    const chartId = "ina24h";
+    state.chartSeriesMap.set(chartId, {
+      type: "ina",
+      W, H, padL, padR, padT, padB,
+      pts: hist.map((h, idx) => {
+        const astro = astroVals[idx];
+        return {
+          x: xOf(h.ms),
+          y: yOf(h.altura_m),
+          hora: formatHoraCorta(h.ms),
+          altura: h.altura_m,
+          astro,
+          desvio: Number((h.altura_m - astro).toFixed(2))
+        };
+      })
+    });
+
     return `
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución 24 horas de altura del río en ${esc(estacion.nombre)}">
-        <rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="#ffffff"/>
-        ${ticks.join("")}
-        ${yZero >= padT && yZero <= H - padB ? `<line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${W - padR}" y2="${yZero.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="3 3"/>` : ""}
-        <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="9" font-weight="700" fill="#1d4ed8">${yMax.toFixed(1)}m</text>
-        <text x="${padL - 6}" y="${yMid.toFixed(1)}" text-anchor="end" font-size="9" fill="#1d4ed8">${((yMin + yMax) / 2).toFixed(1)}m</text>
-        <text x="${padL - 6}" y="${H - padB}" text-anchor="end" font-size="9" fill="#1d4ed8">${yMin.toFixed(1)}m</text>
-        <path d="${areaReal}" fill="rgba(29, 78, 216, 0.14)"/>
-        <path d="${pathAstro}" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <path d="${pathReal}" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
-        <g font-size="9.5" font-weight="700">
-          <line x1="${padL + 4}" y1="12" x2="${padL + 20}" y2="12" stroke="#1d4ed8" stroke-width="2.5"/>
-          <text x="${padL + 24}" y="15" fill="#1d4ed8">Altura real medida INA (m s/cero)</text>
-          <line x1="${padL + 225}" y1="12" x2="${padL + 241}" y2="12" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
-          <text x="${padL + 245}" y="15" fill="#475569">Marea astronómica est. (SHN)</text>
-          <text x="${W - padR}" y="15" text-anchor="end" fill="#4b6273" font-weight="600">Últimas 24 h (${hist.length} lecturas)</text>
-        </g>
-      </svg>`;
+      <div class="m15-chart-interactive" data-m15-chart="${chartId}">
+        <div class="m15-chart-tooltip" hidden></div>
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución 24 horas de altura del río en ${esc(estacion.nombre)}">
+          <rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="#ffffff" rx="4"/>
+          ${ticks.join("")}
+          ${yZero >= padT && yZero <= H - padB ? `<line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${W - padR}" y2="${yZero.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="3 3"/>` : ""}
+          <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="9.5" font-weight="700" fill="#1d4ed8">${yMax.toFixed(1)}m</text>
+          <text x="${padL - 6}" y="${yMid.toFixed(1)}" text-anchor="end" font-size="9.5" fill="#1d4ed8">${((yMin + yMax) / 2).toFixed(1)}m</text>
+          <text x="${padL - 6}" y="${H - padB}" text-anchor="end" font-size="9.5" fill="#1d4ed8">${yMin.toFixed(1)}m</text>
+          <path d="${areaReal}" fill="rgba(29, 78, 216, 0.14)"/>
+          <path d="${pathAstro}" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path d="${pathReal}" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+          <line class="m15-chart-cursor" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="#0f2942" stroke-width="1.2" stroke-dasharray="3 3" visibility="hidden"/>
+          <circle class="m15-chart-dot" cx="0" cy="0" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2" visibility="hidden"/>
+          <g font-size="9.5" font-weight="700">
+            <line x1="${padL + 4}" y1="12" x2="${padL + 20}" y2="12" stroke="#1d4ed8" stroke-width="2.5"/>
+            <text x="${padL + 24}" y="15" fill="#1d4ed8">Altura real INA (m s/cero)</text>
+            <line x1="${padL + 195}" y1="12" x2="${padL + 211}" y2="12" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="${padL + 215}" y="15" fill="#475569">Marea astronómica SHN</text>
+            <text x="${W - padR}" y="15" text-anchor="end" fill="#52697a" font-weight="600">Pasá el mouse o tocá para inspeccionar</text>
+          </g>
+        </svg>
+      </div>`;
   }
 
   // ============================================================================
-  // Agrupación diaria, columnas de tabla y Meteograma SVG 15 días con banda de dispersión
+  // Agrupación diaria, columnas de tabla y Meteograma SVG interactivo (7d o 15d)
   // ============================================================================
   function puntosEnModoActual(puntos) {
     return (puntos || []).map((p) => C.obtenerPuntoEnModo(p, state.modeloModo));
@@ -395,10 +478,11 @@
     const dias = agruparPorDias(puntosRaw);
     if (resolucion === "diario") {
       return {
-        diasHeader: dias.map((d) => ({ etiqueta: d.etiquetaCorta, confianza: d.confianza, colspan: 1 })),
+        diasHeader: dias.map((d) => ({ key: d.key, etiqueta: d.etiquetaCorta, confianza: d.confianza, colspan: 1 })),
         cols: dias.map((d) => {
           const mid = d.items[Math.floor(d.items.length / 2)] || d.items[0];
           return {
+            dayKey: d.key,
             horaLbl: "Máx/Dom",
             diaLbl: d.etiqueta,
             kt: d.maxKt,
@@ -442,11 +526,12 @@
         return h % pasoH === 0;
       });
       const elegidos = filtrados.length ? filtrados : [d.items[0]];
-      diasHeader.push({ etiqueta: d.etiqueta, confianza: d.confianza, colspan: elegidos.length });
+      diasHeader.push({ key: d.key, etiqueta: d.etiqueta, confianza: d.confianza, colspan: elegidos.length });
       elegidos.forEach((p) => {
         const dt = new Date(p.ms);
         cols.push({
           ...p,
+          dayKey: d.key,
           horaLbl: `${String(dt.getHours()).padStart(2, "0")}h`,
           diaLbl: d.etiqueta
         });
@@ -456,15 +541,27 @@
     return { diasHeader, cols };
   }
 
-  function renderMeteograma15SVG(puntosRaw) {
-    const puntos = puntosEnModoActual(puntosRaw);
-    const muestra = puntos.filter((_, i) => i % 3 === 0);
+  function renderMeteogramaSVG(puntosRaw, solo7Dias = false, interactivo = true) {
+    const puntosAll = puntosEnModoActual(puntosRaw);
+    const cutoffMs = solo7Dias && puntosAll.length ? puntosAll[0].ms + 7 * 86400000 : Infinity;
+    const filtrados = solo7Dias ? puntosAll.filter((p) => p.ms <= cutoffMs) : puntosAll;
+    const paso = solo7Dias ? 2 : 3;
+    // Conservar picos de racha dentro de cada bloque para no perder ráfagas cortas
+    const muestra = [];
+    for (let i = 0; i < filtrados.length; i += paso) {
+      const slice = filtrados.slice(i, i + paso);
+      const rep = slice[0];
+      const maxGustSlice = Math.max(...slice.map((x) => x.gusts));
+      const maxKtMaxSlice = Math.max(...slice.map((x) => x.ktMax ?? x.kt));
+      muestra.push({ ...rep, gusts: Math.max(rep.gusts, maxGustSlice), ktMax: Math.max(rep.ktMax ?? rep.kt, maxKtMaxSlice) });
+    }
     if (muestra.length < 3) return "";
+
     const W = 860;
     const H = 186;
-    const padL = 40;
-    const padR = 46;
-    const padT = 22;
+    const padL = 42;
+    const padR = 48;
+    const padT = 24;
     const padB = 26;
 
     const maxW = Math.max(25, Math.ceil(Math.max(...muestra.map((s) => Math.max(s.gusts, s.ktMax || s.kt))) / 5) * 5 + 5);
@@ -477,17 +574,15 @@
     const yW = (kt) => padT + ((maxW - kt) / maxW) * (H - padT - padB);
     const yP = (p) => padT + ((maxP - p) / spanP) * (H - padT - padB);
 
-    // Franjas nocturnas suaves
     const nightRects = [];
     for (let i = 0; i < muestra.length - 1; i++) {
       if (!muestra[i].esDia) {
         const x1 = xOf(i);
         const x2 = xOf(i + 1);
-        nightRects.push(`<rect x="${x1.toFixed(1)}" y="${padT}" width="${(x2 - x1).toFixed(1)}" height="${H - padT - padB}" fill="rgba(15, 41, 66, 0.055)"/>`);
+        nightRects.push(`<rect x="${x1.toFixed(1)}" y="${padT}" width="${(x2 - x1).toFixed(1)}" height="${H - padT - padB}" fill="rgba(15, 41, 66, 0.05)"/>`);
       }
     }
 
-    // Banda de dispersión min–máx entre los 5 modelos
     const upperBand = muestra.map((s, i) => `${i === 0 ? "M" : "L"} ${xOf(i).toFixed(1)} ${yW(s.ktMax ?? s.kt).toFixed(1)}`).join(" ");
     const lowerBand = muestra
       .slice()
@@ -505,19 +600,26 @@
 
     const ticks = [];
     let lastDay = -1;
+    let lastTickX = -999;
+    const diasSem = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
     muestra.forEach((s, i) => {
       const dt = new Date(s.ms);
       if (dt.getDate() !== lastDay) {
         lastDay = dt.getDate();
-        const x = xOf(i).toFixed(1);
+        const xNum = xOf(i);
+        const x = xNum.toFixed(1);
         ticks.push(`<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="#dce7ee"/>`);
-        ticks.push(`<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#4b6273" font-weight="600">${dt.getDate()}/${dt.getMonth() + 1}</text>`);
+        if (xNum - lastTickX >= 48) {
+          lastTickX = xNum;
+          const lbl = solo7Dias ? `${diasSem[dt.getDay()]} ${dt.getDate()}` : `${dt.getDate()}/${dt.getMonth() + 1}`;
+          ticks.push(`<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#52697a" font-weight="600">${lbl}</text>`);
+        }
       }
     });
 
-    return `
+    const svgInner = `
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Meteograma multi-modelo de viento, incertidumbre, ráfagas y presión">
-        <rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="#ffffff"/>
+        <rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="#ffffff" rx="4"/>
         ${nightRects.join("")}
         ${ticks.join("")}
         <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="9" font-weight="700" fill="#116268">${maxW}kt</text>
@@ -525,42 +627,69 @@
         <text x="${padL - 6}" y="${H - padB}" text-anchor="end" font-size="9" fill="#116268">0kt</text>
         <text x="${W - padR + 6}" y="${padT + 4}" text-anchor="start" font-size="9" font-weight="700" fill="#6d28d9">${maxP}hPa</text>
         <text x="${W - padR + 6}" y="${H - padB}" text-anchor="start" font-size="9" fill="#6d28d9">${minP}hPa</text>
-        <path d="${spreadPoly}" fill="rgba(15, 118, 110, 0.22)"/>
+        <path d="${spreadPoly}" fill="rgba(15, 118, 110, 0.20)"/>
         <path d="${pathKt}" fill="none" stroke="#0f766e" stroke-width="2.2"/>
         <path d="${pathGust}" fill="none" stroke="#d96b1f" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <path d="${pathPres}" fill="none" stroke="#6d28d9" stroke-width="1.7" opacity="0.9"/>
+        <path d="${pathPres}" fill="none" stroke="#6d28d9" stroke-width="1.7" opacity="0.88"/>
+        ${interactivo ? `<line class="m15-chart-cursor" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="#0f2942" stroke-width="1.2" stroke-dasharray="3 3" visibility="hidden"/><circle class="m15-chart-dot" cx="0" cy="0" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="2" visibility="hidden"/>` : ""}
         <g font-size="9.5" font-weight="700">
           <line x1="${padL + 6}" y1="12" x2="${padL + 22}" y2="12" stroke="#0f766e" stroke-width="2.5"/>
           <text x="${padL + 26}" y="15" fill="#0f766e">Viento (${esc(state.modeloModo)})</text>
-          <rect x="${padL + 152}" y="6" width="14" height="10" rx="2" fill="rgba(15,118,110,0.25)"/>
-          <text x="${padL + 170}" y="15" fill="#0f766e">Rango 5 modelos</text>
-          <line x1="${padL + 276}" y1="12" x2="${padL + 292}" y2="12" stroke="#d96b1f" stroke-width="2" stroke-dasharray="4 2"/>
-          <text x="${padL + 296}" y="15" fill="#d96b1f">Ráfagas</text>
-          <line x1="${padL + 356}" y1="12" x2="${padL + 372}" y2="12" stroke="#6d28d9" stroke-width="2"/>
-          <text x="${padL + 376}" y="15" fill="#6d28d9">Presión (hPa)</text>
-          <rect x="${padL + 468}" y="6" width="12" height="10" rx="2" fill="rgba(15,41,66,0.12)"/>
-          <text x="${padL + 484}" y="15" fill="#4b6273">Noche</text>
+          <rect x="${padL + 150}" y="6" width="14" height="10" rx="2" fill="rgba(15,118,110,0.22)"/>
+          <text x="${padL + 168}" y="15" fill="#0f766e">Rango 5 mod.</text>
+          <line x1="${padL + 258}" y1="12" x2="${padL + 274}" y2="12" stroke="#d96b1f" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="${padL + 278}" y="15" fill="#d96b1f">Ráfagas</text>
+          <line x1="${padL + 338}" y1="12" x2="${padL + 354}" y2="12" stroke="#6d28d9" stroke-width="2"/>
+          <text x="${padL + 358}" y="15" fill="#6d28d9">Presión</text>
+          <text x="${W - padR}" y="15" text-anchor="end" fill="#52697a" font-weight="600">${solo7Dias ? "Próximos 7 días" : "Horizonte 15 días"}${interactivo ? " · hover/tap" : ""}</text>
         </g>
       </svg>`;
+
+    if (!interactivo) return svgInner;
+
+    const chartId = "forecast";
+    state.chartSeriesMap.set(chartId, {
+      type: "forecast",
+      W, H, padL, padR, padT, padB,
+      pts: muestra.map((s, i) => ({
+        x: xOf(i),
+        y: yW(s.kt),
+        etiqueta: fmtDiaHoraEvento(s.ms),
+        kt: s.kt,
+        gusts: s.gusts,
+        ktMin: s.ktMin,
+        ktMax: s.ktMax,
+        cardinal: s.cardinal,
+        dir: s.dir,
+        pressure: s.pressure,
+        precip: s.precip,
+        olaM: s.olaM
+      }))
+    });
+
+    return `<div class="m15-chart-interactive" data-m15-chart="${chartId}"><div class="m15-chart-tooltip" hidden></div>${svgInner}</div>`;
   }
 
   // ============================================================================
-  // Análisis Sinóptico y Fenómenos (detección horaria precisa + orden cronológico)
+  // Análisis Sinóptico y Fenómenos (encadena puntosPasados + puntos: 0 horas ciegas)
   // ============================================================================
-  function fmtDiaHoraEvento(ms) {
-    const d = new Date(ms);
-    const diasSem = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-    const pad = (n) => String(n).padStart(2, "0");
-    return `${diasSem[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)} ~${pad(d.getHours())}h`;
+  function combinarPasadoYFuturo(puntosPasados, puntosFuturos) {
+    const map = new Map();
+    (puntosPasados || []).forEach((p) => map.set(p.ms, p));
+    (puntosFuturos || []).forEach((p) => map.set(p.ms, p));
+    return Array.from(map.values()).sort((a, b) => a.ms - b.ms);
   }
 
-  function generarAnalisisCompleto(puntosRaw, dias, zona) {
+  function generarAnalisisCompleto(puntosRaw, dias, zona, puntosPasadosRaw = []) {
     const puntos = puntosEnModoActual(puntosRaw);
+    const puntosConHistorial = puntosEnModoActual(combinarPasadoYFuturo(puntosPasadosRaw, puntosRaw));
+    const ahoraMs = Date.now() - 2 * 3600000;
+
     const rangos = [
-      { titulo: "Corto plazo · Días 1 a 3 (Alta precisión)", slice: dias.slice(0, 3) },
-      { titulo: "Mediano plazo · Días 4 a 7 (Confiable)", slice: dias.slice(3, 7) },
-      { titulo: "Segunda semana · Días 8 a 11 (Tendencia)", slice: dias.slice(7, 11) },
-      { titulo: "Horizonte extendido · Días 12 a 15 (Tendencia)", slice: dias.slice(11, 15) }
+      { titulo: "Corto plazo · Días 1–3", slice: dias.slice(0, 3) },
+      { titulo: "Mediano plazo · Días 4–7", slice: dias.slice(3, 7) },
+      { titulo: "Semana 2 · Días 8–11", slice: dias.slice(7, 11) },
+      { titulo: "Extendido · Días 12–15", slice: dias.slice(11, 15) }
     ].filter((r) => r.slice.length > 0);
 
     const tramos = rangos.map((r) => {
@@ -583,40 +712,24 @@
       const rangoFechas = `${ds[0].etiquetaCorta} a ${ds[ds.length - 1].etiquetaCorta}`;
 
       const climaTxt =
-        rainTot >= 12
-          ? `precipitaciones relevantes (~${rainTot.toFixed(0)} mm acumulados)`
-          : rainTot >= 2
-            ? `posibles lluvias aisladas (~${rainTot.toFixed(1)} mm)`
-            : "escasa o nula probabilidad de lluvia";
-
+        rainTot >= 12 ? `lluvias (~${rainTot.toFixed(0)} mm)` : rainTot >= 2 ? `lluvias aisladas (~${rainTot.toFixed(1)} mm)` : "sin lluvia significativa";
       let presTxt;
-      if (maxP - minP >= 10 && dpTramo <= -6) {
-        presTxt = `presión en marcado descenso (${Math.round(pIni)} → ${Math.round(pFin)} hPa, retiro del anticiclón / previa frontal)`;
-      } else if (maxP - minP >= 10 && dpTramo >= 6) {
-        presTxt = `presión en marcado ascenso (${Math.round(pIni)} → ${Math.round(pFin)} hPa, ingreso de alta presión)`;
-      } else if (maxP - minP >= 9) {
-        presTxt = `amplia oscilación barométrica (${Math.round(minP)} a ${Math.round(maxP)} hPa)`;
-      } else if (minP >= 1017) {
-        presTxt = `dominio anticiclónico estable (${Math.round(minP)}–${Math.round(maxP)} hPa)`;
-      } else {
-        presTxt = `presión moderada (${Math.round(minP)}–${Math.round(maxP)} hPa)`;
-      }
+      if (maxP - minP >= 10 && dpTramo <= -6) presTxt = `presión en descenso (${Math.round(pIni)}→${Math.round(pFin)} hPa)`;
+      else if (maxP - minP >= 10 && dpTramo >= 6) presTxt = `presión en ascenso (${Math.round(pIni)}→${Math.round(pFin)} hPa)`;
+      else if (minP >= 1017) presTxt = `alta presión estable (${Math.round(minP)}–${Math.round(maxP)} hPa)`;
+      else presTxt = `presión ${Math.round(minP)}–${Math.round(maxP)} hPa`;
 
-      const vientoTxt =
-        tipHi === tipLo
-          ? `viento habitual en torno a ${tipHi} kt`
-          : `viento habitual de ${tipLo}–${tipHi} kt (F${bfTip.f} · ${bfTip.nombre})`;
-
+      const vientoTxt = tipHi === tipLo ? `~${tipHi} kt` : `${tipLo}–${tipHi} kt (F${bfTip.f})`;
       return {
         titulo: r.titulo,
-        fechas: `${rangoFechas} · Acuerdo modelos ${avgAc}%`,
-        texto: `Sector ${dirs}, ${vientoTxt} con picos puntuales de ${maxKt} kt (rachas hasta ${maxGust} kt), ${presTxt} y ${climaTxt}.`
+        fechas: `${rangoFechas} · Acuerdo ${avgAc}%`,
+        texto: `Sector ${dirs}, viento habitual ${vientoTxt} con picos de ${maxKt} kt (R${maxGust}), ${presTxt}, ${climaTxt}.`
       };
     });
 
     const fenomenos = [];
 
-    // 1. Ventanas anticiclónicas estables (agrupadas en bloques continuos con fecha de inicio)
+    // 1. Ventanas anticiclónicas estables
     let bloqueAntic = [];
     const flushAntic = () => {
       if (bloqueAntic.length >= 1) {
@@ -629,71 +742,69 @@
           msInicio: d0.items[0]?.ms || Date.now(),
           etiquetaTiempo: rango,
           nivel: "info",
-          titulo: `☀️ Ventana anticiclónica estable (${rango})`,
-          explicacion: `Presión alta y pareja (${minP}–${maxP} hPa), viento suave/moderado (habitual ${Math.round(Math.min(...bloqueAntic.map((d) => d.p25Kt)))}–${Math.round(Math.max(...bloqueAntic.map((d) => d.p75Kt)))} kt) y sin lluvia. En tardes soleadas con poco gradiente sinóptico, esperá brisa térmica del E/SE (Virazón) entre las 14 y 18 hs.`,
+          titulo: `☀️ Ventana anticiclónica estable`,
+          explicacion: `Alta presión (${minP}–${maxP} hPa), viento moderado (${Math.round(Math.min(...bloqueAntic.map((d) => d.p25Kt)))}–${Math.round(Math.max(...bloqueAntic.map((d) => d.p75Kt)))} kt) sin lluvia. En tardes soleadas puede entrar brisa térmica del E/SE entre las 14 y 18 hs.`,
           teoriaSubId: "presion-tendencia-barometrica",
-          teoriaLabel: "Repasar Centros Báricos"
+          teoriaLabel: "Centros Báricos"
         });
       }
       bloqueAntic = [];
     };
     dias.forEach((d) => {
-      if (d.avgPres >= 1016.5 && d.maxKt <= 14 && d.sumPrecip < 1) {
-        bloqueAntic.push(d);
-      } else {
-        flushAntic();
-      }
+      if (d.avgPres >= 1016.5 && d.maxKt <= 14 && d.sumPrecip < 1) bloqueAntic.push(d);
+      else flushAntic();
     });
     flushAntic();
 
-    // 2. Detección horaria de Descenso barométrico pre-frontal vs Paso de Frente Frío / Pampero
-    //    Evita marcar "Pampero" cuando solo cae la presión con viento N/NE sin rotación al S/SW
+    // 2. Detección horaria de Frente Frío / Pampero usando historial previo (sin horas ciegas!)
     let ultimoFrenteMs = 0;
     let ultimoPreFrenteMs = 0;
-    for (let i = 12; i < puntos.length; i++) {
-      const act = puntos[i];
-      const prev12 = puntos[Math.max(0, i - 12)];
-      const prev24 = puntos[Math.max(0, i - 24)];
+    for (let i = 1; i < puntosConHistorial.length; i++) {
+      const act = puntosConHistorial[i];
+      if (act.ms < ahoraMs) continue;
+      // Buscar referencia ~12h y ~24h atrás
+      let prev12 = puntosConHistorial[Math.max(0, i - 12)];
+      let prev24 = puntosConHistorial[Math.max(0, i - 24)];
+      for (let j = i - 1; j >= 0; j--) {
+        const dh = (act.ms - puntosConHistorial[j].ms) / 3600000;
+        if (dh >= 11 && dh <= 13) prev12 = puntosConHistorial[j];
+        if (dh >= 22 && dh <= 26) { prev24 = puntosConHistorial[j]; break; }
+      }
       const dp24 = Number((act.pressure - prev24.pressure).toFixed(1));
       const esSectorSW = act.dir >= 180 && act.dir <= 265;
       const veniaNorteOEste = prev12.dir <= 115 || prev12.dir >= 295 || Math.abs(C.diffAng(act.dir, prev12.dir)) >= 55;
 
-      // Frente Frío / Pampero real: rotación real hacia S/SW/WSW con intensidad navegable (>=13 kt o racha >=19 kt)
       if (esSectorSW && veniaNorteOEste && (act.kt >= 13 || act.gusts >= 19) && (dp24 <= -3.5 || Math.abs(C.diffAng(act.dir, prev12.dir)) >= 65)) {
         if (act.ms - ultimoFrenteMs >= 36 * 3600000) {
           ultimoFrenteMs = act.ms;
-          const ventana = puntos.slice(i, Math.min(puntos.length, i + 12));
+          const ventana = puntosConHistorial.slice(i, Math.min(puntosConHistorial.length, i + 12));
           const picoKt = Math.max(...ventana.map((x) => x.kt));
           const picoGust = Math.max(...ventana.map((x) => x.gusts));
-          const notaRdP = zona.esRioPlata
-            ? " En el Río de la Plata este patrón tipo Pampero empuja el agua hacia afuera y provoca bajante marcada (vigilar calado en bancos y canales someros)."
-            : "";
           fenomenos.push({
             msInicio: act.ms,
             etiquetaTiempo: fmtDiaHoraEvento(act.ms),
             nivel: picoGust >= 25 || picoKt >= 20 ? "peligro" : "precaucion",
-            titulo: `🌬️ Paso de Frente Frío${zona.esRioPlata ? " / Rotación tipo Pampero" : ""} (${fmtDiaHoraEvento(act.ms)})`,
-            explicacion: `Rotación del viento desde el ${C.cardinal(prev12.dir)} hacia el ${act.cardinal} (${act.dir}°) con picos de ${picoKt} kt (rachas ${picoGust} kt)${dp24 <= -3 ? ` tras caída barométrica de ${dp24} hPa en 24 h` : ""}.${notaRdP}`,
+            titulo: `🌬️ Frente Frío${zona.esRioPlata ? " / Rotación tipo Pampero" : ""}`,
+            explicacion: `Rotación desde ${C.cardinal(prev12.dir)} al ${act.cardinal} (${act.dir}°) con picos de ${picoKt} kt (R${picoGust})${dp24 <= -3 ? ` tras caída de ${dp24} hPa/24h` : ""}.${zona.esRioPlata ? " Provoca bajante marcada en el río: vigilar calado." : ""}`,
             teoriaSubId: zona.esRioPlata ? "vientos-locales-rio-plata" : "masas-frentes-escalas",
-            teoriaLabel: zona.esRioPlata ? "Repasar Pampero y Vientos Locales" : "Repasar Frentes Fríos"
+            teoriaLabel: zona.esRioPlata ? "Pampero" : "Frentes Fríos"
           });
         }
       } else if (dp24 <= -7.5 && (act.dir <= 105 || act.dir >= 300) && act.ms - ultimoPreFrenteMs >= 48 * 3600000) {
-        // Baja de presión pre-frontal con viento N/NE (sin rotación todavía)
         ultimoPreFrenteMs = act.ms;
         fenomenos.push({
           msInicio: act.ms,
           etiquetaTiempo: fmtDiaHoraEvento(act.ms),
           nivel: "info",
-          titulo: `📉 Descenso barométrico pre-frontal (${fmtDiaHoraEvento(act.ms)})`,
-          explicacion: `La presión cae ${Math.abs(dp24)} hPa en 24 h (hasta ${Math.round(act.pressure)} hPa) con viento aún del ${act.cardinal} (${act.kt} kt). En el Río de la Plata esta situación suele anteceder en 12–24 h a inestabilidad o rotación hacia el S/SW.`,
+          titulo: `📉 Descenso barométrico pre-frontal`,
+          explicacion: `Baja ${Math.abs(dp24)} hPa en 24 h (hasta ${Math.round(act.pressure)} hPa) con viento aún del ${act.cardinal} (${act.kt} kt). Suele anteceder en 12–24 h a rotación al S/SW.`,
           teoriaSubId: "presion-tendencia-barometrica",
-          teoriaLabel: "Repasar Tendencia Barométrica"
+          teoriaLabel: "Presión"
         });
       }
     }
 
-    // 3. Sudestada real (RdP): exige PERSISTENCIA >= 6 horas continuas de ESE–SSE (105°–165°) con viento >= 15 kt
+    // 3. Sudestada sostenida (>= 6 h continuas ESE–SSE >= 15 kt)
     if (zona.esRioPlata) {
       let rachaSE = [];
       let ultimaSudMs = 0;
@@ -710,26 +821,23 @@
               msInicio: ini.ms,
               etiquetaTiempo: `${fmtDiaHoraEvento(ini.ms)} (${rachaSE.length}h)`,
               nivel: maxSE >= 22 || maxGustSE >= 28 ? "peligro" : "precaucion",
-              titulo: `🌊 Patrón de Sudestada sostenida (${fmtDiaHoraEvento(ini.ms)} · ${rachaSE.length} h)`,
-              explicacion: `Viento persistente del cuadrante SE durante ${rachaSE.length} h continuas hasta ${fmtDiaHoraEvento(fin.ms)}, con picos de ${maxSE} kt (rachas ${maxGustSE} kt, ola est. ${maxOlaSE} m). Esperar crecida extraordinaria del Río de la Plata y ola corta/empinada; seguir Pilote Norden y San Fernando (INA) arriba.`,
+              titulo: `🌊 Sudestada sostenida (${rachaSE.length} h)`,
+              explicacion: `SE persistente hasta ${fmtDiaHoraEvento(fin.ms)}, picos de ${maxSE} kt (R${maxGustSE}, ola est. ${maxOlaSE} m). Esperar crecida extraordinaria y ola corta/empinada.`,
               teoriaSubId: "vientos-locales-rio-plata",
-              teoriaLabel: "Repasar dinámica de Sudestada"
+              teoriaLabel: "Sudestada"
             });
           }
         }
         rachaSE = [];
       };
       puntos.forEach((p) => {
-        if (p.dir >= 105 && p.dir <= 165 && p.kt >= 15) {
-          rachaSE.push(p);
-        } else {
-          flushSE();
-        }
+        if (p.dir >= 105 && p.dir <= 165 && p.kt >= 15) rachaSE.push(p);
+        else flushSE();
       });
       flushSE();
     }
 
-    // 4. Tormentas eléctricas (por bloque temporal, con hora de inicio real)
+    // 4. Tormentas eléctricas
     const ptsTorm = puntos.filter((p) => p.wmo >= 95);
     if (ptsTorm.length) {
       let grupo = [ptsTorm[0]];
@@ -740,24 +848,22 @@
           msInicio: ini.ms,
           etiquetaTiempo: fmtDiaHoraEvento(ini.ms),
           nivel: "peligro",
-          titulo: `⛈️ Actividad convectiva / Tormentas eléctricas (${fmtDiaHoraEvento(ini.ms)})`,
-          explicacion: `Señal de tormenta (Cumulonimbus) con ráfagas estimadas de hasta ${maxG} kt. Confirmar siempre con el Radar en vivo del SMN y Windy (capa Lluvia / Tormenta).`,
+          titulo: `⛈️ Tormenta eléctrica prevista`,
+          explicacion: `Señal convectiva (Cumulonimbus) con ráfagas estimadas de hasta ${maxG} kt. Confirmar con Radar SMN y capa Lluvia/Tormenta de Windy.`,
           teoriaSubId: "nubes-fenomenos-peligrosos",
-          teoriaLabel: "Repasar Nubes Cb y Turbonadas"
+          teoriaLabel: "Cb y Turbonadas"
         });
       };
       for (let i = 1; i < ptsTorm.length; i++) {
         if (ptsTorm[i].ms - ptsTorm[i - 1].ms > 18 * 3600000) {
           flushTorm();
           grupo = [ptsTorm[i]];
-        } else {
-          grupo.push(ptsTorm[i]);
-        }
+        } else grupo.push(ptsTorm[i]);
       }
       flushTorm();
     }
 
-    // 5. Lluvias relevantes (días sin tormenta eléctrica pero con >= 8 mm)
+    // 5. Lluvias relevantes (>= 8 mm sin tormenta)
     const diasLluvia = dias.filter((d) => d.sumPrecip >= 8 && d.maxWmo < 95);
     if (diasLluvia.length) {
       const d0 = diasLluvia[0];
@@ -766,14 +872,14 @@
         msInicio: d0.items.find((x) => x.precip >= 0.5)?.ms || d0.items[0]?.ms || Date.now(),
         etiquetaTiempo: diasLluvia.slice(0, 3).map((d) => d.etiquetaCorta).join(", "),
         nivel: totMax >= 20 ? "precaucion" : "info",
-        titulo: `🌧️ Precipitaciones relevantes (${diasLluvia.slice(0, 3).map((d) => d.etiquetaCorta).join(", ")})`,
-        explicacion: `Acumulados previstos de hasta ~${totMax.toFixed(0)} mm en el día (${d0.etiqueta}). Prever reducción de visibilidad, chubascos y ropa de agua.`,
+        titulo: `🌧️ Precipitaciones relevantes (~${totMax.toFixed(0)} mm)`,
+        explicacion: `Acumulados estimados de hasta ${totMax.toFixed(0)} mm (${d0.etiqueta}). Prever reducción de visibilidad y chubascos.`,
         teoriaSubId: "nubes-fenomenos-peligrosos",
-        teoriaLabel: "Repasar Nubes y Precipitaciones"
+        teoriaLabel: "Precipitaciones"
       });
     }
 
-    // 6. Jornadas ventosas / ráfagas fuertes (>= 24 kt)
+    // 6. Ráfagas fuertes (>= 24 kt)
     const diasRachas = dias.filter((d) => d.maxGust >= 24);
     if (diasRachas.length) {
       const primero = diasRachas[0];
@@ -783,14 +889,14 @@
         msInicio: ptPico?.ms || primero.items[0]?.ms || Date.now(),
         etiquetaTiempo: diasRachas.slice(0, 3).map((d) => d.etiquetaCorta).join(", "),
         nivel: pico.maxGust >= 30 ? "peligro" : "precaucion",
-        titulo: `💨 Viento fresco con ráfagas fuertes (pico ${pico.maxGust} kt el ${pico.etiquetaCorta})`,
-        explicacion: `Viento máximo de ${pico.maxKt} kt (Beaufort F${pico.bf.f} · ${pico.bf.nombre}) con ráfagas de ${pico.maxGust} kt del ${pico.cardinalDom}. Prever rizos anticipados, arnés/línea de vida y margen bajo quilla.`,
+        titulo: `💨 Ráfagas fuertes (pico ${pico.maxGust} kt el ${pico.etiquetaCorta})`,
+        explicacion: `Viento máx. ${pico.maxKt} kt (F${pico.bf.f} · ${pico.bf.nombre}) con ráfagas de ${pico.maxGust} kt del ${pico.cardinalDom}. Prever rizos anticipados.`,
         teoriaSubId: "masas-frentes-escalas",
-        teoriaLabel: "Repasar Beaufort y Douglas"
+        teoriaLabel: "Beaufort"
       });
     }
 
-    // 7. Divergencia relevante entre los 5 modelos (solo cuando un modelo supera >=15 kt y discrepan >=7.5 kt)
+    // 7. Divergencia entre modelos (próximos 7 días)
     const diasDiverg = dias.slice(0, 7).filter((d) => d.tieneDiverg);
     if (diasDiverg.length) {
       const d0 = diasDiverg[0];
@@ -800,14 +906,13 @@
         msInicio: ptDiv?.ms || d0.items[0]?.ms || Date.now(),
         etiquetaTiempo: diasDiverg.slice(0, 3).map((d) => d.etiquetaCorta).join(", "),
         nivel: "precaucion",
-        titulo: `⚖️ Divergencia entre modelos (${diasDiverg.slice(0, 3).map((d) => d.etiquetaCorta).join(", ")})`,
-        explicacion: `ECMWF, GFS, ICON, GEM y MET.no difieren en hasta ${maxSp} kt (o en el horario del cambio de viento) en esas jornadas. Revisá «Comparar 5 Modelos» o activá el modo «Conservador» para evaluar el peor escenario.`,
+        titulo: `⚖️ Modelos divergen (hasta Δ${maxSp} kt)`,
+        explicacion: `ECMWF, GFS, ICON, GEM y MET.no discrepan en intensidad u horario del frente. Revisá «Comparar 5 Modelos» o activá «Conservador».`,
         teoriaSubId: "presion-tendencia-barometrica",
-        teoriaLabel: "Repasar Tendencia Barométrica"
+        teoriaLabel: "Tendencia"
       });
     }
 
-    // Ordenar TODOS los fenómenos estrictamente por orden cronológico (primero lo más próximo)
     fenomenos.sort((a, b) => (a.msInicio || 0) - (b.msInicio || 0));
 
     if (!fenomenos.length) {
@@ -815,10 +920,10 @@
         msInicio: Date.now(),
         etiquetaTiempo: "Próximos días",
         nivel: "info",
-        titulo: "🧭 Circulación sinóptica moderada sin eventos severos destacados",
-        explicacion: "Sin frentes fuertes, Sudestadas ni tormentas generalizadas en los próximos días. Confirmá los borneos diarios y las estaciones en vivo antes de zarpar.",
+        titulo: "🧭 Circulación sinóptica moderada sin alertas severas",
+        explicacion: "Sin frentes fuertes, Sudestadas ni tormentas generalizadas previstas. Confirmá estaciones en vivo antes de zarpar.",
         teoriaSubId: "presion-tendencia-barometrica",
-        teoriaLabel: "Repasar Presión y Tendencia"
+        teoriaLabel: "Presión"
       });
     }
 
@@ -826,241 +931,142 @@
   }
 
   // ============================================================================
-  // Render de Bloques Especializados
+  // Hero Decision Strip (5 segundos para decidir si hoy se navega)
   // ============================================================================
-  function obtenerTodasEstacionesOrdenadas(zona) {
-    if (!state.liveData) return [];
-    const metar = (state.liveData.estacionesMetar || []).filter((e) => e.disponible);
-    const ina = (state.liveData.estacionesIna || []).filter((e) => e.disponible);
-    // Si estamos en el RdP, poner primero las estaciones del RdP (Pilote Norden, Aeroparque, San Fernando, Oyarvide, Colonia...)
-    const todas = zona.esRioPlata ? [...ina, ...metar] : [...metar, ...ina];
-    return todas.sort((a, b) => a.distKm - b.distKm);
-  }
-
-  function renderBloqueEstacionesEnVivo(zona) {
-    if (state.liveCargando && !state.liveData) {
-      return `
-        <div class="meteo15-card meteo15-live-card">
-          <div class="meteo15-card-head">
-            <div>
-              <h4>📡 Estaciones Meteorológicas y Mareógrafos en Vivo (Últimas 24 h)</h4>
-              <p class="meteo15-card-sub">Consultando METAR oficiales (NOAA) y mareógrafos del Río de la Plata (INA / Pilote Norden)...</p>
-            </div>
-          </div>
-        </div>`;
-    }
-
-    if (state.liveError && !state.liveData) {
-      return `
-        <div class="meteo15-card meteo15-live-card">
-          <div class="meteo15-card-head">
-            <div>
-              <h4>📡 Estaciones en Vivo (24 h)</h4>
-              <p class="meteo15-card-sub">No se pudieron cargar las estaciones en vivo (${esc(state.liveError)}).</p>
-            </div>
-            <button id="m15-live-retry" type="button" class="meteo15-pill">Reintentar estaciones</button>
-          </div>
-        </div>`;
-    }
-
-    const estaciones = obtenerTodasEstacionesOrdenadas(zona);
-    if (!estaciones.length) return "";
-
-    // Estación seleccionada por defecto: Pilote Norden o la más cercana con datos
-    let activa = estaciones.find((e) => e.id === state.estacionActivaId);
-    if (!activa) {
-      // Preferir el METAR más cercano para viento/calibración, o Pilote Norden si está en RdP
-      const metarCercano = estaciones.find((e) => e.tipo === "metar");
-      activa = metarCercano || estaciones[0];
-      state.estacionActivaId = activa.id;
-    }
-
+  function renderHeroStrip(zona, dias, ventanas) {
+    const solHoy = C.calcularSolDia(zona.lat, zona.lon, new Date());
     const metarList = (state.liveData?.estacionesMetar || []).filter((e) => e.disponible);
     const inaList = (state.liveData?.estacionesIna || []).filter((e) => e.disponible);
-    const metarMasCercana = metarList[0] || null;
-    const calibracion =
-      metarMasCercana && state.datos?.puntosPasados?.length
-        ? C.calibrarModelosContraEstacion(metarMasCercana, state.datos.puntosPasados)
-        : null;
+    const metar0 = metarList[0] || null;
+    const ina0 = inaList[0] || null;
 
-    // Resumen de estaciones con nombres reales (METAR + INA)
-    const chipsMetar = metarList
-      .map(
-        (e) =>
-          `<button type="button" class="meteo15-st-chip ${e.id === activa.id ? "is-active" : ""}" data-m15-station="${esc(e.id)}" title="${esc(e.nombre)} (${e.id}) · a ${e.distKm} km">
-            <span class="st-dot st-dot-wind"></span>
-            <span>${esc(e.nombre)}</span>
-            <strong>${e.actual?.kt !== null ? `${Math.round(e.actual.kt)}kt ${C.cardinal(e.actual.dir)}` : "—"}</strong>
-          </button>`
-      )
-      .join("");
+    // 1. Próximas 12 h desde ahora
+    const ahoraMs = Date.now();
+    const prox12 = puntosEnModoActual(state.datos?.puntos || []).filter((p) => p.ms >= ahoraMs - 3600000 && p.ms <= ahoraMs + 12 * 3600000);
+    let semCls = "sem-ok";
+    let semTxt = "Apto para navegar";
+    let proxMain = "Cargando...";
+    let proxSub = `☀️ Sol ${solHoy.amanecerStr} – ${solHoy.atardecerStr}`;
 
-    const chipsIna = inaList
-      .map((e) => {
-        const arrow = e.actual?.tendencia === "creciente" ? "▲" : e.actual?.tendencia === "bajante" ? "▼" : "●";
-        return `<button type="button" class="meteo15-st-chip ${e.id === activa.id ? "is-active" : ""}" data-m15-station="${esc(e.id)}" title="${esc(e.nombre)} (INA) · a ${e.distKm} km">
-            <span class="st-dot st-dot-tide"></span>
-            <span>${esc(e.nombre)}</span>
-            <strong>${e.actual?.altura_m !== null ? `${e.actual.altura_m.toFixed(2)}m ${arrow}` : "—"}</strong>
-          </button>`;
-      })
-      .join("");
+    if (prox12.length) {
+      const minKt = Math.round(Math.min(...prox12.map((x) => x.kt)));
+      const maxKt = Math.round(Math.max(...prox12.map((x) => x.kt)));
+      const maxG = Math.round(Math.max(...prox12.map((x) => x.gusts)));
+      const maxOla = Math.max(...prox12.map((x) => x.olaM)).toFixed(1);
+      const hayTorm = prox12.some((x) => x.wmo >= 95);
+      const sumRain = prox12.reduce((a, b) => a + b.precip, 0);
+      const dir0 = prox12[0].cardinal;
+      const dirEnd = prox12[prox12.length - 1].cardinal;
+      const dirTxt = dir0 === dirEnd ? dir0 : `${dir0} → ${dirEnd}`;
 
-    let detalleHtml = "";
-    if (activa.tipo === "metar" && activa.actual) {
-      const a = activa.actual;
-      const bf = C.beaufort(a.kt ?? 0);
-      const dp = activa.dp3h;
-      const dpTxt =
-        dp === null
-          ? "—"
-          : dp <= -2.5
-            ? `${dp} hPa/3h (↘ caída rápida · frente)`
-            : dp <= -1.2
-              ? `${dp} hPa/3h (↘ en baja)`
-              : dp >= 1.5
-                ? `+${dp} hPa/3h (↗ en alza)`
-                : `${dp >= 0 ? "+" : ""}${dp} hPa/3h (estable)`;
-      const dpCls = dp !== null && dp <= -2 ? "is-warn" : "";
-
-      detalleHtml = `
-        <div class="meteo15-live-kpis">
-          <div class="meteo15-live-kpi">
-            <span class="kpi-lbl">Viento real</span>
-            <strong class="kpi-val">${a.kt !== null ? `${a.kt} kt` : "—"} ${a.gusts ? `<small>(R ${a.gusts})</small>` : ""}</strong>
-            <span class="kpi-sub">${a.vrb ? "Variable" : `${C.cardinal(a.dir)} (${a.dir ?? "—"}°)`} · F${bf.f} ${esc(bf.nombre)}</span>
-          </div>
-          <div class="meteo15-live-kpi ${dpCls}">
-            <span class="kpi-lbl">Presión QNH</span>
-            <strong class="kpi-val">${a.pressure !== null ? `${a.pressure} hPa` : "—"}</strong>
-            <span class="kpi-sub">${esc(dpTxt)}</span>
-          </div>
-          <div class="meteo15-live-kpi">
-            <span class="kpi-lbl">Temp / Rocío</span>
-            <strong class="kpi-val">${a.temp !== null ? `${a.temp}°C` : "—"}</strong>
-            <span class="kpi-sub">Pto. rocío: ${a.dewp !== null ? `${a.dewp}°C` : "—"}${a.wx ? ` · ${esc(a.wx)}` : ""}</span>
-          </div>
-          <div class="meteo15-live-kpi">
-            <span class="kpi-lbl">Actualización (${esc(activa.id)})</span>
-            <strong class="kpi-val">${formatHoraCorta(a.ms)} hs</strong>
-            <span class="kpi-sub">${formatHaceMin(a.ms)} · a ${activa.distKm} km${a.visib ? ` · Vis. ${esc(a.visib)}` : ""}</span>
-          </div>
-        </div>
-        <div class="meteo15-meteograma-wrap" style="margin-top:0.65rem;">
-          ${renderGraficoMetar24hSVG(activa)}
-        </div>
-        ${
-          activa.taf
-            ? `<details class="meteo15-taf-box"><summary>Ver parte aeronáutico oficial (METAR / TAF crudo de ${esc(activa.nombre)})</summary>
-                <p><strong>METAR:</strong> <code>${esc(a.rawOb || "")}</code></p>
-                <p><strong>TAF:</strong> <code>${esc(activa.taf)}</code></p>
-              </details>`
-            : ""
-        }`;
-    } else if (activa.tipo === "ina" && activa.actual) {
-      const a = activa.actual;
-      const desv = activa.desvioMeteo_m;
-      const desvTxt =
-        desv === null
-          ? "—"
-          : desv >= 0.45
-            ? `+${desv.toFixed(2)} m (Crecida / Sudestada)`
-            : desv <= -0.35
-              ? `${desv.toFixed(2)} m (Bajante · ojo calado)`
-              : `${desv >= 0 ? "+" : ""}${desv.toFixed(2)} m (Normal)`;
-      const desvCls = desv !== null && (desv >= 0.6 || desv <= -0.4) ? "is-warn" : "";
-      const tendTxt =
-        a.tendencia === "creciente"
-          ? `▲ Creciendo (+${(a.delta1h ?? 0).toFixed(2)} m/h)`
-          : a.tendencia === "bajante"
-            ? `▼ Bajando (${(a.delta1h ?? 0).toFixed(2)} m/h)`
-            : "● Estoa / estable";
-
-      detalleHtml = `
-        <div class="meteo15-live-kpis">
-          <div class="meteo15-live-kpi">
-            <span class="kpi-lbl">Altura real del río</span>
-            <strong class="kpi-val">${a.altura_m.toFixed(2)} m</strong>
-            <span class="kpi-sub">${esc(tendTxt)}</span>
-          </div>
-          <div class="meteo15-live-kpi">
-            <span class="kpi-lbl">Marea astronómica est.</span>
-            <strong class="kpi-val">${activa.mareaAstro_m !== null ? `${activa.mareaAstro_m.toFixed(2)} m` : "—"}</strong>
-            <span class="kpi-sub">Referencia armónica SHN</span>
-          </div>
-          <div class="meteo15-live-kpi ${desvCls}">
-            <span class="kpi-lbl">Desvío meteorológico</span>
-            <strong class="kpi-val">${desv !== null ? `${desv >= 0 ? "+" : ""}${desv.toFixed(2)} m` : "—"}</strong>
-            <span class="kpi-sub">${esc(desvTxt)}</span>
-          </div>
-          <div class="meteo15-live-kpi">
-            <span class="kpi-lbl">Estación INA</span>
-            <strong class="kpi-val">${formatHoraCorta(a.ms)} hs</strong>
-            <span class="kpi-sub">${formatHaceMin(a.ms)} · a ${activa.distKm} km</span>
-          </div>
-        </div>
-        <div class="meteo15-meteograma-wrap" style="margin-top:0.65rem;">
-          ${renderGraficoIna24hSVG(activa)}
-        </div>`;
+      if (hayTorm || maxG >= 28 || maxKt >= 22) {
+        semCls = "sem-danger";
+        semTxt = hayTorm ? "Tormenta · No zarpar" : "Viento fuerte · No zarpar";
+      } else if (maxG >= 20 || maxKt >= 16 || sumRain >= 4) {
+        semCls = "sem-warn";
+        semTxt = "Precaución / Rizos";
+      } else {
+        semCls = "sem-ok";
+        semTxt = "Apto · Buenas condiciones";
+      }
+      proxMain = `${minKt}–${maxKt} kt · ${dirTxt}`;
+      proxSub = `Racha máx ${maxG} kt · Ola ${maxOla} m · ☀️ ${solHoy.atardecerStr}`;
+    } else if (state.error) {
+      semCls = "sem-warn";
+      semTxt = "Sin conexión";
+      proxMain = "Error al cargar";
     }
 
-    // Calibración en vivo de los 5 modelos contra la estación METAR más cercana
-    const calibHtml = calibracion
-      ? `
-        <div class="meteo15-calib-strip">
-          <div class="meteo15-calib-head">
-            <strong>🎯 Calibración en vivo (últimas 12 h vs. ${esc(calibracion.estacionNombre)}):</strong>
-            <span>Modelo más preciso hoy: <strong style="color:${calibracion.mejorModelo.color};">${esc(calibracion.mejorModelo.nombre)}</strong> (±${calibracion.mejorModelo.maeKt} kt${calibracion.mejorModelo.maeDir !== null ? `, ±${calibracion.mejorModelo.maeDir}°` : ""})</span>
-          </div>
-          <div class="meteo15-calib-list">
-            ${calibracion.ranking
-              .map(
-                (r, idx) => `
-                <button type="button" class="meteo15-calib-pill ${idx === 0 ? "is-winner" : ""} ${state.modeloModo === r.id ? "is-selected" : ""}" data-m15-model="${esc(r.id)}" title="Error medio: ±${r.maeKt} kt · Sesgo: ${r.biasKt >= 0 ? "+" : ""}${r.biasKt} kt (${r.muestras} lecturas). Clic para ver solo este modelo.">
-                  <span>${idx === 0 ? "🏆 " : ""}${esc(r.corto)}</span>
-                  <strong>±${r.maeKt} kt</strong>
-                  <small>${r.biasKt >= 0.8 ? "sobrestima" : r.biasKt <= -0.8 ? "subestima" : "calibrado"}</small>
-                </button>`
-              )
-              .join("")}
-          </div>
-        </div>`
-      : "";
+    // 2. Estación METAR en vivo más cercana
+    let liveMetarHtml = `<div class="m15-hero-val">—</div><div class="m15-hero-sub">${state.liveCargando ? "Consultando METAR..." : "Sin lectura en vivo"}</div>`;
+    if (metar0?.actual) {
+      const a = metar0.actual;
+      const fogRisk = a.temp !== null && a.dewp !== null && (a.temp - a.dewp) <= 2.2;
+      const dpFl = metar0.dp3h === null ? "" : metar0.dp3h <= -1.4 ? `↘${metar0.dp3h}` : metar0.dp3h >= 1.4 ? `↗+${metar0.dp3h}` : "→";
+      liveMetarHtml = `
+        <div class="m15-hero-val">${a.kt !== null ? `${Math.round(a.kt)} kt` : "—"} ${a.gusts ? `<small>R${Math.round(a.gusts)}</small>` : ""} · ${a.vrb ? "VRB" : C.cardinal(a.dir)}</div>
+        <div class="m15-hero-sub">${esc(metar0.nombre.split("(")[0].trim())} · ${a.pressure ? `${Math.round(a.pressure)} hPa ${dpFl}` : ""}${fogRisk ? ` · <strong style="color:#b45309;">🌫️ Niebla</strong>` : ""}</div>`;
+    }
+
+    // 3. Río de la Plata INA (o Temp/Sol si fuera del RdP)
+    let card3Head = "🌊 Río de la Plata (INA)";
+    let card3Body = `<div class="m15-hero-val">—</div><div class="m15-hero-sub">${state.liveCargando ? "Consultando mareógrafos..." : "Sin lectura INA"}</div>`;
+    let card3Action = `data-m15-jump-station="${esc(ina0?.id || "")}"`;
+
+    if (zona.esRioPlata && ina0?.actual) {
+      const a = ina0.actual;
+      const arrow = a.tendencia === "creciente" ? "▲" : a.tendencia === "bajante" ? "▼" : "●";
+      const desv = ina0.desvioMeteo_m;
+      const desvTxt = desv === null ? "" : desv >= 0.4 ? `+${desv.toFixed(2)}m Crecida` : desv <= -0.3 ? `${desv.toFixed(2)}m Bajante` : `${desv >= 0 ? "+" : ""}${desv.toFixed(2)}m normal`;
+      card3Body = `
+        <div class="m15-hero-val">${a.altura_m.toFixed(2)} m <small>${arrow}</small></div>
+        <div class="m15-hero-sub">${esc(ina0.nombre.split("(")[0].trim())}${desvTxt ? ` · ${desvTxt}` : ""}</div>`;
+    } else if (!zona.esRioPlata && prox12.length) {
+      card3Head = "☀️ Sol y Temperatura";
+      card3Action = `data-m15-go-tab="pronostico"`;
+      const tMin = Math.round(Math.min(...prox12.map((x) => x.temp)));
+      const tMax = Math.round(Math.max(...prox12.map((x) => x.temp)));
+      card3Body = `
+        <div class="m15-hero-val">${tMin}° / ${tMax}°C</div>
+        <div class="m15-hero-sub">Amanecer ${solHoy.amanecerStr} · Puesta ${solHoy.atardecerStr}</div>`;
+    }
+
+    // 4. Mejor ventana Go/No-Go en los próximos 7 días
+    const bestWin = ventanas?.[0] || null;
+    const winBody = bestWin
+      ? `<div class="m15-hero-val">${esc(bestWin.diaLabel)} <small>${esc(bestWin.horaIni.slice(0, 2))}–${esc(bestWin.horaFin.slice(0, 2))}h</small></div>
+         <div class="m15-hero-sub">${bestWin.avgKt} kt ${esc(bestWin.cardinalDom)} · Ola ${bestWin.maxOla} m · <strong>${bestWin.score}/100</strong></div>`
+      : `<div class="m15-hero-val">${state.cargando ? "Analizando..." : "Sin ventana"}</div>
+         <div class="m15-hero-sub">Tocá para ajustar límites de tu barco</div>`;
 
     return `
-      <div class="meteo15-card meteo15-live-card">
-        <div class="meteo15-card-head">
-          <div>
-            <h4>📡 Estaciones en Vivo y Evolución 24 h · ${esc(activa.nombre)}</h4>
-            <p class="meteo15-card-sub">Tocá cualquier estación para ver sus condiciones actuales y la curva de las últimas 24 horas</p>
+      <div class="m15-hero-grid">
+        <button type="button" class="m15-hero-card ${semCls}" data-m15-go-tab="pronostico">
+          <div class="m15-hero-top">
+            <span class="m15-hero-lbl">Próx. 12 h</span>
+            <span class="m15-sem-pill ${semCls}">${esc(semTxt)}</span>
           </div>
-          <button id="m15-live-refresh" type="button" class="meteo15-pill">Actualizar en vivo</button>
-        </div>
+          <div class="m15-hero-val">${esc(proxMain)}</div>
+          <div class="m15-hero-sub">${esc(proxSub)}</div>
+        </button>
 
-        ${
-          chipsIna
-            ? `<div class="meteo15-st-group"><span class="meteo15-st-label">Altura del Río de la Plata (INA):</span><div class="meteo15-st-bar">${chipsIna}</div></div>`
-            : ""
-        }
-        ${
-          chipsMetar
-            ? `<div class="meteo15-st-group"><span class="meteo15-st-label">Viento y Presión en Vivo (METAR):</span><div class="meteo15-st-bar">${chipsMetar}</div></div>`
-            : ""
-        }
+        <button type="button" class="m15-hero-card" data-m15-jump-station="${esc(metar0?.id || "")}">
+          <div class="m15-hero-top">
+            <span class="m15-hero-lbl">📡 Viento en Vivo</span>
+            <span class="m15-hero-tag">${metar0?.actual ? esc(formatHaceMin(metar0.actual.ms)) : "METAR"}</span>
+          </div>
+          ${liveMetarHtml}
+        </button>
 
-        ${detalleHtml}
-        ${calibHtml}
+        <button type="button" class="m15-hero-card" ${card3Action}>
+          <div class="m15-hero-top">
+            <span class="m15-hero-lbl">${card3Head}</span>
+            <span class="m15-hero-tag">${ina0?.actual && zona.esRioPlata ? esc(formatHaceMin(ina0.actual.ms)) : "Hoy"}</span>
+          </div>
+          ${card3Body}
+        </button>
+
+        <button type="button" class="m15-hero-card is-win-hero" data-m15-go-tab="ventanas">
+          <div class="m15-hero-top">
+            <span class="m15-hero-lbl">⭐ Mejor Ventana (7d)</span>
+            <span class="m15-hero-tag">Ver todas →</span>
+          </div>
+          ${winBody}
+        </button>
       </div>`;
   }
 
+  // ============================================================================
+  // Pestaña 1: Pronóstico 15d (Meteograma interactivo + Tabla + Comparador + Alertas)
+  // ============================================================================
   function renderTablaComparador5Modelos(puntosRaw) {
-    const { diasHeader, cols } = construirColumnasTabla(puntosRaw, state.resolucion === "diario" ? "6h" : state.resolucion);
-    // Limitar comparador a 7 días (donde conviven la mayoría de los 5 modelos)
-    const colsCmp = cols.slice(0, state.resolucion === "3h" ? 56 : 28);
+    const res = state.resolucion === "diario" ? "6h" : state.resolucion;
+    const { cols } = construirColumnasTabla(puntosRaw, res);
+    const colsCmp = cols.slice(0, res === "3h" ? 56 : 28);
     if (!colsCmp.length) return "";
 
     const thHoras = colsCmp
-      .map((c) => `<th class="wg-hour-head ${c.esDia ? "" : "is-night-col"}">${esc(c.diaLbl.split(" ")[0])}<br>${esc(c.horaLbl)}</th>`)
+      .map((c) => `<th class="wg-hour-head ${c.esDia ? "" : "is-night-col"}" data-day-key="${esc(c.dayKey)}">${esc(c.diaLbl.split(" ")[0])}<br>${esc(c.horaLbl)}</th>`)
       .join("");
 
     const filasModelos = C.MODELOS.map((mod) => {
@@ -1088,9 +1094,6 @@
       .join("");
 
     return `
-      <p class="meteo15-card-sub" style="margin-bottom:0.65rem;">
-        Comparación directa hora por hora (<strong>viento / racha en kt</strong> + dirección) entre los 5 modelos independientes. Las celdas rojas abajo marcan divergencia fuerte.
-      </p>
       <div class="meteo15-wg-scroll">
         <table class="meteo15-wg-table">
           <thead>
@@ -1110,58 +1113,629 @@
       </div>`;
   }
 
-  function renderPanelMejoresVentanas(puntosRaw, zona) {
-    const lim = state.limites;
-    const ventanas = C.encontrarMejoresVentanas(puntosRaw, lim, zona.lat, zona.lon, state.modeloModo);
+  function renderPanePronostico(zona, dias) {
+    if (state.cargando) {
+      return `<div class="m15-empty-card"><p>Consultando y cruzando 5 modelos (ECMWF, GFS, ICON, GEM y MET Norway) para <strong>${esc(zona.nombre)}</strong>...</p></div>`;
+    }
+    if (state.error) {
+      return `<div class="m15-empty-card"><div class="auth-error" style="margin:0 0 0.8rem;">${esc(state.error)}</div><button id="m15-reintentar" type="button" class="btn btn-primary">Reintentar conexión</button></div>`;
+    }
+    if (!state.datos?.puntos?.length) return "";
+
+    const { diasHeader, cols } = construirColumnasTabla(state.datos.puntos, state.resolucion);
+    const { tramos, fenomenos } = generarAnalisisCompleto(state.datos.puntos, dias, zona, state.datos.puntosPasados);
+    const solo7 = state.resolucion === "3h";
+    const meteogramaHtml = renderMeteogramaSVG(state.datos.puntos, solo7, true);
+
+    let tablaHtml = "";
+    if (state.subVistaPronostico === "comparar") {
+      tablaHtml = renderTablaComparador5Modelos(state.datos.puntos);
+    } else {
+      const thDias = diasHeader
+        .map(
+          (dh) =>
+            `<th colspan="${Math.max(1, Math.round(Number(dh.colspan) || 1))}" class="wg-day-head conf-${safeSlug(dh.confianza, "media")}-col" data-day-col="${esc(dh.key)}">${esc(dh.etiqueta)}</th>`
+        )
+        .join("");
+      const thHoras = cols
+        .map((c) => `<th class="wg-hour-head ${c.esDia ? "" : "is-night-col"}" title="${c.esDia ? "Diurno" : "Nocturno"}">${esc(c.horaLbl)}${c.esDia ? "" : " 🌙"}</th>`)
+        .join("");
+      const tdKt = cols
+        .map((c) => {
+          const rango =
+            state.modeloModo === "consenso" && c.modelosCount > 1 && c.ktSpread >= 2
+              ? `<br><small class="wg-range">${Math.round(c.ktMin)}–${Math.round(c.ktMax)}</small>`
+              : "";
+          return `<td class="${c.esDia ? "" : "is-night-cell"}" style="background:${C.colorVientoKt(c.kt)};font-weight:800;color:#0a2030;" title="${c.kt} kt (rango ${c.ktMin}–${c.ktMax} kt en ${c.modelosCount} mod.)">${Math.round(Number(c.kt) || 0)}${rango}</td>`;
+        })
+        .join("");
+      const tdGust = cols
+        .map((c) => `<td class="${c.esDia ? "" : "is-night-cell"}" style="background:${C.colorVientoKt(c.gusts)};color:#12283a;">${Math.round(Number(c.gusts) || 0)}</td>`)
+        .join("");
+      const tdDir = cols
+        .map((c) => {
+          const rot = Math.round(C.normAng(c.dir));
+          const card = esc(c.cardinal);
+          return `<td class="${c.esDia ? "" : "is-night-cell"}" title="Del ${card} (${rot}°) · Δ${c.dirSpread || 0}°"><div style="display:flex;flex-direction:column;align-items:center;gap:1px;"><svg width="13" height="13" viewBox="0 0 24 24" style="transform:rotate(${rot}deg)"><line x1="12" y1="3" x2="12" y2="20" stroke="#0a2030" stroke-width="2.6" stroke-linecap="round"/><polyline points="7 15 12 20 17 15" fill="none" stroke="#0a2030" stroke-width="2.6"/></svg><span style="font-size:0.65rem;font-weight:700;color:#4b6273;">${card}</span></div></td>`;
+        })
+        .join("");
+      const tdAcuerdo = cols
+        .map((c) => {
+          const mapLbl = { alto: "✓ Alto", medio: "~ Med", divergencia: "⚠ Div", unico: "1 mod" };
+          const cls = `ac-${safeSlug(c.acuerdo, "medio")}`;
+          return `<td class="wg-acuerdo-cell ${cls}" title="${c.modelosCount} modelos · ${c.ktMin}–${c.ktMax} kt · Δdir ${c.dirSpread || 0}° · ${c.acuerdoScore}%"><span>${mapLbl[c.acuerdo] || "—"}</span></td>`;
+        })
+        .join("");
+      const tdOlas = cols
+        .map((c) => {
+          const olaM = Number(c.olaM) || 0;
+          const olaPer = Number(c.olaPer);
+          const perHtml = Number.isFinite(olaPer) && olaPer > 0 ? `<br><small style="color:#4b6273;">${Math.round(olaPer)}s</small>` : "";
+          return `<td class="${c.esDia ? "" : "is-night-cell"}" title="${c.olaEsModelo ? "Marine API" : "Estimación fetch/viento"}">${olaM.toFixed(1)}${perHtml}</td>`;
+        })
+        .join("");
+      const tdLluvia = cols
+        .map((c) => {
+          const w = C.wmoInfo(c.wmo);
+          const prec = Number(c.precip) || 0;
+          const precStr = Number(prec.toFixed(1));
+          const bg = prec >= 4 ? "#bfdbfe" : prec >= 0.4 ? "#e0f2fe" : "transparent";
+          return `<td style="background:${bg};" title="${esc(w.txt)} (${precStr} mm)">${prec >= 0.2 ? `<strong>${precStr}</strong>` : w.ic}</td>`;
+        })
+        .join("");
+      const tdPres = cols
+        .map((c) => {
+          const fl = c.tendPres === "baja" ? "↘" : c.tendPres === "sube" ? "↗" : "→";
+          const col = c.tendPres === "baja" ? "#b91c1c" : c.tendPres === "sube" ? "#137356" : "#4b6273";
+          const dpTip = Number.isFinite(c.dp3h) ? ` (Δ3h: ${c.dp3h >= 0 ? "+" : ""}${c.dp3h} hPa)` : "";
+          return `<td style="color:${col};font-weight:700;" title="Presión MSL: ${c.pressure} hPa${dpTip}">${Math.round(Number(c.pressure) || 1013)}<small>${fl}</small></td>`;
+        })
+        .join("");
+      const tdTemp = cols.map((c) => `<td class="${c.esDia ? "" : "is-night-cell"}">${Math.round(Number(c.temp) || 0)}°</td>`).join("");
+
+      let nubesRowsHtml = "";
+      if (state.mostrarNubesDetalle) {
+        const tdCloudH = cols.map((c) => { const v = Math.round(Number(c.cloudH) || 0); return `<td style="background:${C.colorNubePct(v)};">${v}</td>`; }).join("");
+        const tdCloudM = cols.map((c) => { const v = Math.round(Number(c.cloudM) || 0); return `<td style="background:${C.colorNubePct(v)};">${v}</td>`; }).join("");
+        const tdCloudL = cols.map((c) => { const v = Math.round(Number(c.cloudL) || 0); return `<td style="background:${C.colorNubePct(v)};">${v}</td>`; }).join("");
+        nubesRowsHtml = `
+          <tr><th class="wg-sticky-col" data-m15-hint="nubesA">Nubes Altas (%)</th>${tdCloudH}</tr>
+          <tr><th class="wg-sticky-col" data-m15-hint="nubesM">Nubes Medias (%)</th>${tdCloudM}</tr>
+          <tr><th class="wg-sticky-col" data-m15-hint="nubesB">Nubes Bajas (%)</th>${tdCloudL}</tr>`;
+      }
+
+      tablaHtml = `
+        <div class="meteo15-wg-scroll" id="m15-wg-scroll">
+          <table class="meteo15-wg-table">
+            <thead>
+              <tr>
+                <th class="wg-sticky-col" rowspan="2">Variable</th>
+                ${thDias}
+              </tr>
+              <tr>${thHoras}</tr>
+            </thead>
+            <tbody>
+              <tr><th class="wg-sticky-col" data-m15-hint="viento">Viento (kt)</th>${tdKt}</tr>
+              <tr><th class="wg-sticky-col" data-m15-hint="rachas">Rachas (kt)</th>${tdGust}</tr>
+              <tr><th class="wg-sticky-col" data-m15-hint="direccion">Dirección</th>${tdDir}</tr>
+              <tr><th class="wg-sticky-col" data-m15-hint="acuerdo">Acuerdo 5 mod.</th>${tdAcuerdo}</tr>
+              <tr><th class="wg-sticky-col" data-m15-hint="olas">Olas (m / s)</th>${tdOlas}</tr>
+              ${nubesRowsHtml}
+              <tr><th class="wg-sticky-col" data-m15-hint="lluvia">Lluvia / Cielo</th>${tdLluvia}</tr>
+              <tr><th class="wg-sticky-col" data-m15-hint="presion">Presión (hPa)</th>${tdPres}</tr>
+              <tr><th class="wg-sticky-col" data-m15-hint="temp">Temp (°C)</th>${tdTemp}</tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="m15-hint-box" class="m15-hint-inline">
+          <strong>Tip:</strong> ${esc(HINTS_FILAS[state.hintActivo] || HINTS_FILAS.viento)}
+        </div>`;
+    }
 
     return `
-      <div class="meteo15-win-controls">
-        <label>Viento máx (kt) <input type="number" id="m15-lim-maxkt" min="6" max="40" value="${lim.maxKt}"></label>
-        <label>Viento mín (kt) <input type="number" id="m15-lim-minkt" min="0" max="20" value="${lim.minKt}"></label>
-        <label>Rachas máx (kt) <input type="number" id="m15-lim-maxgust" min="10" max="50" value="${lim.maxGust}"></label>
-        <label>Ola máx (m) <input type="number" id="m15-lim-maxola" min="0.2" max="4" step="0.1" value="${lim.maxOla}"></label>
-        <label>Duración mín (h) <input type="number" id="m15-lim-minh" min="2" max="12" value="${lim.minHoras}"></label>
-        <label class="meteo15-check-lbl"><input type="checkbox" id="m15-lim-dia" ${lim.soloDia ? "checked" : ""}> Solo luz diurna</label>
-        <label class="meteo15-check-lbl"><input type="checkbox" id="m15-lim-lluvia" ${lim.sinLluvia ? "checked" : ""}> Sin lluvia</label>
+      <div class="m15-panel-card">
+        <div class="m15-subtoolbar">
+          <div class="m15-seg-group" role="tablist" aria-label="Modo de grilla">
+            <button type="button" class="m15-seg-btn ${state.subVistaPronostico === "tabla" ? "is-active" : ""}" data-m15-subvista="tabla">Grilla Multi-Modelo</button>
+            <button type="button" class="m15-seg-btn ${state.subVistaPronostico === "comparar" ? "is-active" : ""}" data-m15-subvista="comparar">Comparar 5 Modelos</button>
+          </div>
+          <div class="m15-subtoolbar-right">
+            <div class="m15-seg-group" role="group" aria-label="Resolución">
+              <button type="button" class="m15-seg-btn ${state.resolucion === "3h" ? "is-active" : ""}" data-m15-res="3h">3h · 7d</button>
+              <button type="button" class="m15-seg-btn ${state.resolucion === "6h" ? "is-active" : ""}" data-m15-res="6h">6h · 15d</button>
+              ${state.subVistaPronostico === "tabla" ? `<button type="button" class="m15-seg-btn ${state.resolucion === "diario" ? "is-active" : ""}" data-m15-res="diario">Diario</button>` : ""}
+            </div>
+            ${
+              state.subVistaPronostico === "tabla"
+                ? `<label class="m15-inline-toggle" title="Mostrar capas de nubes Altas / Medias / Bajas">
+                    <input type="checkbox" id="m15-toggle-nubes" ${state.mostrarNubesDetalle ? "checked" : ""}/>
+                    <span>Nubes A/M/B</span>
+                  </label>`
+                : ""
+            }
+          </div>
+        </div>
+
+        <div class="meteo15-meteograma-wrap" style="margin-top:0;margin-bottom:0.75rem;">
+          ${meteogramaHtml}
+        </div>
+
+        ${tablaHtml}
       </div>
-      ${
-        ventanas.length
-          ? `<div class="meteo15-win-grid">
-              ${ventanas
-                .map(
-                  (v, idx) => `
-                  <article class="meteo15-win-card ${idx === 0 ? "is-top-win" : ""}">
-                    <div class="meteo15-win-top">
-                      <div>
-                        ${idx === 0 ? `<span class="win-top-badge">⭐ Mejor ventana</span>` : ""}
-                        <strong>${esc(v.diaLabel)} · ${esc(v.horaIni)} a ${esc(v.horaFin)}</strong>
-                      </div>
-                      <span class="win-score-pill">${v.score}/100</span>
-                    </div>
-                    <div class="meteo15-win-meta">
-                      <span>⏱ ${v.duracionH} h continuas</span>
-                      <span>💨 ${v.avgKt} kt prom. (máx ${v.maxKt} / R${v.maxGust}) · ${esc(v.cardinalDom)}</span>
-                      <span>🌊 Ola máx ${v.maxOla} m</span>
-                      <span>⚖️ Acuerdo modelos: <strong>${esc(v.acuerdoLabel)} (${v.avgAcuerdo}%)</strong></span>
-                    </div>
-                    ${!v.cumpleMinViento ? `<p class="win-calm-note">Ventana muy calma (viento promedio por debajo de ${lim.minKt} kt · probable uso de motor).</p>` : ""}
-                  </article>`
-                )
-                .join("")}
-            </div>`
-          : `<div class="meteo15-live-empty">No encontramos ventanas en los próximos 7 días que cumplan todos esos límites. Probá flexibilizar el viento máximo o las ráfagas.</div>`
-      }`;
+
+      <!-- Strip compacto de Semáforo 15 días (clic salta a ese día en la tabla) -->
+      <div class="m15-panel-card">
+        <div class="m15-section-head">
+          <h4>Semáforo 15 días <small>(clic en un día para ir en la tabla)</small></h4>
+          <span class="m15-legend-dots">
+            <i class="dot-v"></i>Apto
+            <i class="dot-a"></i>Precaución
+            <i class="dot-r"></i>Fuerte / Tormenta
+          </span>
+        </div>
+        <div class="m15-days-strip">
+          ${dias
+            .map(
+              (d) => `
+              <button type="button" class="m15-day-chip sem-${safeSlug(d.semaforo, "amarillo")}" data-m15-scroll-day="${esc(d.key)}" title="${esc(d.etiqueta)} · Máx ${d.maxKt} kt (R${d.maxGust}) · ${d.minPres} hPa">
+                <span class="dc-top"><strong>${esc(d.etiquetaCorta)}</strong><span>${C.wmoInfo(d.maxWmo).ic}</span></span>
+                <span class="dc-wind">${Math.round(d.maxKt)} kt ${esc(d.cardinalDom)}</span>
+                <span class="dc-sub">R${Math.round(d.maxGust)} · ${d.tieneDiverg ? "⚠ Div" : `${d.avgAcuerdo}%`}</span>
+              </button>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <!-- Alertas y Fenómenos cronológicos compactos + Tramos colapsables -->
+      <div class="m15-panel-card">
+        <div class="m15-section-head">
+          <h4>Fenómenos detectados <small>(orden cronológico)</small></h4>
+        </div>
+        <div class="m15-phenom-compact-list">
+          ${fenomenos
+            .map(
+              (f) => `
+              <div class="m15-phenom-row lvl-${safeSlug(f.nivel, "info")}">
+                <div class="m15-phenom-row-head">
+                  <span class="meteo15-phenom-time">📅 ${esc(f.etiquetaTiempo)}</span>
+                  <strong>${esc(f.titulo)}</strong>
+                  ${f.teoriaSubId ? `<button type="button" class="m15-teoria-mini" data-m15-teoria="${esc(f.teoriaSubId)}">${esc(f.teoriaLabel)} →</button>` : ""}
+                </div>
+                <p>${esc(f.explicacion)}</p>
+              </div>`
+            )
+            .join("")}
+        </div>
+
+        <details class="m15-tramos-details">
+          <summary>Ver resumen redactado por tramos (Días 1 a 15)</summary>
+          <div class="meteo15-tramos-grid" style="margin-top:0.65rem;margin-bottom:0;">
+            ${tramos
+              .map(
+                (t) => `
+                <article class="meteo15-tramo-card">
+                  <h5>${esc(t.titulo)}</h5>
+                  <p style="font-size:0.74rem;color:var(--teal-700);font-weight:700;margin-bottom:0.25rem;">${esc(t.fechas)}</p>
+                  <p>${esc(t.texto)}</p>
+                </article>`
+              )
+              .join("")}
+          </div>
+        </details>
+      </div>`;
   }
 
   // ============================================================================
-  // Exportación Briefing PDF HD (actualizado con Multi-Modelo y En Vivo)
+  // Pestaña 2: Mapa Windy / Tabla Windguru (iframe persistente sin recargas)
+  // ============================================================================
+  function renderPaneMapa(zona) {
+    const wgSpot = C.obtenerWindguruSpot(zona);
+    return `
+      <div class="m15-panel-card">
+        <div class="m15-subtoolbar">
+          <div class="m15-seg-group" role="tablist" aria-label="Visualizador externo">
+            <button type="button" class="m15-seg-btn ${state.tabVisual === "windy" ? "is-active" : ""}" data-m15-visual="windy">🗺️ Mapa Windy (ECMWF)</button>
+            <button type="button" class="m15-seg-btn ${state.tabVisual === "windguru" ? "is-active" : ""}" data-m15-visual="windguru">📊 Windguru Oficial</button>
+          </div>
+          ${
+            state.tabVisual === "windy"
+              ? `<div class="meteo15-overlay-bar" role="group" aria-label="Capas del mapa Windy">
+                  ${OVERLAYS_WINDY.map(
+                    (ov) => `<button type="button" class="meteo15-pill ${state.overlay === ov.id ? "is-active" : ""}" data-m15-overlay="${esc(ov.id)}">${esc(ov.label)}</button>`
+                  ).join("")}
+                </div>`
+              : `<a href="https://www.windguru.cz/${wgSpot.spotId}" target="_blank" rel="noopener noreferrer" class="meteo15-official-link">Abrir ${esc(wgSpot.nombre)} en Windguru ↗</a>`
+          }
+        </div>
+
+        <div id="m15-visual-slot" class="m15-visual-frame-wrap ${state.tabVisual === "windguru" ? "is-wg" : ""}"></div>
+
+        <p class="m15-map-tip">
+          ${
+            state.tabVisual === "windy"
+              ? `Isobaras blancas sobre <strong>${esc(zona.nombreCorto || zona.nombre)}</strong>. Hemisferio Sur: el viento gira horario en Bajas (B) y antihorario en Altas (A).`
+              : `Spot oficial Windguru #${wgSpot.spotId} (${esc(wgSpot.nombre)}${wgSpot.exacto ? "" : ` · a ${wgSpot.distKm} km`}).`
+          }
+        </p>
+      </div>`;
+  }
+
+  function montarIframePersistente(zona) {
+    const slot = state.container?.querySelector("#m15-visual-slot");
+    if (!slot) return;
+    const wgSpot = C.obtenerWindguruSpot(zona);
+    const targetUrl =
+      state.tabVisual === "windguru"
+        ? C.construirUrlWindguruIframe(wgSpot.spotId, "es")
+        : `https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=kt` +
+          `&zoom=${zona.zoom || 9}&overlay=${encodeURIComponent(state.overlay)}&product=ecmwf&level=surface` +
+          `&lat=${zona.lat.toFixed(3)}&lon=${zona.lon.toFixed(3)}&pressure=true&detailLat=${zona.lat.toFixed(3)}&detailLon=${zona.lon.toFixed(3)}&marker=true`;
+
+    const key = `${state.tabVisual}|${targetUrl}`;
+    if (!state.iframeEl || state.iframeCacheKey !== key) {
+      const iframe = document.createElement("iframe");
+      iframe.className = "meteo15-windy-iframe";
+      iframe.src = targetUrl;
+      iframe.title = state.tabVisual === "windguru" ? `Windguru ${wgSpot.nombre}` : `Windy ${zona.nombre}`;
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      state.iframeEl = iframe;
+      state.iframeCacheKey = key;
+    }
+    slot.innerHTML = "";
+    slot.appendChild(state.iframeEl);
+  }
+
+  // ============================================================================
+  // Pestaña 3: Estaciones En Vivo (24 h) + Calibración 5 Modelos
+  // ============================================================================
+  function obtenerTodasEstacionesOrdenadas(zona) {
+    if (!state.liveData) return [];
+    const metar = (state.liveData.estacionesMetar || []).filter((e) => e.disponible);
+    const ina = (state.liveData.estacionesIna || []).filter((e) => e.disponible);
+    const todas = zona.esRioPlata ? [...ina, ...metar] : [...metar, ...ina];
+    return todas.sort((a, b) => a.distKm - b.distKm);
+  }
+
+  function renderPaneEnVivo(zona) {
+    if (state.liveCargando && !state.liveData) {
+      return `<div class="m15-empty-card"><p>Consultando estaciones METAR (NOAA) y mareógrafos INA del Río de la Plata...</p></div>`;
+    }
+    if (state.liveError && !state.liveData) {
+      return `<div class="m15-empty-card"><p style="margin-bottom:0.7rem;">No se pudieron cargar las estaciones en vivo (${esc(state.liveError)}).</p><button id="m15-live-retry" type="button" class="btn btn-primary">Reintentar</button></div>`;
+    }
+
+    const estaciones = obtenerTodasEstacionesOrdenadas(zona);
+    if (!estaciones.length) {
+      return `<div class="m15-empty-card"><p>Sin estaciones disponibles en este momento.</p></div>`;
+    }
+
+    let activa = estaciones.find((e) => e.id === state.estacionActivaId);
+    if (!activa) {
+      activa = estaciones.find((e) => e.tipo === "metar") || estaciones[0];
+      state.estacionActivaId = activa.id;
+    }
+
+    const metarList = (state.liveData?.estacionesMetar || []).filter((e) => e.disponible);
+    const inaList = (state.liveData?.estacionesIna || []).filter((e) => e.disponible);
+    const metarCercanos = metarList.slice(0, 5);
+    const metarResto = metarList.slice(5);
+    const metarMasCercana = metarList[0] || null;
+    const calibracion =
+      metarMasCercana && state.datos?.puntosPasados?.length
+        ? C.calibrarModelosContraEstacion(metarMasCercana, state.datos.puntosPasados)
+        : null;
+
+    const chipsIna = inaList
+      .map((e) => {
+        const arrow = e.actual?.tendencia === "creciente" ? "▲" : e.actual?.tendencia === "bajante" ? "▼" : "●";
+        const corto = e.nombre.replace(/\s*\(.*?\)/g, "");
+        return `<button type="button" class="meteo15-st-chip ${e.id === activa.id ? "is-active" : ""}" data-m15-station="${esc(e.id)}" title="${esc(e.nombre)} · a ${e.distKm} km">
+          <span class="st-dot st-dot-tide"></span><span>${esc(corto)}</span><strong>${e.actual?.altura_m !== null ? `${e.actual.altura_m.toFixed(2)}m ${arrow}` : "—"}</strong>
+        </button>`;
+      })
+      .join("");
+
+    const chipsMetar = metarCercanos
+      .map((e) => {
+        const corto = e.nombre.replace(/\s*\(.*?\)/g, "");
+        return `<button type="button" class="meteo15-st-chip ${e.id === activa.id ? "is-active" : ""}" data-m15-station="${esc(e.id)}" title="${esc(e.nombre)} (${e.id}) · a ${e.distKm} km">
+          <span class="st-dot st-dot-wind"></span><span>${esc(corto)}</span><strong>${e.actual?.kt !== null ? `${Math.round(e.actual.kt)}kt ${C.cardinal(e.actual.dir)}` : "—"}</strong>
+        </button>`;
+      })
+      .join("");
+
+    const selectOtrasHtml = metarResto.length
+      ? `<select id="m15-other-station" class="m15-mini-select" aria-label="Otras estaciones METAR">
+          <option value="">Otras (${metarResto.length})...</option>
+          ${metarResto.map((e) => `<option value="${esc(e.id)}" ${e.id === activa.id ? "selected" : ""}>${esc(e.nombre)} (${e.actual?.kt !== null ? `${Math.round(e.actual.kt)}kt` : "—"})</option>`).join("")}
+        </select>`
+      : "";
+
+    let detalleHtml = "";
+    if (activa.tipo === "metar" && activa.actual) {
+      const a = activa.actual;
+      const bf = C.beaufort(a.kt ?? 0);
+      const dp = activa.dp3h;
+      const dpTxt =
+        dp === null ? "—" : dp <= -2.5 ? `${dp} hPa/3h (↘ caída rápida)` : dp <= -1.2 ? `${dp} hPa/3h (↘ baja)` : dp >= 1.5 ? `+${dp} hPa/3h (↗ sube)` : `${dp >= 0 ? "+" : ""}${dp} hPa/3h (estable)`;
+      const fogRisk = a.temp !== null && a.dewp !== null && (a.temp - a.dewp) <= 2.2;
+
+      detalleHtml = `
+        <div class="meteo15-live-kpis">
+          <div class="meteo15-live-kpi">
+            <span class="kpi-lbl">Viento real</span>
+            <strong class="kpi-val">${a.kt !== null ? `${a.kt} kt` : "—"} ${a.gusts ? `<small>(R ${a.gusts})</small>` : ""}</strong>
+            <span class="kpi-sub">${a.vrb ? "Variable" : `${C.cardinal(a.dir)} (${a.dir ?? "—"}°)`} · F${bf.f} ${esc(bf.nombre)}</span>
+          </div>
+          <div class="meteo15-live-kpi ${dp !== null && dp <= -2 ? "is-warn" : ""}">
+            <span class="kpi-lbl">Presión QNH</span>
+            <strong class="kpi-val">${a.pressure !== null ? `${a.pressure} hPa` : "—"}</strong>
+            <span class="kpi-sub">${esc(dpTxt)}</span>
+          </div>
+          <div class="meteo15-live-kpi ${fogRisk ? "is-warn" : ""}">
+            <span class="kpi-lbl">Temp / Rocío</span>
+            <strong class="kpi-val">${a.temp !== null ? `${a.temp}°C` : "—"}</strong>
+            <span class="kpi-sub">Rocío ${a.dewp !== null ? `${a.dewp}°C` : "—"}${fogRisk ? " · 🌫️ Riesgo niebla" : ""}${a.wx ? ` · ${esc(a.wx)}` : ""}</span>
+          </div>
+          <div class="meteo15-live-kpi">
+            <span class="kpi-lbl">Estación (${esc(activa.id)})</span>
+            <strong class="kpi-val">${formatHoraCorta(a.ms)} hs</strong>
+            <span class="kpi-sub">${formatHaceMin(a.ms)} · a ${activa.distKm} km${a.visib ? ` · Vis ${esc(a.visib)}` : ""}</span>
+          </div>
+        </div>
+        <div class="meteo15-meteograma-wrap" style="margin-top:0.7rem;">
+          ${renderGraficoMetar24hSVG(activa)}
+        </div>
+        ${
+          activa.taf
+            ? `<details class="meteo15-taf-box"><summary>Ver parte aeronáutico crudo (METAR / TAF · ${esc(activa.id)})</summary>
+                <p><strong>METAR:</strong> <code>${esc(a.rawOb || "")}</code></p>
+                <p><strong>TAF:</strong> <code>${esc(activa.taf)}</code></p>
+              </details>`
+            : ""
+        }`;
+    } else if (activa.tipo === "ina" && activa.actual) {
+      const a = activa.actual;
+      const desv = activa.desvioMeteo_m;
+      const desvTxt =
+        desv === null ? "—" : desv >= 0.45 ? `+${desv.toFixed(2)} m (Crecida / Sudestada)` : desv <= -0.35 ? `${desv.toFixed(2)} m (Bajante · ojo calado)` : `${desv >= 0 ? "+" : ""}${desv.toFixed(2)} m (Normal)`;
+      const tendTxt =
+        a.tendencia === "creciente" ? `▲ Creciendo (+${(a.delta1h ?? 0).toFixed(2)} m/h)` : a.tendencia === "bajante" ? `▼ Bajando (${(a.delta1h ?? 0).toFixed(2)} m/h)` : "● Estoa / estable";
+
+      detalleHtml = `
+        <div class="meteo15-live-kpis">
+          <div class="meteo15-live-kpi">
+            <span class="kpi-lbl">Altura real del río</span>
+            <strong class="kpi-val">${a.altura_m.toFixed(2)} m</strong>
+            <span class="kpi-sub">${esc(tendTxt)}</span>
+          </div>
+          <div class="meteo15-live-kpi">
+            <span class="kpi-lbl">Marea astronómica</span>
+            <strong class="kpi-val">${activa.mareaAstro_m !== null ? `${activa.mareaAstro_m.toFixed(2)} m` : "—"}</strong>
+            <span class="kpi-sub">Referencia armónica SHN</span>
+          </div>
+          <div class="meteo15-live-kpi ${desv !== null && (desv >= 0.6 || desv <= -0.4) ? "is-warn" : ""}">
+            <span class="kpi-lbl">Desvío meteorológico</span>
+            <strong class="kpi-val">${desv !== null ? `${desv >= 0 ? "+" : ""}${desv.toFixed(2)} m` : "—"}</strong>
+            <span class="kpi-sub">${esc(desvTxt)}</span>
+          </div>
+          <div class="meteo15-live-kpi">
+            <span class="kpi-lbl">Estación INA</span>
+            <strong class="kpi-val">${formatHoraCorta(a.ms)} hs</strong>
+            <span class="kpi-sub">${formatHaceMin(a.ms)} · a ${activa.distKm} km</span>
+          </div>
+        </div>
+        <div class="meteo15-meteograma-wrap" style="margin-top:0.7rem;">
+          ${renderGraficoIna24hSVG(activa)}
+        </div>`;
+    }
+
+    const calibHtml = calibracion
+      ? `
+        <div class="meteo15-calib-strip">
+          <div class="meteo15-calib-head">
+            <strong>🎯 Calibración en vivo (12 h vs. ${esc(calibracion.estacionNombre)}):</strong>
+            <span>Más preciso hoy: <strong style="color:${calibracion.mejorModelo.color};">${esc(calibracion.mejorModelo.nombre)}</strong> (±${calibracion.mejorModelo.maeKt} kt${calibracion.mejorModelo.maeDir !== null ? `, ±${calibracion.mejorModelo.maeDir}°` : ""})</span>
+          </div>
+          <div class="meteo15-calib-list">
+            ${calibracion.ranking
+              .map(
+                (r, idx) => `
+                <button type="button" class="meteo15-calib-pill ${idx === 0 ? "is-winner" : ""} ${state.modeloModo === r.id ? "is-selected" : ""}" data-m15-model="${esc(r.id)}" title="Error medio ±${r.maeKt} kt · Sesgo ${r.biasKt >= 0 ? "+" : ""}${r.biasKt} kt. Clic para activar este modelo.">
+                  <span>${idx === 0 ? "🏆 " : ""}${esc(r.corto)}</span>
+                  <strong>±${r.maeKt} kt</strong>
+                  <small>${r.biasKt >= 0.8 ? "alto" : r.biasKt <= -0.8 ? "bajo" : "ok"}</small>
+                </button>`
+              )
+              .join("")}
+          </div>
+        </div>`
+      : "";
+
+    return `
+      <div class="m15-panel-card">
+        <div class="m15-section-head">
+          <h4>${esc(activa.nombre)} <small>· Evolución últimas 24 h</small></h4>
+          <button id="m15-live-refresh" type="button" class="meteo15-pill">↻ Actualizar lecturas</button>
+        </div>
+
+        <div class="m15-stations-compact">
+          ${chipsIna ? `<div class="m15-st-row"><span class="m15-st-tag">Río INA</span>${chipsIna}</div>` : ""}
+          ${chipsMetar ? `<div class="m15-st-row"><span class="m15-st-tag">Viento METAR</span>${chipsMetar}${selectOtrasHtml}</div>` : ""}
+        </div>
+
+        ${detalleHtml}
+        ${calibHtml}
+      </div>`;
+  }
+
+  // ============================================================================
+  // Pestaña 4: Mejores Ventanas Go/No-Go (con 3 Presets + Simular en Planificador)
+  // ============================================================================
+  function presetActivo() {
+    const l = state.limites;
+    const hit = PRESETS_VENTANA.find(
+      (p) => p.vals.maxKt === l.maxKt && p.vals.maxGust === l.maxGust && p.vals.maxOla === l.maxOla && p.vals.sinLluvia === l.sinLluvia
+    );
+    return hit ? hit.id : "custom";
+  }
+
+  function renderPaneVentanas(zona, ventanas) {
+    if (state.cargando) {
+      return `<div class="m15-empty-card"><p>Buscando las mejores ventanas navegables para los próximos 7 días...</p></div>`;
+    }
+    const lim = state.limites;
+    const actPreset = presetActivo();
+
+    return `
+      <div class="m15-panel-card">
+        <div class="m15-section-head">
+          <h4>Mejores ventanas para navegar (próximos 7 días)</h4>
+          <span style="font-size:0.78rem;color:var(--text-muted);">Evaluado en modo <strong>${esc(state.modeloModo)}</strong></span>
+        </div>
+
+        <div class="m15-presets-bar">
+          ${PRESETS_VENTANA.map(
+            (p) => `
+            <button type="button" class="m15-preset-btn ${actPreset === p.id ? "is-active" : ""}" data-m15-preset="${esc(p.id)}">
+              <strong>${esc(p.label)}</strong>
+              <span>${esc(p.desc)}</span>
+            </button>`
+          ).join("")}
+        </div>
+
+        <details class="m15-limits-details" ${actPreset === "custom" ? "open" : ""}>
+          <summary>Ajustar límites manuales (Viento ${lim.minKt}–${lim.maxKt} kt · Rachas ≤${lim.maxGust} kt · Ola ≤${lim.maxOla} m · Mín ${lim.minHoras} h)</summary>
+          <div class="meteo15-win-controls" style="margin-top:0.55rem;margin-bottom:0;">
+            <label>Viento máx (kt) <input type="number" id="m15-lim-maxkt" min="6" max="40" value="${lim.maxKt}"></label>
+            <label>Viento mín (kt) <input type="number" id="m15-lim-minkt" min="0" max="20" value="${lim.minKt}"></label>
+            <label>Rachas máx (kt) <input type="number" id="m15-lim-maxgust" min="10" max="50" value="${lim.maxGust}"></label>
+            <label>Ola máx (m) <input type="number" id="m15-lim-maxola" min="0.2" max="4" step="0.1" value="${lim.maxOla}"></label>
+            <label>Duración mín (h) <input type="number" id="m15-lim-minh" min="2" max="12" value="${lim.minHoras}"></label>
+            <label class="meteo15-check-lbl"><input type="checkbox" id="m15-lim-dia" ${lim.soloDia ? "checked" : ""}> Solo luz diurna</label>
+            <label class="meteo15-check-lbl"><input type="checkbox" id="m15-lim-lluvia" ${lim.sinLluvia ? "checked" : ""}> Sin lluvia</label>
+          </div>
+        </details>
+
+        ${
+          ventanas.length
+            ? `<div class="meteo15-win-grid" style="margin-top:0.85rem;">
+                ${ventanas
+                  .map(
+                    (v, idx) => `
+                    <article class="meteo15-win-card ${idx === 0 ? "is-top-win" : ""}">
+                      <div class="meteo15-win-top">
+                        <div>
+                          ${idx === 0 ? `<span class="win-top-badge">⭐ #1 Recomendada</span>` : ""}
+                          <strong>${esc(v.diaLabel)} · ${esc(v.horaIni)} a ${esc(v.horaFin)}</strong>
+                        </div>
+                        <span class="win-score-pill">${v.score}/100</span>
+                      </div>
+                      <div class="meteo15-win-meta">
+                        <span>⏱ ${v.duracionH} h</span>
+                        <span>💨 ${v.avgKt} kt prom. (R${v.maxGust}) · ${esc(v.cardinalDom)}</span>
+                        <span>🌊 Ola ${v.maxOla} m</span>
+                        <span>⚖️ Acuerdo ${v.avgAcuerdo}%</span>
+                      </div>
+                      ${!v.cumpleMinViento ? `<p class="win-calm-note">Viento muy flojo (&lt;${lim.minKt} kt · probable motor).</p>` : ""}
+                      ${
+                        zona.esRioPlata && typeof state.onAbrirPlanificador === "function"
+                          ? `<div class="m15-win-actions">
+                              <button type="button" class="m15-win-sim-btn" data-m15-sim-ms="${v.msIni}">Simular zarpada en Planificador →</button>
+                            </div>`
+                          : ""
+                      }
+                    </article>`
+                  )
+                  .join("")}
+              </div>`
+            : `<div class="meteo15-live-empty" style="margin-top:0.85rem;">No hay ventanas en los próximos 7 días que cumplan todos esos límites. Probá otro preset o flexibilizá viento/rachas.</div>`
+        }
+      </div>`;
+  }
+
+  // ============================================================================
+  // Interactividad Hover / Tap de Gráficos SVG (Crosshair + Tooltip flotante)
+  // ============================================================================
+  function bindInteractiveCharts() {
+    if (!state.container) return;
+    state.container.querySelectorAll("[data-m15-chart]").forEach((wrap) => {
+      const id = wrap.dataset.m15Chart;
+      const meta = state.chartSeriesMap.get(id);
+      if (!meta || !meta.pts?.length) return;
+      const svg = wrap.querySelector("svg");
+      const cursor = wrap.querySelector(".m15-chart-cursor");
+      const dot = wrap.querySelector(".m15-chart-dot");
+      const tip = wrap.querySelector(".m15-chart-tooltip");
+      if (!svg || !cursor || !dot || !tip) return;
+
+      const updateAtClientX = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width) return;
+        const svgX = ((clientX - rect.left) / rect.width) * meta.W;
+        let best = meta.pts[0];
+        let bestD = Infinity;
+        for (let i = 0; i < meta.pts.length; i++) {
+          const d = Math.abs(meta.pts[i].x - svgX);
+          if (d < bestD) {
+            bestD = d;
+            best = meta.pts[i];
+          }
+        }
+        cursor.setAttribute("x1", best.x.toFixed(1));
+        cursor.setAttribute("x2", best.x.toFixed(1));
+        cursor.setAttribute("visibility", "visible");
+        dot.setAttribute("cx", best.x.toFixed(1));
+        dot.setAttribute("cy", best.y.toFixed(1));
+        dot.setAttribute("visibility", "visible");
+
+        let html = "";
+        if (meta.type === "forecast") {
+          html = `<strong>${esc(best.etiqueta)}</strong> · <b>${best.kt} kt</b> (R${best.gusts}) ${esc(best.cardinal)}` +
+            `<br><span>Rango 5m: ${best.ktMin}–${best.ktMax} kt · ${Math.round(best.pressure)} hPa · Ola ${best.olaM}m${best.precip >= 0.2 ? ` · 🌧 ${best.precip}mm` : ""}</span>`;
+        } else if (meta.type === "metar") {
+          const dirStr = best.vrb ? "VRB" : best.dir !== null ? `${C.cardinal(best.dir)} (${best.dir}°)` : "—";
+          html = `<strong>${esc(best.hora)} hs</strong> · <b>${best.kt ?? "—"} kt</b>${best.gusts ? ` (R${best.gusts})` : ""} ${esc(dirStr)}` +
+            `<br><span>${best.pressure ? `${best.pressure} hPa` : ""}${best.temp !== null ? ` · ${best.temp}°C` : ""}</span>`;
+        } else if (meta.type === "ina") {
+          html = `<strong>${esc(best.hora)} hs</strong> · Real <b>${best.altura.toFixed(2)} m</b>` +
+            `<br><span>Astro SHN: ${best.astro.toFixed(2)} m · Desvío: <b>${best.desvio >= 0 ? "+" : ""}${best.desvio.toFixed(2)} m</b></span>`;
+        }
+        tip.innerHTML = html;
+        tip.hidden = false;
+
+        const pctX = Math.max(12, Math.min(88, (best.x / meta.W) * 100));
+        tip.style.left = `${pctX}%`;
+      };
+
+      const hide = () => {
+        cursor.setAttribute("visibility", "hidden");
+        dot.setAttribute("visibility", "hidden");
+        tip.hidden = true;
+      };
+
+      svg.addEventListener("mousemove", (e) => updateAtClientX(e.clientX));
+      svg.addEventListener("mouseleave", hide);
+      svg.addEventListener("touchstart", (e) => {
+        if (e.touches?.[0]) updateAtClientX(e.touches[0].clientX);
+      }, { passive: true });
+      svg.addEventListener("touchmove", (e) => {
+        if (e.touches?.[0]) updateAtClientX(e.touches[0].clientX);
+      }, { passive: true });
+    });
+  }
+
+  // ============================================================================
+  // Exportación Briefing PDF HD (intacta y actualizada)
   // ============================================================================
   function exportarBriefingPDF() {
     if (!state.datos?.puntos?.length) return;
     const zona = obtenerZonaActual();
     const dias = agruparPorDias(state.datos.puntos);
-    const { tramos, fenomenos } = generarAnalisisCompleto(state.datos.puntos, dias, zona);
-    const meteogramaSvg = renderMeteograma15SVG(state.datos.puntos);
+    const { tramos, fenomenos } = generarAnalisisCompleto(state.datos.puntos, dias, zona, state.datos.puntosPasados);
+    const meteogramaSvg = renderMeteogramaSVG(state.datos.puntos, false, false);
     const fechaStr = new Date().toLocaleString("es-AR");
     const modoObj = C.MODOS_CALCULO.find((m) => m.id === state.modeloModo) || C.MODOS_CALCULO[0];
 
@@ -1223,7 +1797,7 @@
     ${liveHtml}
     <h3>Meteograma 15 Días (Consenso, Rango de 5 Modelos, Ráfagas y Presión)</h3>
     <div class="box">${meteogramaSvg}</div>
-    <h3>Resumen Diario (Escala Beaufort, Acuerdo entre Modelos y Presión)</h3>
+    <h3>Resumen Diario</h3>
     <table>
       <thead><tr><th>Día</th><th>Acuerdo</th><th>Viento Máx</th><th>Rachas</th><th>Dir.</th><th>Beaufort</th><th>Presión</th><th>Lluvia</th><th>Ola est.</th><th>Temp.</th></tr></thead>
       <tbody>
@@ -1250,8 +1824,8 @@
       ${tramos.map((t) => `<div class="box"><strong>${esc(t.titulo)}</strong> <small>(${esc(t.fechas)})</small><p style="margin:4px 0 0;">${esc(t.texto)}</p></div>`).join("")}
     </div>
     <h3>Fenómenos y Alertas Detectadas</h3>
-    ${fenomenos.map((f) => `<div class="ph p-${safeSlug(f.nivel, "info")}"><strong>${esc(f.titulo)}</strong><p style="margin:3px 0 0;">${esc(f.explicacion)}</p></div>`).join("")}
-    <p style="margin-top:12px;font-size:9px;color:#4b6273;">Aviso náutico: Briefing de apoyo a la planificación. Confirmar siempre los avisos oficiales del SMN, Prefectura Naval Argentina y Tabla de Mareas SHN antes de zarpar.</p>
+    ${fenomenos.map((f) => `<div class="ph p-${safeSlug(f.nivel, "info")}"><strong>${esc(f.etiquetaTiempo)} — ${esc(f.titulo)}</strong><p style="margin:3px 0 0;">${esc(f.explicacion)}</p></div>`).join("")}
+    <p style="margin-top:12px;font-size:9px;color:#4b6273;">Aviso náutico: Briefing de apoyo. Confirmar siempre partes oficiales del SMN, Prefectura Naval Argentina y Tabla de Mareas SHN antes de zarpar.</p>
   </div>
 </body>
 </html>`;
@@ -1274,268 +1848,33 @@
     win.document.close();
     const btnPrint = win.document.getElementById("btn-print-briefing");
     if (btnPrint) btnPrint.addEventListener("click", () => win.print());
-    try {
-      win.opener = null;
-    } catch {
-      // ignore
-    }
+    try { win.opener = null; } catch { /* ignore */ }
   }
 
   // ============================================================================
-  // Render Principal
+  // Render Principal (Limpio, Compacto y sin recargar Windy innecesariamente)
   // ============================================================================
   function render() {
     if (!state.container) return;
+    state.chartSeriesMap.clear();
+
     const zona = obtenerZonaActual();
     const zonas = obtenerZonasDisponibles();
     const zonaPerfil = window.HorizonteAuth?.getNavZone?.();
     const esPredeterminada = zonaPerfil && zonaPerfil.id === zona.id;
-    const solHoy = C.calcularSolDia(zona.lat, zona.lon, new Date());
-    const wgSpot = C.obtenerWindguruSpot(zona);
+    const dias = state.datos?.puntos?.length ? agruparPorDias(state.datos.puntos) : [];
+    const ventanas = state.datos?.puntos?.length
+      ? C.encontrarMejoresVentanas(state.datos.puntos, state.limites, zona.lat, zona.lon, state.modeloModo)
+      : [];
 
-    const windyUrl =
-      `https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=kt` +
-      `&zoom=${zona.zoom || 9}&overlay=${encodeURIComponent(state.overlay)}&product=ecmwf&level=surface` +
-      `&lat=${zona.lat.toFixed(3)}&lon=${zona.lon.toFixed(3)}&pressure=true&detailLat=${zona.lat.toFixed(3)}&detailLon=${zona.lon.toFixed(3)}&marker=true`;
-
-    const windguruUrl = C.construirUrlWindguruIframe(wgSpot.spotId, "es");
-
-    // Banner de alertas SMN (si hay alguna)
-    const alertasSmn = state.liveData?.alertasSmn || [];
-    const smnBannerHtml = alertasSmn.length
+    const alertasSmnZona = filtrarAlertasSmnParaZona(state.liveData?.alertasSmn, zona);
+    const smnBannerHtml = alertasSmnZona.length
       ? `<div class="meteo15-smn-banner">
-          <strong>⚠️ Alertas oficiales SMN vigentes (${alertasSmn.length}):</strong>
-          ${alertasSmn.slice(0, 3).map((a) => `<span>${esc(a.titulo)}</span>`).join(" · ")}
-          <a href="https://www.smn.gob.ar/alertas" target="_blank" rel="noopener noreferrer">Ver detalle en SMN &rarr;</a>
+          <strong>⚠️ Alerta SMN (${alertasSmnZona.length}):</strong>
+          ${alertasSmnZona.map((a) => `<span>${esc(a.titulo)}</span>`).join(" · ")}
+          <a href="https://www.smn.gob.ar/alertas" target="_blank" rel="noopener noreferrer">Ver SMN ↗</a>
         </div>`
       : "";
-
-    let contenidoDatosHtml = "";
-    if (state.cargando) {
-      contenidoDatosHtml = `<div class="meteo15-card"><p style="text-align:center;padding:1.6rem;color:var(--text-muted);font-weight:600;">Consultando y cruzando 5 modelos (ECMWF, GFS, ICON, GEM y MET Norway) para ${esc(zona.nombre)}...</p></div>`;
-    } else if (state.error) {
-      contenidoDatosHtml = `<div class="meteo15-card"><div class="auth-error" style="margin:0;">${esc(state.error)}</div><div style="margin-top:0.8rem;"><button id="m15-reintentar" type="button" class="btn btn-primary">Reintentar conexión</button></div></div>`;
-    } else if (state.datos?.puntos?.length) {
-      const dias = agruparPorDias(state.datos.puntos);
-      const { diasHeader, cols } = construirColumnasTabla(state.datos.puntos, state.resolucion);
-      const { tramos, fenomenos } = generarAnalisisCompleto(state.datos.puntos, dias, zona);
-      const meteogramaSvg = renderMeteograma15SVG(state.datos.puntos);
-
-      let cuerpoTablaHtml = "";
-      if (state.tabTabla === "comparar") {
-        cuerpoTablaHtml = renderTablaComparador5Modelos(state.datos.puntos);
-      } else if (state.tabTabla === "ventanas") {
-        cuerpoTablaHtml = renderPanelMejoresVentanas(state.datos.puntos, zona);
-      } else {
-        const thDias = diasHeader
-          .map(
-            (dh) =>
-              `<th colspan="${Math.max(1, Math.round(Number(dh.colspan) || 1))}" class="wg-day-head conf-${safeSlug(dh.confianza, "media")}-col">${esc(dh.etiqueta)}</th>`
-          )
-          .join("");
-        const thHoras = cols
-          .map((c) => `<th class="wg-hour-head ${c.esDia ? "" : "is-night-col"}" title="${c.esDia ? "Horario diurno" : "Horario nocturno"}">${esc(c.horaLbl)}${c.esDia ? "" : " 🌙"}</th>`)
-          .join("");
-        const tdKt = cols
-          .map((c) => {
-            const rango =
-              state.modeloModo === "consenso" && c.modelosCount > 1 && c.ktSpread >= 2
-                ? `<br><small class="wg-range">${Math.round(c.ktMin)}–${Math.round(c.ktMax)}</small>`
-                : "";
-            return `<td class="${c.esDia ? "" : "is-night-cell"}" style="background:${C.colorVientoKt(c.kt)};font-weight:800;color:#0a2030;" title="Consenso: ${c.kt} kt (Rango ${c.ktMin}–${c.ktMax} kt en ${c.modelosCount} modelos)">${Math.round(Number(c.kt) || 0)}${rango}</td>`;
-          })
-          .join("");
-        const tdGust = cols
-          .map((c) => `<td class="${c.esDia ? "" : "is-night-cell"}" style="background:${C.colorVientoKt(c.gusts)};color:#12283a;">${Math.round(Number(c.gusts) || 0)}</td>`)
-          .join("");
-        const tdDir = cols
-          .map((c) => {
-            const rot = Math.round(C.normAng(c.dir));
-            const card = esc(c.cardinal);
-            return `<td class="${c.esDia ? "" : "is-night-cell"}" title="Viento del ${card} (${rot}°) · dispersión angular ${c.dirSpread || 0}°"><div style="display:flex;flex-direction:column;align-items:center;gap:1px;"><svg width="13" height="13" viewBox="0 0 24 24" style="transform:rotate(${rot}deg)"><line x1="12" y1="3" x2="12" y2="20" stroke="#0a2030" stroke-width="2.6" stroke-linecap="round"/><polyline points="7 15 12 20 17 15" fill="none" stroke="#0a2030" stroke-width="2.6"/></svg><span style="font-size:0.66rem;font-weight:700;color:#4b6273;">${card}</span></div></td>`;
-          })
-          .join("");
-        const tdAcuerdo = cols
-          .map((c) => {
-            const mapLbl = { alto: "✓ Alto", medio: "~ Med", divergencia: "⚠ Div", unico: "1 mod" };
-            const cls = `ac-${safeSlug(c.acuerdo, "medio")}`;
-            return `<td class="wg-acuerdo-cell ${cls}" title="${c.modelosCount} modelos · rango ${c.ktMin}–${c.ktMax} kt · Δdir ${c.dirSpread || 0}° · acuerdo ${c.acuerdoScore}%"><span>${mapLbl[c.acuerdo] || "—"}</span></td>`;
-          })
-          .join("");
-        const tdOlas = cols
-          .map((c) => {
-            const olaM = Number(c.olaM) || 0;
-            const olaPer = Number(c.olaPer);
-            const perHtml = Number.isFinite(olaPer) && olaPer > 0 ? `<br><small style="color:#4b6273;">${Math.round(olaPer)}s</small>` : "";
-            return `<td class="${c.esDia ? "" : "is-night-cell"}" title="${c.olaEsModelo ? "Modelo Marine API" : "Estimación por viento/fetch"}">${olaM.toFixed(1)}${perHtml}</td>`;
-          })
-          .join("");
-        const tdCloudH = cols.map((c) => { const v = Math.round(Number(c.cloudH) || 0); return `<td style="background:${C.colorNubePct(v)};">${v}</td>`; }).join("");
-        const tdCloudM = cols.map((c) => { const v = Math.round(Number(c.cloudM) || 0); return `<td style="background:${C.colorNubePct(v)};">${v}</td>`; }).join("");
-        const tdCloudL = cols.map((c) => { const v = Math.round(Number(c.cloudL) || 0); return `<td style="background:${C.colorNubePct(v)};">${v}</td>`; }).join("");
-        const tdLluvia = cols
-          .map((c) => {
-            const w = C.wmoInfo(c.wmo);
-            const prec = Number(c.precip) || 0;
-            const precStr = Number(prec.toFixed(1));
-            const bg = prec >= 4 ? "#bfdbfe" : prec >= 0.4 ? "#e0f2fe" : "transparent";
-            return `<td style="background:${bg};" title="${esc(w.txt)} (${precStr} mm)">${prec >= 0.2 ? `<strong>${precStr}</strong>` : w.ic}</td>`;
-          })
-          .join("");
-        const tdPres = cols
-          .map((c) => {
-            const fl = c.tendPres === "baja" ? "↘" : c.tendPres === "sube" ? "↗" : "→";
-            const col = c.tendPres === "baja" ? "#b91c1c" : c.tendPres === "sube" ? "#137356" : "#4b6273";
-            const dpTip = Number.isFinite(c.dp3h) ? ` (Δ3h: ${c.dp3h >= 0 ? "+" : ""}${c.dp3h} hPa)` : "";
-            return `<td style="color:${col};font-weight:700;" title="Presión MSL: ${c.pressure} hPa${dpTip}">${Math.round(Number(c.pressure) || 1013)}<small>${fl}</small></td>`;
-          })
-          .join("");
-        const tdTemp = cols.map((c) => `<td class="${c.esDia ? "" : "is-night-cell"}">${Math.round(Number(c.temp) || 0)}°</td>`).join("");
-
-        cuerpoTablaHtml = `
-          <div class="meteo15-confidence-legend">
-            <span class="conf-badge conf-alta">● Días 1–3: Alta precisión</span>
-            <span class="conf-badge conf-media">● Días 4–7: Tendencia confiable</span>
-            <span class="conf-badge conf-tendencia">● Días 8–15: Tendencia orientativa</span>
-            <span class="conf-badge conf-sol">☀️ Sol hoy: ${esc(solHoy.amanecerStr)} – ${esc(solHoy.atardecerStr)} hs</span>
-          </div>
-
-          <div class="meteo15-wg-scroll">
-            <table class="meteo15-wg-table">
-              <thead>
-                <tr>
-                  <th class="wg-sticky-col" rowspan="2">Variable (? clic)</th>
-                  ${thDias}
-                </tr>
-                <tr>${thHoras}</tr>
-              </thead>
-              <tbody>
-                <tr><th class="wg-sticky-col" data-m15-hint="viento">Viento (kt)</th>${tdKt}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="rachas">Rachas (kt)</th>${tdGust}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="direccion">Dirección</th>${tdDir}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="acuerdo">Acuerdo 5 mod.</th>${tdAcuerdo}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="olas">Olas (m / s)</th>${tdOlas}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="nubesA">Nubes Altas (%)</th>${tdCloudH}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="nubesM">Nubes Medias (%)</th>${tdCloudM}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="nubesB">Nubes Bajas (%)</th>${tdCloudL}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="lluvia">Lluvia / Cielo</th>${tdLluvia}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="presion">Presión (hPa)</th>${tdPres}</tr>
-                <tr><th class="wg-sticky-col" data-m15-hint="temp">Temp (°C)</th>${tdTemp}</tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div id="m15-hint-box" class="wg-row-hint-box">
-            <strong>Lectura rápida:</strong> ${esc(HINTS_FILAS[state.hintActivo] || HINTS_FILAS.viento)}
-          </div>
-
-          <div class="meteo15-meteograma-wrap">
-            ${meteogramaSvg}
-          </div>`;
-      }
-
-      contenidoDatosHtml = `
-        <!-- Bloque 3: Pronóstico Multi-Modelo + Comparador + Mejor Ventana -->
-        <div class="meteo15-card">
-          <div class="meteo15-card-head">
-            <div>
-              <h4>Pronóstico Multi-Modelo (Cross-Check 5 Fuentes)</h4>
-              <p class="meteo15-card-sub">Fuente: ${esc(state.datos.proveedor)} · Modo activo: <strong>${esc((C.MODOS_CALCULO.find((m) => m.id === state.modeloModo) || C.MODOS_CALCULO[0]).label)}</strong></p>
-            </div>
-            <div class="meteo15-overlay-bar" role="tablist" aria-label="Vistas de pronóstico">
-              <button type="button" class="meteo15-pill ${state.tabTabla === "consenso" ? "is-active" : ""}" data-m15-tab="consenso">Tabla Multi-Modelo</button>
-              <button type="button" class="meteo15-pill ${state.tabTabla === "comparar" ? "is-active" : ""}" data-m15-tab="comparar">Comparar 5 Modelos</button>
-              <button type="button" class="meteo15-pill ${state.tabTabla === "ventanas" ? "is-active" : ""}" data-m15-tab="ventanas">⭐ Mejor Ventana (Go/No-Go)</button>
-            </div>
-          </div>
-
-          ${
-            state.tabTabla !== "ventanas"
-              ? `<div class="meteo15-subbar">
-                  <div class="meteo15-overlay-bar" role="group" aria-label="Resolución">
-                    <button type="button" class="meteo15-pill ${state.resolucion === "3h" ? "is-active" : ""}" data-m15-res="3h">Detalle 3h (7 días)</button>
-                    <button type="button" class="meteo15-pill ${state.resolucion === "6h" ? "is-active" : ""}" data-m15-res="6h">Completo 6h (15 días)</button>
-                    ${state.tabTabla === "consenso" ? `<button type="button" class="meteo15-pill ${state.resolucion === "diario" ? "is-active" : ""}" data-m15-res="diario">Resumen Diario (15d)</button>` : ""}
-                  </div>
-                </div>`
-              : ""
-          }
-
-          ${cuerpoTablaHtml}
-        </div>
-
-        <!-- Bloque 4: Análisis Sinóptico y Didáctico -->
-        <div class="meteo15-card">
-          <div class="meteo15-card-head">
-            <div>
-              <h4>Análisis sinóptico, alertas y ventanas diarias</h4>
-              <p class="meteo15-card-sub">Lectura práctica del cruce multi-modelo para ${esc(zona.nombre)}</p>
-            </div>
-            <button id="m15-btn-export-briefing" type="button" class="btn-export-pdf">
-              Exportar Briefing (PDF HD)
-            </button>
-          </div>
-
-          <div class="meteo15-tramos-grid">
-            ${tramos
-              .map(
-                (t) => `
-                <article class="meteo15-tramo-card">
-                  <h5>${esc(t.titulo)}</h5>
-                  <p style="font-size:0.75rem;color:var(--teal-700);font-weight:700;margin-bottom:0.35rem;">${esc(t.fechas)}</p>
-                  <p>${esc(t.texto)}</p>
-                </article>`
-              )
-              .join("")}
-          </div>
-
-          <h5 style="font-size:0.94rem;color:var(--deep-lake);margin-bottom:0.55rem;">Fenómenos detectados y cómo identificarlos arriba (en orden cronológico)</h5>
-          <div class="meteo15-phenom-list">
-            ${fenomenos
-              .map(
-                (f) => `
-                <div class="meteo15-phenom-card lvl-${safeSlug(f.nivel, "info")}">
-                  <div class="meteo15-phenom-top">
-                    <div class="meteo15-phenom-head-left">
-                      ${f.etiquetaTiempo ? `<span class="meteo15-phenom-time">📅 ${esc(f.etiquetaTiempo)}</span>` : ""}
-                      <strong>${esc(f.titulo)}</strong>
-                    </div>
-                    ${
-                      f.teoriaSubId
-                        ? `<button type="button" class="meteo15-teoria-link" data-m15-teoria="${esc(f.teoriaSubId)}">${esc(f.teoriaLabel)} &rarr;</button>`
-                        : ""
-                    }
-                  </div>
-                  <p>${esc(f.explicacion)}</p>
-                </div>`
-              )
-              .join("")}
-          </div>
-
-          <h5 style="font-size:0.94rem;color:var(--deep-lake);margin-bottom:0.55rem;">Semáforo orientativo de ventanas diarias</h5>
-          <div class="meteo15-ventanas-grid">
-            ${dias
-              .map(
-                (d) => `
-                <div class="meteo15-ventana-dia sem-${safeSlug(d.semaforo, "amarillo")}">
-                  <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--deep-lake);">
-                    <span>${esc(d.etiquetaCorta)}</span>
-                    <span>${C.wmoInfo(d.maxWmo).ic}</span>
-                  </div>
-                  <div style="font-weight:700;color:#0c444a;">${Number(d.maxKt) || 0} kt · ${esc(d.cardinalDom)}</div>
-                  <div style="color:var(--text-muted);">Rachas ${Number(d.maxGust) || 0} kt · F${Number(d.bf?.f) || 0}</div>
-                  <div style="color:var(--text-muted);">${d.tieneDiverg ? "⚠ Diverg." : `Acuerdo ${d.avgAcuerdo}%`} · ${Number(d.minPres) || 0} hPa</div>
-                </div>`
-              )
-              .join("")}
-          </div>
-
-          <div class="meteo15-disclaimer">
-            <strong>Criterio marinero y aviso oficial:</strong> El cross-check multi-modelo y las estaciones en vivo mejoran enormemente la confiabilidad, pero no reemplazan los partes oficiales del <strong>SMN</strong>, los avisos de <strong>Prefectura Naval Argentina</strong> ni las tablas del <strong>SHN</strong> antes de zarpar.
-          </div>
-        </div>
-      `;
-    }
 
     const searchResHtml =
       state.busquedaAbierta && state.busquedaResultados.length
@@ -1552,21 +1891,32 @@
           </div>`
         : "";
 
+    let paneHtml = "";
+    if (state.tabPrincipal === "pronostico") paneHtml = renderPanePronostico(zona, dias);
+    else if (state.tabPrincipal === "mapa") paneHtml = renderPaneMapa(zona);
+    else if (state.tabPrincipal === "envivo") paneHtml = renderPaneEnVivo(zona);
+    else if (state.tabPrincipal === "ventanas") paneHtml = renderPaneVentanas(zona, ventanas);
+
+    // Preservar el iframe antes de reemplazar innerHTML para que el navegador no lo destruya
+    if (state.iframeEl && state.iframeEl.parentNode) {
+      state.iframeEl.parentNode.removeChild(state.iframeEl);
+    }
+
     state.container.innerHTML = `
-      <div class="meteo15-shell">
-        <div class="meteo15-toolbar">
-          <div class="meteo15-zone-controls">
-            <label for="m15-zone-select" style="font-size:0.82rem;font-weight:800;color:var(--deep-lake);">Zona:</label>
-            <select id="m15-zone-select" class="meteo15-zone-select">
+      <div class="m15-bridge">
+        <!-- 1. Cabecera Compacta en 1 sola fila -->
+        <div class="m15-topbar">
+          <div class="m15-topbar-left">
+            <select id="m15-zone-select" class="m15-select" aria-label="Zona meteorológica">
               ${zonas.map((z) => `<option value="${esc(z.id)}" ${z.id === zona.id ? "selected" : ""}>${esc(z.nombre)}${z.personalizada ? " ★" : ""}</option>`).join("")}
             </select>
 
-            <div class="meteo15-search-wrap">
+            <div class="meteo15-search-wrap m15-search-compact">
               <input
                 id="m15-search-input"
                 type="search"
                 class="meteo15-search-input"
-                placeholder="Buscar puerto, ciudad o lat, lon..."
+                placeholder="Buscar puerto o lat, lon..."
                 value="${esc(state.busquedaTexto)}"
                 autocomplete="off"
               />
@@ -1574,96 +1924,60 @@
             </div>
 
             ${
-              !esPredeterminada && !zona.personalizada
-                ? `<button id="m15-set-default" type="button" class="meteo15-pill">Fijar predeterminada</button>`
-                : esPredeterminada
-                  ? `<span class="conf-badge conf-alta">✓ Zona del perfil</span>`
-                  : `<button id="m15-del-custom" type="button" class="meteo15-pill" title="Quitar de guardadas">Quitar guardada</button>`
+              zona.personalizada
+                ? `<button id="m15-del-custom" type="button" class="m15-icon-btn" title="Quitar zona guardada">✕</button>`
+                : `<button id="m15-set-default" type="button" class="m15-icon-btn ${esPredeterminada ? "is-starred" : ""}" title="${esPredeterminada ? "Zona predeterminada del perfil" : "Fijar como zona predeterminada"}">${esPredeterminada ? "★" : "☆"}</button>`
             }
           </div>
 
-          <div class="meteo15-zone-controls">
-            <label for="m15-model-select" style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">Cálculo:</label>
-            <select id="m15-model-select" class="meteo15-zone-select" style="font-size:0.82rem;">
+          <div class="m15-topbar-right">
+            <select id="m15-model-select" class="m15-select m15-select-model" aria-label="Modelo de cálculo">
               ${C.MODOS_CALCULO.map((m) => `<option value="${esc(m.id)}" ${m.id === state.modeloModo ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
             </select>
-            <button id="m15-refresh" type="button" class="btn btn-outline" style="padding:0.38rem 0.78rem;font-size:0.8rem;">Actualizar todo</button>
-          </div>
-        </div>
 
-        <div class="meteo15-official-bar">
-          <span class="meteo15-official-lbl">Fuentes oficiales (1 clic):</span>
-          ${C.LINKS_OFICIALES.map(
-            (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="meteo15-official-link" title="${esc(l.title)}">${esc(l.label)} ↗</a>`
-          ).join("")}
+            <details class="m15-sources-menu">
+              <summary class="m15-icon-btn" title="Fuentes oficiales (SMN, SHN, CARP)">Fuentes ↗</summary>
+              <div class="m15-sources-popover">
+                ${C.LINKS_OFICIALES.map(
+                  (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.title)}">${esc(l.label)} <span>↗</span></a>`
+                ).join("")}
+              </div>
+            </details>
+
+            <button id="m15-btn-export-briefing" type="button" class="m15-icon-btn" title="Exportar Briefing PDF HD" ${state.datos?.puntos?.length ? "" : "disabled"}>PDF</button>
+            <button id="m15-refresh" type="button" class="m15-icon-btn" title="Actualizar pronóstico y estaciones">↻</button>
+          </div>
         </div>
 
         ${smnBannerHtml}
 
-        <!-- Bloque 1: Estaciones En Vivo (24 h) + Altura del Río + Calibración -->
-        ${renderBloqueEstacionesEnVivo(zona)}
+        <!-- 2. Hero Decision Strip: 5 segundos para decidir si hoy se navega -->
+        ${renderHeroStrip(zona, dias, ventanas)}
 
-        <!-- Bloque 2: Mapa Windy / Pestaña opcional Windguru Oficial -->
-        <div class="meteo15-card">
-          <div class="meteo15-card-head">
-            <div>
-              <h4>${state.tabVisual === "windguru" ? `Tabla Oficial Windguru · ${esc(wgSpot.nombre)}` : `Mapa meteorológico interactivo (Windy · ECMWF + Isobaras)`}</h4>
-              <p class="meteo15-card-sub">
-                ${
-                  state.tabVisual === "windguru"
-                    ? `Widget oficial de Windguru (Spot #${wgSpot.spotId}${wgSpot.exacto ? "" : ` · spot más cercano a ${wgSpot.distKm} km`}). <a href="https://www.windguru.cz/${wgSpot.spotId}" target="_blank" rel="noopener noreferrer" style="color:var(--teal-700);font-weight:700;">Abrir completo en Windguru ↗</a>`
-                    : `Activá capas para ver circulación bárica, frentes y olas sobre ${esc(zona.nombreCorto || zona.nombre)}`
-                }
-              </p>
-            </div>
-            <div class="meteo15-overlay-bar" role="tablist" aria-label="Visualizador externo">
-              <button type="button" class="meteo15-pill ${state.tabVisual === "windy" ? "is-active" : ""}" data-m15-visual="windy">🗺️ Mapa Windy</button>
-              <button type="button" class="meteo15-pill ${state.tabVisual === "windguru" ? "is-active" : ""}" data-m15-visual="windguru">📊 Tabla Oficial Windguru</button>
-            </div>
-          </div>
+        <!-- 3. Navegación limpia en 4 pestañas -->
+        <nav class="m15-tabs" role="tablist" aria-label="Vistas meteorológicas">
+          <button type="button" role="tab" class="m15-tab ${state.tabPrincipal === "pronostico" ? "is-active" : ""}" data-m15-maintab="pronostico">📊 Pronóstico 15d</button>
+          <button type="button" role="tab" class="m15-tab ${state.tabPrincipal === "mapa" ? "is-active" : ""}" data-m15-maintab="mapa">🗺️ Windy / Windguru</button>
+          <button type="button" role="tab" class="m15-tab ${state.tabPrincipal === "envivo" ? "is-active" : ""}" data-m15-maintab="envivo">📡 En Vivo (24h)</button>
+          <button type="button" role="tab" class="m15-tab ${state.tabPrincipal === "ventanas" ? "is-active" : ""}" data-m15-maintab="ventanas">⭐ Mejor Ventana${ventanas.length ? ` <span class="m15-tab-count">${ventanas.length}</span>` : ""}</button>
+        </nav>
 
-          ${
-            state.tabVisual === "windy"
-              ? `
-                <div class="meteo15-overlay-bar" role="group" aria-label="Capas del mapa Windy" style="margin-bottom:0.65rem;">
-                  ${OVERLAYS_WINDY.map(
-                    (ov) =>
-                      `<button type="button" class="meteo15-pill ${state.overlay === ov.id ? "is-active" : ""}" data-m15-overlay="${esc(ov.id)}">${esc(ov.label)}</button>`
-                  ).join("")}
-                </div>
-                <div class="meteo15-windy-frame-wrap">
-                  <iframe
-                    class="meteo15-windy-iframe"
-                    src="${esc(windyUrl)}"
-                    title="Mapa meteorológico Windy para ${esc(zona.nombre)}"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                  ></iframe>
-                </div>
-                <p style="margin-top:0.45rem;font-size:0.76rem;color:var(--text-muted);">
-                  Tip: las líneas blancas son <strong>isobaras</strong>. En el Hemisferio Sur el viento gira horario alrededor de una Baja (B) y antihorario en una Alta (A).
-                </p>`
-              : `
-                <div class="meteo15-windguru-frame-wrap">
-                  <iframe
-                    class="meteo15-windy-iframe"
-                    src="${esc(windguruUrl)}"
-                    title="Tabla oficial Windguru para ${esc(wgSpot.nombre)}"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                  ></iframe>
-                </div>
-                <p style="margin-top:0.45rem;font-size:0.76rem;color:var(--text-muted);">
-                  Referencia visual directa de Windguru (modelo GFS público). Para ver el cruce entre ECMWF, GFS, ICON, GEM y MET Norway mirá la tabla multi-modelo de abajo.
-                </p>`
-          }
+        <!-- 4. Contenido de la pestaña activa -->
+        <div class="m15-pane">
+          ${paneHtml}
         </div>
 
-        ${contenidoDatosHtml}
-      </div>
-    `;
+        <p class="m15-footnote">
+          Motor: ${esc(state.datos?.proveedor || "Multi-Modelo (ECMWF + GFS + ICON + GEM + MET.no)")}. Confirmá siempre avisos del SMN, Prefectura Naval y tablas del SHN antes de zarpar.
+        </p>
+      </div>`;
+
+    if (state.tabPrincipal === "mapa") {
+      montarIframePersistente(zona);
+    }
 
     bindEvents(zona);
+    bindInteractiveCharts();
   }
 
   let searchTimer = null;
@@ -1715,8 +2029,7 @@
 
     state.container.querySelectorAll("[data-m15-pick-geo]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.m15PickGeo);
-        const picked = state.busquedaResultados[idx];
+        const picked = state.busquedaResultados[Number(btn.dataset.m15PickGeo)];
         if (!picked) return;
         const guardada = C.guardarZonaPersonalizada(picked);
         state.zonaCustomActiva = guardada;
@@ -1762,13 +2075,109 @@
     const btnLiveRetry = state.container.querySelector("#m15-live-retry");
     if (btnLiveRetry) btnLiveRetry.addEventListener("click", () => cargarEstacionesEnVivo(true));
 
+    const btnBrief = state.container.querySelector("#m15-btn-export-briefing");
+    if (btnBrief) btnBrief.addEventListener("click", exportarBriefingPDF);
+
+    // 4 pestañas principales
+    state.container.querySelectorAll("[data-m15-maintab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tabPrincipal = btn.dataset.m15Maintab || "pronostico";
+        render();
+      });
+    });
+
+    // Atajos desde el Hero Strip
+    state.container.querySelectorAll("[data-m15-go-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tabPrincipal = btn.dataset.m15GoTab || "pronostico";
+        render();
+      });
+    });
+    state.container.querySelectorAll("[data-m15-jump-station]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stId = btn.dataset.m15JumpStation;
+        if (stId) state.estacionActivaId = stId;
+        state.tabPrincipal = "envivo";
+        render();
+      });
+    });
+
+    // Sub-controles de Pronóstico
+    state.container.querySelectorAll("[data-m15-subvista]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.subVistaPronostico = btn.dataset.m15Subvista || "tabla";
+        render();
+      });
+    });
+    state.container.querySelectorAll("[data-m15-res]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.resolucion = btn.dataset.m15Res || "3h";
+        render();
+      });
+    });
+    const chkNubes = state.container.querySelector("#m15-toggle-nubes");
+    if (chkNubes) {
+      chkNubes.addEventListener("change", () => {
+        state.mostrarNubesDetalle = chkNubes.checked;
+        render();
+      });
+    }
+
+    // Saltar a un día en la tabla Windguru al tocar el semáforo 15d
+    state.container.querySelectorAll("[data-m15-scroll-day]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dayKey = btn.dataset.m15ScrollDay;
+        const scroller = state.container.querySelector("#m15-wg-scroll");
+        if (!dayKey || !scroller) return;
+        let th = scroller.querySelector(`[data-day-col="${dayKey}"]`);
+        if (!th && state.resolucion === "3h") {
+          // Día más allá del día 7 -> cambiar automáticamente a 6h (15 días) y scrollear
+          state.resolucion = "6h";
+          render();
+          const sc2 = state.container.querySelector("#m15-wg-scroll");
+          th = sc2?.querySelector(`[data-day-col="${dayKey}"]`);
+          if (th && sc2) sc2.scrollTo({ left: Math.max(0, th.offsetLeft - 145), behavior: "smooth" });
+          return;
+        }
+        if (th) {
+          scroller.scrollTo({ left: Math.max(0, th.offsetLeft - 145), behavior: "smooth" });
+          scroller.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+
+    // Mapa Windy / Windguru
+    state.container.querySelectorAll("[data-m15-visual]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tabVisual = btn.dataset.m15Visual || "windy";
+        render();
+      });
+    });
+    state.container.querySelectorAll("[data-m15-overlay]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.overlay = btn.dataset.m15Overlay || "wind";
+        render();
+      });
+    });
+
+    // Estaciones en vivo
     state.container.querySelectorAll("[data-m15-station]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.estacionActivaId = btn.dataset.m15Station || null;
         render();
       });
     });
+    const otherSel = state.container.querySelector("#m15-other-station");
+    if (otherSel) {
+      otherSel.addEventListener("change", () => {
+        if (otherSel.value) {
+          state.estacionActivaId = otherSel.value;
+          render();
+        }
+      });
+    }
 
+    // Calibración -> clic en un modelo
     state.container.querySelectorAll("[data-m15-model]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const m = btn.dataset.m15Model;
@@ -1777,59 +2186,47 @@
       });
     });
 
-    state.container.querySelectorAll("[data-m15-visual]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.tabVisual = btn.dataset.m15Visual || "windy";
-        render();
-      });
-    });
-
-    state.container.querySelectorAll("[data-m15-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.tabTabla = btn.dataset.m15Tab || "consenso";
-        render();
-      });
-    });
-
-    state.container.querySelectorAll("[data-m15-overlay]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.overlay = btn.dataset.m15Overlay || "wind";
-        render();
-      });
-    });
-
-    state.container.querySelectorAll("[data-m15-res]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.resolucion = btn.dataset.m15Res || "6h";
-        render();
-      });
-    });
-
+    // Hints interactivos de filas
     state.container.querySelectorAll("[data-m15-hint]").forEach((th) => {
       const activar = () => {
         const k = th.dataset.m15Hint;
         if (!k || !HINTS_FILAS[k]) return;
         state.hintActivo = k;
         const box = state.container.querySelector("#m15-hint-box");
-        if (box) box.innerHTML = `<strong>Lectura rápida:</strong> ${esc(HINTS_FILAS[k])}`;
+        if (box) box.innerHTML = `<strong>Tip:</strong> ${esc(HINTS_FILAS[k])}`;
       };
       th.addEventListener("click", activar);
       th.addEventListener("mouseenter", activar);
     });
 
+    // Teoría
     state.container.querySelectorAll("[data-m15-teoria]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const subId = btn.dataset.m15Teoria;
-        if (subId && typeof state.onAbrirTeoria === "function") {
-          state.onAbrirTeoria(subId);
+        if (subId && typeof state.onAbrirTeoria === "function") state.onAbrirTeoria(subId);
+      });
+    });
+
+    // Presets y límites Go/No-Go
+    state.container.querySelectorAll("[data-m15-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS_VENTANA.find((x) => x.id === btn.dataset.m15Preset);
+        if (!p) return;
+        state.limites = { ...p.vals };
+        guardarLimites(state.limites);
+        render();
+      });
+    });
+
+    state.container.querySelectorAll("[data-m15-sim-ms]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ms = Number(btn.dataset.m15SimMs);
+        if (Number.isFinite(ms) && typeof state.onAbrirPlanificador === "function") {
+          state.onAbrirPlanificador(ms, state.modeloModo);
         }
       });
     });
 
-    const btnBrief = state.container.querySelector("#m15-btn-export-briefing");
-    if (btnBrief) btnBrief.addEventListener("click", exportarBriefingPDF);
-
-    // Controles de Mejor Ventana Go/No-Go
     const bindLim = (id, key, isBool = false) => {
       const el = state.container.querySelector(`#${id}`);
       if (!el) return;
@@ -1877,9 +2274,7 @@
       zonaId: zona.id,
       dias: 15
     })
-      .then((res) => {
-        state.datos = res;
-      })
+      .then((res) => { state.datos = res; })
       .catch((err) => {
         state.datos = null;
         state.error = err.message || "Error al obtener pronóstico.";
@@ -1890,12 +2285,8 @@
       });
 
     const pLive = C.fetchEstacionesEnVivo(zona.lat, zona.lon, forzar)
-      .then((res) => {
-        state.liveData = res;
-      })
-      .catch((err) => {
-        state.liveError = err.message || "No disponible";
-      })
+      .then((res) => { state.liveData = res; })
+      .catch((err) => { state.liveError = err.message || "No disponible"; })
       .finally(() => {
         state.liveCargando = false;
         render();
@@ -1904,9 +2295,10 @@
     await Promise.allSettled([pModels, pLive]);
   }
 
-  function montar(containerEl, { onAbrirTeoria } = {}) {
+  function montar(containerEl, { onAbrirTeoria, onAbrirPlanificador } = {}) {
     state.container = containerEl;
     state.onAbrirTeoria = onAbrirTeoria || null;
+    state.onAbrirPlanificador = onAbrirPlanificador || null;
     const zonaPerfil = window.HorizonteAuth?.getNavZone?.();
     if (zonaPerfil && (!state.datos || state.datos.zonaId !== zonaPerfil.id) && !state.zonaCustomActiva) {
       state.zonaId = zonaPerfil.id;

@@ -17,7 +17,8 @@
     "mareas-profundidades": "cartografia",
     "presion-tendencia-barometrica": "meteo",
     "masas-frentes-escalas": "meteo",
-    "comunicaciones-vhf-socorro": "vhf"
+    "comunicaciones-vhf-socorro": "vhf",
+    "derroteros": "derroteros"
   };
 
   let activeCleanup = null;
@@ -2503,6 +2504,11 @@
     else if (type === "cartografia") mountCartografiaLab(container, sub.id);
     else if (type === "meteo") mountMeteoLab(container, sub.id);
     else if (type === "vhf") mountVhfLab(container);
+    else if (type === "derroteros") {
+      window.HorizonteDerroteros?.mountPractica?.(container, {
+        onVolverTeoria: () => document.getElementById("tab-apunte")?.click()
+      });
+    }
   }
 
   window.HorizonteLab = {

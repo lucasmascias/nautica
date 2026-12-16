@@ -81,7 +81,7 @@
 
   function renderFiguraHtml(figura) {
     if (!figura || !figura.src) return "";
-    const url = resolverUrlAbsoluta(`${figura.src}?v=4`);
+    const url = resolverUrlAbsoluta(`${figura.src}?v=6`);
     return `
       <figure class="pdf-figure">
         <div class="pdf-figure-frame">

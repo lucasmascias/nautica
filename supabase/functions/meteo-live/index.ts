@@ -48,8 +48,8 @@ const METAR_STATIONS: MetarStationDef[] = [
 ];
 
 const INA_STATIONS: InaStationDef[] = [
-  { id: "ina_1740", siteCode: 1740, nombre: "Pilote Norden (RdP)", zona: "RdP Interior", lat: -34.623, lon: -57.919, esRioPlata: true },
-  { id: "ina_1706", siteCode: 1706, nombre: "Oyarvide (RdP)", zona: "RdP Interior", lat: -34.208, lon: -58.295, esRioPlata: true },
+  { id: "ina_1740", siteCode: 1740, nombre: "Pilote Norden (RdP)", zona: "RdP Interior", lat: -34.629, lon: -57.925, esRioPlata: true },
+  { id: "ina_1706", siteCode: 1706, nombre: "Torre Oyarvide (RdP)", zona: "RdP Medio", lat: -35.100, lon: -57.130, esRioPlata: true },
   { id: "ina_52", siteCode: 52, nombre: "San Fernando (Mareógrafo INA)", zona: "RdP Interior", lat: -34.434, lon: -58.545, esRioPlata: true },
   { id: "ina_1708", siteCode: 1708, nombre: "La Plata (Mareógrafo INA)", zona: "RdP Medio", lat: -34.819, lon: -57.882, esRioPlata: true },
   { id: "ina_1739", siteCode: 1739, nombre: "Atalaya (RdP)", zona: "RdP Medio", lat: -35.017, lon: -57.533, esRioPlata: true },

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="820" height="320" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Partes de la Vela y Jarcia (Rotulado) -->
+  <rect x="14" y="14" width="388" height="292" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="208" y="36" text-anchor="middle" font-size="13.2" font-weight="700" fill="#183446">Partes de la Vela Mayor y Jarcia</text>
+  <text x="208" y="51" text-anchor="middle" font-size="9.5" fill="#475569">Puños, bordes, jarcia firme (sostiene) y de labor (maniobra)</text>
+
+  <!-- Hull -->
+  <path d="M 86 248 L 324 248 L 304 268 L 100 268 Z" fill="#183446"/>
+  <path d="M 192 268 L 214 268 L 208 294 L 194 294 Z" fill="#0369a1"/>
+  <!-- Mast & Boom -->
+  <line x1="210" y1="74" x2="210" y2="248" stroke="#183446" stroke-width="4"/>
+  <line x1="106" y1="226" x2="210" y2="226" stroke="#183446" stroke-width="4"/>
+  <!-- Spreaders -->
+  <line x1="196" y1="146" x2="224" y2="146" stroke="#475569" stroke-width="2.5"/>
+  <!-- Standing rigging (Jarcia Firme - blue) -->
+  <line x1="210" y1="78" x2="322" y2="248" stroke="#0369a1" stroke-width="2"/>
+  <line x1="210" y1="78" x2="88" y2="248" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <line x1="210" y1="90" x2="196" y2="248" stroke="#0369a1" stroke-width="1.6"/>
+  <!-- Mainsail -->
+  <polygon points="208,80 110,224 208,224" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <!-- Battens (sables) -->
+  <line x1="164" y1="146" x2="196" y2="152" stroke="#92400e" stroke-width="2"/>
+  <line x1="140" y1="182" x2="188" y2="188" stroke="#92400e" stroke-width="2"/>
+  <!-- Foresail outline -->
+  <polygon points="214,96 312,240 214,226" fill="#e0f2fe" opacity="0.65" stroke="#0284c7" stroke-width="1.6"/>
+  <!-- Running rigging: Vang & Sheet -->
+  <line x1="210" y1="244" x2="174" y2="226" stroke="#dc2626" stroke-width="2"/>
+  <line x1="122" y1="226" x2="122" y2="248" stroke="#dc2626" stroke-width="2"/>
+
+  <!-- Clear labels -->
+  <text x="208" y="68" text-anchor="middle" font-size="9.2" font-weight="800" fill="#b45309">Puño de Driza</text>
+  <text x="284" y="124" font-size="9" font-weight="700" fill="#0369a1">Estay proa</text>
+  <text x="284" y="135" font-size="8.2" fill="#475569">(jarcia firme)</text>
+  <text x="54" y="114" font-size="9" font-weight="700" fill="#0369a1">Estay popa</text>
+  <text x="54" y="125" font-size="8.2" fill="#475569">(popel)</text>
+  <text x="148" y="128" text-anchor="end" font-size="9.5" font-weight="800" fill="#92400e">BALUMA</text>
+  <text x="148" y="139" text-anchor="end" font-size="8" fill="#78350f">(borde popa)</text>
+  <text x="218" y="176" font-size="9" font-weight="800" fill="#92400e">GRÁTIL</text>
+  <text x="158" y="218" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">PUJAMEN</text>
+  <text x="98" y="222" text-anchor="end" font-size="8.8" font-weight="800" fill="#b45309">Puño de</text>
+  <text x="98" y="232" text-anchor="end" font-size="8.8" font-weight="800" fill="#b45309">Escota</text>
+  <text x="220" y="239" font-size="8.5" font-weight="800" fill="#b45309">Puño Amura</text>
+  <text x="108" y="244" text-anchor="end" font-size="8.5" font-weight="700" fill="#dc2626">Escota</text>
+  <text x="174" y="244" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">Vang</text>
+  <text x="188" y="160" text-anchor="end" font-size="8.2" font-weight="700" fill="#475569">Crucetas</text>
+  <text x="336" y="246" font-size="8.6" font-weight="700" fill="#0369a1">Foque /</text>
+  <text x="336" y="256" font-size="8.6" font-weight="700" fill="#0369a1">Genoa</text>
+
+  <text x="208" y="298" text-anchor="middle" font-size="8.6" fill="#475569"><tspan font-weight="700" fill="#0369a1">Azul: Jarcia Firme</tspan> (stays/obenques) · <tspan font-weight="700" fill="#dc2626">Rojo: Jarcia Labor</tspan> (drizas/escotas/vang/amantillo)</text>
+
+  <!-- Panel 2: Tipos de Aparejos Clásicos -->
+  <rect x="414" y="14" width="392" height="292" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="610" y="36" text-anchor="middle" font-size="13.2" font-weight="700" fill="#15803d">Tipos de Aparejos de Veleros</text>
+  <text x="610" y="51" text-anchor="middle" font-size="9.5" fill="#475569">Clasificación según cantidad de mástiles, velas de proa y posición del mesana</text>
+
+  <!-- 1. Sloop -->
+  <rect x="426" y="62" width="116" height="106" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="484" y="77" text-anchor="middle" font-size="10" font-weight="800" fill="#183446">SLOOP</text>
+  <path d="M 444 134 L 524 134 L 516 142 L 450 142 Z" fill="#183446"/>
+  <line x1="482" y1="84" x2="482" y2="134" stroke="#183446" stroke-width="2.2"/>
+  <polygon points="481,86 452,128 481,128" fill="#fef08a" stroke="#b45309" stroke-width="1.2"/>
+  <polygon points="484,88 520,131 484,129" fill="#bae6fd" stroke="#0369a1" stroke-width="1.2"/>
+  <text x="484" y="158" text-anchor="middle" font-size="8.4" fill="#475569">1 palo · 1 vela proa</text>
+
+  <!-- 2. Cutter -->
+  <rect x="552" y="62" width="116" height="106" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="610" y="77" text-anchor="middle" font-size="10" font-weight="800" fill="#183446">CUTTER</text>
+  <path d="M 570 134 L 650 134 L 642 142 L 576 142 Z" fill="#183446"/>
+  <line x1="600" y1="84" x2="600" y2="134" stroke="#183446" stroke-width="2.2"/>
+  <polygon points="599,86 574,128 599,128" fill="#fef08a" stroke="#b45309" stroke-width="1.2"/>
+  <polygon points="602,94 630,131 602,129" fill="#bae6fd" stroke="#0369a1" stroke-width="1.2"/>
+  <polygon points="602,86 648,131 626,129" fill="#7dd3fc" opacity="0.8" stroke="#0369a1" stroke-width="1.2"/>
+  <text x="610" y="158" text-anchor="middle" font-size="8.4" fill="#475569">1 palo · 2 velas proa</text>
+
+  <!-- 3. Ketch -->
+  <rect x="678" y="62" width="116" height="106" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="736" y="77" text-anchor="middle" font-size="10" font-weight="800" fill="#183446">KETCH</text>
+  <path d="M 694 134 L 778 134 L 770 142 L 700 142 Z" fill="#183446"/>
+  <line x1="744" y1="84" x2="744" y2="134" stroke="#183446" stroke-width="2.2"/>
+  <line x1="712" y1="98" x2="712" y2="134" stroke="#15803d" stroke-width="2"/>
+  <polygon points="743,86 720,128 743,128" fill="#fef08a" stroke="#b45309" stroke-width="1.2"/>
+  <polygon points="711,100 696,128 711,128" fill="#bbf7d0" stroke="#15803d" stroke-width="1.2"/>
+  <polygon points="746,88 776,131 746,129" fill="#bae6fd" stroke="#0369a1" stroke-width="1.2"/>
+  <text x="736" y="155" text-anchor="middle" font-size="8.1" font-weight="700" fill="#15803d">Mesana a PROA del timón</text>
+
+  <!-- 4. Yawl -->
+  <rect x="426" y="178" width="176" height="116" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="514" y="194" text-anchor="middle" font-size="10" font-weight="800" fill="#183446">YAWL (Mesana atrás del timón)</text>
+  <path d="M 456 248 L 570 248 L 560 258 L 464 258 Z" fill="#183446"/>
+  <!-- Rudder post marker -->
+  <line x1="478" y1="248" x2="478" y2="268" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="522" y1="202" x2="522" y2="248" stroke="#183446" stroke-width="2.2"/>
+  <line x1="466" y1="218" x2="466" y2="248" stroke="#dc2626" stroke-width="2"/>
+  <polygon points="521,204 494,242 521,242" fill="#fef08a" stroke="#b45309" stroke-width="1.2"/>
+  <polygon points="465,220 452,242 465,242" fill="#fecaca" stroke="#dc2626" stroke-width="1.2"/>
+  <polygon points="524,206 566,245 524,243" fill="#bae6fd" stroke="#0369a1" stroke-width="1.2"/>
+  <text x="514" y="282" text-anchor="middle" font-size="8.4" font-weight="700" fill="#dc2626">Palo mesana chico a POPA de la mecha</text>
+
+  <!-- 5. Goleta -->
+  <rect x="614" y="178" width="180" height="116" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="704" y="194" text-anchor="middle" font-size="10" font-weight="800" fill="#183446">GOLETA (Schooner)</text>
+  <path d="M 644 248 L 762 248 L 752 258 L 652 258 Z" fill="#183446"/>
+  <!-- Foremast shorter or equal, mainmast aft taller -->
+  <line x1="726" y1="208" x2="726" y2="248" stroke="#0369a1" stroke-width="2.2"/>
+  <line x1="684" y1="200" x2="684" y2="248" stroke="#183446" stroke-width="2.4"/>
+  <polygon points="725,210 700,242 725,242" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+  <polygon points="683,202 652,242 683,242" fill="#fef08a" stroke="#b45309" stroke-width="1.2"/>
+  <polygon points="728,210 758,245 728,243" fill="#bae6fd" stroke="#0369a1" stroke-width="1.2"/>
+  <text x="704" y="282" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0369a1">Palo mayor a POPA (más alto o igual)</text>
+</svg>

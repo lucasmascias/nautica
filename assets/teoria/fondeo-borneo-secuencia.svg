@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="300" rx="10" fill="#ffffff"/>
+
+  <!-- Panel 1: Altura Total de Filado (Pleamar + Francobordo) -->
+  <rect x="14" y="14" width="414" height="272" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="221" y="36" text-anchor="middle" font-size="13.2" font-weight="700" fill="#183446">Cálculo de Filado y Catenaria</text>
+  <text x="221" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Largo = (Profundidad en Pleamar + Francobordo/roldana) × 3 a 5</text>
+
+  <!-- Water & Seabed -->
+  <rect x="26" y="120" width="390" height="100" fill="#e0f2fe"/>
+  <line x1="26" y1="120" x2="416" y2="120" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="410" y="114" text-anchor="end" font-size="8.6" font-weight="700" fill="#0369a1">Nivel de PLEAMAR</text>
+  <line x1="26" y1="146" x2="416" y2="146" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="410" y="142" text-anchor="end" font-size="8.2" fill="#475569">Nivel actual / Bajamar (chequear calado)</text>
+  <rect x="26" y="218" width="390" height="18" fill="#d6c5a9" stroke="#92400e" stroke-width="1.2"/>
+  <text x="221" y="231" text-anchor="middle" font-size="8.8" font-weight="700" fill="#78350f">FONDO (Tenedero)</text>
+
+  <!-- Boat on right -->
+  <path d="M 310 98 L 388 98 L 378 124 L 318 124 Z" fill="#183446"/>
+  <line x1="348" y1="70" x2="348" y2="98" stroke="#183446" stroke-width="2.4"/>
+  <!-- Height bracket (Francobordo + Pleamar) -->
+  <line x1="294" y1="98" x2="294" y2="218" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="288" y1="98" x2="300" y2="98" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="288" y1="218" x2="300" y2="218" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="286" y="114" text-anchor="end" font-size="8.4" font-weight="700" fill="#dc2626">Francobordo</text>
+  <text x="286" y="176" text-anchor="end" font-size="8.8" font-weight="700" fill="#dc2626">Prof. Pleamar</text>
+
+  <!-- Catenary chain from bow (310,100) to anchor (86,216) -->
+  <path d="M 310 100 Q 220 212 140 216 L 86 216" fill="none" stroke="#334155" stroke-width="3.2"/>
+  <!-- Anchor icon -->
+  <path d="M 86 216 L 64 216 L 74 204 M 64 216 L 74 224" fill="none" stroke="#b91c1c" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="150" y="206" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">Tiro horizontal (catenaria) → ¡clava la uña!</text>
+
+  <!-- Wind arrow -->
+  <line x1="56" y1="84" x2="136" y2="84" stroke="#0369a1" stroke-width="2.6" marker-end="url(#arr-b)"/>
+  <text x="96" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">Viento / Corriente</text>
+
+  <rect x="26" y="242" width="390" height="34" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="221" y="256" text-anchor="middle" font-size="9" font-weight="700" fill="#183446">Ejemplo: Prof. 3 m + Suba 1 m + Roldana 1 m = 5 m → 5 × 5 = 25 m de cadena</text>
+  <text x="221" y="270" text-anchor="middle" font-size="8.5" fill="#475569">Fondear a vela: aproarse, arriar/soltar foque, esperar arrancada cero y filar al ir atrás.</text>
+
+  <!-- Panel 2: Círculo de Borneo y Control de Garreo -->
+  <rect x="440" y="14" width="366" height="272" rx="8" fill="#f8fafc" stroke="#dbe4ee" stroke-width="1.2"/>
+  <text x="623" y="36" text-anchor="middle" font-size="13.2" font-weight="700" fill="#15803d">Círculo de Borneo y Enfilación</text>
+  <text x="623" y="51" text-anchor="middle" font-size="9.6" fill="#475569">Radio de borneo (R ≈ Filado + Eslora) y control de garreo</text>
+
+  <!-- Borneo circle centered at (576, 152) -->
+  <circle cx="576" cy="152" r="78" fill="#eff6ff" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <circle cx="576" cy="152" r="5" fill="#dc2626"/>
+  <text x="576" y="168" text-anchor="middle" font-size="8.6" font-weight="800" fill="#dc2626">ANCLA</text>
+
+  <!-- Boat inside circle swinging -->
+  <line x1="576" y1="152" x2="626" y2="128" stroke="#334155" stroke-width="2"/>
+  <g transform="translate(636, 123) rotate(-25)">
+    <path d="M -16 0 Q -4 -7 16 -6 L 16 6 Q -4 7 -16 0 Z" fill="#183446"/>
+  </g>
+  <!-- Second ghost boat position -->
+  <line x1="576" y1="152" x2="532" y2="184" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <g transform="translate(522, 190) rotate(145)">
+    <path d="M -14 0 Q -4 -6 14 -5 L 14 5 Q -4 6 -14 0 Z" fill="#94a3b8" opacity="0.65"/>
+  </g>
+  <text x="576" y="92" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">R ≈ Filado + Eslora</text>
+
+  <!-- Coast & Range markers on right -->
+  <rect x="708" y="84" width="84" height="136" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="750" y="102" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">COSTA</text>
+  <!-- 2 objects in transit -->
+  <polygon points="736,126 730,140 742,140" fill="#15803d"/>
+  <polygon points="772,118 765,136 779,136" fill="#15803d"/>
+  <line x1="646" y1="126" x2="772" y2="126" stroke="#15803d" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="750" y="160" text-anchor="middle" font-size="8.6" font-weight="700" fill="#15803d">Enfilación</text>
+  <text x="750" y="172" text-anchor="middle" font-size="8.2" fill="#334155">al través:</text>
+  <text x="750" y="185" text-anchor="middle" font-size="8.2" fill="#334155">si se abre →</text>
+  <text x="750" y="198" text-anchor="middle" font-size="8.6" font-weight="800" fill="#dc2626">¡GARREO!</text>
+
+  <rect x="452" y="242" width="342" height="34" rx="6" fill="#ffffff" stroke="#bbf7d0"/>
+  <text x="623" y="256" text-anchor="middle" font-size="9" font-weight="700" fill="#183446">Alarma de fondeo GPS + Enfilación en tierra + Tocar la cadena</text>
+  <text x="623" y="270" text-anchor="middle" font-size="8.5" fill="#475569">Verificar que el círculo quede libre de otros barcos, bancos y bajantes por Pampero.</text>
+</svg>
