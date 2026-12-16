@@ -68,6 +68,9 @@
     },
     buscadorAbierto: false,
     buscadorIdx: -1,
+    subnavAbierta: false,
+    subnavHoverCatId: null,
+    subnavCloseTimer: null,
     dominadas: new Set(),
     falladas: new Set(),
     fechasRepaso: new Map(), // cardId -> timestampMs del último acierto
@@ -767,12 +770,30 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "nav-cat-btn";
+      btn.dataset.catId = cat.id;
       btn.textContent = cat.titulo;
       if (state.vistaActual === "estudio" && cat.id === state.categoriaActivaId) {
         btn.classList.add("is-active");
         btn.setAttribute("aria-current", "true");
       }
-      btn.addEventListener("click", () => seleccionarCategoria(cat.id, true));
+      if (state.subnavAbierta && state.subnavHoverCatId === cat.id) {
+        btn.classList.add("is-hover-preview");
+      }
+      btn.addEventListener("mouseenter", () => abrirSubnavParaCategoria(cat.id));
+      btn.addEventListener("mouseleave", () => programarCierreSubnav(190));
+      btn.addEventListener("focus", () => abrirSubnavParaCategoria(cat.id));
+      btn.addEventListener("click", () => {
+        const esTouch = Boolean(window.matchMedia && window.matchMedia("(hover: none)").matches);
+        if (esTouch && state.vistaActual === "estudio" && state.categoriaActivaId === cat.id) {
+          if (state.subnavAbierta && state.subnavHoverCatId === cat.id) {
+            cerrarSubnav();
+          } else {
+            abrirSubnavParaCategoria(cat.id);
+          }
+          return;
+        }
+        seleccionarCategoria(cat.id, true);
+      });
       li.appendChild(btn);
       dom.navCategorias.appendChild(li);
     });
@@ -787,6 +808,7 @@
       btnPlan.classList.add("is-active");
       btnPlan.setAttribute("aria-current", "true");
     }
+    btnPlan.addEventListener("mouseenter", () => cerrarSubnav());
     btnPlan.addEventListener("click", () => mostrarPlanificador(true));
     liPlan.appendChild(btnPlan);
     dom.navCategorias.appendChild(liPlan);
@@ -899,22 +921,46 @@
       dom.atajosPopover.hidden = true;
       dom.btnAtajosInfo?.setAttribute("aria-expanded", "false");
     }
+    cerrarSubnav();
   }
 
-  function renderBarraSubcategorias(cat, subActiva) {
-    const { dominadas, total } = contarEstadisticasCategoria(cat);
-    if (dom.categoriaActivaProgreso) {
-      dom.categoriaActivaProgreso.textContent = `${dominadas} / ${total} dominadas en ${cat.titulo}`;
+  function cancelarCierreSubnav() {
+    if (state.subnavCloseTimer) {
+      clearTimeout(state.subnavCloseTimer);
+      state.subnavCloseTimer = null;
     }
-    actualizarBotonExportarPdf(cat);
+  }
 
+  function cerrarSubnav() {
+    cancelarCierreSubnav();
+    state.subnavAbierta = false;
+    state.subnavHoverCatId = null;
+    if (dom.subnavBarWrapper) {
+      dom.subnavBarWrapper.classList.remove("is-open");
+    }
+    if (dom.navCategorias) {
+      dom.navCategorias.querySelectorAll(".nav-cat-btn.is-hover-preview").forEach((el) => {
+        el.classList.remove("is-hover-preview");
+      });
+    }
+  }
+
+  function programarCierreSubnav(delayMs = 190) {
+    cancelarCierreSubnav();
+    state.subnavCloseTimer = window.setTimeout(() => {
+      cerrarSubnav();
+    }, delayMs);
+  }
+
+  function renderChipsSubcategorias(cat, subActivaId) {
+    if (!cat || !dom.subcategoriasBar) return;
     dom.subcategoriasBar.innerHTML = "";
     cat.subcategorias.forEach((sub) => {
       const esMeteo15 = sub.tipoEspecial === "meteo15";
       const subDom = esMeteo15 ? 0 : contarDominadasSubcategoria(sub);
       const subTot = esMeteo15 ? 0 : obtenerFlashcardsFiltradas(sub).length;
       const completa = !esMeteo15 && subTot > 0 && subDom === subTot;
-      const esActiva = sub.id === subActiva.id;
+      const esActiva = Boolean(subActivaId) && sub.id === subActivaId;
 
       const chip = document.createElement("button");
       chip.type = "button";
@@ -938,13 +984,50 @@
         chip.appendChild(labDot);
       }
       chip.appendChild(badge);
-      chip.addEventListener("click", () => seleccionarSubcategoria(cat.id, sub.id));
+      chip.addEventListener("click", () => {
+        cerrarSubnav();
+        if (state.vistaActual === "estudio" && state.categoriaActivaId === cat.id) {
+          seleccionarSubcategoria(cat.id, sub.id);
+        } else {
+          seleccionarCategoria(cat.id, true, sub.id);
+        }
+      });
       dom.subcategoriasBar.appendChild(chip);
     });
+  }
 
-    const chipActivo = dom.subcategoriasBar.querySelector(".subcat-chip.is-active");
-    if (chipActivo && typeof chipActivo.scrollIntoView === "function") {
-      chipActivo.scrollIntoView({ inline: "nearest", block: "nearest" });
+  function abrirSubnavParaCategoria(catId) {
+    const cat = state.categorias.find((c) => c.id === catId);
+    if (!cat || !cat.subcategorias.length || !dom.subnavBarWrapper) return;
+    cancelarCierreSubnav();
+    state.subnavAbierta = true;
+    state.subnavHoverCatId = cat.id;
+
+    const subActivaId =
+      state.vistaActual === "estudio" && state.categoriaActivaId === cat.id
+        ? state.subcategoriaActivaPorCat.get(cat.id)
+        : null;
+    renderChipsSubcategorias(cat, subActivaId);
+
+    if (dom.navCategorias) {
+      dom.navCategorias.querySelectorAll(".nav-cat-btn").forEach((btn) => {
+        btn.classList.toggle("is-hover-preview", btn.dataset.catId === cat.id);
+      });
+    }
+
+    dom.subnavBarWrapper.hidden = false;
+    dom.subnavBarWrapper.classList.add("is-open");
+  }
+
+  function renderBarraSubcategorias(cat, subActiva) {
+    const { dominadas, total } = contarEstadisticasCategoria(cat);
+    if (dom.categoriaActivaProgreso) {
+      dom.categoriaActivaProgreso.textContent = `${dominadas} / ${total} dominadas en ${cat.titulo}`;
+    }
+    actualizarBotonExportarPdf(cat);
+
+    if (!state.subnavHoverCatId || state.subnavHoverCatId === cat.id) {
+      renderChipsSubcategorias(cat, subActiva?.id || null);
     }
   }
 
@@ -3702,7 +3785,20 @@
       });
     }
 
+    if (dom.subnavBarWrapper) {
+      dom.subnavBarWrapper.addEventListener("mouseenter", () => cancelarCierreSubnav());
+      dom.subnavBarWrapper.addEventListener("mouseleave", () => programarCierreSubnav(190));
+    }
+
     document.addEventListener("click", (event) => {
+      if (
+        state.subnavAbierta &&
+        dom.subnavBarWrapper &&
+        !dom.subnavBarWrapper.contains(event.target) &&
+        (!dom.navCategoriasWrapper || !dom.navCategoriasWrapper.contains(event.target))
+      ) {
+        cerrarSubnav();
+      }
       if (dom.exportPdfMenu && !dom.exportPdfMenu.contains(event.target) && dom.exportPdfDropdown && !dom.exportPdfDropdown.hidden) {
         dom.exportPdfDropdown.hidden = true;
         dom.btnExportarPdf?.setAttribute("aria-expanded", "false");

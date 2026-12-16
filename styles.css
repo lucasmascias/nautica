@@ -323,11 +323,33 @@ body.modal-open {
 }
 
 /* Segundo renglón del encabezado: barra de subcategorías CLARA (rompe la pared oscura) */
+.nav-cat-btn.is-hover-preview:not(.is-active) {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+}
+
 .subnav-bar-wrapper {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 59;
   background-color: #fbfaf6;
   border-top: none;
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 3px 10px rgba(15, 37, 55, 0.05);
+  box-shadow: 0 12px 28px rgba(15, 37, 55, 0.15);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+.subnav-bar-wrapper.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
 }
 
 .subnav-content {
@@ -2328,7 +2350,7 @@ main {
 
 @media (max-width: 768px) {
   .navbar {
-    position: static;
+    position: relative;
   }
 
   .estudio-section {
