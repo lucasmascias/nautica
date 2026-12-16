@@ -32,9 +32,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
   <link rel="stylesheet" href="laboratorio.css?v=2">
-  <link rel="stylesheet" href="derroteros.css?v=2">
+  <link rel="stylesheet" href="derroteros.css?v=3">
 </head>
 <body>
   <!-- Estado de verificación inicial de sesión -->
@@ -140,33 +140,53 @@
           <kbd class="nav-search-kbd">/</kbd>
         </button>
 
-        <div id="progreso-global-wrap" class="nav-progreso-wrap">
+        <div id="nav-modo-tabs" class="modo-tabs nav-modo-tabs" role="tablist" aria-label="Modo de estudio" hidden>
           <button
-            id="progreso-global"
+            id="tab-apunte"
+            class="tab-btn is-active"
             type="button"
-            class="nav-progreso"
-            aria-label="Progreso total de estudio, ver desglose por área"
-            aria-haspopup="true"
-            aria-expanded="false"
-            aria-controls="progreso-popover"
+            role="tab"
+            aria-selected="true"
+            aria-controls="vista-apunte"
+            data-modo="apunte"
           >
-            <span id="progreso-global-texto">0 / 0 sabidas</span>
-            <span id="progreso-global-pct" class="nav-progreso-pct">0%</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Apunte</span>
           </button>
-          <div id="progreso-popover" class="progreso-popover" role="region" aria-label="Desglose de progreso por área" hidden>
-            <div class="progreso-popover-head">
-              <strong>Avance por área</strong>
-              <span id="progreso-popover-curso" class="progreso-popover-curso"></span>
-            </div>
-            <div id="progreso-popover-racha" class="progreso-racha-box"></div>
-            <div id="progreso-popover-lista" class="progreso-popover-lista"></div>
-            <div class="progreso-popover-actions">
-              <button id="btn-popover-falladas" type="button" class="btn-mini-action" hidden>Repasar falladas</button>
-              <button id="btn-popover-repaso" type="button" class="btn-mini-action" hidden>Repaso espaciado</button>
-              <button id="btn-popover-simulacro" type="button" class="btn-mini-action btn-mini-primary">Simulacro de examen</button>
-              <button id="btn-popover-reiniciar-todo" type="button" class="btn-mini-action btn-mini-danger">Reiniciar todas las preguntas</button>
-            </div>
-          </div>
+          <button
+            id="tab-practica"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="vista-practica"
+            data-modo="practica"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="M7 10h10"></path>
+              <path d="M7 14h6"></path>
+            </svg>
+            <span>Práctica</span>
+          </button>
+          <button
+            id="tab-laboratorio"
+            class="tab-btn tab-btn-lab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="vista-laboratorio"
+            data-modo="laboratorio"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Lab</span>
+          </button>
         </div>
 
         <div id="user-menu" class="user-menu">
@@ -194,6 +214,30 @@
               <p id="dropdown-sync-status" class="dropdown-sync-status" data-state="ok">Progreso sincronizado en la nube</p>
             </div>
 
+            <div class="dropdown-section dropdown-progreso-section">
+              <div class="dropdown-section-label">
+                <span>Tu progreso</span>
+                <span id="progreso-popover-curso" class="progreso-popover-curso"></span>
+              </div>
+              <div class="dropdown-progreso-resumen">
+                <span id="progreso-global-texto" class="dropdown-progreso-texto">0 / 0 sabidas</span>
+                <span id="progreso-global-pct" class="dropdown-progreso-pct">0%</span>
+              </div>
+              <div class="progreso-area-track dropdown-progreso-track" aria-hidden="true">
+                <div id="progreso-global-bar" class="progreso-area-fill" style="width:0%"></div>
+              </div>
+              <details class="dropdown-progreso-details">
+                <summary class="dropdown-progreso-summary">Ver avance por área y racha</summary>
+                <div id="progreso-popover-racha" class="progreso-racha-box"></div>
+                <div id="progreso-popover-lista" class="progreso-popover-lista"></div>
+              </details>
+              <div class="progreso-popover-actions">
+                <button id="btn-popover-falladas" type="button" class="btn-mini-action" hidden>Repasar falladas</button>
+                <button id="btn-popover-repaso" type="button" class="btn-mini-action" hidden>Repaso espaciado</button>
+                <button id="btn-popover-simulacro" type="button" class="btn-mini-action btn-mini-primary">Simulacro de examen</button>
+              </div>
+            </div>
+
             <div class="dropdown-section">
               <div class="dropdown-section-label">
                 <span>Foco de estudio</span>
@@ -202,6 +246,30 @@
               <div class="dropdown-curso-switch" role="group" aria-label="Seleccionar foco de estudio">
                 <button type="button" class="dropdown-curso-opt" data-dropdown-course="timonel" aria-pressed="false">Timonel</button>
                 <button type="button" class="dropdown-curso-opt" data-dropdown-course="patron" aria-pressed="false">Patrón</button>
+              </div>
+            </div>
+
+            <div class="dropdown-section">
+              <div class="dropdown-section-label">
+                <span>Práctica y Simulacro</span>
+              </div>
+              <div class="dropdown-prefs-list">
+                <label class="dropdown-toggle-row" for="pref-auto-avance-practica">
+                  <span class="dropdown-toggle-text">
+                    <strong>Avance automático al acertar</strong>
+                    <small>Pasa a la siguiente en Práctica y Repaso</small>
+                  </span>
+                  <input id="pref-auto-avance-practica" type="checkbox" class="dropdown-toggle-input" checked>
+                  <span class="dropdown-toggle-switch" aria-hidden="true"></span>
+                </label>
+                <label class="dropdown-toggle-row" for="pref-auto-avance-simulacro">
+                  <span class="dropdown-toggle-text">
+                    <strong>Avance automático en Simulacro</strong>
+                    <small>Avanza apenas elegís una opción</small>
+                  </span>
+                  <input id="pref-auto-avance-simulacro" type="checkbox" class="dropdown-toggle-input">
+                  <span class="dropdown-toggle-switch" aria-hidden="true"></span>
+                </label>
               </div>
             </div>
 
@@ -306,11 +374,15 @@
     <!-- Vista 2: Categoría activa (se muestra solo al ingresar a una categoría) -->
     <section id="estudio-panel" class="estudio-section" aria-live="polite" hidden>
       <div class="container">
-        <div class="estudio-topbar">
-          <button id="btn-volver-inicio" type="button" class="btn-volver-inicio">
-            &larr; Volver al inicio
-          </button>
-          <div class="estudio-topbar-right">
+        <div id="workspace-estudio" class="workspace-card">
+          <!-- Cabecera de subcategoría activa + Exportar Teoría (solo Modo Apunte) -->
+          <div class="workspace-header">
+            <div class="workspace-titulo-bloque">
+              <p id="subcategoria-breadcrumb" class="breadcrumb"></p>
+              <h3 id="subcategoria-titulo"></h3>
+              <p id="subcategoria-resumen" class="workspace-subtitulo"></p>
+            </div>
+
             <div id="export-pdf-menu" class="export-pdf-menu">
               <button
                 id="btn-exportar-pdf"
@@ -351,67 +423,6 @@
                   <small>Manual completo de Timonel y Patrón listo para imprimir</small>
                 </button>
               </div>
-            </div>
-            <span id="categoria-activa-progreso" class="metrica-pill metrica-exito"></span>
-          </div>
-        </div>
-
-        <div id="workspace-estudio" class="workspace-card">
-          <!-- Cabecera de subcategoría activa + Selector de modo -->
-          <div class="workspace-header">
-            <div class="workspace-titulo-bloque">
-              <p id="subcategoria-breadcrumb" class="breadcrumb"></p>
-              <h3 id="subcategoria-titulo"></h3>
-              <p id="subcategoria-resumen" class="workspace-subtitulo"></p>
-            </div>
-
-            <div class="modo-tabs" role="tablist" aria-label="Modo de estudio">
-              <button
-                id="tab-apunte"
-                class="tab-btn is-active"
-                type="button"
-                role="tab"
-                aria-selected="true"
-                aria-controls="vista-apunte"
-                data-modo="apunte"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                </svg>
-                <span>Modo Apunte</span>
-              </button>
-              <button
-                id="tab-practica"
-                class="tab-btn"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="vista-practica"
-                data-modo="practica"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                  <path d="M7 10h10"></path>
-                  <path d="M7 14h6"></path>
-                </svg>
-                <span>Modo Práctica</span>
-              </button>
-              <button
-                id="tab-laboratorio"
-                class="tab-btn tab-btn-lab"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="vista-laboratorio"
-                data-modo="laboratorio"
-                hidden
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                </svg>
-                <span>Laboratorio</span>
-              </button>
             </div>
           </div>
 
@@ -489,8 +500,9 @@
                     <ul>
                       <li><span><kbd>1</kbd>–<kbd>4</kbd> o <kbd>A</kbd>–<kbd>D</kbd></span><span>Elegir opción Multiple Choice</span></li>
                       <li><span><kbd>V</kbd> / <kbd>F</kbd></span><span>Responder Verdadero / Falso</span></li>
-                      <li><span><kbd>Enter</kbd></span><span>Siguiente pregunta (tras responder)</span></li>
+                      <li><span><kbd>Espacio</kbd> / <kbd>Enter</kbd></span><span>Siguiente pregunta (tras responder)</span></li>
                       <li><span><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></span><span>Ir a pregunta anterior / siguiente</span></li>
+                      <li><span><kbd>M</kbd></span><span>Marcar / desmarcar para repasar</span></li>
                     </ul>
                   </div>
                 </div>
@@ -507,57 +519,73 @@
                   <span id="quiz-tipo-badge" class="quiz-tipo-badge">Multiple Choice</span>
                   <span id="quiz-nivel-badge" class="quiz-nivel-badge">Timonel</span>
                 </div>
-                <span id="quiz-estado-badge" class="quiz-estado-badge">Pendiente</span>
-              </div>
-
-              <!-- Contenedor de imagen (listo para preguntas visuales con fotos o gráficos) -->
-              <figure id="quiz-media" class="quiz-media" hidden>
-                <img id="quiz-imagen" class="quiz-imagen" src="" alt="">
-                <figcaption id="quiz-imagen-caption" class="quiz-imagen-caption" hidden></figcaption>
-              </figure>
-
-              <p id="quiz-pregunta" class="quiz-pregunta"></p>
-
-              <div id="quiz-opciones" class="quiz-opciones" role="group" aria-label="Opciones de respuesta"></div>
-
-              <!-- Ejercicio de diagrama numerado (escribir el nombre de cada número) -->
-              <div id="quiz-etiquetado" class="quiz-etiquetado" hidden>
-                <div class="etiquetado-pista-bar">
-                  <button id="btn-toggle-pista" type="button" class="btn-pista-toggle">
-                    Ver banco de palabras (pista)
+                <div class="quiz-meta-right">
+                  <button id="btn-marcar-repaso" type="button" class="btn-quiz-flag" title="Marcar para repasar (tecla M)" aria-pressed="false">
+                    <span class="flag-icon" aria-hidden="true">&#9873;</span>
+                    <span class="flag-label">Repasar</span>
+                    <kbd class="flag-kbd">M</kbd>
                   </button>
-                  <div id="etiquetado-banco" class="etiquetado-banco" hidden></div>
-                </div>
-                <div id="etiquetado-grid" class="etiquetado-grid"></div>
-                <div class="etiquetado-submit-row">
-                  <button id="btn-comprobar-etiquetado" type="button" class="btn btn-primary">
-                    Comprobar respuestas
+                  <button id="btn-feedback-card" type="button" class="btn-report-subtle" title="Reportar error o sugerencia en esta pregunta">
+                    &#9998; Reportar
                   </button>
+                  <span id="quiz-estado-badge" class="quiz-estado-badge">Pendiente</span>
                 </div>
               </div>
 
-              <div id="quiz-feedback" class="quiz-feedback" role="status" hidden>
-                <p id="quiz-feedback-titulo" class="quiz-feedback-titulo"></p>
-                <p id="quiz-feedback-texto" class="quiz-feedback-texto"></p>
+              <div id="quiz-card-body" class="quiz-card-body">
+                <div class="quiz-col-prompt">
+                  <p id="quiz-pregunta" class="quiz-pregunta"></p>
+
+                  <!-- Contenedor de imagen (listo para preguntas visuales con fotos o gráficos) -->
+                  <figure id="quiz-media" class="quiz-media" hidden>
+                    <img id="quiz-imagen" class="quiz-imagen" src="" alt="">
+                    <figcaption id="quiz-imagen-caption" class="quiz-imagen-caption" hidden></figcaption>
+                  </figure>
+
+                  <div id="quiz-feedback-left-slot" class="quiz-feedback-slot"></div>
+                </div>
+
+                <div class="quiz-col-answers">
+                  <div id="quiz-opciones" class="quiz-opciones" role="group" aria-label="Opciones de respuesta"></div>
+
+                  <!-- Ejercicio de diagrama numerado (escribir el nombre de cada número) -->
+                  <div id="quiz-etiquetado" class="quiz-etiquetado" hidden>
+                    <div class="etiquetado-pista-bar">
+                      <button id="btn-toggle-pista" type="button" class="btn-pista-toggle">
+                        Ver banco de palabras (pista)
+                      </button>
+                      <div id="etiquetado-banco" class="etiquetado-banco" hidden></div>
+                    </div>
+                    <div id="etiquetado-grid" class="etiquetado-grid"></div>
+                    <div class="etiquetado-submit-row">
+                      <button id="btn-comprobar-etiquetado" type="button" class="btn btn-primary">
+                        Comprobar respuestas
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="quiz-feedback" class="quiz-feedback" role="status" hidden>
+                    <p id="quiz-feedback-titulo" class="quiz-feedback-titulo"></p>
+                    <p id="quiz-feedback-texto" class="quiz-feedback-texto"></p>
+                  </div>
+                </div>
               </div>
 
-              <div class="quiz-card-report-row">
-                <button id="btn-feedback-card" type="button" class="btn-report-subtle">
-                  &#9998; ¿Viste un error o sugerencia en esta pregunta?
-                </button>
+              <div class="quiz-card-footer">
+                <div class="quiz-controles">
+                  <button id="btn-anterior" type="button" class="btn btn-outline">&larr; Anterior</button>
+                  <div id="flashcard-indicadores" class="indicadores" aria-label="Selección directa de preguntas"></div>
+                  <div class="quiz-controles-next">
+                    <button id="btn-siguiente" type="button" class="btn btn-primary">Siguiente &rarr;</button>
+                    <button id="btn-finalizar-intento" type="button" class="btn btn-primary btn-finalizar" hidden>Finalizar intento &#10003;</button>
+                  </div>
+                </div>
               </div>
             </article>
 
             <div id="quiz-resumen" class="quiz-resumen" aria-live="polite" hidden></div>
 
-            <div class="quiz-controles">
-              <button id="btn-anterior" type="button" class="btn btn-outline">&larr; Anterior</button>
-              <button id="btn-siguiente" type="button" class="btn btn-primary">Siguiente &rarr;</button>
-              <button id="btn-finalizar-intento" type="button" class="btn btn-primary btn-finalizar" hidden>Finalizar intento &#10003;</button>
-            </div>
-
-            <div id="flashcard-indicadores" class="indicadores" aria-label="Selección directa de preguntas"></div>
-            <p class="atajos-ayuda">Atajos de teclado: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> responder &middot; <kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar</p>
+            <p class="atajos-ayuda">Atajos: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> responder &middot; <kbd>Espacio</kbd>/<kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar &middot; <kbd>M</kbd> repasar</p>
           </div>
 
           <!-- Vista 3: Laboratorio interactivo (Luces, Boyas, Audio, Cartografía, RIPA, Meteo, VHF) -->
@@ -570,16 +598,8 @@
     <section id="planificador-panel" class="plan-section" aria-live="polite" hidden></section>
 
     <!-- Vista 4: Simulacro de Examen y Repaso Global de Falladas -->
-    <section id="entrenamiento-panel" class="estudio-section" aria-live="polite" hidden>
+    <section id="entrenamiento-panel" class="estudio-section estudio-section-compact" aria-live="polite" hidden>
       <div class="container">
-        <div class="estudio-topbar">
-          <button id="btn-entrenamiento-volver" type="button" class="btn-volver-inicio">
-            &larr; Volver al inicio
-          </button>
-          <div class="estudio-topbar-right">
-            <span id="entrenamiento-badge-meta" class="metrica-pill"></span>
-          </div>
-        </div>
         <div id="entrenamiento-body" class="workspace-card entrenamiento-card"></div>
       </div>
     </section>
@@ -772,8 +792,8 @@
   <script src="exportador-apuntes.js?v=3" defer></script>
   <script src="meteo-core.js?v=4" defer></script>
   <script src="meteo-asistente.js?v=7" defer></script>
-  <script src="derroteros.js?v=2" defer></script>
+  <script src="derroteros.js?v=3" defer></script>
   <script src="laboratorio.js?v=5" defer></script>
-  <script src="app.js?v=39" defer></script>
+  <script src="app.js?v=40" defer></script>
 </body>
 </html>

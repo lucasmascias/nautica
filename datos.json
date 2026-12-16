@@ -4969,6 +4969,15 @@
                                                                                                      ]
                                                                                       },
                                                                                       {
+                                                                                          "titulo":  "Piedras, Faros, Balizas y Naufragios del área de Colonia",
+                                                                                          "puntos":  [
+                                                                                                         "Faros del área: Faro de Colonia del Sacramento (Fl(1)R 9s · 34 m · 10,7–11 M, luz roja difícil de ver sobre la ciudad; enfilar con Antena TV al 065°–069°) y Faro Isla Farallón (Fl(2)W 10s · 26 m · 9 M).",
+                                                                                                         "Balizas clave: UnEN B (WR Mo(A)W 4s), UnEN A (WR Mo(A)W 8s), Pilote N° 7 (Y Fl(5)Y 13s), Mitre Km 25,2 V (G Fl(3)G 12s con flecha de corriente), Boya N° 3 (G Fl(1)G 5s) y Baliza Santa Rita (R Fl(1)R 4,5s · 5,5 M).",
+                                                                                                         "Piedras y bajos: Bajo La Laja (0,6–0,9 m, rocas y casco que velan; rompe con 2°/3° cuadrante), Roca Anita (4 m, boya roja ciega), Roca Beaumanoir (2,1 m, peligro aislado ciega), Islas López + casco Helios, restingas de Farallón y San Gabriel, Bajo Garnet (4,4 m, Cardinal Oeste N° 2) y Banco de los Pescadores.",
+                                                                                                         "Naufragios y restricciones: Lambaré (2 boyas, mástil siempre visible), Viena (a babor en Ruta Sur), Ventarrón III (palo tumbado, NO se ve), área prohibida de 100 m del Lord Clive (boya amarilla) y cascos en Playa Honda (Rocca N° 10, A.V.H.R. N° 4, Don Américo, Prin Sea, Beer sin balizar)."
+                                                                                                     ]
+                                                                                      },
+                                                                                      {
                                                                                           "titulo":  "Derrotero CNSI → Montevideo / Puerto del Buceo (Patrón)",
                                                                                           "puntos":  [
                                                                                                          "Panorama general (124,6 mn · Cartas SHN H-113, H-116, H-117, H-118, H-130, H-155 y SOHMA 40/41/50): derrota costera hasta el Puerto de Buenos Aires y luego travesía abierta por el Río de la Plata Medio hasta el Puerto del Buceo (Yacht Club Uruguayo).",
@@ -4989,6 +4998,24 @@
                                                                                                          "Tramo 7A — Aproximación por el Norte de Isla Gorriti / Boca Grande (panorámica, +1,9 mn): desde PBllena gobernar Rv 063° (3,2 mn) a Bajo del Monarca (Cardinal N; prohibido fondear sobre cable submarino Unisur) → Rv 106° (1,3 mn) a Bajo Los Banquitos (Cardinal N; respetar zona circular prohibida de 0,45 mn alrededor del naufragio histórico HMS Agamemnon) → Rv 141° (1,2 mn) hacia la Baliza roja Suky en la escollera exterior → entrada al puerto (Rv 153°).",
                                                                                                          "Tramo 7B — Aproximación por el Sur de Isla Gorriti / Boca Chica (más corta): desde PBllena gobernar Rv 093° (3,7 mn) al Sur de Isla Gorriti (sobre Banco Nuevo) → Rv 072° (1,1 mn) ingresando por Boca Chica, dejando Boya Roja N° 1 y el peligroso Bajo del Este (Cardinal S, restinga rocosa que vela en bajamar) por estribor, y la Baliza verde SE de Gorriti + naufragio Labrador (sin balizar) por babor → dejar Baliza Suky por estribor y rodear la escollera.",
                                                                                                          "Comunicaciones y amarre en Punta del Este: avisar intención de ingreso a Control Punta del Este (CWC 34) por VHF 16 (también 09/71) y contactar a la Dirección Nacional de Hidrografía por VHF Canal 20 para asignación de muelle/marina. Luego del amarre, confirmar arribo por VHF 16 y tramitar Prefectura, Aduana e Hidrografía (puerto algo expuesto a vientos del sector Norte)."
+                                                                                                     ]
+                                                                                      },
+                                                                                      {
+                                                                                          "titulo":  "Derrotero CNSI → Puerto de La Plata (Patrón)",
+                                                                                          "puntos":  [
+                                                                                                         "Panorama general (41,9 mn · Cartas SHN H-155, H-118, H-113, H-116, H-157): navegación costera 100% en aguas argentinas (sin trámite migratorio) hasta Cuatro Bocas / Río Santiago.",
+                                                                                                         "Tramos y rumbos: Ex Costanero (CNSI → Aguas Seguras Km 19,3 · Rv 135° · 2,2 mn) → Canal de Acceso Bs. As. Km 12,0 (Rv 127° · 14,4 mn, cruzando entre Km 11 y Km 12 al Sur de la bifurcación con el Mitre y la Cardinal Este; escucha CONTRASE L2G VHF 09/16) → Recalada Canal La Plata Km 8,0 (Rv 120° · 21,6 mn frente a Quilmes y Punta Lara; escuchar VHF 12 Rada La Plata) → Cuatro Bocas / Río Santiago (Rv 203° · 3,7 mn).",
+                                                                                                         "Escolleras semisumergidas y reglas del canal (CRÍTICO): solicitar autorización previa a PNA Isla Monte Santiago (L5F, VHF 16 o 71) antes del Km 8,0. Navegar EXCLUSIVAMENTE a motor (vela prohibida, ~4 kt) y jamás salir de veriles: entre Km 8,0 y Km 3,2 corren dos escolleras de piedra semisumergidas con postes que velan en bajamar (y doble escollera a estribor desde Km 4,540).",
+                                                                                                         "Balizas y peligros del área: par Km 8,000 (Iso R/G 2s AIS) tiene bases BLANCAS para distinguirse del par Km 7,700 (bases negras). Naufragios Dora, 242-B, Punta Memoria, Contenedores Norte/Sur, gasoducto Cruz del Sur (franja 1 mn con boyas amarillas + Aredelta I) y Don Agustín (dejar al SW antes de embocar Km 8,0). Clubes en Cuatro Bocas: Regatas La Plata (VHF 16/71), Náutico Ensenada (16), Centro Naval (16/88) y Berisso (16/71)."
+                                                                                                     ]
+                                                                                      },
+                                                                                      {
+                                                                                          "titulo":  "Derrotero CNSI → Puerto Sauce / Juan Lacaze (Patrón)",
+                                                                                          "puntos":  [
+                                                                                                         "Panorama general (54,4 mn · Cartas SHN H-154, H-117, H-118, H-130, H-116 y SOHMA 51): comparte los 5 primeros tramos de Colonia por el Sur hasta Canal Farallón Km 60,1 (Rv 135° → 116° → 081° → 054° → 093°) y continúa por el Canal del Norte uruguayo hasta Puerto José Carbajal \u0027El Sabalero\u0027 (Puerto Sauce).",
+                                                                                                         "Tramos desde Farallón Km 60,1: Rv 076° (3,5 mn) a Wrecks sobre Banco de los Pescadores (atención: intercepta ferries rápidos Bs. As.–Colonia durante 3 mn; Viena y Evaristo L al N, Intramar V / Traverso 16 al S) → Rv 089° (4,6 mn) al Sur de Punta Negra (Faro Colonia y Aeropuerto al N; casco Tung vela al S) → Rv 087° (11,8 mn) al Sur de Riachuelo, Sur de Rocas de Las Pipas (4,4 mn) y Sur de Punta Artilleros (7,4 mn) → Rv 060° (4,8 mn) por Ensenada del Sauce a Puerto Sauce.",
+                                                                                                         "Piedras, peligros y balizas del área: Rocas de Las Pipas (1,7 mn de rocas dispersas, pasar SIEMPRE al Sur de su Cardinal Sur Q(6)W+LFl 15s), restingas rocosas de Punta Artilleros (pasar siempre al Sur de la boya roja Fl(2)R 5s a 1,4 mn), gasoducto BA–MVD (prohibido fondear), cascos Areferro 21 y Concorde, y frecuentes artes de pesca/tramayos mal señalizados.",
+                                                                                                         "Ingreso, VHF y amarre: referencias ciudad de Juan Lacaze y vieja fábrica Fanapel; entrar dejando baliza roja (escollera exterior Fl(1)R 5s) a estribor y verde (escollera interior) a babor. Confirmar arribo a Control Sauce (CWC 27, VHF 16). Muelle con 220V/agua y boyas con bote; buen abrigo del 2°/3° cuadrante pero expuesto a vientos del Oeste."
                                                                                                      ]
                                                                                       }
                                                                                   ],
@@ -5315,6 +5342,118 @@
                                                                             "pregunta":  "En la derrota hacia Montevideo, el gasoducto Buenos Aires–Montevideo (5 millas al Este del Canal Barra de Farallón) es una zona de fondeo habitual recomendada en caso de calma.",
                                                                             "correcta":  false,
                                                                             "explicacion":  "Falso. Aunque el gasoducto no limita la navegación en superficie, está estrictamente PROHIBIDO fondear sobre su traza (al igual que sobre el cable submarino Unisur en Punta del Este o los cables Bs. As.–Colonia)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-der-23",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "¿Qué característica lumínica y particularidad visual posee el Faro de Colonia del Sacramento?",
+                                                                            "opciones":  [
+                                                                                             "1 destello rojo cada 9 segundos (Fl(1)R 9s · 10,7–11 M); por ser luz roja sobre el fondo urbano puede resultar difícil de distinguir",
+                                                                                             "4 destellos blancos cada 10 segundos (8 M)",
+                                                                                             "2 destellos blancos cada 16 segundos (18,6 M)",
+                                                                                             "1 destello blanco cada 5 segundos (22,7 M)"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "El Faro de Colonia emite Fl(1)R 9s (34 m, alcance ~10,7–11 M). Al ser rojo con las luces de la ciudad detrás, suele costar distinguirlo de noche (por eso ayuda la enfilación con las luces rojas de la Antena de TV)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-der-24",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "¿Qué marca IALA-B señaliza el Bajo Garnet al inicio del Canal San Gabriel (al Sur de Isla San Gabriel) y qué piedra baliza una boya ciega de peligro aislado en la Ruta Norte?",
+                                                                            "opciones":  [
+                                                                                             "Boya Cardinal Oeste N° 2 en Bajo Garnet (4,4 m) y boya ciega de peligro aislado en Roca Beaumanoir (2,1 m)",
+                                                                                             "Boya Cardinal Norte en Bajo Garnet y boya roja luminosa en Roca Beaumanoir",
+                                                                                             "Boya de Aguas Seguras en Bajo Garnet y Cardinal Sur en Roca Beaumanoir",
+                                                                                             "Ninguna de las dos tiene balizamiento"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Bajo Garnet (4,4 m) está señalado por la Cardinal Oeste N° 2 y Roca Beaumanoir (2,1 m, peligro por babor en Ruta Norte) por una boya ciega de peligro aislado."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-der-25",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "En el derrotero CNSI → Puerto de La Plata (41,9 mn), ¿qué rumbos verdaderos unen Aguas Seguras Km 19,3 → Canal Acceso Bs. As. Km 12,0 → Recalada Canal La Plata Km 8,0 → Cuatro Bocas?",
+                                                                            "opciones":  [
+                                                                                             "Rv 127° (14,4 mn) → Rv 120° (21,6 mn) → Rv 203° (3,7 mn)",
+                                                                                             "Rv 116° → Rv 081° → Rv 054°",
+                                                                                             "Rv 127° → Rv 103° → Rv 023°",
+                                                                                             "Rv 093° → Rv 087° → Rv 060°"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Desde Aguas Seguras Km 19,3 se navega Rv 127° hasta el cruce del Acceso Bs. As. (Km 11–12), luego Rv 120° hasta el par Km 8,000 de La Plata y finalmente Rv 203° por el eje del canal hasta Cuatro Bocas."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-der-26",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "Antes de ingresar al par Km 8,000 del Canal de Acceso al Puerto de La Plata (bases blancas), ¿a qué estación se solicita autorización y qué peligro crítico existe inmediatamente fuera de los veriles?",
+                                                                            "opciones":  [
+                                                                                             "PNA Isla Monte Santiago (L5F) por VHF 16 o 71; hay dos escolleras de piedra semisumergidas con postes que velan en bajamar y solo se puede entrar a motor",
+                                                                                             "Control Colonia por VHF 11; hay rocas emergentes llamadas Rocas del Buen Viaje",
+                                                                                             "YCU por VHF 71; está permitido entrar a vela acortando por fuera del veril rojo",
+                                                                                             "No se requiere autorización y fuera de veriles hay 6 metros de profundidad"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Es obligatorio pedir autorización a PNA Isla Monte Santiago (L5F, VHF 16/71), navegar exclusivamente a motor y mantenerse siempre entre veriles desde Km 8,0 (bases blancas) por las peligrosas escolleras semisumergidas."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-der-27",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "En el derrotero CNSI → Puerto Sauce (Juan Lacaze, 54,4 mn), ¿qué rumbo verdadero lleva desde el Sur de Punta Negra (Colonia) hasta el Sur de Rocas de Las Pipas y Punta Artilleros, y por qué lado se pasan ambas marcas?",
+                                                                            "opciones":  [
+                                                                                             "Rv 087° (11,8 mn), pasando SIEMPRE al SUR de la Cardinal Sur de Rocas de Las Pipas y al SUR de la boya roja de Punta Artilleros",
+                                                                                             "Rv 060° (4,8 mn), pasando al Norte de la boya roja pegado a Punta Artilleros",
+                                                                                             "Rv 120° (21,6 mn), pasando al Oeste de Banco Chico",
+                                                                                             "Rv 023° (3,5 mn), pasando al Oeste de Rocas del Buen Viaje"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Desde Punta Negra se navega Rv 087° (4,4 mn a Pipas + 7,4 mn a Punta Artilleros = 11,8 mn), dejando siempre por babor (al Norte) la Cardinal Sur de Rocas de Las Pipas y la boya roja a 1,4 mn al Sur de Punta Artilleros."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-der-28",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "Desde la boya roja al Sur de Punta Artilleros hacia la recalada de Puerto Sauce (Juan Lacaze), ¿qué Rumbo Verdadero se toma, qué costera atiende el puerto y a qué vientos queda expuesto?",
+                                                                            "opciones":  [
+                                                                                             "Rv 060° (4,8 mn) · Control Sauce PNN (CWC 27, VHF 16) · Expuesto a vientos del sector Oeste",
+                                                                                             "Rv 090° (10,9 mn) · Control Montevideo (CWC 39) · Expuesto al Este",
+                                                                                             "Rv 203° (3,7 mn) · PNA Monte Santiago (L5F) · Expuesto al Sur",
+                                                                                             "Rv 141° (1,2 mn) · Control Punta del Este (CWC 34) · Expuesto al Norte"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Desde Punta Artilleros se corrige a Rv 060° (4,8 mn) por la Ensenada del Sauce hacia la baliza roja de la escollera exterior. Opera Control Sauce (CWC 27, VHF 16) y el puerto brinda buen abrigo del 2° y 3° cuadrante pero queda expuesto al Oeste."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-der-29",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "¿Qué faro uruguayo ubicado a 4,8 mn al SE de Punta del Este posee el mayor alcance lumínico del área (22,7 M) y cuál es su ritmo?",
+                                                                            "opciones":  [
+                                                                                             "Faro Isla de Lobos — Fl(1)W 5s (66 m · 22,7 M, con luz auxiliar roja fija)",
+                                                                                             "Faro La Panela — Fl(4)W 10s (8 M)",
+                                                                                             "Faro de Colonia — Fl(1)R 9s (11 M)",
+                                                                                             "Baliza Punta Negra — Fl(1)W 5s (7,5 M)"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "El Faro Isla de Lobos (Fl(1)W 5s · 66 m · 22,7 M + luz auxiliar roja fija) es la gran referencia oceánica nocturna en la aproximación a Punta del Este."
+                                                                        },
+                                                                        {
+                                                                            "id":  "nav-der-30",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "patron",
+                                                                            "pregunta":  "¿Qué gran banco peligroso se ubica al Sur de Isla de Flores en el Río de la Plata Exterior y qué par de bajos rocosos vuelven peligroso acortar al Norte de Isla de Flores?",
+                                                                            "opciones":  [
+                                                                                             "Banco Inglés al Sur; Bajo Sara (Cardinal Sur) y Bajo Forest King al Norte",
+                                                                                             "Banco Ortiz al Sur; Bajo La Laja y Roca Anita al Norte",
+                                                                                             "Banco de los Pescadores al Sur; Rocas de Las Pipas al Norte",
+                                                                                             "Banco Chico al Sur; Bajo del Monarca al Norte"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Al Sur de Isla de Flores se extiende el peligroso Banco Inglés, mientras que entre la isla y la costa uruguaya hay bajos rocosos (Bajo Sara, Forest King) — por eso la derrota segura pasa 0,5 a 1 mn al Sur de Isla de Flores dejándola a babor."
                                                                         }
                                                                     ]
                                                  }

@@ -7,6 +7,8 @@
   const ULTIMO_TEMA_PREFIX = "horizonte_nautico_ultimo_tema_";
   const REVIEW_DATES_PREFIX = "horizonte_nautico_review_dates_";
   const STUDY_DAYS_PREFIX = "horizonte_nautico_study_days_";
+  const PREF_AUTO_AVANCE_PRACTICA_KEY = "horizonte_nautico_pref_auto_avance_practica_v1";
+  const PREF_AUTO_AVANCE_SIMULACRO_KEY = "horizonte_nautico_pref_auto_avance_simulacro_v1";
   const REPASO_DIAS_UMBRAL = 14;
   const LETRAS_OPCIONES = ["A", "B", "C", "D"];
 
@@ -77,6 +79,9 @@
     diasEstudio: new Set(), // "YYYY-MM-DD" días con actividad de estudio
     prevScores: new Map(), // subId -> { pct, dominadas, total, fecha }
     ultimoTema: null, // { catId, subId, titulo }
+    autoAvancePractica: true,
+    autoAvanceSimulacro: false,
+    autoAvanceTimerId: null,
     entrenamiento: {
       tipo: null, // "simulacro" | "falladas"
       fase: "setup", // "setup" | "activo" | "resultado"
@@ -85,6 +90,7 @@
       preguntas: [],
       opcionesMap: new Map(),
       respuestas: new Map(),
+      dudosas: new Set(),
       indice: 0,
       inicioMs: 0,
       restanteSeg: 0,
@@ -104,6 +110,7 @@
     progresoGlobalBtn: document.getElementById("progreso-global"),
     progresoGlobalTexto: document.getElementById("progreso-global-texto"),
     progresoGlobalPct: document.getElementById("progreso-global-pct"),
+    progresoGlobalBar: document.getElementById("progreso-global-bar"),
     progresoPopover: document.getElementById("progreso-popover"),
     progresoPopoverCurso: document.getElementById("progreso-popover-curso"),
     progresoPopoverRacha: document.getElementById("progreso-popover-racha"),
@@ -113,6 +120,8 @@
     btnPopoverSimulacro: document.getElementById("btn-popover-simulacro"),
     btnPopoverReiniciarTodo: document.getElementById("btn-popover-reiniciar-todo"),
     btnDropdownReiniciarTodo: document.getElementById("btn-dropdown-reiniciar-todo"),
+    prefAutoAvancePractica: document.getElementById("pref-auto-avance-practica"),
+    prefAutoAvanceSimulacro: document.getElementById("pref-auto-avance-simulacro"),
     btnHeroContinuar: document.getElementById("btn-hero-continuar"),
     btnHeroSimulacro: document.getElementById("btn-hero-simulacro"),
     btnHeroFalladas: document.getElementById("btn-hero-falladas"),
@@ -180,6 +189,11 @@
     atajosPopover: document.getElementById("atajos-popover"),
     progresoFill: document.getElementById("progreso-fill"),
     quizCard: document.getElementById("quiz-card"),
+    quizCardBody: document.getElementById("quiz-card-body"),
+    quizFeedbackLeftSlot: document.getElementById("quiz-feedback-left-slot"),
+    quizColAnswers: document.querySelector("#quiz-card-body .quiz-col-answers"),
+    quizCardFooter: document.querySelector("#quiz-card .quiz-card-footer"),
+    btnMarcarRepaso: document.getElementById("btn-marcar-repaso"),
     quizTipoBadge: document.getElementById("quiz-tipo-badge"),
     quizNivelBadge: document.getElementById("quiz-nivel-badge"),
     quizEstadoBadge: document.getElementById("quiz-estado-badge"),
@@ -714,9 +728,14 @@
   function actualizarResumenGlobal() {
     const g = contarEstadisticasGlobales();
     const pctGlobal = g.totalCards > 0 ? Math.round((g.dominadas / g.totalCards) * 100) : 0;
-    dom.progresoGlobalTexto.textContent = `${g.dominadas} / ${g.totalCards} sabidas`;
+    if (dom.progresoGlobalTexto) {
+      dom.progresoGlobalTexto.textContent = `${g.dominadas} / ${g.totalCards} sabidas`;
+    }
     if (dom.progresoGlobalPct) {
       dom.progresoGlobalPct.textContent = `${pctGlobal}%`;
+    }
+    if (dom.progresoGlobalBar) {
+      dom.progresoGlobalBar.style.width = `${pctGlobal}%`;
     }
     dom.resumenCatalogo.textContent = `${g.categorias} áreas · ${g.subcategorias} temas · ${g.totalCards} preguntas`;
 
@@ -908,6 +927,61 @@
     }
   }
 
+  function cargarPreferenciasPractica() {
+    try {
+      const valPrac = localStorage.getItem(PREF_AUTO_AVANCE_PRACTICA_KEY);
+      state.autoAvancePractica = valPrac === null ? true : valPrac === "1";
+      const valSim = localStorage.getItem(PREF_AUTO_AVANCE_SIMULACRO_KEY);
+      state.autoAvanceSimulacro = valSim === "1";
+    } catch {
+      state.autoAvancePractica = true;
+      state.autoAvanceSimulacro = false;
+    }
+    if (dom.prefAutoAvancePractica) {
+      dom.prefAutoAvancePractica.checked = state.autoAvancePractica;
+    }
+    if (dom.prefAutoAvanceSimulacro) {
+      dom.prefAutoAvanceSimulacro.checked = state.autoAvanceSimulacro;
+    }
+  }
+
+  function guardarPreferenciasPractica() {
+    try {
+      localStorage.setItem(PREF_AUTO_AVANCE_PRACTICA_KEY, state.autoAvancePractica ? "1" : "0");
+      localStorage.setItem(PREF_AUTO_AVANCE_SIMULACRO_KEY, state.autoAvanceSimulacro ? "1" : "0");
+    } catch {
+      // Ignorar si localStorage está bloqueado
+    }
+  }
+
+  function cancelarAutoAvance() {
+    if (state.autoAvanceTimerId) {
+      window.clearTimeout(state.autoAvanceTimerId);
+      state.autoAvanceTimerId = null;
+    }
+  }
+
+  function sincronizarUiModoEstudio() {
+    const enEstudio = state.vistaActual === "estudio";
+    const enHome = state.vistaActual === "home";
+    const sub = enEstudio ? obtenerSubcategoriaActiva() : null;
+    const esMeteo15 = Boolean(sub && sub.tipoEspecial === "meteo15");
+
+    if (dom.logoInicio) {
+      dom.logoInicio.classList.toggle("is-compact-logo", !enHome);
+      dom.logoInicio.title = enHome ? "Horizonte Náutico" : "Horizonte Náutico — Volver al inicio";
+    }
+    if (dom.modoTabs) {
+      dom.modoTabs.hidden = !enEstudio || esMeteo15;
+    }
+    if (dom.exportPdfMenu) {
+      dom.exportPdfMenu.hidden = !enEstudio || esMeteo15 || state.modoActivo !== "apunte";
+    }
+    if (dom.workspace) {
+      dom.workspace.classList.toggle("is-practica-mode", enEstudio && !esMeteo15 && state.modoActivo === "practica");
+    }
+  }
+
   function cerrarMenusFlotantes() {
     if (dom.exportPdfDropdown && !dom.exportPdfDropdown.hidden) {
       dom.exportPdfDropdown.hidden = true;
@@ -920,6 +994,12 @@
     if (dom.atajosPopover && !dom.atajosPopover.hidden) {
       dom.atajosPopover.hidden = true;
       dom.btnAtajosInfo?.setAttribute("aria-expanded", "false");
+    }
+    const userDropdown = document.getElementById("user-dropdown");
+    const userMenuBtn = document.getElementById("user-menu-btn");
+    if (userDropdown && !userDropdown.hidden) {
+      userDropdown.hidden = true;
+      userMenuBtn?.setAttribute("aria-expanded", "false");
     }
     cerrarSubnav();
   }
@@ -1227,7 +1307,7 @@
     dom.subcategoriaResumen.textContent = sub.resumen || "";
 
     const esMeteo15 = sub.tipoEspecial === "meteo15";
-    if (dom.modoTabs) dom.modoTabs.hidden = esMeteo15;
+    sincronizarUiModoEstudio();
 
     if (esMeteo15) {
       window.HorizonteLab?.unmount?.();
@@ -1273,7 +1353,8 @@
     if (dom.tabLaboratorio) {
       dom.tabLaboratorio.hidden = !tieneLab;
       const labSpan = dom.tabLaboratorio.querySelector("span");
-      if (labSpan) labSpan.textContent = esDerroteros ? "Práctica de Tramos" : "Laboratorio";
+      if (labSpan) labSpan.textContent = esDerroteros ? "Tramos" : "Lab";
+      dom.tabLaboratorio.title = esDerroteros ? "Práctica de Tramos" : "Laboratorio interactivo";
     }
     if (dom.btnIrLaboratorio) {
       dom.btnIrLaboratorio.hidden = !tieneLab;
@@ -1793,6 +1874,12 @@
         dom.quizOpciones.appendChild(wrap);
       }
       if (dom.quizControles) dom.quizControles.hidden = true;
+      if (dom.quizCardFooter) dom.quizCardFooter.hidden = true;
+      if (dom.btnMarcarRepaso) dom.btnMarcarRepaso.hidden = true;
+      if (dom.quizCardBody) {
+        dom.quizCardBody.classList.add("is-text-only");
+        dom.quizCardBody.classList.remove("is-diagram-mode");
+      }
       dom.btnAnterior.hidden = true;
       dom.btnSiguiente.hidden = true;
       if (dom.btnFinalizarIntento) dom.btnFinalizarIntento.hidden = true;
@@ -1808,6 +1895,7 @@
     if (dom.quizResumen) dom.quizResumen.hidden = true;
     if (dom.quizCard) dom.quizCard.hidden = false;
     if (dom.quizControles) dom.quizControles.hidden = false;
+    if (dom.quizCardFooter) dom.quizCardFooter.hidden = false;
 
     const indice = state.indiceTarjeta.get(sub.id) || 0;
     const preguntaActual = mazo[indice];
@@ -1817,6 +1905,8 @@
     const esVoF = preguntaActual.tipo === "vof";
     const esEtiquetado = preguntaActual.tipo === "etiquetado";
     const esPatron = preguntaActual.nivel === "patron";
+    const tieneImagen = Boolean(preguntaActual.imagen && preguntaActual.imagen.src);
+    const estaMarcadaRepaso = state.falladas.has(preguntaActual.id);
 
     dom.flashcardContador.textContent = `Pregunta ${indice + 1} de ${total}`;
     dom.flashcardDominadas.textContent = `Dominadas: ${dominadasCount} / ${total}`;
@@ -1837,18 +1927,40 @@
       dom.quizNivelBadge.classList.toggle("is-patron", esPatron);
     }
 
+    if (dom.btnMarcarRepaso) {
+      dom.btnMarcarRepaso.hidden = false;
+      dom.btnMarcarRepaso.classList.toggle("is-flagged", estaMarcadaRepaso);
+      dom.btnMarcarRepaso.setAttribute("aria-pressed", String(estaMarcadaRepaso));
+      const lbl = dom.btnMarcarRepaso.querySelector(".flag-label");
+      if (lbl) lbl.textContent = estaMarcadaRepaso ? "En repaso" : "Repasar";
+      dom.btnMarcarRepaso.title = estaMarcadaRepaso
+        ? "Quitar de la lista de repaso (tecla M)"
+        : "Marcar para repasar (tecla M)";
+    }
+
     dom.quizEstadoBadge.textContent = esDominada ? "✓ Dominada" : "Pendiente";
     dom.quizEstadoBadge.classList.toggle("is-mastered", esDominada);
+
+    if (dom.quizCardBody) {
+      dom.quizCardBody.classList.toggle("is-text-only", !tieneImagen && !esEtiquetado);
+      dom.quizCardBody.classList.toggle("is-diagram-mode", esEtiquetado);
+    }
+
+    // Ubicar bloque de feedback: izquierda debajo de la pregunta si no hay imagen; derecha si hay imagen/diagrama
+    if (dom.quizFeedback) {
+      const targetParent = !tieneImagen && !esEtiquetado ? dom.quizFeedbackLeftSlot : dom.quizColAnswers;
+      if (targetParent && dom.quizFeedback.parentElement !== targetParent) {
+        targetParent.appendChild(dom.quizFeedback);
+      }
+    }
 
     // Imagen opcional (diagramas numerados, luces, boyas, anclas, RIPA, nudos)
     dom.quizMedia.classList.toggle("is-diagram", esEtiquetado);
     const esEscenaNocturna = Boolean(
-      preguntaActual.imagen &&
-        preguntaActual.imagen.src &&
-        preguntaActual.imagen.src.includes("assets/luces/")
+      tieneImagen && preguntaActual.imagen.src.includes("assets/luces/")
     );
     dom.quizMedia.classList.toggle("is-dark", esEscenaNocturna);
-    if (preguntaActual.imagen && preguntaActual.imagen.src) {
+    if (tieneImagen) {
       dom.quizImagen.src = preguntaActual.imagen.src;
       dom.quizImagen.alt = preguntaActual.imagen.alt || "Imagen de la pregunta";
       dom.quizImagen.classList.add("is-zoomable-img");
@@ -1942,7 +2054,7 @@
 
     const esPrimera = indice === 0;
     const esUltima = indice >= total - 1;
-    dom.btnAnterior.hidden = esPrimera;
+    dom.btnAnterior.hidden = false;
     dom.btnAnterior.disabled = esPrimera;
     dom.btnSiguiente.hidden = esUltima;
     dom.btnSiguiente.disabled = esUltima;
@@ -2049,16 +2161,16 @@
       </div>
 
       <div class="quiz-resumen-actions">
-        <button type="button" id="btn-resumen-volver" class="btn btn-outline">Revisar preguntas</button>
+        <button type="button" id="btn-resumen-volver" class="btn btn-outline">Revisar preguntas <kbd class="btn-kbd-hint">&larr;</kbd></button>
         ${
           erroneas > 0 && !state.soloFalladasSub
-            ? `<button type="button" id="btn-resumen-falladas" class="btn btn-outline">Repasar erróneas (${erroneas})</button>`
+            ? `<button type="button" id="btn-resumen-falladas" class="btn btn-outline">Repasar erróneas (${erroneas}) <kbd class="btn-kbd-hint">R</kbd></button>`
             : ""
         }
-        <button type="button" id="btn-resumen-reiniciar" class="btn btn-primary">Reiniciar tema</button>
+        <button type="button" id="btn-resumen-reiniciar" class="btn ${tieneSiguienteTema ? "btn-outline" : "btn-primary"}">Reiniciar tema${!tieneSiguienteTema ? ' <kbd class="btn-kbd-hint">Enter</kbd>' : ""}</button>
         ${
           tieneSiguienteTema
-            ? `<button type="button" id="btn-resumen-sig-tema" class="btn btn-outline">Siguiente tema &rarr;</button>`
+            ? `<button type="button" id="btn-resumen-sig-tema" class="btn btn-primary">Siguiente tema &rarr; <kbd class="btn-kbd-hint">Enter</kbd></button>`
             : ""
         }
       </div>
@@ -2124,26 +2236,56 @@
 
   function renderIndicadores(sub, mazo, indiceActivo) {
     dom.indicadores.innerHTML = "";
+    let activoEl = null;
     mazo.forEach((card, idx) => {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "indicador-btn";
       const resp = state.respuestasSesion.get(card.id);
-      if (idx === indiceActivo) dot.classList.add("is-current");
-      if (state.dominadas.has(card.id)) {
-        dot.classList.add("is-mastered");
-      } else if (resp && !resp.esCorrecta) {
-        dot.classList.add("is-wrong");
+      const marcadaRepaso = state.falladas.has(card.id);
+      if (idx === indiceActivo) {
+        dot.classList.add("is-current");
+        activoEl = dot;
       }
-      dot.setAttribute("aria-label", `Ir a la pregunta ${idx + 1}`);
+      if (resp && !resp.esCorrecta) {
+        dot.classList.add("is-wrong");
+      } else if (marcadaRepaso) {
+        dot.classList.add("is-flagged");
+      } else if (state.dominadas.has(card.id)) {
+        dot.classList.add("is-mastered");
+      }
+      dot.setAttribute("aria-label", `Ir a la pregunta ${idx + 1}${marcadaRepaso ? " (marcada para repasar)" : ""}`);
       dot.textContent = String(idx + 1);
       dot.addEventListener("click", () => {
+        cancelarAutoAvance();
         state.resumenSubcategoria.delete(sub.id);
         state.indiceTarjeta.set(sub.id, idx);
         renderPractica(sub);
       });
       dom.indicadores.appendChild(dot);
     });
+    if (activoEl && typeof activoEl.scrollIntoView === "function") {
+      activoEl.scrollIntoView({ inline: "nearest", block: "nearest" });
+    }
+  }
+
+  function alternarMarcarRepasoPractica() {
+    const sub = obtenerSubcategoriaActiva();
+    if (!sub) return;
+    const mazo = state.mazos.get(sub.id) || [];
+    const indice = state.indiceTarjeta.get(sub.id) || 0;
+    const pregunta = mazo[indice];
+    if (!pregunta) return;
+
+    cancelarAutoAvance();
+    if (state.falladas.has(pregunta.id)) {
+      state.falladas.delete(pregunta.id);
+    } else {
+      state.falladas.add(pregunta.id);
+    }
+    guardarFalladas();
+    renderPractica(sub);
+    actualizarResumenGlobal();
   }
 
   function responderPregunta(indiceOpcion) {
@@ -2160,6 +2302,7 @@
     const elegida = opciones[indiceOpcion];
     if (!elegida) return;
 
+    cancelarAutoAvance();
     const esCorrecta = Boolean(elegida.esCorrecta);
     state.respuestasSesion.set(pregunta.id, { elegidaIdx: indiceOpcion, esCorrecta });
 
@@ -2189,6 +2332,27 @@
     renderBarraSubcategorias(cat, sub);
     renderTarjetasCategorias();
     actualizarResumenGlobal();
+
+    // Avance automático rápido al acertar (configurable desde el perfil)
+    if (esCorrecta && state.autoAvancePractica) {
+      const subIdSnap = sub.id;
+      const idxSnap = indice;
+      state.autoAvanceTimerId = window.setTimeout(() => {
+        state.autoAvanceTimerId = null;
+        if (state.vistaActual !== "estudio" || state.modoActivo !== "practica") return;
+        const subAct = obtenerSubcategoriaActiva();
+        if (!subAct || subAct.id !== subIdSnap) return;
+        const mazoAct = state.mazos.get(subAct.id) || [];
+        if ((state.indiceTarjeta.get(subAct.id) || 0) !== idxSnap) return;
+
+        if (idxSnap < mazoAct.length - 1) {
+          cambiarTarjeta(1);
+        } else if (calcularResultadosMazo(mazoAct).sinResponder === 0) {
+          state.resumenSubcategoria.add(subAct.id);
+          renderPractica(subAct);
+        }
+      }, 180);
+    }
   }
 
   function sincronizarHashEstudio(usarReplace = true) {
@@ -2250,6 +2414,8 @@
     if (esPractica && sub) {
       renderPractica(sub);
     }
+    cancelarAutoAvance();
+    sincronizarUiModoEstudio();
     if (actualizarHash && state.vistaActual === "estudio") {
       sincronizarHashEstudio(true);
     }
@@ -2264,6 +2430,7 @@
 
   function mostrarHome(actualizarHash = true) {
     detenerTimerSimulacro();
+    cancelarAutoAvance();
     window.HorizonteLab?.unmount?.();
     cerrarMenusFlotantes();
     state.vistaActual = "home";
@@ -2281,6 +2448,7 @@
     if (dom.subnavBarWrapper) {
       dom.subnavBarWrapper.hidden = true;
     }
+    sincronizarUiModoEstudio();
 
     renderTarjetasCategorias();
     actualizarResumenGlobal();
@@ -2386,6 +2554,7 @@
 
   async function mostrarPlanificador(actualizarHash = true) {
     detenerTimerSimulacro();
+    cancelarAutoAvance();
     cerrarMenusFlotantes();
     state.vistaActual = "planificador";
     dom.vistaHome.hidden = true;
@@ -2402,6 +2571,7 @@
     if (dom.subnavBarWrapper) {
       dom.subnavBarWrapper.hidden = true;
     }
+    sincronizarUiModoEstudio();
 
     renderNavegacion();
 
@@ -2553,6 +2723,7 @@
   }
 
   function cambiarTarjeta(delta) {
+    cancelarAutoAvance();
     const sub = obtenerSubcategoriaActiva();
     if (!sub) return;
     const mazo = state.mazos.get(sub.id) || [];
@@ -2809,12 +2980,14 @@
 
   function abrirEntrenamiento(tipo, actualizarHash = true) {
     detenerTimerSimulacro();
+    cancelarAutoAvance();
     window.HorizonteLab?.unmount?.();
     cerrarMenusFlotantes();
     state.vistaActual = "entrenamiento";
     state.entrenamiento.tipo = tipo;
     state.entrenamiento.opcionesMap.clear();
     state.entrenamiento.respuestas.clear();
+    state.entrenamiento.dudosas.clear();
     state.entrenamiento.indice = 0;
 
     dom.vistaHome.hidden = true;
@@ -2823,6 +2996,7 @@
     if (dom.entrenamientoPanel) dom.entrenamientoPanel.hidden = false;
     if (dom.navCategoriasWrapper) dom.navCategoriasWrapper.hidden = false;
     if (dom.subnavBarWrapper) dom.subnavBarWrapper.hidden = true;
+    sincronizarUiModoEstudio();
 
     renderNavegacion();
 
@@ -2858,10 +3032,12 @@
   function iniciarSimulacro() {
     const e = state.entrenamiento;
     detenerTimerSimulacro();
+    cancelarAutoAvance();
     const lista = seleccionarPreguntasBalanceadas(e.cantidad);
     e.preguntas = lista;
     e.opcionesMap.clear();
     e.respuestas.clear();
+    e.dudosas.clear();
     lista.forEach((it) => {
       e.opcionesMap.set(it.card.id, prepararOpcionesSimulacro(it.card));
     });
@@ -2886,6 +3062,33 @@
     renderEntrenamiento();
   }
 
+  function alternarMarcarEntrenamiento() {
+    const e = state.entrenamiento;
+    if (state.vistaActual !== "entrenamiento" || e.fase !== "activo") return;
+    const item = e.preguntas[e.indice];
+    if (!item) return;
+
+    cancelarAutoAvance();
+    if (e.tipo === "simulacro") {
+      if (e.dudosas.has(item.card.id)) {
+        e.dudosas.delete(item.card.id);
+      } else {
+        e.dudosas.add(item.card.id);
+      }
+      renderEntrenamiento();
+      return;
+    }
+
+    if (state.falladas.has(item.card.id)) {
+      state.falladas.delete(item.card.id);
+    } else {
+      state.falladas.add(item.card.id);
+    }
+    guardarFalladas();
+    actualizarResumenGlobal();
+    renderEntrenamiento();
+  }
+
   function responderEntrenamiento(opcionIdx) {
     const e = state.entrenamiento;
     const item = e.preguntas[e.indice];
@@ -2893,6 +3096,8 @@
     const ops = e.opcionesMap.get(item.card.id) || [];
     const elegida = ops[opcionIdx];
     if (!elegida) return;
+
+    cancelarAutoAvance();
 
     if (e.tipo === "falladas" || e.tipo === "repaso") {
       if (e.respuestas.has(item.card.id)) return;
@@ -2920,12 +3125,40 @@
       }
       actualizarResumenGlobal();
       renderEntrenamiento();
+
+      if (esCorrecta && state.autoAvancePractica) {
+        const idxSnap = e.indice;
+        const tipoSnap = e.tipo;
+        state.autoAvanceTimerId = window.setTimeout(() => {
+          state.autoAvanceTimerId = null;
+          if (state.vistaActual !== "entrenamiento" || e.fase !== "activo" || e.tipo !== tipoSnap) return;
+          if (e.indice !== idxSnap) return;
+          if (e.indice < e.preguntas.length - 1) {
+            e.indice += 1;
+            renderEntrenamiento();
+          } else if (e.respuestas.size === e.preguntas.length) {
+            e.fase = "resultado";
+            renderEntrenamiento();
+          }
+        }, 180);
+      }
       return;
     }
 
     // Modo Simulacro: guarda selección sin revelar respuesta hasta entregar
     e.respuestas.set(item.card.id, { opcionIdx, esCorrecta: Boolean(elegida.esCorrecta) });
     renderEntrenamiento();
+
+    if (state.autoAvanceSimulacro && e.indice < e.preguntas.length - 1) {
+      const idxSnap = e.indice;
+      state.autoAvanceTimerId = window.setTimeout(() => {
+        state.autoAvanceTimerId = null;
+        if (state.vistaActual !== "entrenamiento" || e.fase !== "activo" || e.tipo !== "simulacro") return;
+        if (e.indice !== idxSnap) return;
+        e.indice += 1;
+        renderEntrenamiento();
+      }, 160);
+    }
   }
 
   function entregarSimulacro() {
@@ -3029,8 +3262,8 @@
             ${sinResp > 0 ? `<div class="quiz-resumen-stat is-pending"><span class="quiz-resumen-stat-num">${sinResp}</span><span class="quiz-resumen-stat-lbl">Sin responder</span></div>` : `<div class="quiz-resumen-stat"><span class="quiz-resumen-stat-num">${total}</span><span class="quiz-resumen-stat-lbl">Total</span></div>`}
           </div>
           <div class="quiz-resumen-actions">
-            <button type="button" id="ent-res-volver" class="btn btn-outline">Revisar preguntas</button>
-            <button type="button" id="ent-res-inicio" class="btn btn-primary">Volver al inicio</button>
+            <button type="button" id="ent-res-volver" class="btn btn-outline">Revisar preguntas <kbd class="btn-kbd-hint">R</kbd></button>
+            <button type="button" id="ent-res-inicio" class="btn btn-primary">Volver al inicio <kbd class="btn-kbd-hint">Enter</kbd></button>
           </div>
         `;
         dom.entrenamientoBody.querySelector("#ent-res-volver")?.addEventListener("click", () => {
@@ -3045,11 +3278,20 @@
       const ops = e.opcionesMap.get(item.card.id) || [];
       const resp = e.respuestas.get(item.card.id) || null;
       const esVoF = item.card.tipo === "vof";
+      const tieneImagen = Boolean(item.card.imagen?.src);
+      const estaMarcadaRepaso = state.falladas.has(item.card.id);
       const resueltas = Array.from(e.respuestas.values()).filter((r) => r.esCorrecta).length;
       const etiquetaContador = esRepaso ? "Repaso" : "Fallada";
       const etiquetaOk = esRepaso ? "Reforzadas hoy" : "Corregidas ahora";
       const diasInfo = esRepaso && Number.isFinite(item.dias)
         ? (item.dias >= REPASO_DIAS_UMBRAL ? ` · Hace ${item.dias} d` : item.dias > 0 ? ` · Hace ${item.dias} d` : " · Reciente")
+        : "";
+      const pctBar = e.preguntas.length > 0 ? Math.round((e.respuestas.size / e.preguntas.length) * 100) : 0;
+      const feedbackHtml = resp
+        ? `<div class="quiz-feedback ${resp.esCorrecta ? "is-correct" : "is-wrong"}">
+             <p class="quiz-feedback-titulo">${resp.esCorrecta ? (esRepaso ? "✓ ¡Bien! Memoria reforzada por 14 días más" : "✓ ¡Excelente! Salió de tu lista de falladas") : "✕ Incorrecta — quedó guardada en Falladas para repasar"}</p>
+             <p class="quiz-feedback-texto">${escHtml(item.card.explicacion || "")}</p>
+           </div>`
         : "";
 
       dom.entrenamientoBody.innerHTML = `
@@ -3060,73 +3302,112 @@
           </div>
           <span class="metrica-pill">${escHtml(item.cat.titulo)} · ${escHtml(item.sub.titulo)}</span>
         </div>
+        <div class="progreso-track" aria-hidden="true"><div class="progreso-fill" style="width:${pctBar}%"></div></div>
         <article class="quiz-card">
           <div class="quiz-card-meta">
-            <span class="quiz-tipo-badge ${esVoF ? "is-vof" : ""}">${esVoF ? "Verdadero / Falso" : "Multiple Choice"}</span>
-            <span class="quiz-estado-badge ${resp?.esCorrecta ? "is-mastered" : ""}">${resp ? (resp.esCorrecta ? (esRepaso ? "✓ Reforzada (+14 d)" : "✓ Corregida") : (esRepaso ? "✕ Pasó a falladas" : "✕ Sigue en falladas")) : "Pendiente"}</span>
+            <div class="quiz-badges-left">
+              <span class="quiz-tipo-badge ${esVoF ? "is-vof" : ""}">${esVoF ? "Verdadero / Falso" : "Multiple Choice"}</span>
+              <span class="quiz-nivel-badge">${escHtml(item.cat.titulo)}</span>
+            </div>
+            <div class="quiz-meta-right">
+              <button type="button" id="ent-btn-flag" class="btn-quiz-flag ${estaMarcadaRepaso ? "is-flagged" : ""}" aria-pressed="${String(estaMarcadaRepaso)}" title="Marcar para repasar (tecla M)">
+                <span class="flag-icon" aria-hidden="true">&#9873;</span>
+                <span class="flag-label">${estaMarcadaRepaso ? "En repaso" : "Repasar"}</span>
+                <kbd class="flag-kbd">M</kbd>
+              </button>
+              <span class="quiz-estado-badge ${resp?.esCorrecta ? "is-mastered" : ""}">${resp ? (resp.esCorrecta ? (esRepaso ? "✓ Reforzada (+14 d)" : "✓ Corregida") : (esRepaso ? "✕ Pasó a falladas" : "✕ Sigue en falladas")) : "Pendiente"}</span>
+            </div>
           </div>
-          ${
-            item.card.imagen?.src
-              ? `<figure class="quiz-media ${item.card.imagen.src.includes("assets/luces/") ? "is-dark" : ""}"><img class="quiz-imagen is-zoomable-img" title="Tocá para ampliar" src="${escHtml(item.card.imagen.src)}" alt="${escHtml(item.card.imagen.alt || "")}"></figure>`
-              : ""
-          }
-          <p class="quiz-pregunta">${escHtml(item.card.pregunta)}</p>
-          <div class="quiz-opciones ${esVoF ? "is-vof" : ""}">
-            ${ops
-              .map((op, idx) => {
-                let cls = "quiz-opcion-btn";
-                if (resp) {
-                  if (op.esCorrecta) cls += " is-correct";
-                  else if (idx === resp.opcionIdx) cls += " is-wrong";
-                  else cls += " is-dimmed";
+          <div class="quiz-card-body ${tieneImagen ? "" : "is-text-only"}">
+            <div class="quiz-col-prompt">
+              <p class="quiz-pregunta">${escHtml(item.card.pregunta)}</p>
+              ${
+                tieneImagen
+                  ? `<figure class="quiz-media ${item.card.imagen.src.includes("assets/luces/") ? "is-dark" : ""}"><img class="quiz-imagen is-zoomable-img" title="Tocá para ampliar" src="${escHtml(item.card.imagen.src)}" alt="${escHtml(item.card.imagen.alt || "")}">${item.card.imagen.caption ? `<figcaption class="quiz-imagen-caption">${escHtml(item.card.imagen.caption)}</figcaption>` : ""}</figure>`
+                  : `<div class="quiz-feedback-slot">${feedbackHtml}</div>`
+              }
+            </div>
+            <div class="quiz-col-answers">
+              <div class="quiz-opciones ${esVoF ? "is-vof" : ""}">
+                ${ops
+                  .map((op, idx) => {
+                    let cls = "quiz-opcion-btn";
+                    if (resp) {
+                      if (op.esCorrecta) cls += " is-correct";
+                      else if (idx === resp.opcionIdx) cls += " is-wrong";
+                      else cls += " is-dimmed";
+                    }
+                    return `<button type="button" class="${cls}" data-ent-op="${idx}" ${resp ? "disabled" : ""}>
+                      <span class="quiz-opcion-key">${escHtml(op.clave)}</span>
+                      <span class="quiz-opcion-text">${escHtml(op.texto)}</span>
+                      <span class="quiz-opcion-shortcut" aria-hidden="true">${esVoF ? escHtml(op.clave) : idx + 1}</span>
+                    </button>`;
+                  })
+                  .join("")}
+              </div>
+              ${tieneImagen ? feedbackHtml : ""}
+            </div>
+          </div>
+          <div class="quiz-card-footer">
+            <div class="quiz-controles">
+              <button type="button" id="ent-prev" class="btn btn-outline" ${e.indice === 0 ? "disabled" : ""}>&larr; Anterior</button>
+              <div class="indicadores">
+                ${e.preguntas
+                  .map((it, idx) => {
+                    const r = e.respuestas.get(it.card.id);
+                    const flg = state.falladas.has(it.card.id);
+                    let cls = `indicador-btn${idx === e.indice ? " is-current" : ""}`;
+                    if (r && !r.esCorrecta) cls += " is-wrong";
+                    else if (flg) cls += " is-flagged";
+                    else if (r && r.esCorrecta) cls += " is-mastered";
+                    return `<button type="button" class="${cls}" data-ent-jump="${idx}">${idx + 1}</button>`;
+                  })
+                  .join("")}
+              </div>
+              <div class="quiz-controles-next">
+                ${
+                  e.indice < e.preguntas.length - 1
+                    ? `<button type="button" id="ent-next" class="btn btn-primary">Siguiente &rarr;</button>`
+                    : `<button type="button" id="ent-finish" class="btn btn-primary btn-finalizar">Finalizar intento &#10003;</button>`
                 }
-                return `<button type="button" class="${cls}" data-ent-op="${idx}" ${resp ? "disabled" : ""}>
-                  <span class="quiz-opcion-key">${escHtml(op.clave)}</span>
-                  <span class="quiz-opcion-text">${escHtml(op.texto)}</span>
-                  <span class="quiz-opcion-shortcut" aria-hidden="true">${esVoF ? escHtml(op.clave) : idx + 1}</span>
-                </button>`;
-              })
-              .join("")}
+              </div>
+            </div>
           </div>
-          ${
-            resp
-              ? `<div class="quiz-feedback ${resp.esCorrecta ? "is-correct" : "is-wrong"}">
-                   <p class="quiz-feedback-titulo">${resp.esCorrecta ? (esRepaso ? "✓ ¡Bien! Memoria reforzada por 14 días más" : "✓ ¡Excelente! Salió de tu lista de falladas") : "✕ Incorrecta — quedó guardada en Falladas para repasar"}</p>
-                   <p class="quiz-feedback-texto">${escHtml(item.card.explicacion || "")}</p>
-                 </div>`
-              : ""
-          }
         </article>
-        <div class="quiz-controles">
-          ${e.indice > 0 ? `<button type="button" id="ent-prev" class="btn btn-outline">&larr; Anterior</button>` : ""}
-          ${
-            e.indice < e.preguntas.length - 1
-              ? `<button type="button" id="ent-next" class="btn btn-primary">Siguiente &rarr;</button>`
-              : `<button type="button" id="ent-finish" class="btn btn-primary btn-finalizar">Finalizar intento &#10003;</button>`
-          }
-        </div>
-        <p class="atajos-ayuda">Atajos: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> responder &middot; <kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar</p>
+        <p class="atajos-ayuda">Atajos: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> responder &middot; <kbd>Espacio</kbd>/<kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar &middot; <kbd>M</kbd> repasar</p>
       `;
 
+      dom.entrenamientoBody.querySelector("#ent-btn-flag")?.addEventListener("click", alternarMarcarEntrenamiento);
       dom.entrenamientoBody.querySelectorAll("[data-ent-op]").forEach((btn) => {
         btn.addEventListener("click", () => responderEntrenamiento(Number(btn.dataset.entOp)));
       });
       dom.entrenamientoBody.querySelector("#ent-prev")?.addEventListener("click", () => {
         if (e.indice > 0) {
+          cancelarAutoAvance();
           e.indice -= 1;
           renderEntrenamiento();
         }
       });
       dom.entrenamientoBody.querySelector("#ent-next")?.addEventListener("click", () => {
         if (e.indice < e.preguntas.length - 1) {
+          cancelarAutoAvance();
           e.indice += 1;
           renderEntrenamiento();
         }
       });
       dom.entrenamientoBody.querySelector("#ent-finish")?.addEventListener("click", () => {
+        cancelarAutoAvance();
         e.fase = "resultado";
         renderEntrenamiento();
       });
+      dom.entrenamientoBody.querySelectorAll("[data-ent-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cancelarAutoAvance();
+          e.indice = Number(btn.dataset.entJump);
+          renderEntrenamiento();
+        });
+      });
+      dom.entrenamientoBody.querySelector(".indicador-btn.is-current")?.scrollIntoView({ inline: "nearest", block: "nearest" });
       return;
     }
 
@@ -3198,6 +3479,9 @@
       const ops = e.opcionesMap.get(item.card.id) || [];
       const resp = e.respuestas.get(item.card.id) || null;
       const esVoF = item.card.tipo === "vof";
+      const tieneImagen = Boolean(item.card.imagen?.src);
+      const esDudosa = e.dudosas.has(item.card.id);
+      const cantDudosas = e.dudosas.size;
       const respondidasCount = e.respuestas.size;
       const pctBar = Math.round((respondidasCount / e.preguntas.length) * 100);
 
@@ -3206,6 +3490,7 @@
           <div class="practica-metricas">
             <span class="metrica-pill">Pregunta ${e.indice + 1} de ${e.preguntas.length}</span>
             <span class="metrica-pill metrica-exito">Respondidas: ${respondidasCount} / ${e.preguntas.length}</span>
+            ${cantDudosas > 0 ? `<button type="button" id="btn-sim-next-dudosa" class="btn-quiz-flag is-flagged" title="Ir a la siguiente pregunta dudosa">&#9873; ${cantDudosas} dudosa${cantDudosas === 1 ? "" : "s"}</button>` : ""}
             ${e.minutos > 0 ? `<span id="sim-timer-display" class="sim-timer ${e.restanteSeg <= 180 ? "is-urgent" : ""}">⏱ ${formatoTimerSeg(e.restanteSeg)}</span>` : ""}
           </div>
           <button type="button" id="btn-sim-entregar" class="btn btn-primary">Entregar examen (${respondidasCount}/${e.preguntas.length})</button>
@@ -3217,52 +3502,87 @@
               <span class="quiz-tipo-badge ${esVoF ? "is-vof" : ""}">${esVoF ? "Verdadero / Falso" : "Multiple Choice"}</span>
               <span class="quiz-nivel-badge">${escHtml(item.cat.titulo)}</span>
             </div>
-            <span class="quiz-estado-badge">${resp ? "Marcada" : "Sin responder"}</span>
+            <div class="quiz-meta-right">
+              <button type="button" id="ent-btn-flag" class="btn-quiz-flag ${esDudosa ? "is-flagged" : ""}" aria-pressed="${String(esDudosa)}" title="Marcar como dudosa para revisar antes de entregar (tecla M)">
+                <span class="flag-icon" aria-hidden="true">&#9873;</span>
+                <span class="flag-label">${esDudosa ? "Dudosa" : "Marcar dudosa"}</span>
+                <kbd class="flag-kbd">M</kbd>
+              </button>
+              <span class="quiz-estado-badge ${resp ? "is-mastered" : ""}">${resp ? "Marcada" : "Sin responder"}</span>
+            </div>
           </div>
-          ${
-            item.card.imagen?.src
-              ? `<figure class="quiz-media ${item.card.imagen.src.includes("assets/luces/") ? "is-dark" : ""}"><img class="quiz-imagen is-zoomable-img" title="Tocá para ampliar" src="${escHtml(item.card.imagen.src)}" alt="${escHtml(item.card.imagen.alt || "")}"></figure>`
-              : ""
-          }
-          <p class="quiz-pregunta">${escHtml(item.card.pregunta)}</p>
-          <div class="quiz-opciones ${esVoF ? "is-vof" : ""}">
-            ${ops
-              .map((op, idx) => {
-                const picked = resp && resp.opcionIdx === idx;
-                return `<button type="button" class="quiz-opcion-btn sim-opcion-btn ${picked ? "is-picked" : ""}" data-ent-op="${idx}">
-                  <span class="quiz-opcion-key">${escHtml(op.clave)}</span>
-                  <span class="quiz-opcion-text">${escHtml(op.texto)}</span>
-                  <span class="quiz-opcion-shortcut" aria-hidden="true">${esVoF ? escHtml(op.clave) : idx + 1}</span>
-                </button>`;
-              })
-              .join("")}
+          <div class="quiz-card-body ${tieneImagen ? "" : "is-text-only"}">
+            <div class="quiz-col-prompt">
+              <p class="quiz-pregunta">${escHtml(item.card.pregunta)}</p>
+              ${
+                tieneImagen
+                  ? `<figure class="quiz-media ${item.card.imagen.src.includes("assets/luces/") ? "is-dark" : ""}"><img class="quiz-imagen is-zoomable-img" title="Tocá para ampliar" src="${escHtml(item.card.imagen.src)}" alt="${escHtml(item.card.imagen.alt || "")}">${item.card.imagen.caption ? `<figcaption class="quiz-imagen-caption">${escHtml(item.card.imagen.caption)}</figcaption>` : ""}</figure>`
+                  : ""
+              }
+            </div>
+            <div class="quiz-col-answers">
+              <div class="quiz-opciones ${esVoF ? "is-vof" : ""}">
+                ${ops
+                  .map((op, idx) => {
+                    const picked = resp && resp.opcionIdx === idx;
+                    return `<button type="button" class="quiz-opcion-btn sim-opcion-btn ${picked ? "is-picked" : ""}" data-ent-op="${idx}">
+                      <span class="quiz-opcion-key">${escHtml(op.clave)}</span>
+                      <span class="quiz-opcion-text">${escHtml(op.texto)}</span>
+                      <span class="quiz-opcion-shortcut" aria-hidden="true">${esVoF ? escHtml(op.clave) : idx + 1}</span>
+                    </button>`;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          </div>
+          <div class="quiz-card-footer">
+            <div class="quiz-controles">
+              <button type="button" id="ent-prev" class="btn btn-outline" ${e.indice === 0 ? "disabled" : ""}>&larr; Anterior</button>
+              <div class="indicadores">
+                ${e.preguntas
+                  .map((it, idx) => {
+                    const esFlag = e.dudosas.has(it.card.id);
+                    let cls = `indicador-btn${idx === e.indice ? " is-current" : ""}`;
+                    if (esFlag) cls += " is-flagged";
+                    else if (e.respuestas.has(it.card.id)) cls += " is-mastered";
+                    return `<button type="button" class="${cls}" data-sim-jump="${idx}" title="${esFlag ? "Dudosa" : ""}">${idx + 1}</button>`;
+                  })
+                  .join("")}
+              </div>
+              <div class="quiz-controles-next">
+                <button type="button" id="ent-next" class="btn btn-primary ${e.indice === e.preguntas.length - 1 ? "btn-finalizar" : ""}">${e.indice === e.preguntas.length - 1 ? "Finalizar intento &#10003;" : "Siguiente &rarr;"}</button>
+              </div>
+            </div>
           </div>
         </article>
-        <div class="quiz-controles">
-          ${e.indice > 0 ? `<button type="button" id="ent-prev" class="btn btn-outline">&larr; Anterior</button>` : ""}
-          <button type="button" id="ent-next" class="btn btn-primary ${e.indice === e.preguntas.length - 1 ? "btn-finalizar" : ""}">${e.indice === e.preguntas.length - 1 ? "Finalizar intento &#10003;" : "Siguiente &rarr;"}</button>
-        </div>
-        <div class="indicadores">
-          ${e.preguntas
-            .map((it, idx) => {
-              const cls = `indicador-btn${idx === e.indice ? " is-current" : ""}${e.respuestas.has(it.card.id) ? " is-mastered" : ""}`;
-              return `<button type="button" class="${cls}" data-sim-jump="${idx}">${idx + 1}</button>`;
-            })
-            .join("")}
-        </div>
-        <p class="atajos-ayuda">Atajos: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> marcar &middot; <kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar</p>
+        <p class="atajos-ayuda">Atajos: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>V</kbd>/<kbd>F</kbd> marcar &middot; <kbd>Espacio</kbd>/<kbd>Enter</kbd> siguiente &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navegar &middot; <kbd>M</kbd> dudosa</p>
       `;
 
+      dom.entrenamientoBody.querySelector("#ent-btn-flag")?.addEventListener("click", alternarMarcarEntrenamiento);
+      dom.entrenamientoBody.querySelector("#btn-sim-next-dudosa")?.addEventListener("click", () => {
+        cancelarAutoAvance();
+        const totalP = e.preguntas.length;
+        for (let step = 1; step <= totalP; step += 1) {
+          const cand = (e.indice + step) % totalP;
+          if (e.dudosas.has(e.preguntas[cand].card.id)) {
+            e.indice = cand;
+            renderEntrenamiento();
+            break;
+          }
+        }
+      });
       dom.entrenamientoBody.querySelectorAll("[data-ent-op]").forEach((btn) => {
         btn.addEventListener("click", () => responderEntrenamiento(Number(btn.dataset.entOp)));
       });
       dom.entrenamientoBody.querySelector("#ent-prev")?.addEventListener("click", () => {
         if (e.indice > 0) {
+          cancelarAutoAvance();
           e.indice -= 1;
           renderEntrenamiento();
         }
       });
       dom.entrenamientoBody.querySelector("#ent-next")?.addEventListener("click", () => {
+        cancelarAutoAvance();
         if (e.indice < e.preguntas.length - 1) {
           e.indice += 1;
           renderEntrenamiento();
@@ -3275,6 +3595,7 @@
         }
       });
       dom.entrenamientoBody.querySelector("#btn-sim-entregar")?.addEventListener("click", () => {
+        cancelarAutoAvance();
         const sinResp = e.preguntas.length - e.respuestas.size;
         const ok =
           sinResp === 0 ||
@@ -3283,10 +3604,12 @@
       });
       dom.entrenamientoBody.querySelectorAll("[data-sim-jump]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          cancelarAutoAvance();
           e.indice = Number(btn.dataset.simJump);
           renderEntrenamiento();
         });
       });
+      dom.entrenamientoBody.querySelector(".indicador-btn.is-current")?.scrollIntoView({ inline: "nearest", block: "nearest" });
       return;
     }
 
@@ -3355,8 +3678,8 @@
       </div>
 
       <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.3rem;">
-        <button type="button" id="btn-sim-nuevo" class="btn btn-primary">Nuevo Simulacro</button>
-        ${errores.length ? `<button type="button" id="btn-sim-repasar-err" class="btn btn-outline">Repasar mis falladas (${obtenerFalladasFiltradasGlobal().length})</button>` : ""}
+        <button type="button" id="btn-sim-nuevo" class="btn btn-primary">Nuevo Simulacro <kbd class="btn-kbd-hint">Enter</kbd></button>
+        ${errores.length ? `<button type="button" id="btn-sim-repasar-err" class="btn btn-outline">Repasar mis falladas (${obtenerFalladasFiltradasGlobal().length}) <kbd class="btn-kbd-hint">R</kbd></button>` : ""}
         <button type="button" id="btn-sim-home" class="btn btn-ghost">Volver al inicio</button>
       </div>
 
@@ -3457,7 +3780,11 @@
 
   function abrirBuscadorGlobal() {
     if (!dom.searchModal || !dom.searchInput) return;
-    if (window.HorizonteAuth && (!window.HorizonteAuth.isAuthenticated() || window.HorizonteAuth.isModalOpen())) {
+    if (
+      window.HorizonteAuth &&
+      ((!window.HorizonteAuth.isAuthenticated() && !esModoInvitado()) ||
+        window.HorizonteAuth.isModalOpen())
+    ) {
       return;
     }
     cerrarMenusFlotantes();
@@ -3814,7 +4141,7 @@
     });
 
     window.addEventListener("hashchange", () => {
-      if (window.HorizonteAuth && !window.HorizonteAuth.isAuthenticated()) return;
+      if (window.HorizonteAuth && !window.HorizonteAuth.isAuthenticated() && !esModoInvitado()) return;
       aplicarRutaDesdeHash();
     });
 
@@ -3838,9 +4165,19 @@
     dom.btnAnterior.addEventListener("click", () => cambiarTarjeta(-1));
     dom.btnSiguiente.addEventListener("click", () => cambiarTarjeta(1));
     dom.btnFinalizarIntento?.addEventListener("click", finalizarIntentoPractica);
+    dom.btnMarcarRepaso?.addEventListener("click", alternarMarcarRepasoPractica);
     dom.btnMezclar.addEventListener("click", mezclarMazoActivo);
     dom.btnReiniciar.addEventListener("click", reiniciarSubcategoriaActiva);
     dom.btnSoloFalladas?.addEventListener("click", alternarSoloFalladasSub);
+
+    dom.prefAutoAvancePractica?.addEventListener("change", () => {
+      state.autoAvancePractica = Boolean(dom.prefAutoAvancePractica.checked);
+      guardarPreferenciasPractica();
+    });
+    dom.prefAutoAvanceSimulacro?.addEventListener("change", () => {
+      state.autoAvanceSimulacro = Boolean(dom.prefAutoAvanceSimulacro.checked);
+      guardarPreferenciasPractica();
+    });
 
     if (dom.btnComprobarEtiquetado) {
       dom.btnComprobarEtiquetado.addEventListener("click", comprobarEtiquetado);
@@ -3996,12 +4333,41 @@
       }
 
       // Atajos en Simulacro / Repaso global de falladas
-      if (state.vistaActual === "entrenamiento" && state.entrenamiento.fase === "activo") {
+      if (state.vistaActual === "entrenamiento") {
         const e = state.entrenamiento;
+        const tecla = event.key.toLowerCase();
+        const esEspacio = event.key === " " || event.code === "Space";
+
+        if (e.fase === "resultado") {
+          if (event.key === "Enter" || esEspacio) {
+            event.preventDefault();
+            const btnPrimary =
+              dom.entrenamientoBody?.querySelector("#btn-sim-nuevo") ||
+              dom.entrenamientoBody?.querySelector("#ent-res-inicio");
+            if (btnPrimary) btnPrimary.click();
+            else mostrarHome(true);
+            return;
+          }
+          if (tecla === "r") {
+            const btnRep =
+              dom.entrenamientoBody?.querySelector("#btn-sim-repasar-err") ||
+              dom.entrenamientoBody?.querySelector("#ent-res-volver");
+            if (btnRep) {
+              event.preventDefault();
+              btnRep.click();
+            }
+            return;
+          }
+          return;
+        }
+
+        if (e.fase !== "activo") return;
         const item = e.preguntas[e.indice];
         if (!item) return;
+
         if (event.key === "ArrowRight") {
           event.preventDefault();
+          cancelarAutoAvance();
           if (e.indice < e.preguntas.length - 1) {
             e.indice += 1;
             renderEntrenamiento();
@@ -4010,30 +4376,39 @@
         }
         if (event.key === "ArrowLeft") {
           event.preventDefault();
+          cancelarAutoAvance();
           if (e.indice > 0) {
             e.indice -= 1;
             renderEntrenamiento();
           }
           return;
         }
-        if (event.key === "Enter" && e.respuestas.has(item.card.id)) {
+        if (tecla === "m" && !event.ctrlKey && !event.metaKey && !event.altKey) {
           event.preventDefault();
-          if (e.indice < e.preguntas.length - 1) {
-            e.indice += 1;
-            renderEntrenamiento();
-          } else if (e.tipo === "simulacro") {
-            const sinResp = e.preguntas.length - e.respuestas.size;
-            const ok =
-              sinResp === 0 ||
-              window.confirm(`Te quedan ${sinResp} preguntas sin responder. ¿Querés entregar el examen igual?`);
-            if (ok) entregarSimulacro();
-          } else {
-            e.fase = "resultado";
-            renderEntrenamiento();
+          alternarMarcarEntrenamiento();
+          return;
+        }
+        if (esEspacio || event.key === "Enter") {
+          if (esEspacio) event.preventDefault();
+          if (e.respuestas.has(item.card.id)) {
+            event.preventDefault();
+            cancelarAutoAvance();
+            if (e.indice < e.preguntas.length - 1) {
+              e.indice += 1;
+              renderEntrenamiento();
+            } else if (e.tipo === "simulacro") {
+              const sinResp = e.preguntas.length - e.respuestas.size;
+              const ok =
+                sinResp === 0 ||
+                window.confirm(`Te quedan ${sinResp} preguntas sin responder. ¿Querés entregar el examen igual?`);
+              if (ok) entregarSimulacro();
+            } else {
+              e.fase = "resultado";
+              renderEntrenamiento();
+            }
           }
           return;
         }
-        const tecla = event.key.toLowerCase();
         if (item.card.tipo === "vof") {
           if (tecla === "v" || tecla === "1") {
             event.preventDefault();
@@ -4057,7 +4432,33 @@
 
       const sub = obtenerSubcategoriaActiva();
       if (!sub || sub.tipoEspecial === "meteo15") return;
-      if (state.resumenSubcategoria.has(sub.id)) return;
+
+      const teclaPrac = event.key.toLowerCase();
+      const esEspacioPrac = event.key === " " || event.code === "Space";
+
+      // Atajos en la pantalla de resumen final del intento
+      if (state.resumenSubcategoria.has(sub.id)) {
+        if (event.key === "Enter" || esEspacioPrac) {
+          event.preventDefault();
+          const btnSig = dom.quizResumen?.querySelector("#btn-resumen-sig-tema");
+          const btnRei = dom.quizResumen?.querySelector("#btn-resumen-reiniciar");
+          (btnSig || btnRei)?.click();
+          return;
+        }
+        if (teclaPrac === "r" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+          event.preventDefault();
+          const btnFall = dom.quizResumen?.querySelector("#btn-resumen-falladas");
+          const btnVol = dom.quizResumen?.querySelector("#btn-resumen-volver");
+          (btnFall || btnVol)?.click();
+          return;
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          dom.quizResumen?.querySelector("#btn-resumen-volver")?.click();
+          return;
+        }
+        return;
+      }
 
       if (event.key === "ArrowRight") {
         event.preventDefault();
@@ -4075,38 +4476,48 @@
       const pregunta = mazo[indiceActual];
       if (!pregunta) return;
 
-      const yaRespondida = state.respuestasSesion.has(pregunta.id);
-      if (event.key === "Enter" && yaRespondida) {
+      if (teclaPrac === "m" && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault();
-        if (indiceActual >= mazo.length - 1) {
-          finalizarIntentoPractica();
-        } else {
-          cambiarTarjeta(1);
+        alternarMarcarRepasoPractica();
+        return;
+      }
+
+      const yaRespondida = state.respuestasSesion.has(pregunta.id);
+      if (esEspacioPrac || event.key === "Enter") {
+        if (esEspacioPrac) event.preventDefault();
+        if (yaRespondida) {
+          event.preventDefault();
+          cancelarAutoAvance();
+          if (indiceActual >= mazo.length - 1) {
+            finalizarIntentoPractica();
+          } else {
+            cambiarTarjeta(1);
+          }
         }
         return;
       }
       if (pregunta.tipo === "etiquetado" || yaRespondida) return;
 
-      const tecla = event.key.toLowerCase();
       if (pregunta.tipo === "vof") {
-        if (tecla === "v" || tecla === "1") {
+        if (teclaPrac === "v" || teclaPrac === "1") {
           event.preventDefault();
           responderPregunta(0);
-        } else if (tecla === "f" || tecla === "2") {
+        } else if (teclaPrac === "f" || teclaPrac === "2") {
           event.preventDefault();
           responderPregunta(1);
         }
       } else {
         const mapaMc = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
-        if (Object.prototype.hasOwnProperty.call(mapaMc, tecla)) {
+        if (Object.prototype.hasOwnProperty.call(mapaMc, teclaPrac)) {
           event.preventDefault();
-          responderPregunta(mapaMc[tecla]);
+          responderPregunta(mapaMc[teclaPrac]);
         }
       }
     });
   }
 
   async function iniciar() {
+    cargarPreferenciasPractica();
     if (!state.eventosRegistrados) {
       registrarEventos();
       state.eventosRegistrados = true;
@@ -4366,6 +4777,7 @@
     }
     window.HorizonteAuth.onSignOut((prevUserId) => {
       detenerTimerSimulacro();
+      cancelarAutoAvance();
       limpiarDatosLocalesUsuario(prevUserId);
       state.dominadas.clear();
       state.falladas.clear();
@@ -4382,6 +4794,7 @@
       state.entrenamiento.preguntas = [];
       state.entrenamiento.opcionesMap.clear();
       state.entrenamiento.respuestas.clear();
+      state.entrenamiento.dudosas.clear();
       state.vistaActual = "home";
       state.categoriaActivaId = null;
       if (state.datosCargados) {

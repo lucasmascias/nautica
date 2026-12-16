@@ -736,6 +736,109 @@
   font-size: 0.9rem;
 }
 
+/* Panel Piedras, Faros y Balizas del área */
+.dr-hazards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dr-hz-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dr-hz-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dr-hz-title.is-light {
+  color: var(--teal-900);
+}
+
+.dr-hz-title.is-rock {
+  color: #9a3412;
+}
+
+.dr-hz-title.is-wreck {
+  color: #7f1d1d;
+}
+
+.dr-hz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.6rem;
+}
+
+.dr-hz-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--teal-700);
+  border-radius: 9px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dr-hz-card.is-rock {
+  background: #fff9f2;
+  border-left-color: #c96f28;
+}
+
+.dr-hz-card.is-wreck {
+  background: #fdf6f6;
+  border-left-color: #b91c1c;
+}
+
+.dr-hz-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dr-hz-head strong {
+  font-size: 0.88rem;
+  color: var(--deep-lake);
+}
+
+.dr-hz-code {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.14rem 0.48rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.dr-hz-code.is-light {
+  background: var(--teal-100);
+  color: var(--teal-900);
+}
+
+.dr-hz-code.is-rock {
+  background: #fde8cc;
+  color: #9a3412;
+}
+
+.dr-hz-code.is-wreck {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.dr-hz-card p {
+  font-size: 0.83rem;
+  color: var(--text-main);
+  line-height: 1.48;
+}
+
 /* ==========================================================================
    ENTRENADOR PRÁCTICO DE DERROTEROS (3 MODOS)
    ========================================================================== */

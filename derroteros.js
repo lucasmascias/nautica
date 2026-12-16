@@ -471,7 +471,386 @@
           "Muelle / Escollera: contra el muelle no hay suficiente profundidad → amarrar proa a la escollera. Proteger los cabos del roce/ruido por oleaje y dejar margen según amplitud de marea.",
           "Trámite en Colonia: primero abonar amarra y pedir libre deuda; con ese comprobante hacer rol de entrada y salida juntos en Prefectura/Migraciones para evitar demoras al volver.",
           "Teléfonos útiles en Colonia: Prefectura (España 254 · 2688 / 2109) · Migraciones (Gral. Flores · 2126) · Aduanas (3047) · Hidrografía (2008) · Consulado AR (2093)."
-        ]
+        ],
+        peligrosArea: {
+          farosBalizas: [
+            { nombre: "Faro de Colonia del Sacramento", codigo: "Fl(1)R 9s · 34 m · 10,7 M", detalle: "Torre blanca con cúpula a franjas rojas y blancas sobre Punta San Pedro. Su luz roja es difícil de distinguir contra las luces de la ciudad; enfilarlo con la Antena de TV (84 m) al 065°–069°." },
+            { nombre: "Faro Isla Farallón", codigo: "Fl(2)W 10s · 26 m · 9 M", detalle: "Torre cilíndrica blanca con cúpula roja y blanca sobre Isla Farallón (3,2 mn al WSW de Colonia). Referencia clave desde ~8 mn antes de cruzar el Canal Uruguayo." },
+            { nombre: "Baliza Santa Rita (Escollera)", codigo: "R Fl(1)R 4,5s · 5,5 M", detalle: "Baliza lateral roja en el morro de la escollera exterior del Puerto de Yates. A su pie la boya de Aguas Seguras opera como recalada." },
+            { nombre: "Espeques UnEN B / UnEN A y Pilote N° 7", codigo: "Mo(A)W 4s/8s · Y Fl(5)Y 13s", detalle: "UnEN B y A marcan el paso seguro (044°–224°) sobre el refulado del Mitre. Mitre Km 25,2 V (Fl(3)G 12s) tiene flecha de corriente; Pilote N° 7 (amarillo) siempre a estribor saliendo." },
+            { nombre: "Boya N° 3 y Canal San Gabriel", codigo: "G Fl(1)G 5s", detalle: "Boya verde lateral de babor en la aproximación Sur, seguida de la Cardinal Este y Aguas Seguras hacia Santa Rita." }
+          ],
+          piedrasBajos: [
+            { nombre: "Bajo La Laja (CRÍTICO)", sonda: "0,6–0,9 m (vela)", detalle: "Bajo de piedra a mitad de camino entre San Gabriel y Punta San Pedro con rocas y un casco sin balizar que velan en bajamar. Rompe con vientos del 2° y 3° cuadrante." },
+            { nombre: "Roca Anita", sonda: "4,0 m · Boya roja ciega", detalle: "Entre Bajo La Laja (250 m) y Punta San Pedro (950 m), señalada por boya roja ciega al NE. En Ruta Sur queda a babor; en Ruta Norte al Sur." },
+            { nombre: "Roca Beaumanoir", sonda: "2,1 m · Peligro aislado ciega", detalle: "Bajofondo pedregoso 7,5 cables al Este del Canal Farallón (entre Km 64,8 y Km 66,8). Peligro por babor en la Ruta Norte." },
+            { nombre: "Islas López y arrecifes", sonda: "0,5–1,8 m (aflora)", detalle: "Islas de piedra sin vegetación rodeadas de rocas emergentes y bajofondos al E, S y SW. Al SW de López Oeste yace el casco encallado del Helios." },
+            { nombre: "Restingas de Farallón y San Gabriel", sonda: "Roca / Piedra", detalle: "Dar 5 cables a 1 mn de respeto a Farallón y mínimo 2 cables a San Gabriel (despide restinga NW de 340 m parcialmente sumergida)." },
+            { nombre: "Bajo Garnet y Banco de los Pescadores", sonda: "4,4 m / 2,3 m", detalle: "Bajo Garnet (Cardinal Oeste N° 2 al inicio del Canal San Gabriel, 4,4 m). Al Sur de Colonia se extiende el Banco de los Pescadores (arena, varios naufragios)." },
+            { nombre: "Refulado del Canal Mitre y Ex Costanero", sonda: "<0,7 m / 1,20 m", detalle: "Cordón de refulado al Norte y Sur de UnEN B–A (vela en bajante) y determinante 1,20 m al cero SI entre Km 20,2 y Km 19,3 del Ex Costanero." }
+          ],
+          naufragios: [
+            { nombre: "Lambaré y Viena (Ruta Sur)", estado: "Balizados BRB", detalle: "Lambaré (2 boyas al W del Farallón Km 62,4, mástil visible SIEMPRE). Viena (peligro aislado al S de Farallón, dejar a babor)." },
+            { nombre: "Ventarrón III (Ruta Norte)", estado: "Sin palo visible", detalle: "Velero de madera a 7 cables al 280° del muelle de San Gabriel. Su mástil se tumbó y hoy NO se ve sobre el agua." },
+            { nombre: "Zona prohibida Lord Clive", estado: "Boya especial Y", detalle: "Área prohibida de 100 m de radio en proximidades del acceso al Puerto de Yates por tareas sobre el naufragio histórico." },
+            { nombre: "Cascos en Playa Honda", estado: "Balizados / Sin balizar", detalle: "Balizados: Norma Mabel, Rocca N° 10, Vizcaíno N° 15, A.V.H.R. N° 4, Don Américo, Barcaza 916-B, Louis, Prin Sea. Sin balizar: Beer (vela mástil), Alfa I Tigra, Picaflor, Evaristo L." }
+          ]
+        }
+      }
+    },
+    {
+      id: "la-plata",
+      nombre: "La Plata",
+      tituloLargo: "CNSI → Puerto de La Plata (Río Santiago)",
+      nivel: "patron",
+      badgeCurso: "Exclusivo Patrón",
+      dm: 10.5,
+      dmTexto: "~10,5° W (Rm ≈ Rv + 11°)",
+      duracion: "7 a 9 horas (a 5 kt)",
+      cartas: "SHN H-155, H-118, H-113, H-116, H-157",
+      determinante: "1,20 m al cero SI (Ex Costanero) · Canal La Plata 8,5 m",
+      resumen: "Derrota costera 100% argentina (41,9 mn) desde el CNSI pasando frente a Buenos Aires, Quilmes y Punta Lara hasta Cuatro Bocas / Río Santiago, con especial atención al cruce del Canal de Acceso y las escolleras semisumergidas del Canal La Plata.",
+      variantes: [
+        {
+          id: "costera",
+          nombre: "Derrota Costera (Acceso Km 12 → Km 8,0)",
+          tag: "Validada SHN / CVPB 2025 · 100% aguas argentinas",
+          distanciaTotal: "41,9 mn",
+          nota: "Navegación costera con la ribera argentina siempre a estribor. No requiere despacho internacional (solo aviso VHF a PNA Isla Monte Santiago antes de entrar al Canal La Plata).",
+          tramos: [
+            LEG_EX_COSTANERO,
+            {
+              id: "acceso-ba-12",
+              desde: "Aguas Seguras Km 19,3",
+              hasta: "Canal de Acceso Bs. As. Km 12,0",
+              puntoNotableCorto: "Canal Acceso Bs. As. Km 12",
+              rv: 127,
+              distMn: 14.4,
+              coordDesde: [-34.4709, -58.4693],
+              coordHasta: [-34.6136, -58.236],
+              referencias: [
+                "Costa de Vicente López y CABA a estribor; Canal Emilio Mitre a babor.",
+                "Tomas de Agua N° 3 y N° 2, Espigones (cardinales Este), Los Pozos (Km 18,5) y Boya Cardinal Este en la unión Mitre / Acceso.",
+                "Cruce del Canal de Acceso entre boyas verdes Km 11,0 (Oeste) y Km 12,0 (al frente)."
+              ],
+              peligros: "Naufragios Norma Mabel, Tida, Don Alejandro y grupo Calipso / TN 1601 / TN 1175. Intenso tráfico de mercantes, remolcadores y ferries rápidos.",
+              recaudos: "Sonda sube de 1,5 m a 4,0 m. Cruzar el Canal de Acceso con motor listo, máxima vigilancia visual y escucha CONTRASE (L2G, VHF 09 / 16).",
+              check: {
+                pregunta: "Yendo desde el CNSI hacia Puerto de La Plata (Rv 127°), ¿a qué altura se cruza el Canal de Acceso al Puerto de Buenos Aires?",
+                opciones: [
+                  "Entre el Km 11,0 y el Km 12,0 (al Sur de la bifurcación con el Canal Mitre, con boya Cardinal Este al Este)",
+                  "Por el Km 25,2 del Canal Mitre rumbo a UnEN B",
+                  "Por el Km 43,2 del Canal Barra de Farallón"
+                ],
+                correcta: 0,
+                explicacion: "En la derrota a La Plata se cruza el Canal de Acceso entre Km 11,0 y Km 12,0, justo al Sur de su bifurcación con el Canal Mitre."
+              }
+            },
+            {
+              id: "laplata-km8",
+              desde: "Canal Acceso Bs. As. Km 12,0",
+              hasta: "Canal Acceso La Plata Km 8,0",
+              puntoNotableCorto: "Recalada La Plata Km 8,0",
+              rv: 120,
+              distMn: 21.6,
+              coordDesde: [-34.6136, -58.236],
+              coordHasta: [-34.7945, -57.8588],
+              referencias: [
+                "Costas de Avellaneda, Quilmes, Bernal, Hudson y Punta Lara a estribor (Sur); Rada La Plata (buques fondeados) al Norte.",
+                "Par de balizas laterales del Km 8,000 del Canal La Plata: bases BLANCAS (las del Km 7,700 tienen bases negras)."
+              ],
+              peligros: "Naufragios Dora y 242-B (al N/NW), vertedero de dragado, Punta Memoria, Contenedor Norte/Sur, gasoducto Cruz del Sur (franja 1 mn con boyas amarillas + Aredelta I) y Don Agustín (dejar al SW antes de embocar Km 8,0).",
+              recaudos: "Escuchar VHF Canal 12 (Rada La Plata / Zona Común) por tráfico de buques y lanchas de prácticos. Solicitar autorización de ingreso a PNA Monte Santiago (VHF 16 o 71) ANTES del Km 8,0.",
+              check: {
+                pregunta: "¿Cómo se distinguen visualmente las balizas del par Km 8,000 del Canal de Acceso a La Plata de las del Km 7,700, y qué canal VHF coordina la Rada?",
+                opciones: [
+                  "Km 8,000 tiene bases BLANCAS (Km 7,700 bases negras) · Rada La Plata se escucha en VHF 12 y autorización en VHF 16/71",
+                  "Km 8,000 son boyas cardinales amarillas · Se avisa a Control Colonia en VHF 11",
+                  "No tiene balizamiento exterior · Se ingresa directo sin avisar por radio"
+                ],
+                correcta: 0,
+                explicacion: "Las balizas del Km 8,000 tienen bases blancas (Km 7,700 negras). Antes de ingresar hay que pedir autorización a PNA Isla Monte Santiago por VHF 16 o 71 y monitorear la Rada en VHF 12."
+              }
+            },
+            {
+              id: "laplata-cuatro-bocas",
+              desde: "Canal Acceso La Plata Km 8,0",
+              hasta: "Cuatro Bocas / Río Santiago (Clubes)",
+              puntoNotableCorto: "Cuatro Bocas (La Plata)",
+              rv: 203,
+              distMn: 3.7,
+              coordDesde: [-34.7945, -57.8588],
+              coordHasta: [-34.8506, -57.8881],
+              referencias: [
+                "Canal balizado de 12 km con espeques laterales verdes y rojos sobre ambos veriles.",
+                "Destacamento PNA Isla Monte Santiago Oeste sobre estribor (Km 3,200) y desembocadura en Cuatro Bocas / Río Santiago (tras Km 1,820)."
+              ],
+              peligros: "CRÍTICO: Desde Km 8,0 hacia adentro corren DOS ESCOLLERAS DE PIEDRA SEMISUMERGIDAS a ambos lados del canal (viejos postes velan en bajamar) y doble escollera sumergida desde Km 4,540 a estribor hasta Km 3,200. Posibles troncos sumergidos y lanchas de prácticos (casco amarillo).",
+              recaudos: "Navegar EXCLUSIVAMENTE a motor (~4 kt de velocidad de seguridad; prohibido navegar a vela dentro del canal) y NUNCA salirse del eje entre balizas. Ingresar SIEMPRE por el par Km 8,0 o antes hacia aguas abiertas.",
+              check: {
+                pregunta: "Dentro del Canal de Acceso al Puerto de La Plata (desde Km 8,0 a Rv 203°), ¿qué dos reglas son obligatorias por seguridad?",
+                opciones: [
+                  "Navegar exclusivamente a motor (vela prohibida) y no salir jamás de veriles por las escolleras de piedra semisumergidas",
+                  "Acortar por fuera del veril rojo entre Km 6 y Km 4 para evitar olas",
+                  "Entrar únicamente a vela a máxima velocidad"
+                ],
+                correcta: 0,
+                explicacion: "Está prohibida la navegación a vela dentro del canal de La Plata y entre Km 8,0 y Km 3,2 hay escolleras de piedra semisumergidas muy peligrosas inmediatamente fuera de los veriles."
+              }
+            }
+          ]
+        }
+      ],
+      operativo: {
+        vhf: [
+          { canal: "16 / 71", uso: "PNA Isla Monte Santiago (L5F) — autorización obligatoria antes de ingresar al Km 8,0" },
+          { canal: "12", uso: "Operaciones Rada La Plata y Canal Zona Común (buques y prácticos)" },
+          { canal: "9 / 16", uso: "CONTRASE Buenos Aires (L2G) — cruce Canal de Acceso Km 11–12" },
+          { canal: "68 / 74", uso: "PNA San Isidro (L5J · 68) · Club Náutico San Isidro (74)" },
+          { canal: "16 / 71", uso: "Club de Regatas La Plata y Club Náutico Ciudad de Berisso" },
+          { canal: "16 / 88", uso: "Club Náutico Ensenada (16) · Centro Naval Delegación La Plata (16 y 88)" }
+        ],
+        llamadoTipo: "“Prefectura Monte Santiago (L5F) para [Nombre del barco], matrícula REY [XXXXXX], estamos en proximidades del Km 8,0, solicitamos autorización para ingresar al Canal de Acceso a motor rumbo a [Club de destino].”",
+        checklistPre: [
+          "Navegación íntegramente en aguas argentinas (no requiere trámite migratorio ni bandera de cortesía, pero sí rol/despacho si corresponde por distancia/club y consulta previa de amarra de cortesía).",
+          "Verificar tabla de mareas (determinante 1,20 m en Ex Costanero) y pronóstico (Sudestada complica el cruce del Acceso y la entrada al Km 8,0).",
+          "Revisar motor y combustible: los últimos 3,7 mn dentro del Canal La Plata se recorren OBLIGATORIAMENTE a motor."
+        ],
+        checklistCruce: [
+          "Monitorear CONTRASE (VHF 09/16) al cruzar el Canal de Acceso Bs. As. (Km 11–12) y VHF 12 al acercarse a Rada La Plata.",
+          "Identificar la franja de 1 mn del Gasoducto Cruz del Sur (boyas especiales amarillas) y el casco Don Agustín antes de girar al 203°.",
+          "Dentro del canal (Km 8,0 → Cuatro Bocas): 4 kt de velocidad de seguridad, vigilancia de lanchas de prácticos (casco amarillo / cabinado blanco) y estrictamente entre balizas."
+        ],
+        amarreTramites: [
+          "Clubes en Cuatro Bocas / Río Santiago (excelente abrigo contra todos los vientos): Club de Regatas La Plata (Arroyo Doña Flora, VHF 16/71), Club Náutico Ensenada (VHF 16), Centro Naval (VHF 16/88) y Club Náutico Berisso (VHF 16/71).",
+          "Si se requiere despacho en PNA Delegación Ensenada (Av. Almte. Brown 1925), debe realizarse por vía terrestre ya que el muelle contiguo es de uso comercial exclusivo."
+        ],
+        peligrosArea: {
+          farosBalizas: [
+            { nombre: "Par Km 8,000 Canal La Plata", codigo: "Iso(1)R 2s / Iso(1)G 2s AIS", detalle: "Balizas laterales de entrada al tramo entre escolleras. Bases BLANCAS para diferenciarlas del par Km 7,700 (bases negras)." },
+            { nombre: "Cardinal Este bifurcación Mitre / Acceso", codigo: "BYB Q(3)W", detalle: "Emplazada en el vértice de unión del Canal Emilio Mitre y el Canal de Acceso al Puerto de Buenos Aires (al Este del cruce Km 11–12)." },
+            { nombre: "Boyas especiales Gasoducto Cruz del Sur", codigo: "Y (franja 1 mn)", detalle: "Señalizan la traza submarina del gasoducto que cruza perpendicularmente la derrota; prohibido fondear." },
+            { nombre: "Tomas de Agua N° 3 y N° 2 (CABA)", codigo: "W Fl(2)W 8s / 6s", detalle: "Estructuras circulares de hormigón blancas sobre la costa de Palermo/Aeroparque, junto a las cardinales Este de los espigones." }
+          ],
+          piedrasBajos: [
+            { nombre: "Escolleras de piedra semisumergidas (CRÍTICO)", sonda: "Vela en bajamar", detalle: "Limitan ambos lados del Canal La Plata desde Km 8,0 hasta Km 3,2 con viejos postes que afloran en bajamar. Desde Km 4,540 (estribor) nace una doble escollera semisumergida." },
+            { nombre: "Vertedero de dragado (Avellaneda/Quilmes)", sonda: "Variable", detalle: "Zona de descarga de sedimentos de dragas al Sur del Canal de Acceso; puede presentar sondas distintas a la carta." },
+            { nombre: "Tosca costera (Quilmes / Punta Lara)", sonda: "T / F", detalle: "Fondo duro de tosca hacia la costa (mal tenedero). Mantenerse alejado de la ribera hasta el Km 8,0." },
+            { nombre: "Ex Canal Costanero (salida CNSI)", sonda: "1,20 m al cero SI", detalle: "Determinante entre Km 20,2 y Aguas Seguras Km 19,3; bancos Oeste y Este muy playos." }
+          ],
+          naufragios: [
+            { nombre: "Norma Mabel, Tida y Don Alejandro", estado: "Balizados BRB", detalle: "Sobre el tramo costero entre San Isidro y Buenos Aires (Norma Mabel reposicionado por UnEN en 2025)." },
+            { nombre: "Calipso, TN 1601 y TN 1175 (Los Pozos)", estado: "Boya BRB + boyarín", detalle: "Comparten balizamiento a la altura del Km 18,5 del Canal Mitre." },
+            { nombre: "Dora y Remolcador 242-B", estado: "Balizados BRB", detalle: "A 4,6 y 5,5 mn al SE del Km 12,0, al NW de la derrota." },
+            { nombre: "Punta Memoria, Contenedores N/S y Aredelta I", estado: "Balizados BRB", detalle: "Punta Memoria y dos contenedores hundidos al Sur de la derrota; Aredelta I sobre la franja del gasoducto Cruz del Sur." },
+            { nombre: "Don Agustín y troncos interiores", estado: "Balizado / Sin balizar", detalle: "Don Agustín (BRB Fl(2)W 8s) al NW del Km 8,0 (dejar al SW al aproximar). Dentro del canal tras Km 3,2 puede haber troncos hundidos." }
+          ]
+        }
+      }
+    },
+    {
+      id: "sauce",
+      nombre: "Puerto Sauce (J. Lacaze)",
+      tituloLargo: "CNSI → Puerto Sauce (Juan Lacaze)",
+      nivel: "patron",
+      badgeCurso: "Exclusivo Patrón",
+      dm: 10.5,
+      dmTexto: "~10,5° W (Rm ≈ Rv + 11°)",
+      duracion: "9 a 12 horas (a 5 kt)",
+      cartas: "SHN H-154, H-117, H-118, H-130, H-116 · SOHMA 51",
+      determinante: "1,20 m al cero SI (Ex Costanero) · Puerto Sauce >2,8 m",
+      resumen: "Derrota de 54,4 mn desde el CNSI hasta Puerto José Carbajal 'El Sabalero' (Puerto Sauce, Juan Lacaze): comparte los 5 primeros tramos de Colonia por el Sur hasta el Farallón Km 60,1 y continúa al Este por el Canal del Norte uruguayo librando el Banco de los Pescadores, Rocas de Las Pipas y Punta Artilleros.",
+      variantes: [
+        {
+          id: "canal-norte",
+          nombre: "Por UnEN B–A y Canal del Norte (Sur de Colonia)",
+          tag: "Validada SHN / CVPB 2025 · 54,4 mn",
+          distanciaTotal: "54,4 mn",
+          nota: "Idéntica a Colonia por el Sur hasta Farallón Km 60,1; luego bordea Colonia, Riachuelo, Rocas de Las Pipas y Punta Artilleros con excelente vista costera uruguaya hasta Puerto Sauce.",
+          tramos: [
+            LEG_EX_COSTANERO,
+            LEG_MITRE_25,
+            LEG_UNEN_B,
+            LEG_UNEN_A,
+            {
+              id: "sauce-farallon-60",
+              desde: "Poste UnEN A",
+              hasta: "Canal Paso del Farallón Km 60,1",
+              puntoNotableCorto: "Farallón Km 60,1",
+              rv: 93,
+              distMn: 17.4,
+              coordDesde: [-34.4929, -58.2916],
+              coordHasta: [-34.5063, -57.9372],
+              referencias: [
+                "Travesía Playa Honda (sonda sube de 2,1 m a 4,6 m); Faro Isla Farallón (Fl(2)W 10s, 9M) a proa y mástiles del Lambaré por babor.",
+                "Cruce del Canal Paso del Farallón por el par lateral Km 60,1."
+              ],
+              peligros: "Cascos Rocca N° 10, A.V.H.R. N° 4, Don Américo, Prin Sea (1,8 mn antes del canal) y cascos sin balizar (Beer, Alfa I Tigra, Mungodes).",
+              recaudos: "Cruzar el Canal Uruguayo con motor encendido, vigilar ferries rápidos e informar ingreso a aguas uruguayas por VHF Canal 16 (Control Colonia CWC 23).",
+              check: {
+                pregunta: "Al cruzar el Canal Paso del Farallón por el Km 60,1 rumbo a Puerto Sauce, ¿qué trámite radial es obligatorio al ingresar a aguas uruguayas?",
+                opciones: [
+                  "Llamar a la costera uruguaya (Control Colonia CWC 23) por VHF Canal 16 informando matrícula, posición, tripulantes y destino (y llevar bandera de cortesía)",
+                  "No hace falta reportarse hasta amarrar en Juan Lacaze",
+                  "Llamar por VHF Canal 74 al CNSI"
+                ],
+                correcta: 0,
+                explicacion: "Al ingresar a aguas jurisdiccionales de ROU es obligatorio reportarse por VHF Canal 16, mantener escucha permanente e izar la bandera de cortesía uruguaya."
+              }
+            },
+            {
+              id: "sauce-wrecks",
+              desde: "Canal Paso del Farallón Km 60,1",
+              hasta: "Waypoint Wrecks (Banco Pescadores)",
+              puntoNotableCorto: "Wrecks (Sur San Gabriel)",
+              rv: 76,
+              distMn: 3.5,
+              coordDesde: [-34.5063, -57.9372],
+              coordHasta: [-34.492, -57.868],
+              referencias: [
+                "Islas Farallón y San Gabriel al Norte y ciudad de Colonia visible al frente.",
+                "Waypoint de seguridad sobre el Banco de los Pescadores (0,8 mn al SSW de Boya N° 5 del Canal San Gabriel)."
+              ],
+              peligros: "CRÍTICO: Durante 3 mn se intercepta la traza de buques de alta velocidad Bs. As.–Colonia. Casco Viena (0,3 mn al N), Evaristo L (sin balizar, 0,6 mn al N) e Intramar V / Traverso 16 (balizados, 0,3 mn al S).",
+              recaudos: "Máxima vigilancia visual y radar/AIS por ferries rápidos a Colonia; pasar limpio entre los naufragios.",
+              check: {
+                pregunta: "En el tramo Farallón Km 60,1 → Wrecks (Rv 076°), ¿qué tráfico peligroso intercepta nuestra derrota durante ~3 millas?",
+                opciones: [
+                  "Los buques de alta velocidad (ferries) que unen Buenos Aires con Colonia del Sacramento",
+                  "Lanchas de prácticos de Puerto La Plata",
+                  "Cruceros rumbo a Isla Gorriti"
+                ],
+                correcta: 0,
+                explicacion: "Los ferries rápidos hacia Colonia cruzan entre Km 58 y Km 60,1 hacia el puerto, interceptando el rumbo 076° durante unas 3 millas."
+              }
+            },
+            {
+              id: "sauce-pnegra",
+              desde: "Waypoint Wrecks",
+              hasta: "Sur de Punta Negra (Colonia)",
+              puntoNotableCorto: "Sur de Punta Negra",
+              rv: 89,
+              distMn: 4.6,
+              coordDesde: [-34.492, -57.868],
+              coordHasta: [-34.4907, -57.7781],
+              referencias: [
+                "Canal del Norte con la costa a 1 mn a babor: Faro de Colonia del Sacramento (Fl(1)R 9s, 11M) y luego el Aeropuerto.",
+                "A mitad del tramo, por el través al Sur, vela la superestructura del naufragio Tung."
+              ],
+              peligros: "Bajos costeros al Norte (mantenerse al Sur del waypoint PNegra) y casco Tung al Sur.",
+              recaudos: "Corrientes fuertes al Este del Banco de los Pescadores: bajante 1,4 kt al SE, creciente 1,7 kt al W.",
+              check: {
+                pregunta: "Navegando al Sur de Colonia hacia Punta Negra (Rv 089°), ¿qué naufragio cuya superestructura vela sobre el agua queda al Sur de la derrota?",
+                opciones: [
+                  "Tung (balizado con peligro aislado)",
+                  "Admiral Graf Spee",
+                  "HMS Agamemnon"
+                ],
+                correcta: 0,
+                explicacion: "A mitad del tramo Wrecks → Punta Negra se deja por el través hacia el Sur los restos del Tung, cuya superestructura vela sobre la superficie."
+              }
+            },
+            {
+              id: "sauce-pipas-artilleros",
+              desde: "Sur de Punta Negra",
+              hasta: "Sur Rocas de Las Pipas → Sur Punta Artilleros",
+              puntoNotableCorto: "Pipas → Pta. Artilleros",
+              rv: 87,
+              distMn: 11.8,
+              coordDesde: [-34.4907, -57.7781],
+              coordHasta: [-34.4801, -57.5389],
+              referencias: [
+                "A medio camino a Pipas: boca del Arroyo Riachuelo (excelente fondeadero alternativo) y Punta Angostura.",
+                "A 4,4 mn: Boya Cardinal Sur de Rocas de Las Pipas (Q(6)W+LFl 15s). A 7,4 mn más: Boya lateral roja (Fl(2)R 5s) 1,4 mn al Sur de Punta Artilleros."
+              ],
+              peligros: "CRÍTICO: Rocas de Las Pipas (1,7 mn de rocas dispersas al Sur de Pta. Mocharile/Puerto Platero) y restingas rocosas de Punta Artilleros al Norte de la boya roja. Gasoducto BA–MVD (prohibido fondear), cascos Areferro 21 y Concorde al N, y frecuentes artes de pesca (tramayos/espineles mal señalizados).",
+              recaudos: "Pasar SIEMPRE al Sur de la Cardinal Sur de Las Pipas y al Sur de la boya roja de Punta Artilleros. Vigilancia constante para evitar enredos con redes/boyarines de pesca.",
+              check: {
+                pregunta: "¿Cómo se deben franquear las Rocas de Las Pipas y la boya roja de Punta Artilleros en el tramo a Rv 087° (11,8 mn)?",
+                opciones: [
+                  "Pasar SIEMPRE al Sur de la Cardinal Sur de Las Pipas y al Sur de la boya roja de Punta Artilleros (vigilando tramayos/redes)",
+                  "Acortar al Norte de la boya roja pegado a Punta Artilleros",
+                  "Fondear sobre el gasoducto BA–MVD al pasar Las Pipas"
+                ],
+                correcta: 0,
+                explicacion: "Tanto las Rocas de Las Pipas (Cardinal Sur) como las restingas de Punta Artilleros (boya roja a 1,4 mn al Sur) deben dejarse siempre por babor (al Norte)."
+              }
+            },
+            {
+              id: "sauce-recalada",
+              desde: "Sur de Punta Artilleros",
+              hasta: "Recalada y Puerto Sauce (Juan Lacaze)",
+              puntoNotableCorto: "Puerto Sauce (J. Lacaze)",
+              rv: 60,
+              distMn: 4.8,
+              coordDesde: [-34.4801, -57.5389],
+              coordHasta: [-34.4392, -57.4525],
+              referencias: [
+                "Ensenada del Sauce con la ciudad de Juan Lacaze, chimenea de la vieja fábrica Fanapel y Playa Charrúa.",
+                "Escollera exterior coronada con Baliza Roja (Fl(1)R 5s) y escollera interior con Baliza Verde."
+              ],
+              peligros: "Muelle comercial inmediatamente al pie de la escollera exterior (buques de mayor porte); exposición a vientos del Oeste dentro de la bahía.",
+              recaudos: "Entrar paralelo a la escollera exterior (dejando baliza roja a estribor y verde a babor) hasta el muelle deportivo público al frente. Confirmar arribo a Control Sauce (CWC 27) por VHF Canal 16.",
+              check: {
+                pregunta: "Al aproximar a Puerto Sauce desde Punta Artilleros (Rv 060°), ¿qué referencias visuales identifican el puerto y cómo se llama su costera PNN?",
+                opciones: [
+                  "Ciudad de Juan Lacaze, vieja fábrica Fanapel y baliza roja en escollera exterior · Control Sauce (CWC 27) por VHF 16",
+                  "Casapueblo y Baliza Suky · Control Punta del Este por VHF 20",
+                  "Faro La Panela · Control Buceo por VHF 71"
+                ],
+                correcta: 0,
+                explicacion: "La vieja fábrica Fanapel y la baliza roja de la escollera exterior marcan Puerto Sauce; la sub-prefectura es Control Sauce (CWC 27, VHF 16)."
+              }
+            }
+          ]
+        }
+      ],
+      operativo: {
+        vhf: [
+          { canal: "16", uso: "Control Sauce PNN (CWC 27 — Sub-Prefectura Juan Lacaze) y escucha obligatoria" },
+          { canal: "16 / 11", uso: "Control Colonia PNN (CWC 23) · Control Riachuelo (VHF 16)" },
+          { canal: "74 / 68", uso: "CNSI (74) · PNA San Isidro L5J (16 / 68)" },
+          { canal: "9 / 16", uso: "PNA Olivos (L5I) y CONTRASE Buenos Aires (L2G)" }
+        ],
+        llamadoTipo: "“Control Sauce (CWC 27) para [Nombre del barco], matrícula REY [XXXXXX], bandera argentina, [X] tripulantes, arribando a Puerto Sauce desde San Isidro, solicitamos ingreso.”",
+        checklistPre: [
+          "Rol online en DNAU (entrada y salida impresas) + bandera de cortesía uruguaya en obenque de estribor.",
+          "Evaluar vientos del sector Oeste: Puerto Sauce brinda excelente abrigo del 2° y 3° cuadrante, pero queda expuesto al Oeste.",
+          "Corrientes: Playa Honda 0,5–0,8 kt · Este de Farallón y Banco Pescadores hasta 1,4 kt en bajante (SE) y 1,7 kt en creciente (W/NNW)."
+        ],
+        checklistCruce: [
+          "En los tramos 1 a 5 (hasta Farallón Km 60,1) aplicar los mismos recaudos que en Colonia (motor en Mitre y Farallón, Pilote 7 a estribor).",
+          "Atención especial al cruce de ferries rápidos entre Km 60,1 y Wrecks, y a los tramayos/espineles entre Punta Negra y Punta Artilleros.",
+          "Puertos de abrigo intermedios: Colonia del Sacramento y Arroyo Riachuelo (excelente resguardo de todos los vientos)."
+        ],
+        amarreTramites: [
+          "Puerto Sauce (Juan Lacaze): muelle interno de hormigón al Este (agua potable, 220V 16A/32A, amarre proa o popa a boyas paralelas) y boyas al borneo con servicio de bote. Baños y duchas de Hidrografía muy bien mantenidos.",
+          "Colocar defensas en ambas bandas incluso sin barcos vecinos. Abrigo excelente del 2°/3° cuadrante; precauciones con vientos del Oeste.",
+          "Trámites: confirmar arribo por VHF 16 a Control Sauce, entregar Rol y hacer migraciones en oficina PNN (Puerto Sauce y Rosario, a 200 m) y abonar amarra en Hidrografía (parque junto al muelle)."
+        ],
+        peligrosArea: {
+          farosBalizas: [
+            { nombre: "Faro Isla Farallón", codigo: "Fl(2)W 10s · 26 m · 9 M", detalle: "Torre blanca con cúpula roja y blanca al Norte del tramo hacia Wrecks." },
+            { nombre: "Faro de Colonia del Sacramento", codigo: "Fl(1)R 9s · 34 m · 11 M", detalle: "Visible a babor sobre la costa al navegar el Canal del Norte hacia Punta Negra." },
+            { nombre: "Cardinal Sur Rocas de Las Pipas", codigo: "YB Q(6)W+LFl 15s", detalle: "Delimita por el Sur el área de piedras dispersas frente a Punta Mocharile y Puerto Platero. Pasar SIEMPRE al Sur." },
+            { nombre: "Boya Roja Punta Artilleros", codigo: "R Fl(2)R 5s", detalle: "Boya lateral roja del Canal del Norte fondeada 1,4 mn al Sur de Punta Artilleros; no navegar al Norte por restingas." },
+            { nombre: "Balizas de Puerto Sauce", codigo: "R Fl(1)R 5s · G (interior)", detalle: "Baliza roja en el extremo NW de la escollera exterior y baliza verde en la escollera interior." }
+          ],
+          piedrasBajos: [
+            { nombre: "Rocas de Las Pipas (CRÍTICO)", sonda: "1,1 m (roca)", detalle: "Restingas y piedras dispersas ('Pipas de adentro y de afuera') en un área de 1,7 mn al Sur de Punta Mocharile." },
+            { nombre: "Restingas de Punta Artilleros", sonda: "Roca / Bajofondos", detalle: "Se desprenden hacia el Sur de Punta Artilleros hasta cercanías de la boya roja (1,4 mn); prohibido acortar por el Norte." },
+            { nombre: "Banco de los Pescadores", sonda: "2,3 m (arena)", detalle: "Extenso banco al Sur de Colonia atravesado por el waypoint Wrecks; rodeado de varios naufragios." },
+            { nombre: "Gasoducto Buenos Aires–Montevideo", sonda: "Prohibido fondear", detalle: "Se cruza ~1,3 mn al Este de Las Pipas; no restringe navegación pero prohíbe el fondeo." },
+            { nombre: "Refulado Mitre y Ex Costanero", sonda: "<0,7 m / 1,20 m", detalle: "Mismos bajos de salida desde CNSI hasta UnEN A." }
+          ],
+          naufragios: [
+            { nombre: "Viena, Intramar V y Traverso 16", estado: "Balizados BRB", detalle: "Sobre el Banco de los Pescadores (Viena al N de Wrecks; Intramar V y Traverso 16 comparten boya al S)." },
+            { nombre: "Evaristo L y Obstr15", estado: "Sin balizar", detalle: "Evaristo L (0,6 mn al N de Wrecks) y fondo sucio con posibles caños hundidos cerca del Viena." },
+            { nombre: "Tung", estado: "Balizado (vela)", detalle: "A mitad del tramo Wrecks → Punta Negra al Sur de la derrota; su superestructura emerge del agua." },
+            { nombre: "Areferro 21 y Concorde", estado: "Balizados BRB", detalle: "Al Norte de la derrota (0,6 mn) entre Las Pipas y Punta Artilleros." },
+            { nombre: "Artes de pesca (tramayos y espineles)", estado: "Sin señalizar / bidones", detalle: "Muy frecuentes entre Punta Negra y Punta Artilleros; riesgo de enredo en hélice o timón." }
+          ]
+        }
       }
     },
     {
@@ -554,7 +933,30 @@
           "Puerto del Buceo (YCU): sin problemas de profundidad; tres muelles al Oeste (220V 16A/32A y agua potable, amarre de proa o popa a boya) y boyas al borneo con servicio de bote del YCU.",
           "Abrigo: buen resguardo general, aunque algo expuesto a vientos fuertes del 2° cuadrante (SE/S).",
           "Trámites: confirmar arribo a Control Buceo (VHF 16), entregar Rol en oficina de PNN, registrar amarra en administración YCU y realizar visado de Migraciones en el Puerto Comercial antes de despachar salida."
-        ]
+        ],
+        peligrosArea: {
+          farosBalizas: [
+            { nombre: "Faro La Panela", codigo: "Fl(4)W 10s · 17,5 m · 8 M", detalle: "Torre cilíndrica de 4 franjas blancas y 3 rojas sobre base de hormigón y granito, 5 mn frente a Punta Castro. Pasar 0,5–1 mn al SUR (a babor) para librar restingas y tráfico." },
+            { nombre: "Faro Cerro de Montevideo", codigo: "Fl(3)W 10s · 148 m · 19 M", detalle: "Torre blanca de mampostería sobre la Fortaleza Gral. Artigas (activo desde 1802); primera gran referencia nocturna de Montevideo." },
+            { nombre: "Faro Punta Carretas (Pta. Brava)", codigo: "Fl(1)W/R 10s · 20,7 m · 18,5 M", detalle: "Torre de piedra con cúpula a franjas radiales rojas y blancas; intercala un destello blanco y uno rojo cada 10 s." },
+            { nombre: "Emisario Punta Carretas (Cardinales 1, 2 y 3)", codigo: "S Q(6)+LFl · W Q(9) · E Q(3)", detalle: "Cardinal Sur N° 1 marca el extremo sur de los difusores (pasar al SUR), Cardinal Oeste N° 2 el límite W y Cardinal Este N° 3 el límite E (dejar a babor rumbo al Buceo)." },
+            { nombre: "Cardinal Este Banco Ortiz", codigo: "BYB Q(3)W 10s", detalle: "Marca el extremo Este del Banco Ortiz; tras superarla la sonda aumenta rápidamente hacia La Panela." },
+            { nombre: "Balizas Puerto del Buceo", codigo: "R Fl(1)R 5s · G Fl(1)G 5s (9,7M)", detalle: "Boya roja de recalada exterior + baliza verde en escollera Este y baliza roja en escollera Oeste." }
+          ],
+          piedrasBajos: [
+            { nombre: "Rocas del Buen Viaje (CRÍTICO)", sonda: "0,4 m (emerge)", detalle: "Afloramiento rocoso de 500 m de diámetro a 1,2 mn de la costa (1,7 mn al NE de Punta Carretas) donde rompen permanentemente las olas. Señalado con boya peligro aislado al SW y ciega al SE." },
+            { nombre: "Zona prohibida Emisario Punta Carretas", sonda: "1,0 m (difusores)", detalle: "Difusores submarinos obstruyen peligrosamente entre la Cardinal Sur N° 1 y la costa." },
+            { nombre: "Banco Ortiz y Banco Santa Lucía", sonda: "2,1–2,2 m (sectores N)", detalle: "La derrota roza el borde sur del Banco Ortiz (>3–4 m) hasta su Cardinal Este; Banco Santa Lucía queda al N/NW de La Panela." },
+            { nombre: "Banco Chico y Gasoducto BA–MVD", sonda: "2,4 m / Prohibido fondear", detalle: "Banco Chico al Sur de la derrota (Canal Zona Común / Paso Banco Chico). Sobre el gasoducto BA–MVD (5 mn al E de Barra Farallón) está prohibido fondear." }
+          ],
+          naufragios: [
+            { nombre: "Norma Mabel, Tida, Don Alejandro y Los Pozos", estado: "Balizados BRB", detalle: "En el tramo costero hasta Mitre Km 13,6 (Calipso, TN 1601 y TN 1175 comparten boya en Los Pozos)." },
+            { nombre: "Deseado, Francis, Arlapla V, Gamma y Cholo", estado: "Francis sin balizar", detalle: "Al Este de Mitre Km 13,6 (entre Km 18–20 del Acceso). Cholo puede tener mástil emergente; Francis no está balizado." },
+            { nombre: "Pontón Indio", estado: "Sin balizar (vela)", detalle: "Inmediatamente después del gasoducto BA–MVD, a 0,5 mn al Norte de la derrota; emerge sobre la superficie." },
+            { nombre: "Asunción, Miura, Tabaré II / Mister Hyde y Biguá", estado: "Balizados BRB", detalle: "En el cruce hacia Banco Ortiz y La Panela (Biguá a 1 mn al Oeste del Faro La Panela)." },
+            { nombre: "DH2, Admiral Graf Spee y Alta Mar / Canta Claro", estado: "Balizados BRB", detalle: "DH2 y Graf Spee al Sur entre La Panela y Acceso MVD (más un naufragio no identificado sobre veril Oeste del Acceso MVD); Alta Mar y Canta Claro al Sur de Rocas del Buen Viaje." }
+          ]
+        }
       }
     },
     {
@@ -857,7 +1259,31 @@
           "Abrigo: excelente resguardo del sector Este, pero queda expuesto a vientos fuertes del sector Norte.",
           "Trámites al arribar: confirmar amarre por VHF 16 a Control Punta del Este, entregar Rol en Prefectura, pasar por Aduana (edificio contiguo) y abonar amarra en Dirección Nacional de Hidrografía.",
           "Isla Gorriti: se puede fondear en Playa Honda (Oeste) o Puerto Jardín (Norte), siempre pidiendo autorización previa a Prefectura aunque solo se salga a fondear."
-        ]
+        ],
+        peligrosArea: {
+          farosBalizas: [
+            { nombre: "Faro Punta del Este", codigo: "Fl(1)W 8s · 44 m · 21 M", detalle: "Torre cilíndrica de 25 m con cúpula a franjas rojas y blancas en el extremo Sur de la península (desde 1860). Punto notable principal de recalada." },
+            { nombre: "Faro Isla de Lobos", codigo: "Fl(1)W 5s · 66 m · 22,7 M", detalle: "A 4,8 mn al SE de Punta del Este; mayor alcance lumínico del área (+ luz auxiliar roja fija F.R 4M, radiofaro y sirena). Referencia clave de noche." },
+            { nombre: "Faro Isla de Flores", codigo: "Fl(2)W 16s · 37 m · 18,6 M", detalle: "Torre blanca con cúpula roja y blanca en el extremo SW de la isla (+ radiofaro y sirena de niebla). Pasar SIEMPRE 0,5–1 mn al Sur dejándola a babor." },
+            { nombre: "Baliza Punta Negra (Piriápolis)", codigo: "BW Fl(1)W 5s · 17 m · 7,5 M", detalle: "En el extremo Sur de la península de Punta Negra (3,4 mn al Norte de la derrota), fácilmente distinguible de noche." },
+            { nombre: "Baliza Suky y Baliza SE Gorriti", codigo: "R Fl(1)R 5s 5,5M · G sector 357°–097°", detalle: "Suky marca el extremo Norte de la escollera exterior de Punta del Este (dejar a estribor). La baliza verde sectorizada en el SE de Gorriti guía el ingreso nocturno por Boca Chica." },
+            { nombre: "Cardinales Bahía de Maldonado", codigo: "N Q(1)W · S Q(6)+LFl 15s", detalle: "Cardinales Norte en Bajo del Monarca y Bajo Los Banquitos (Boca Grande); Boya Roja N° 1 (Fl(1)R 5s) y Cardinal Sur Bajo del Este en Boca Chica." }
+          ],
+          piedrasBajos: [
+            { nombre: "Banco Inglés (Río Exterior)", sonda: "Peligro mayor", detalle: "Extenso banco de arena y rocas al Sur de Isla de Flores donde rompe fuerte la ola oceánica; mantenerse al Norte cerca de la derrota de Isla de Flores." },
+            { nombre: "Bajo Sara y Bajo Cumberland (Isla de Flores)", sonda: "Cardinal Sur / Roca", detalle: "Bajo Sara (1,7 mn al N) y bajos rocosos (Forest King) hacen muy peligroso acortar al Norte de Isla de Flores. Bajo Cumberland se desprende al Oeste de la isla." },
+            { nombre: "Bajo del Este (Boca Chica — CRÍTICO)", sonda: "Vela en bajamar", detalle: "Restinga rocosa que se desprende de la península hacia el SW, al Este de Boya Roja N° 1; balizada con Cardinal Sur a 0,3 mn al Sur de la N° 1." },
+            { nombre: "Bajo del Monarca y Bajo Los Banquitos", sonda: "Cardinales Norte", detalle: "Bajos en el acceso Norte a Gorriti. Sobre Bajo del Monarca corre el cable submarino Unisur (prohibido fondear, igual que en 200 m entre escollera y costa)." },
+            { nombre: "Bajo La Ballena, Banco Nuevo, Silvia, Ready y Bajo de Lobos", sonda: "Bancos / Restingas", detalle: "Respetar la restinga de Punta Ballena (2,7 mn al Sur) y el Bajo de Lobos al Este de Isla de Lobos." }
+          ],
+          naufragios: [
+            { nombre: "Zonas prohibidas arqueológicas (HMS Agamemnon)", estado: "Prohibido navegar/fondear", detalle: "Dos áreas circulares de 0,45 mn de diámetro al Norte/NE de Gorriti (una sobre el navío británico HMS Agamemnon, 1809, y otra al Este de Los Banquitos)." },
+            { nombre: "Labrador (Boca Chica)", estado: "Sin balizar (vela)", detalle: "A 100 m al SSE de la baliza SE de Isla Gorriti; sus restos velan en superficie sin balizamiento." },
+            { nombre: "Ramblin Man (Isla de Flores)", estado: "10 m profundidad", detalle: "Pesquero hundido a ~0,5 mn al SSE de la costa Sur de Isla de Flores." },
+            { nombre: "Jaguar, La Paloma y Bandama (Ensenada del Potrero)", estado: "Bandama balizado BRB", detalle: "Jaguar y La Paloma a 1,5 mn al Norte de la derrota; Bandama (peligro aislado) a 2,5 mn al Sur." },
+            { nombre: "Peligros compartidos hasta Punta Carretas", estado: "Ver Montevideo", detalle: "Incluye La Panela (pasar al Sur), DH2, Graf Spee, Emisario Punta Carretas y Rocas del Buen Viaje." }
+          ]
+        }
       }
     }
   ];
@@ -871,6 +1297,22 @@
       "Arroyo Riachuelo",
       "Canal Mitre Km 13,6",
       "Roca Beaumanoir"
+    ],
+    "la-plata": [
+      "Poste UnEN A",
+      "Canal Mitre Km 25,2",
+      "Faro La Panela",
+      "Baliza Santa Rita (Colonia)",
+      "Rocas de Las Pipas",
+      "Puerto de Olivos"
+    ],
+    sauce: [
+      "Canal Mitre Km 13,6",
+      "Faro La Panela",
+      "Puerto de La Plata",
+      "Punta Carretas (Emisario)",
+      "Baliza Santa Rita (Colonia)",
+      "Sur de Isla de Flores"
     ],
     montevideo: [
       "Poste UnEN A",
@@ -1100,6 +1542,10 @@
     const subtitleWater =
       route.id === "colonia"
         ? "RÍO DE LA PLATA SUPERIOR · ESQUEMA DE TRAMOS"
+        : route.id === "la-plata"
+        ? "COSTA ARGENTINA · ESQUEMA DE TRAMOS"
+        : route.id === "sauce"
+        ? "RÍO SUPERIOR → CANAL DEL NORTE (ROU) · ESQUEMA DE TRAMOS"
         : route.id === "montevideo"
         ? "RÍO DE LA PLATA MEDIO · ESQUEMA DE TRAMOS"
         : "RÍO DE LA PLATA EXTERIOR → ATLÁNTICO · ESQUEMA DE TRAMOS";
@@ -1144,12 +1590,14 @@
     routeId: "colonia",
     variantByRoute: {
       colonia: "sur",
+      "la-plata": "costera",
+      sauce: "canal-norte",
       montevideo: "directa",
       "punta-del-este": "norte-gorriti"
     },
     sentido: "ida", // "ida" | "vuelta"
     selectedLegIdx: 0,
-    opTab: "vhf", // "vhf" | "pre" | "cruce" | "amarre"
+    opTab: "peligros", // "peligros" | "vhf" | "pre" | "cruce" | "amarre"
     // Entrenador
     practiceMode: "rumbos", // "rumbos" | "puntos" | "completo"
     m1Inputs: {},
@@ -1258,8 +1706,58 @@
       const selLeg = legs[shared.selectedLegIdx] || legs[0];
       const op = route.operativo;
 
+      const pa = op.peligrosArea || { farosBalizas: [], piedrasBajos: [], naufragios: [] };
       const opBody =
-        shared.opTab === "vhf"
+        shared.opTab === "peligros"
+          ? `
+            <div class="dr-hazards-stack">
+              <div class="dr-hz-section">
+                <h6 class="dr-hz-title is-light">Faros y balizas clave del área</h6>
+                <div class="dr-hz-grid">
+                  ${pa.farosBalizas.map((it) => `
+                    <div class="dr-hz-card is-light">
+                      <div class="dr-hz-head">
+                        <strong>${esc(it.nombre)}</strong>
+                        <span class="dr-hz-code is-light">${esc(it.codigo)}</span>
+                      </div>
+                      <p>${esc(it.detalle)}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="dr-hz-section">
+                <h6 class="dr-hz-title is-rock">Piedras, bancos, restingas y zonas prohibidas</h6>
+                <div class="dr-hz-grid">
+                  ${pa.piedrasBajos.map((it) => `
+                    <div class="dr-hz-card is-rock">
+                      <div class="dr-hz-head">
+                        <strong>${esc(it.nombre)}</strong>
+                        <span class="dr-hz-code is-rock">${esc(it.sonda)}</span>
+                      </div>
+                      <p>${esc(it.detalle)}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="dr-hz-section">
+                <h6 class="dr-hz-title is-wreck">Naufragios y obstrucciones</h6>
+                <div class="dr-hz-grid">
+                  ${pa.naufragios.map((it) => `
+                    <div class="dr-hz-card is-wreck">
+                      <div class="dr-hz-head">
+                        <strong>${esc(it.nombre)}</strong>
+                        <span class="dr-hz-code is-wreck">${esc(it.estado)}</span>
+                      </div>
+                      <p>${esc(it.detalle)}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          `
+          : shared.opTab === "vhf"
           ? `
             <div class="dr-vhf-grid">
               ${op.vhf.map((v) => `
@@ -1381,9 +1879,10 @@
             </div>
           </div>
 
-          <!-- Bloque operativo: VHF, Pre-zarpada, Durante el cruce, Amarre -->
+          <!-- Bloque operativo: Piedras/Faros/Balizas, VHF, Pre-zarpada, Durante el cruce, Amarre -->
           <div class="dr-op-card">
             <div class="dr-op-tabs" role="tablist">
+              <button type="button" class="dr-op-tab ${shared.opTab === "peligros" ? "is-active" : ""}" data-op-tab="peligros">Piedras, Faros y Balizas</button>
               <button type="button" class="dr-op-tab ${shared.opTab === "vhf" ? "is-active" : ""}" data-op-tab="vhf">Canales VHF</button>
               <button type="button" class="dr-op-tab ${shared.opTab === "pre" ? "is-active" : ""}" data-op-tab="pre">Antes de zarpar</button>
               <button type="button" class="dr-op-tab ${shared.opTab === "cruce" ? "is-active" : ""}" data-op-tab="cruce">Durante el cruce</button>
