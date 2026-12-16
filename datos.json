@@ -6452,7 +6452,7 @@
                                                  {
                                                      "id":  "mareas-profundidades",
                                                      "titulo":  "Mareas y Cálculo de Profundidades Reales",
-                                                     "resumen":  "Plano de reducción, tablas de marea (H-610), regla de los duodécimos, profundidad bajo la quilla y efecto meteorológico.",
+                                                     "resumen":  "Regímenes de marea (diurna, semidiurna, mixta y Río de la Plata), plano de reducción, tablas H-610, regla de los duodécimos, profundidad bajo la quilla y efecto meteorológico.",
                                                      "teoria":  {
                                                                     "introduccion":  "Saber cuánta agua real hay bajo la quilla en una hora determinada es vital en zonas poco profundas como el Río de la Plata y canales de acceso. El cálculo combina la carta náutica, las Tablas de Marea (SHN H-610) y la influencia del viento.",
                                                                     "secciones":  [
@@ -6463,13 +6463,28 @@
                                                                                                          "Pleamar (PM) y Bajamar (BM): máxima y mínima altura del agua en un ciclo. Amplitud = Altura PM − Altura BM.",
                                                                                                          "Profundidad Real (Pr): suma del Sondaje de la Carta (Sc) más la Altura de Marea (Hm) en ese instante (si el sondaje está subrayado, se RESTA a la altura de marea).",
                                                                                                          "Margen bajo la quilla (UKC): Profundidad Real menos el calado de la embarcación.",
-                                                                                                         "Regímenes de marea y origen astronómico: las mareas se producen por la atracción gravitatoria de la Luna y el Sol combinada con la fuerza centrífuga terrestre. En el Río de la Plata y la costa atlántica argentina predomina el régimen SEMIDIURNO (~2 pleamares y ~2 bajamares por día lunar de 24 h 50 min); otras regiones del mundo tienen régimen diurno (1 PM/1 BM) o mixto.",
+                                                                                                         "Origen astronómico y día lunar: las mareas se producen por la atracción gravitatoria de la Luna y el Sol combinada con la fuerza centrífuga terrestre. El ciclo diario completo dura un día lunar (~24 h 50 min), por lo que las mareas se corren unos 50 minutos más tarde cada día.",
                                                                                                          "Gálibos de puentes y cables: mientras las profundidades (sondajes) se miden desde el Plano de Reducción (PR), las alturas libres de puentes y cables se indican en la carta respecto a la Pleamar Media (o Nivel Medio) — dato crítico para no enganchar el mástil."
                                                                                                      ],
                                                                                           "figura":  {
                                                                                                          "src":  "assets/teoria/mareas-curva-amplitud-estoa.svg",
                                                                                                          "alt":  "Curva de marea mostrando pleamar, bajamar, amplitud, creciente, bajante, nivel medio y estoa",
                                                                                                          "pie":  "Curva semidiurna de marea: Pleamar, Bajamar, Amplitud, Nivel Medio (NM), Plano de Reducción (PR), Creciente, Bajante y zonas de Estoa."
+                                                                                                     }
+                                                                                      },
+                                                                                      {
+                                                                                          "titulo":  "Regímenes de marea: Diurnas, Semidiurnas, Mixtas y el Río de la Plata",
+                                                                                          "puntos":  [
+                                                                                                         "Marea Diurna: se produce 1 pleamar y 1 bajamar por cada día lunar (~24 h 50 min). Es poco frecuente a nivel mundial (por ejemplo, en sectores del Golfo de México o el mar de la China Meridional).",
+                                                                                                         "Marea Semidiurna: se producen 2 pleamares y 2 bajamares por día lunar (un ciclo cada ~12 h 25 min), con alturas y duraciones muy parecidas entre sí. Es típica de gran parte del océano Atlántico, como la costa patagónica argentina.",
+                                                                                                         "Marea Mixta: combina componentes diurnos y semidiurnos generando una marcada \u0027desigualdad diurna\u0027 (diferencia notable de altura y/o duración entre las pleamares o bajamares del mismo día). Según qué componente pese más, puede ser mixta preponderantemente semidiurna (2 PM y 2 BM desiguales) o mixta preponderantemente diurna (en varios días del mes una PM y una BM se atenúan hasta desaparecer).",
+                                                                                                         "Régimen del Río de la Plata (SHN): según el Servicio de Hidrografía Naval, el Río de la Plata tiene un régimen de marea MIXTA, PREPONDERANTEMENTE SEMIDIURNA: se registran dos pleamares y dos bajamares por día lunar, pero con desigualdad diurna marcada entre sus alturas.",
+                                                                                                         "Particularidades locales para Timoneles: la amplitud astronómica en el Río de la Plata es baja (micromareal, ~0,5 a 1 m en promedio) y las fases son asimétricas (~5 h de creciente y ~7 h de bajante). Por ser un estuario muy ancho y somero, el viento (marea meteorológica) suele dominar sobre la tabla: la Sudestada (SE) acumula agua y genera crecidas, mientras el Pampero (SW) y los vientos del N/NW sacan el agua provocando bajantes pronunciadas."
+                                                                                                     ],
+                                                                                          "figura":  {
+                                                                                                         "src":  "assets/teoria/mareas-regimenes-diurna-semidiurna-mixta.svg",
+                                                                                                         "alt":  "Comparación gráfica de mareas diurna, semidiurna y mixta preponderantemente semidiurna del Río de la Plata",
+                                                                                                         "pie":  "Regímenes de marea en un día lunar (~24 h 50 min): Diurna (1 PM / 1 BM), Semidiurna (2 PM / 2 BM similares) y Mixta preponderantemente semidiurna del Río de la Plata (2 PM / 2 BM con marcada desigualdad diurna)."
                                                                                                      }
                                                                                       },
                                                                                       {
@@ -6530,7 +6545,37 @@
                                                                                              "regla":  "Carta + Marea = Agua Real",
                                                                                              "significado":  "Pr = Sc + Hm; recordando que en el Río de la Plata el viento puede volver negativa la altura real de marea."
                                                                                          }
-                                                                                     ]
+                                                                                     ],
+                                                                    "tabla":  {
+                                                                                  "titulo":  "Cuadro comparativo: Regímenes de Marea",
+                                                                                  "columnas":  [
+                                                                                                   "Régimen",
+                                                                                                   "Ciclos por día lunar (~24 h 50 min)",
+                                                                                                   "Característica clave y ejemplo"
+                                                                                               ],
+                                                                                  "filas":  [
+                                                                                                [
+                                                                                                    "Diurna",
+                                                                                                    "1 Pleamar y 1 Bajamar",
+                                                                                                    "Un solo ciclo completo por día lunar · Ej.: sectores del Golfo de México."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Semidiurna",
+                                                                                                    "2 Pleamares y 2 Bajamares",
+                                                                                                    "Alturas y duraciones muy similares entre sí · Ej.: costa patagónica argentina."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Mixta (prepond. semidiurna)",
+                                                                                                    "2 Pleamares y 2 Bajamares desiguales",
+                                                                                                    "Marcada desigualdad diurna · Régimen oficial del Río de la Plata (SHN), muy alterado por viento."
+                                                                                                ],
+                                                                                                [
+                                                                                                    "Mixta (prepond. diurna)",
+                                                                                                    "1 o 2 ciclos según el día",
+                                                                                                    "Desigualdad extrema: varios días del mes solo queda 1 PM y 1 BM."
+                                                                                                ]
+                                                                                            ]
+                                                                              }
                                                                 },
                                                      "flashcards":  [
                                                                         {
@@ -6713,15 +6758,37 @@
                                                                             "id":  "cart-mar-14",
                                                                             "tipo":  "multiple_choice",
                                                                             "nivel":  "timonel",
-                                                                            "pregunta":  "¿Qué tipo de régimen de marea predomina en el Río de la Plata y la costa atlántica argentina?",
+                                                                            "pregunta":  "Según el Servicio de Hidrografía Naval (SHN), ¿cuál es el régimen de marea del Río de la Plata?",
                                                                             "opciones":  [
-                                                                                             "Semidiurno (~2 pleamares y 2 bajamares por día)",
-                                                                                             "Diurno (1 pleamar y 1 bajamar exacta cada 24 h)",
-                                                                                             "Anual (cambia únicamente según la estación)",
+                                                                                             "Mixta, preponderantemente semidiurna (2 PM y 2 BM desiguales por día lunar)",
+                                                                                             "Diurna pura (1 pleamar y 1 bajamar exacta cada 24 h)",
+                                                                                             "Semidiurna simétrica pura, sin influencia del viento",
                                                                                              "No existe marea astronómica en el Río de la Plata"
                                                                                          ],
                                                                             "correcta":  0,
-                                                                            "explicacion":  "En nuestra región predomina el régimen semidiurno: dos pleamares y dos bajamares cada día lunar (~24 h 50 min), aunque en el Río de la Plata los vientos fuertes (Sudestada o Pampero) muchas veces superan a la marea astronómica."
+                                                                            "explicacion":  "El SHN clasifica al Río de la Plata como de marea mixta, preponderantemente semidiurna: se registran dos pleamares y dos bajamares por día lunar (~24 h 50 min), pero con marcada desigualdad diurna en sus alturas. Además, su baja amplitud astronómica (~0,5–1 m) hace que el viento (Sudestada o Pampero) supere con frecuencia a la tabla."
+                                                                        },
+                                                                        {
+                                                                            "id":  "cart-mar-15",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "¿Qué diferencia a una marea diurna, una semidiurna y una mixta en un día lunar (~24 h 50 min)?",
+                                                                            "opciones":  [
+                                                                                             "Diurna: 1 PM/1 BM · Semidiurna: 2 PM/2 BM similares · Mixta: 2 PM/2 BM con marcada desigualdad diurna",
+                                                                                             "Diurna: ocurre de día · Semidiurna: ocurre al atardecer · Mixta: solo ocurre de noche",
+                                                                                             "Diurna: causada por el Sol · Semidiurna: por la Luna · Mixta: únicamente por el viento",
+                                                                                             "Diurna: 2 PM/2 BM · Semidiurna: 1 PM/1 BM · Mixta: 4 PM/4 BM por día"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "La clasificación depende de cuántas pleamares y bajamares ocurren en un día lunar (~24 h 50 min) y cuán parejas son: diurna (1 PM y 1 BM), semidiurna (2 PM y 2 BM de alturas similares) y mixta (combina ambas generando marcada desigualdad diurna, como en el Río de la Plata)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "cart-mar-16",
+                                                                            "tipo":  "vof",
+                                                                            "nivel":  "timonel",
+                                                                            "pregunta":  "Verdadero o Falso: En una marea mixta preponderantemente semidiurna (como la del Río de la Plata), las dos pleamares del mismo día suelen tener alturas diferentes entre sí (desigualdad diurna).",
+                                                                            "correcta":  true,
+                                                                            "explicacion":  "Verdadero. Precisamente esa diferencia de altura (y a veces de duración) entre las dos pleamares o bajamares sucesivas de un mismo día es lo que define a la \u0027desigualdad diurna\u0027 propia de los regímenes mixtos."
                                                                         }
                                                                     ]
                                                  }

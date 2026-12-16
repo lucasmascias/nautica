@@ -472,7 +472,7 @@
   }
 
   async function cargarDatos() {
-    const response = await fetch("datos.json?v=21");
+    const response = await fetch("datos.json?v=22");
     if (!response.ok) {
       throw new Error(`No se pudo cargar datos.json (HTTP ${response.status})`);
     }

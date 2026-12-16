@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d96b1f"/>
+    </marker>
+    <linearGradient id="fillTeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b878d" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#1b878d" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="fillRdP" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d96b1f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1b878d" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer container -->
+  <rect x="0" y="0" width="820" height="330" rx="10" fill="#ffffff"/>
+  <rect x="12" y="12" width="796" height="306" rx="8" fill="#f7fbfc" stroke="#c5d6dc" stroke-width="1.2"/>
+
+  <!-- Main Header -->
+  <text x="410" y="34" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0a2030">Regímenes de Marea en un Día Lunar (~24 h 50 min)</text>
+  <text x="410" y="50" text-anchor="middle" font-size="10.4" fill="#4b6273">Comparación entre marea Diurna, Semidiurna y Mixta (régimen oficial del Río de la Plata según el SHN)</text>
+
+  <!-- ====================================================================== -->
+  <!-- PANEL 1: DIURNA -->
+  <!-- ====================================================================== -->
+  <rect x="26" y="62" width="248" height="214" rx="7" fill="#ffffff" stroke="#d4e2e8" stroke-width="1.2"/>
+  <text x="150" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="#11354a">1. Marea Diurna</text>
+  <rect x="82" y="88" width="136" height="17" rx="8.5" fill="#e6f4f5"/>
+  <text x="150" y="100" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f5c63">1 Pleamar · 1 Bajamar</text>
+
+  <!-- Axes Panel 1 -->
+  <line x1="52" y1="118" x2="52" y2="232" stroke="#11354a" stroke-width="1.4"/>
+  <line x1="52" y1="232" x2="260" y2="232" stroke="#11354a" stroke-width="1.4"/>
+  <line x1="52" y1="175" x2="260" y2="175" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="46" y="178" text-anchor="end" font-size="8" font-weight="700" fill="#64748b">NM</text>
+
+  <!-- Curve Panel 1 (1 full sine wave: PM at x=104, BM at x=208) -->
+  <path d="M 52 175 C 71 150, 85 132, 104 132 C 123 132, 137 150, 156 175 C 175 200, 189 218, 208 218 C 227 218, 241 200, 260 175 L 260 232 L 52 232 Z" fill="url(#fillTeal)"/>
+  <path d="M 52 175 C 71 150, 85 132, 104 132 C 123 132, 137 150, 156 175 C 175 200, 189 218, 208 218 C 227 218, 241 200, 260 175" fill="none" stroke="#116268" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Points & Labels Panel 1 -->
+  <circle cx="104" cy="132" r="4.2" fill="#167a80" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="104" y="123" text-anchor="middle" font-size="9" font-weight="800" fill="#11354a">PM</text>
+  <circle cx="208" cy="218" r="4.2" fill="#11354a" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="208" y="208" text-anchor="middle" font-size="9" font-weight="800" fill="#11354a">BM</text>
+
+  <!-- Time ticks Panel 1 -->
+  <g font-size="8.2" font-weight="600" fill="#4b6273" text-anchor="middle">
+    <text x="54" y="244">0 h</text>
+    <text x="156" y="244">~12 h 25 m</text>
+    <text x="252" y="244">24 h 50 m</text>
+  </g>
+  <text x="150" y="265" text-anchor="middle" font-size="8.8" fill="#4b6273">Poco frecuente · Ej.: Golfo de México</text>
+
+  <!-- ====================================================================== -->
+  <!-- PANEL 2: SEMIDIURNA -->
+  <!-- ====================================================================== -->
+  <rect x="286" y="62" width="248" height="214" rx="7" fill="#ffffff" stroke="#d4e2e8" stroke-width="1.2"/>
+  <text x="410" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="#11354a">2. Marea Semidiurna</text>
+  <rect x="336" y="88" width="148" height="17" rx="8.5" fill="#e6f4f5"/>
+  <text x="410" y="100" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f5c63">2 Pleamares · 2 Bajamares</text>
+
+  <!-- Axes Panel 2 -->
+  <line x1="312" y1="118" x2="312" y2="232" stroke="#11354a" stroke-width="1.4"/>
+  <line x1="312" y1="232" x2="520" y2="232" stroke="#11354a" stroke-width="1.4"/>
+  <line x1="312" y1="175" x2="520" y2="175" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="306" y="178" text-anchor="end" font-size="8" font-weight="700" fill="#64748b">NM</text>
+
+  <!-- Equal height guide -->
+  <line x1="338" y1="135" x2="442" y2="135" stroke="#167a80" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="390" y="129" text-anchor="middle" font-size="8.2" font-weight="700" fill="#167a80">PM₁ ≈ PM₂</text>
+
+  <!-- Curve Panel 2 (2 equal sine waves) -->
+  <path d="M 312 175 C 322 152, 328 135, 338 135 C 348 135, 354 152, 364 175 C 374 198, 380 215, 390 215 C 400 215, 406 198, 416 175 C 426 152, 432 135, 442 135 C 452 135, 458 152, 468 175 C 478 198, 484 215, 494 215 C 504 215, 510 198, 520 175 L 520 232 L 312 232 Z" fill="url(#fillTeal)"/>
+  <path d="M 312 175 C 322 152, 328 135, 338 135 C 348 135, 354 152, 364 175 C 374 198, 380 215, 390 215 C 400 215, 406 198, 416 175 C 426 152, 432 135, 442 135 C 452 135, 458 152, 468 175 C 478 198, 484 215, 494 215 C 504 215, 510 198, 520 175" fill="none" stroke="#116268" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Points & Labels Panel 2 -->
+  <circle cx="338" cy="135" r="4" fill="#167a80" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="338" y="126" text-anchor="middle" font-size="8.6" font-weight="800" fill="#11354a">PM₁</text>
+  <circle cx="390" cy="215" r="4" fill="#11354a" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="390" y="205" text-anchor="middle" font-size="8.6" font-weight="800" fill="#11354a">BM₁</text>
+  <circle cx="442" cy="135" r="4" fill="#167a80" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="442" y="126" text-anchor="middle" font-size="8.6" font-weight="800" fill="#11354a">PM₂</text>
+  <circle cx="494" cy="215" r="4" fill="#11354a" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="494" y="205" text-anchor="middle" font-size="8.6" font-weight="800" fill="#11354a">BM₂</text>
+
+  <!-- Time ticks Panel 2 -->
+  <g font-size="8.2" font-weight="600" fill="#4b6273" text-anchor="middle">
+    <text x="314" y="244">0 h</text>
+    <text x="416" y="244">~12 h 25 m</text>
+    <text x="512" y="244">24 h 50 m</text>
+  </g>
+  <text x="410" y="265" text-anchor="middle" font-size="8.8" fill="#4b6273">Alturas similares · Ej.: Costa Patagónica</text>
+
+  <!-- ====================================================================== -->
+  <!-- PANEL 3: MIXTA (RÍO DE LA PLATA - DESTACADO) -->
+  <!-- ====================================================================== -->
+  <rect x="546" y="62" width="248" height="214" rx="7" fill="#fffdf9" stroke="#d96b1f" stroke-width="1.6"/>
+  <text x="670" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">3. Mixta · Río de la Plata</text>
+  <rect x="572" y="88" width="196" height="17" rx="8.5" fill="#fef3e7" stroke="#f3c69f" stroke-width="0.8"/>
+  <text x="670" y="100" text-anchor="middle" font-size="8.8" font-weight="800" fill="#a64b0d">Mixta prepond. semidiurna (SHN)</text>
+
+  <!-- Axes Panel 3 -->
+  <line x1="572" y1="118" x2="572" y2="232" stroke="#11354a" stroke-width="1.4"/>
+  <line x1="572" y1="232" x2="780" y2="232" stroke="#11354a" stroke-width="1.4"/>
+  <line x1="572" y1="175" x2="780" y2="175" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="566" y="178" text-anchor="end" font-size="8" font-weight="700" fill="#64748b">NM</text>
+
+  <!-- Diurnal inequality guide between PM1 (y=133) and PM2 (y=159) -->
+  <line x1="602" y1="133" x2="730" y2="133" stroke="#d96b1f" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="702" y1="159" x2="730" y2="159" stroke="#d96b1f" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="724" y1="136" x2="724" y2="156" stroke="#d96b1f" stroke-width="1.6" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+  <text x="668" y="128" text-anchor="middle" font-size="8.2" font-weight="800" fill="#c2410c">Desigualdad diurna</text>
+
+  <!-- Curve Panel 3: PM1(602,133) -> BM1(652,191) -> PM2(702,159) -> BM2(752,216) -> End(780,175) -->
+  <path d="M 572 175 C 582 150, 591 133, 602 133 C 618 133, 634 191, 652 191 C 670 191, 686 159, 702 159 C 718 159, 734 216, 752 216 C 764 216, 772 195, 780 175 L 780 232 L 572 232 Z" fill="url(#fillRdP)"/>
+  <path d="M 572 175 C 582 150, 591 133, 602 133 C 618 133, 634 191, 652 191 C 670 191, 686 159, 702 159 C 718 159, 734 216, 752 216 C 764 216, 772 195, 780 175" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Points & Labels Panel 3 -->
+  <circle cx="602" cy="133" r="4.2" fill="#d96b1f" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="602" y="124" text-anchor="middle" font-size="8.6" font-weight="800" fill="#9a3412">PM₁</text>
+  <circle cx="652" cy="191" r="4" fill="#11354a" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="652" y="204" text-anchor="middle" font-size="8.6" font-weight="800" fill="#11354a">BM₁</text>
+  <circle cx="702" cy="159" r="4.2" fill="#d96b1f" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="702" y="150" text-anchor="middle" font-size="8.6" font-weight="800" fill="#9a3412">PM₂</text>
+  <circle cx="752" cy="216" r="4" fill="#11354a" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="752" y="206" text-anchor="middle" font-size="8.6" font-weight="800" fill="#11354a">BM₂</text>
+
+  <!-- Time ticks Panel 3 -->
+  <g font-size="8.2" font-weight="600" fill="#4b6273" text-anchor="middle">
+    <text x="574" y="244">0 h</text>
+    <text x="676" y="244">~12 h 25 m</text>
+    <text x="772" y="244">24 h 50 m</text>
+  </g>
+  <text x="670" y="265" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9a3412">2 PM y 2 BM desiguales (PM₁ ≠ PM₂)</text>
+
+  <!-- Bottom Río de la Plata nautical takeaway strip -->
+  <rect x="26" y="284" width="768" height="24" rx="5" fill="#fdf3e7" stroke="#e8b68a" stroke-width="1"/>
+  <text x="410" y="300" text-anchor="middle" font-size="9.4" font-weight="700" fill="#7c3408">Río de la Plata: amplitud astronómica baja (~0,5–1 m) · El viento suele dominar: Sudestada (SE) = crecida · Pampero (SW) y N/NW = bajante</text>
+</svg>
