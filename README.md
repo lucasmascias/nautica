@@ -3,7 +3,7 @@
 Guía interactiva de estudio y práctica para las habilitaciones náutico-deportivas de **Timonel de Yate** y **Patrón de Yate** (Prefectura Naval Argentina — REGINAVE 2025/2026 y Ordenanza Marítima 1/18).
 
 ## Qué incluye
-- **5 áreas oficiales y 31 temas** en **Modo Apunte** (teoría clara, diagramas SVG, tablas, fórmulas y reglas mnemotécnicas) y **Modo Práctica** (**470 preguntas** entre multiple choice, verdadero/falso y etiquetado visual).
+- **5 áreas oficiales y 31 temas** en **Modo Apunte** (teoría clara, diagramas SVG, tablas, fórmulas y reglas mnemotécnicas) y **Modo Práctica** (**486 preguntas** entre multiple choice, verdadero/falso y etiquetado visual).
 - **Simulacro de examen** (20, 30, 40 o 50 preguntas balanceadas por área, con temporizador opcional, nota final y revisión de errores y aciertos con explicación).
 - **Repaso de falladas y repaso espaciado**, buscador global (`Ctrl+K` o `/`) y exportación de apuntes en PDF.
 - **Asistente meteorológico** y **Planificador náutico** para práctica de derrotas.

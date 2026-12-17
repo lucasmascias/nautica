@@ -9891,18 +9891,31 @@
                                                                                                      }
                                                                                       },
                                                                                       {
-                                                                                          "titulo":  "Viento en Altura (5.500 m), Ondas Planetarias y Apertura en Delta (Patrón)",
+                                                                                          "titulo":  "Viento en Altura (5.500 m), Ondas Planetarias y Divergencia en Altura (Patrón)",
                                                                                           "puntos":  [
-                                                                                                         "NW en altura (5.500 m / 500 hPa) = mal tiempo: en nuestro hemisferio y latitud, el viento del NW en altura aporta aire frío que cae/desestabiliza y levanta el aire cálido y húmedo de la superficie, generando nubosidad y precipitaciones.",
+                                                                                                         "NW en altura (5.500 m / 500 hPa) = mal tiempo · SW = buen tiempo: en nuestro hemisferio y latitud, el viento del NW en altura aporta aire frío y seco que cae/desestabiliza y obliga a subir al aire cálido y húmedo de la superficie, generando nubosidad y precipitaciones.",
+                                                                                                         "Por qué el aire seco es más pesado que el húmedo (Ley de Avogadro): a igual temperatura y presión, iguales volúmenes de gas contienen la misma cantidad de moléculas. Como el peso molecular del aire seco (O₂ = 32, N₂ = 28) es mayor que el del vapor de agua (H₂O = 18), el aire frío y seco en altura pesa más, cae y levanta con facilidad al aire húmedo de superficie.",
                                                                                                          "Lectura de fotos satelitales y ondas planetarias: en las imágenes satelitales las nubes se ven concentradas en el tramo de la isobara en altura con viento del NW, mientras que el tramo con viento del SW no forma nubes (despeja). A escala global, 4 ondulaciones de esta isobara en altura (ondas planetarias / de Rossby) dan la vuelta completa al planeta.",
-                                                                                                         "Regla fundamental de precipitación: salvo ascenso orográfico (viento obligado a subir por cadenas montañosas) o inestabilidad pura (convección térmica local aislada), toda precipitación se justifica por flujo del NW en altura.",
-                                                                                                         "Divergencia en dirección en altura (\u0027apertura en delta\u0027): cuando al NW en altura se le suma una divergencia en dirección (las líneas de flujo se abren en abanico como un delta), se produce succión desde superficie y se forman sistemas de tormenta de escala media (500 a 2.000 km)."
+                                                                                                         "Regla de Oro de precipitación: salvo ascenso orográfico (viento obligado a subir por cadenas montañosas) o inestabilidad pura (convección térmica local aislada), toda precipitación se justifica por Aire Frío en Altura (flujo del NW).",
+                                                                                                         "Divergencia en velocidad en altura (Subgeostrófico → Geostrófico → Supergeostrófico): en la curvatura de una Baja el viento es más lento (subgeostrófico, ej. 10 kn), en tramo recto es geostrófico (15 kn) y en la curvatura de una Alta es más rápido (supergeostrófico, ej. 20 kn). En la rama del NW en altura el aire acelera generando divergencia en velocidad (succiona aire desde superficie → mal tiempo), mientras que en el SW frena y converge (despeja).",
+                                                                                                         "Divergencia en dirección en altura (\u0027apertura en delta\u0027): cuando al NW en altura se le suma una divergencia en dirección (las líneas de flujo se abren en abanico como un delta), se potencia la succión desde superficie (nubes bajas convergen y altas divergen) y se forman sistemas de tormenta de escala media (500 a 2.000 km).",
+                                                                                                         "Síntesis — causas por las que sube el aire: ascenso convectivo, orográfico, frontal, convergencia en superficie y los 3 motores del NW en altura (1. Aire frío en altura · 2. Divergencia en velocidad · 3. Divergencia en dirección / apertura en delta)."
                                                                                                      ],
                                                                                           "figura":  {
                                                                                                          "src":  "assets/teoria/viento-altura-5500m-delta.svg",
                                                                                                          "alt":  "Ondas planetarias a 5.500 m (4 ondulaciones), comparación NW nuboso vs SW despejado y apertura en delta",
                                                                                                          "pie":  "Figura 5.3 — Circulación en altura (~5.500 m): 4 ondulaciones planetarias en el Hemisferio Sur, sector NW (nubes/lluvia) vs. SW (despejado) y divergencia en dirección (\u0027apertura en delta\u0027, tormentas de 500 a 2.000 km)."
                                                                                                      }
+                                                                                      },
+                                                                                      {
+                                                                                          "titulo":  "Inclinación en Altura, Conducente y los 3 Grandes Peligros (Patrón)",
+                                                                                          "puntos":  [
+                                                                                                         "Inclinación en altura de los sistemas (500 hPa / 300 hPa): debajo de un flujo del NW en altura hay una Baja (B) asociada en superficie, pero el sistema no es vertical sino inclinado hacia atrás en altura (entre superficie, 5.000–5.500 m y 9.000 m). La posición relativa entre la Baja en superficie y en altura depende de la madurez del sistema (más inclinada cuando es joven; más vertical al madurar/ocluirse).",
+                                                                                                         "Conducente en altura (trayectoria de los sistemas): los sistemas de superficie son arrastrados por la circulación de niveles medios y altos. Como regla práctica en nuestra región, las Altas (A) arrumban hacia el NE y las Bajas (B) arrumban hacia el SE.",
+                                                                                                         "Peligro #1 — Tormentas (Cumulonimbus): el Cb SIEMPRE es peligroso. Nunca sabemos de antemano la intensidad real de su corriente descendente (downburst / frente de ráfaga) y además conlleva riesgo de rayos.",
+                                                                                                         "Peligro #2 — Ciclogénesis rápida: una Baja puede formarse en muy pocas horas (por ejemplo, sin centro definido a las 08:00 hs y ya formada a las 12:00 hs) y los modelos pueden no anticiparla. Trampa típica regresando de Mar del Plata (\u0027salimos justo después del frente con el Sur que nos lleva\u0027 y se gesta una nueva Baja sin previo aviso).",
+                                                                                                         "Peligro #3 — Viento Supergeostrófico en el \u0027borde de ataque\u0027 de una Alta migratoria: es un \u0027lobo con piel de cordero\u0027 (cielo despejado y presión en alza, pero viento real muy superior al que sugieren las isobaras por curvatura anticiclónica). Regla práctica de seguridad: mirar \u0027Rachas\u0027 en el pronóstico y sumarle +5 kn."
+                                                                                                     ]
                                                                                       }
                                                                                   ],
                                                                     "formulas":  [
@@ -9923,7 +9936,12 @@
                                                                                          },
                                                                                          {
                                                                                              "regla":  "NW en altura (5.500 m) = Nubes y lluvia · SW en altura = Sol/Despejado",
-                                                                                             "significado":  "Regla directa para leer cartas de 500 hPa e imágenes satelitales en nuestra latitud: la nubosidad vive en la rama NW; si además se abre en delta, arma tormentas de 500 a 2.000 km.",
+                                                                                             "significado":  "Regla directa para leer cartas de 500 hPa e imágenes satelitales: el NW suma aire frío, divergencia en velocidad y apertura en delta; el SW despeja y corta la Sudestada.",
+                                                                                             "nivel":  "patron"
+                                                                                         },
+                                                                                         {
+                                                                                             "regla":  "Conducente: Altas al NE · Bajas al SE | Alta migratoria = Rachas + 5 kn",
+                                                                                             "significado":  "Los 3 peligros clave en navegación son Tormentas (Cb), Ciclogénesis rápida y el viento Supergeostrófico del borde de ataque de una Alta migratoria (\u0027lobo con piel de cordero\u0027).",
                                                                                              "nivel":  "patron"
                                                                                          }
                                                                                      ]
@@ -10140,6 +10158,90 @@
                                                                                          ],
                                                                             "correcta":  0,
                                                                             "explicacion":  "La divergencia en dirección del flujo NW en altura forma la \u0027apertura en delta\u0027, que succiona aire desde superficie y dispara sistemas de tormenta organizados de escala media (mesoescala: 500 a 2.000 km)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "met-pres-17",
+                                                                            "nivel":  "patron",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "pregunta":  "Según la Ley de Avogadro y los pesos moleculares (O₂ = 32, N₂ = 28, H₂O = 18), a igual temperatura y presión, ¿qué masa de aire es más pesada y cómo influye con NW en altura?",
+                                                                            "opciones":  [
+                                                                                             "El aire húmedo es más pesado y frena el ascenso de superficie",
+                                                                                             "El aire seco es más pesado, por eso el aire frío y seco en altura cae y levanta al aire húmedo",
+                                                                                             "Ambos pesan exactamente lo mismo porque tienen igual cantidad de moléculas",
+                                                                                             "El vapor de agua solo aumenta el peso por debajo de los 1.000 m"
+                                                                                         ],
+                                                                            "correcta":  1,
+                                                                            "explicacion":  "Por Avogadro, a igual temperatura y presión un mismo volumen contiene la misma cantidad de moléculas. Como H₂O (18) es más liviano que O₂ (32) y N₂ (28), el aire seco es más pesado que el húmedo: al llegar frío y seco en altura (NW), cae y desplaza hacia arriba al aire cálido y húmedo de superficie."
+                                                                        },
+                                                                        {
+                                                                            "id":  "met-pres-18",
+                                                                            "nivel":  "patron",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "pregunta":  "En niveles altos, ¿cómo varía la velocidad del viento en la curvatura de una Baja, en tramo recto y en la curvatura de una Alta, y qué efecto genera en el tramo NW?",
+                                                                            "opciones":  [
+                                                                                             "Más rápido en Baja (supergeostrófico) y más lento en Alta (subgeostrófico), frenando el NW",
+                                                                                             "Constante en todo el recorrido (siempre geostrófico), sin generar divergencia",
+                                                                                             "Subgeostrófico en Baja → Geostrófico en recto → Supergeostrófico en Alta: el NW acelera y genera divergencia en velocidad",
+                                                                                             "Solo existe viento supergeostrófico debajo de los 500 m por rozamiento costero"
+                                                                                         ],
+                                                                            "correcta":  2,
+                                                                            "explicacion":  "En la curva ciclónica (Baja) el viento es subgeostrófico (más lento), en tramo recto es geostrófico y en la curva anticiclónica (Alta) es supergeostrófico (más rápido). Al pasar del eje de Baja hacia el de Alta (rama NW), el aire acelera produciendo divergencia en velocidad en altura que succiona aire de superficie (mal tiempo)."
+                                                                        },
+                                                                        {
+                                                                            "id":  "met-pres-19",
+                                                                            "nivel":  "patron",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "pregunta":  "¿De qué depende en niveles altos que una Sudestada en el Río de la Plata dure más o menos tiempo?",
+                                                                            "opciones":  [
+                                                                                             "De cuánto tarde en llegar el viento del SW en altura (mientras siga el NW en altura, se prolonga)",
+                                                                                             "Exclusivamente de la fase lunar y del coeficiente de marea del SHN",
+                                                                                             "De que la temperatura del agua baje por debajo de los 10 °C",
+                                                                                             "De que aparezca el terral nocturno a las 22 hs en la costa uruguaya"
+                                                                                         ],
+                                                                            "correcta":  0,
+                                                                            "explicacion":  "Mientras persista el flujo del NW en altura sosteniendo el ascenso y la Baja asociada, la Sudestada continúa; recién cuando entra la rama del SW en altura (buen tiempo/subsidencia) el sistema se desarma y despeja."
+                                                                        },
+                                                                        {
+                                                                            "id":  "met-pres-20",
+                                                                            "nivel":  "patron",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "pregunta":  "Según el principio de \u0027Conducente en Altura\u0027 y la inclinación de los sistemas en nuestra región, ¿hacia dónde arrumban generalmente las Altas (A) y las Bajas (B) de superficie?",
+                                                                            "opciones":  [
+                                                                                             "Las Altas arrumban al SW y las Bajas al NW",
+                                                                                             "Las Altas arrumban al NE y las Bajas arrumban al SE (con ejes inclinados en altura según madurez)",
+                                                                                             "Ambas se desplazan exactamente hacia el Oeste contra la rotación terrestre",
+                                                                                             "Las Bajas permanecen fijas en superficie y solo se mueven las Altas hacia el Sur"
+                                                                                         ],
+                                                                            "correcta":  1,
+                                                                            "explicacion":  "Los sistemas en superficie son conducidos por la circulación en niveles medios y altos (500/300 hPa), donde sus ejes están inclinados según la madurez de la Baja: en nuestra región las Altas (A) arrumban hacia el NE y las Bajas (B) hacia el SE."
+                                                                        },
+                                                                        {
+                                                                            "id":  "met-pres-21",
+                                                                            "nivel":  "patron",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "pregunta":  "¿Cuáles son los 3 grandes peligros meteorológicos destacados para el navegante y por qué es engañosa la ciclogénesis rápida (ej. volviendo de Mar del Plata tras un frente)?",
+                                                                            "opciones":  [
+                                                                                             "Virazón, Terral y Cumulus humilis · la ciclogénesis siempre tarda más de 5 días en formarse",
+                                                                                             "Niebla de radiación, pleamar y calma · los modelos siempre la predicen con 10 días",
+                                                                                             "Ondas de gravedad, Cirrus y brisa térmica · solo ocurre en verano sobre lagos",
+                                                                                             "Tormentas (Cb), Ciclogénesis rápida y Viento Supergeostrófico · una Baja puede aparecer en pocas horas sin que los modelos la anticipen"
+                                                                                         ],
+                                                                            "correcta":  3,
+                                                                            "explicacion":  "Los 3 grandes peligros son: 1) Tormentas (Cb: descendente impredecible y rayos), 2) Ciclogénesis rápida (una Baja puede formarse en 4 horas sin aviso previo de los modelos, trampa clásica al salir tras un frente con viento Sur), y 3) Viento Supergeostrófico."
+                                                                        },
+                                                                        {
+                                                                            "id":  "met-pres-22",
+                                                                            "nivel":  "patron",
+                                                                            "tipo":  "multiple_choice",
+                                                                            "pregunta":  "¿Por qué se dice que el \u0027borde de ataque\u0027 de una Alta migratoria (viento supergeostrófico) es un \u0027lobo con piel de cordero\u0027 y qué regla práctica de pronóstico conviene aplicar?",
+                                                                            "opciones":  [
+                                                                                             "Porque trae calma absoluta y niebla · restar 5 kn al viento sostenido",
+                                                                                             "Porque genera lluvias continuas de 3 días · mirar solo la presión en hPa",
+                                                                                             "Porque con cielo despejado y alta presión puede soplar mucho más fuerte de lo previsto · mirar \u0027Rachas\u0027 y sumarle +5 kn",
+                                                                                             "Porque invierte el sentido de giro de Coriolis en el Hemisferio Sur"
+                                                                                         ],
+                                                                            "correcta":  2,
+                                                                            "explicacion":  "En el borde de ataque de una Alta migratoria el cielo está despejado y el barómetro sube (parece inofensivo), pero la curvatura anticiclónica genera viento supergeostrófico muy intenso. Regla práctica de seguridad: mirar el valor de \u0027Rachas\u0027 en el pronóstico y sumarle +5 kn."
                                                                         }
                                                                     ]
                                                  },
@@ -10434,7 +10536,8 @@
                                                                                           "puntos":  [
                                                                                                          "Origen: combinación de un centro de baja presión sobre el litoral/norte de Uruguay y un anticiclón en el Atlántico sur que canalizan aire frío y húmedo desde el Sudeste.",
                                                                                                          "Comportamiento: viento persistente (puede durar 1 a 3 días), cielo cubierto, lluvias o lloviznas continuas y ola muy corta, empinada e incómoda por la escasa profundidad del estuario.",
-                                                                                                         "Efecto en el río: actúa como un tapón hidráulico que impide el desagüe natural del Río de la Plata, generando grandes CRECIDAS e inundaciones costeras."
+                                                                                                         "Efecto en el río: actúa como un tapón hidráulico que impide el desagüe natural del Río de la Plata, generando grandes CRECIDAS e inundaciones costeras.",
+                                                                                                         "Duración según viento en altura (Patrón): la Sudestada dura más tiempo cuanto más tarde en llegar el viento del SW en altura; mientras persista el flujo del NW en altura sobre el sistema, el mal tiempo continúa."
                                                                                                      ],
                                                                                           "figura":  {
                                                                                                          "src":  "assets/teoria/vientos-rio-de-la-plata.svg",
